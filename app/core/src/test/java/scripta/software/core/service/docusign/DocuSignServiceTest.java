@@ -283,6 +283,63 @@ class DocuSignServiceTest {
     }
 
     @Test
+    void aFloodOfStartedSignInsIsCappedAndTheNewestSurvives() {
+        service.configure("key-123", "demo");
+        int started = DocuSignService.MAX_PENDING_SIGN_INS + 10;
+        List<String> states = new ArrayList<>();
+        for (int i = 0; i < started; i++) {
+            states.add(query(service.beginSignIn(REDIRECT)).get("state"));
+        }
+
+        List<Boolean> completed = new ArrayList<>();
+        for (String state : states) {
+            try {
+                service.completeSignIn("code", state);
+                completed.add(true);
+            } catch (DocuSignException e) {
+                assertThat(e.getStatus()).isEqualTo(400);
+                completed.add(false);
+            }
+        }
+
+        assertThat(completed.stream().filter(done -> done).count())
+                .isEqualTo(DocuSignService.MAX_PENDING_SIGN_INS);
+        assertThat(completed.getLast()).isTrue(); // the newest was never dropped
+    }
+
+    @Test
+    void onlyTheNewestEnvelopesAreRemembered() throws Exception {
+        connect();
+        store.update(
+                state -> {
+                    for (int i = 0; i < DocuSignService.MAX_TRACKED_ENVELOPES - 1; i++) {
+                        TrackedEnvelope old = new TrackedEnvelope();
+                        old.setEnvelopeId("OLD-" + i); // OLD-0 is the newest of them
+                        state.getEnvelopes().add(old);
+                    }
+                });
+        byte[] pdf = "%PDF-1.7 test".getBytes(StandardCharsets.US_ASCII);
+
+        for (int i = 0; i < 3; i++) {
+            service.send(
+                    "contract.pdf",
+                    pdf,
+                    "Please sign",
+                    "",
+                    List.of(new Signer("Grace", "grace@example.com")),
+                    false,
+                    1);
+        }
+
+        List<TrackedEnvelope> remembered = service.sentEnvelopes();
+        assertThat(remembered).hasSize(DocuSignService.MAX_TRACKED_ENVELOPES);
+        assertThat(remembered.get(0).getEnvelopeId()).isEqualTo("ENV-1"); // newest first
+        // Three went in at the front, so the two oldest of the earlier ones fell off the end.
+        assertThat(remembered.getLast().getEnvelopeId())
+                .isEqualTo("OLD-" + (DocuSignService.MAX_TRACKED_ENVELOPES - 4));
+    }
+
+    @Test
     void changingTheKeyDropsTheConnection() {
         connect();
         service.configure("another-key", "demo");

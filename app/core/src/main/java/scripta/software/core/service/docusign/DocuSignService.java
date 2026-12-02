@@ -6,6 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,6 +38,16 @@ public class DocuSignService {
     public static final String ENVIRONMENT_PRODUCTION = "production";
 
     static final int MAX_SIGNERS = 10;
+
+    /** Sent envelopes remembered; older ones drop off. Every save rewrites the whole file. */
+    static final int MAX_TRACKED_ENVELOPES = 200;
+
+    /**
+     * Sign-ins that have started but not finished. Anyone who can reach the server can start one,
+     * so this stops a flood of them from growing without limit; the oldest are dropped first.
+     */
+    static final int MAX_PENDING_SIGN_INS = 50;
+
     private static final long SIGN_IN_WINDOW_SECONDS = 600;
     private static final long TOKEN_EXPIRY_MARGIN_SECONDS = 60;
     private static final Pattern EMAIL = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
@@ -113,6 +124,11 @@ public class DocuSignService {
         }
         long now = Instant.now().getEpochSecond();
         pendingSignIns.values().removeIf(p -> p.expiresAt() < now);
+        while (pendingSignIns.size() >= MAX_PENDING_SIGN_INS) {
+            pendingSignIns.entrySet().stream()
+                    .min(Comparator.comparingLong(entry -> entry.getValue().expiresAt()))
+                    .ifPresent(oldest -> pendingSignIns.remove(oldest.getKey()));
+        }
 
         String stateToken = randomToken(32);
         String verifier = randomToken(64);
@@ -199,7 +215,14 @@ public class DocuSignService {
         tracked.setSubject(subject.trim());
         tracked.setSentAt(Instant.now().toString());
         tracked.setSignerEmails(cleaned.stream().map(Signer::email).toList());
-        store.update(state -> state.getEnvelopes().add(0, tracked));
+        store.update(
+                state -> {
+                    List<TrackedEnvelope> envelopes = state.getEnvelopes();
+                    envelopes.add(0, tracked);
+                    while (envelopes.size() > MAX_TRACKED_ENVELOPES) {
+                        envelopes.remove(envelopes.size() - 1);
+                    }
+                });
         return tracked;
     }
 
