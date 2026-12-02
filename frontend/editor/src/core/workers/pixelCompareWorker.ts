@@ -409,7 +409,6 @@ self.addEventListener(
           // text either silently fails to install or renders as placeholder glyphs.
           disableFontFace: true,
           useSystemFonts: false,
-          isEvalSupported: false,
         }) as unknown as Parameters<typeof getDocument>[0];
 
       const [baseBuffer, comparisonBuffer] = await Promise.all([
@@ -500,12 +499,12 @@ self.addEventListener(
       post({ type: "error", message });
     } finally {
       try {
-        if (baseDoc) await baseDoc.destroy();
+        if (baseDoc) await baseDoc.loadingTask.destroy();
       } catch {
         /* swallow */
       }
       try {
-        if (compDoc) await compDoc.destroy();
+        if (compDoc) await compDoc.loadingTask.destroy();
       } catch {
         /* swallow */
       }
