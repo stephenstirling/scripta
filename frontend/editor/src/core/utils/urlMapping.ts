@@ -58,6 +58,7 @@ export const URL_TO_TOOL_MAP: Record<string, ToolId> = {
   "/header-footer": "headerFooter",
   "/bates-numbering": "batesNumbering",
   "/page-labels": "pageLabels",
+  "/edit-links": "editLinks",
   "/accessibility-report": "accessibilityReport",
   "/accessibility-check": "accessibilityReport",
   "/accessibility-basics": "accessibilityBasics",

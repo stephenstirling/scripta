@@ -64,6 +64,7 @@ import { addPageNumbersOperationConfig } from "@app/components/tools/addPageNumb
 import { headerFooterOperationConfig } from "@app/components/tools/headerFooter/useHeaderFooterOperation";
 import { batesNumberingOperationConfig } from "@app/components/tools/batesNumbering/useBatesNumberingOperation";
 import { pageLabelsOperationConfig } from "@app/hooks/tools/pageLabels/usePageLabelsOperation";
+import { editLinksOperationConfig } from "@app/hooks/tools/editLinks/useEditLinksOperation";
 import { extractPagesOperationConfig } from "@app/hooks/tools/extractPages/useExtractPagesOperation";
 import { ENDPOINTS as SPLIT_ENDPOINT_NAMES } from "@app/constants/splitConstants";
 import { ToolId } from "@app/types/toolId";
@@ -693,6 +694,24 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
         endpoints: ["page-labels"],
         operationConfig: asRegistryConfig(pageLabelsOperationConfig),
         synonyms: getSynonyms(t, "pageLabels"),
+        // Not wired into the pipeline builder yet: no automation settings screen.
+        supportsAutomate: false,
+        automationSettings: null,
+      },
+      editLinks: {
+        icon: <Icon name="link" size="1.5rem" />,
+        name: t("home.editLinks.title", "Edit Links"),
+        component: lazy(() => import("@app/tools/EditLinks")),
+        description: t(
+          "home.editLinks.desc",
+          "Remove links, change web addresses, add links, or make written web addresses clickable",
+        ),
+        categoryId: ToolCategoryId.STANDARD_TOOLS,
+        subcategoryId: SubcategoryId.PAGE_FORMATTING,
+        maxFiles: -1,
+        endpoints: ["edit-links"],
+        operationConfig: asRegistryConfig(editLinksOperationConfig),
+        synonyms: getSynonyms(t, "editLinks"),
         // Not wired into the pipeline builder yet: no automation settings screen.
         supportsAutomate: false,
         automationSettings: null,

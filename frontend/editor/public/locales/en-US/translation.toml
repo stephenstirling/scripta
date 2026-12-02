@@ -3649,6 +3649,56 @@ selectOption = "Select an option"
 edit = "Edit"
 editSecretValue = "Edit secret value"
 
+[editLinks]
+pagesInvalid = "Use pages like 1,3,5-9, or all"
+submit = "Apply link changes"
+
+[editLinks.add]
+address = "Web address"
+addressNeeded = "Enter a web address"
+button = "Add a link"
+height = "Height"
+left = "From left"
+note = "Positions are in points (72 to an inch), measured from the top-left corner of the page. A US Letter page is 612 by 792."
+page = "On page"
+remove = "Remove this link"
+target = "Link goes to"
+targetPage = "Jump to page"
+title = "Add links"
+toPage = "Page"
+toWebsite = "Website"
+top = "From top"
+width = "Width"
+
+[editLinks.error]
+failed = "An error occurred while editing links."
+
+[editLinks.printed]
+desc = "Finds http://, https:// and www. addresses that are not links yet. Rotated pages are skipped."
+label = "Link web addresses written in the text"
+pages = "Only on pages"
+pagesDesc = "Leave blank for every page"
+title = "Make printed addresses clickable"
+
+[editLinks.remove]
+address = "Remove links whose address contains"
+addressDesc = "Capital letters do not matter. Links to pages are kept."
+all = "Remove every link"
+pages = "Remove all links on pages"
+title = "Remove links"
+
+[editLinks.replace]
+from = "Find"
+note = "Replaces text inside the address of every link that opens a website. Capital letters matter."
+title = "Change web addresses"
+to = "Replace with"
+
+[editLinks.results]
+title = "Updated file"
+
+[editLinks.steps]
+changes = "Link changes"
+
 [editTableOfContents]
 submit = "Apply table of contents"
 tags = "bookmarks,contents,edit,table of contents,TOC,outline,navigation,chapters,sections,add bookmarks,edit bookmarks,PDF outline"
@@ -4929,6 +4979,11 @@ title = "SSO Guide"
 desc = "Send a PDF for signature through your own DocuSign account and bring the signed copy back"
 tags = "docusign,e-sign,esign,electronic signature,send for signature,envelope,sign,contract"
 title = "Send with DocuSign"
+
+[home.editLinks]
+desc = "Remove links, change web addresses, add links, or make written web addresses clickable"
+tags = "links,hyperlinks,urls,web addresses,remove links,add links,edit links,clickable,link,unlink,www"
+title = "Edit Links"
 
 [home.editTableOfContents]
 desc = "Add or edit bookmarks and table of contents in PDF documents"

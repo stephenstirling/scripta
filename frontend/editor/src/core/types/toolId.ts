@@ -41,6 +41,7 @@ export const CORE_REGULAR_TOOL_IDS = [
   "headerFooter",
   "batesNumbering",
   "pageLabels",
+  "editLinks",
   "accessibilityReport",
   "accessibilityBasics",
   "docuSign",
