@@ -323,6 +323,21 @@ public class VeraPDFService {
         return results;
     }
 
+    /**
+     * Validates against one standard whether or not the file declares it. {@link #validatePDF}
+     * only checks what a file declares, so an ordinary PDF is never held to PDF/UA there.
+     */
+    public PDFVerificationResult validateAgainst(byte[] pdfBytes, PDFAFlavour flavour)
+            throws IOException, ValidationException, ModelParsingException, EncryptedPdfException {
+        try (PDFAParser parser =
+                Foundries.defaultInstance()
+                        .createParser(new ByteArrayInputStream(pdfBytes), flavour)) {
+            PDFAValidator validator = Foundries.defaultInstance().createValidator(flavour, false);
+            ValidationResult result = validator.validate(parser);
+            return convertToVerificationResult(result, flavour, flavour);
+        }
+    }
+
     private static boolean isPdfaFlavour(PDFAFlavour flavour) {
         return flavour != null
                 && PDFFlavours.isFlavourFamily(flavour, PDFAFlavour.SpecificationFamily.PDF_A);

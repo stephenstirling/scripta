@@ -190,11 +190,17 @@ class EndpointConfigurationGapTest {
     class PdfUaTests {
 
         @Test
-        @DisplayName("the PDF/UA endpoints are off when the proprietary tagger is absent")
+        @DisplayName("make-accessible is off when the proprietary tagger is absent")
         void disabledWithoutTagger() {
             EndpointConfiguration config = build(false, null);
             assertFalse(config.isEndpointEnabled("pdf-to-ua"));
-            assertFalse(config.isEndpointEnabled("accessibility-report"));
+        }
+
+        @Test
+        @DisplayName("the accessibility report does not need the tagger")
+        void reportEnabledWithoutTagger() {
+            EndpointConfiguration config = build(false, null);
+            assertTrue(config.isEndpointEnabled("accessibility-report"));
         }
 
         @Test

@@ -671,9 +671,10 @@ public class EndpointConfiguration {
             }
         }
 
+        // Only the tagger-backed endpoint needs the proprietary service. The accessibility report
+        // checks against PDF/UA with veraPDF, so it follows that group like verify-pdf does.
         if (!pdfUaAvailable) {
             disableEndpoint("pdf-to-ua");
-            disableEndpoint("accessibility-report");
         }
 
         // Only FormDetectionModelManager (proprietary) can enable this; default it off so a core
