@@ -2,6 +2,7 @@ package scripta.software.core.controller.api.misc;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.within;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.lenient;
@@ -139,5 +140,24 @@ class HeaderFooterControllerTest {
 
         assertThatThrownBy(() -> controller.addHeaderFooter(request))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("Slots on one row share the width so they can't overlap")
+    void slotsOnARowShareTheWidth() {
+        // Header has all three slots, footer has only a right slot.
+        float[] shares =
+                HeaderFooterController.widthShares(new String[] {"L", "C", "R", null, "", "R"});
+        for (int i = 0; i < 3; i++) {
+            assertThat(shares[i]).isCloseTo(0.3167f, within(0.001f)); // a third, less the gap
+        }
+        assertThat(shares[5]).isEqualTo(1f); // alone on its row: the whole width
+
+        // Left and right without a centre get half each; a lone centre gets everything.
+        float[] sides =
+                HeaderFooterController.widthShares(new String[] {"L", null, "R", null, "C", null});
+        assertThat(sides[0]).isCloseTo(0.475f, within(0.001f));
+        assertThat(sides[2]).isCloseTo(0.475f, within(0.001f));
+        assertThat(sides[4]).isEqualTo(1f);
     }
 }

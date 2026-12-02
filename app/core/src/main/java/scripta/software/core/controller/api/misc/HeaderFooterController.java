@@ -81,6 +81,7 @@ public class HeaderFooterController {
                     "error.headerFooter.empty", "Enter text for at least one header or footer");
         }
 
+        float[] shares = widthShares(slots);
         String date = formatToday(request.getDateFormat());
         String originalName = file.getOriginalFilename();
         String baseName =
@@ -100,7 +101,7 @@ public class HeaderFooterController {
                     new PageTextStamper(
                             document,
                             request.getFontType(),
-                            request.getFontSize() > 0 ? request.getFontSize() : 10f,
+                            PageTextStamper.normalizeFontSize(request.getFontSize()),
                             PageTextStamper.parseColor(request.getFontColor()),
                             PageTextStamper.marginFactor(request.getCustomMargin()));
 
@@ -117,7 +118,7 @@ public class HeaderFooterController {
                                     .replace("{total}", String.valueOf(total))
                                     .replace("{filename}", baseName)
                                     .replace("{date}", date);
-                    stamper.stamp(page, positions[s], text);
+                    stamper.stamp(page, positions[s], text, shares[s]);
                 }
             }
 
@@ -131,6 +132,34 @@ public class HeaderFooterController {
             return WebResponseUtils.pdfFileToWebResponse(
                     tempOut, GeneralUtils.generateFilename(originalName, "_header_footer.pdf"));
         }
+    }
+
+    /** Gap kept between neighbouring slots on a row, as a share of each slot's room. */
+    private static final float SLOT_GAP = 0.95f;
+
+    /**
+     * How much of the width between the margins each slot may take, so slots on one row can't
+     * overlap. A slot on its own may use all of it. With a centre slot and a neighbour, each gets a
+     * third; with only a left and a right slot, each gets half. Slots go header left, centre, right,
+     * then footer left, centre, right.
+     */
+    static float[] widthShares(String[] slots) {
+        float[] shares = new float[slots.length];
+        for (int row = 0; row + 2 < slots.length; row += 3) {
+            boolean left = hasText(slots[row]);
+            boolean centre = hasText(slots[row + 1]);
+            boolean right = hasText(slots[row + 2]);
+            int used = (left ? 1 : 0) + (centre ? 1 : 0) + (right ? 1 : 0);
+            float share = used <= 1 ? 1f : (centre ? 1f / 3f : 0.5f) * SLOT_GAP;
+            for (int i = 0; i < 3; i++) {
+                shares[row + i] = share;
+            }
+        }
+        return shares;
+    }
+
+    private static boolean hasText(String slot) {
+        return slot != null && !slot.isBlank();
     }
 
     /** Today's date in {@code pattern}; a blank or invalid pattern falls back to ISO dates. */

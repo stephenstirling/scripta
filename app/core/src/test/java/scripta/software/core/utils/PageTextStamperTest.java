@@ -163,4 +163,96 @@ class PageTextStamperTest {
         assertThat(PageTextStamper.parseColor("#FF0000")).isEqualTo(Color.RED);
         assertThat(PageTextStamper.parseColor("nope")).isEqualTo(Color.BLACK);
     }
+
+    private static PDDocument newDocWithPage(PDPage page) {
+        PDDocument doc = new PDDocument();
+        doc.addPage(page);
+        return doc;
+    }
+
+    private static List<TextPosition> glyphsOf(PDDocument doc) throws IOException {
+        try (PDDocument stamped = roundTrip(doc)) {
+            PositionCollector collector = new PositionCollector();
+            collector.getText(stamped);
+            return collector.positions;
+        }
+    }
+
+    @Test
+    @DisplayName("Font sizes that are missing, not finite or huge are made safe")
+    void normalizesFontSize() {
+        assertThat(PageTextStamper.normalizeFontSize(12f)).isEqualTo(12f);
+        assertThat(PageTextStamper.normalizeFontSize(0f)).isEqualTo(10f);
+        assertThat(PageTextStamper.normalizeFontSize(-3f)).isEqualTo(10f);
+        assertThat(PageTextStamper.normalizeFontSize(Float.NaN)).isEqualTo(10f);
+        assertThat(PageTextStamper.normalizeFontSize(Float.POSITIVE_INFINITY)).isEqualTo(10f);
+        assertThat(PageTextStamper.normalizeFontSize(1_000_000f)).isEqualTo(200f);
+    }
+
+    @Test
+    @DisplayName("Text that is too wide is scaled down, but not below the minimum")
+    void fitsFontSize() {
+        assertThat(PageTextStamper.fitFontSize(12f, 100f, 200f)).isEqualTo(12f);
+        assertThat(PageTextStamper.fitFontSize(12f, 400f, 200f)).isEqualTo(6f);
+        assertThat(PageTextStamper.fitFontSize(12f, 4000f, 200f)).isEqualTo(4.8f, within(0.001f));
+    }
+
+    @ParameterizedTest(name = "position {0}")
+    @ValueSource(ints = {1, 2, 3, 7, 8, 9})
+    @DisplayName("Long text is shrunk to stay on the page")
+    void longTextStaysOnThePage(int position) throws IOException {
+        PDPage page = new PDPage(PDRectangle.LETTER);
+        PDDocument doc = newDocWithPage(page);
+        // 60 wide capitals are about 680 points at 12 pt: wider than the 612 point page.
+        new PageTextStamper(doc, "helvetica", 12f, Color.BLACK, 0.035f)
+                .stamp(page, position, "W".repeat(60));
+
+        List<TextPosition> glyphs = glyphsOf(doc);
+
+        assertThat(glyphs).isNotEmpty();
+        for (TextPosition glyph : glyphs) {
+            assertThat(glyph.getX()).isGreaterThanOrEqualTo(0f);
+            assertThat(glyph.getX() + glyph.getWidth()).isLessThanOrEqualTo(612f);
+        }
+    }
+
+    @Test
+    @DisplayName("Text too long even when shrunk starts at the margin, not off the page")
+    void veryLongTextStartsAtTheMargin() throws IOException {
+        PDPage page = new PDPage(PDRectangle.LETTER);
+        PDDocument doc = newDocWithPage(page);
+        new PageTextStamper(doc, "helvetica", 12f, Color.BLACK, 0.035f)
+                .stamp(page, 9, "W".repeat(400));
+
+        double firstX =
+                glyphsOf(doc).stream().mapToDouble(TextPosition::getX).min().orElseThrow();
+
+        assertThat(firstX).isCloseTo(612 * 0.035, within(1.0));
+    }
+
+    @Test
+    @DisplayName("A width share keeps text from reaching into its neighbour's space")
+    void widthShareKeepsNeighboursApart() throws IOException {
+        PDPage page = new PDPage(PDRectangle.LETTER);
+        PDDocument doc = newDocWithPage(page);
+        PageTextStamper stamper = new PageTextStamper(doc, "helvetica", 12f, Color.BLACK, 0.035f);
+        stamper.stamp(page, 7, "L".repeat(60), 0.475f);
+        stamper.stamp(page, 9, "R".repeat(60), 0.475f);
+
+        List<TextPosition> glyphs = glyphsOf(doc);
+
+        double leftEnd =
+                glyphs.stream()
+                        .filter(g -> g.getUnicode().equals("L"))
+                        .mapToDouble(g -> g.getX() + g.getWidth())
+                        .max()
+                        .orElseThrow();
+        double rightStart =
+                glyphs.stream()
+                        .filter(g -> g.getUnicode().equals("R"))
+                        .mapToDouble(TextPosition::getX)
+                        .min()
+                        .orElseThrow();
+        assertThat(leftEnd).isLessThan(rightStart);
+    }
 }
