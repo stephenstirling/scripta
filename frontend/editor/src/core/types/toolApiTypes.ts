@@ -3,6 +3,24 @@
 // (SwaggerDoc.json). Regenerate with: task frontend:tool-models
 // Tools that take only a file input have no parameters; their model is Record<string, never>.
 
+export interface AccessibilityBasicsRequest {
+  /**
+   * Document language as a BCP 47 tag, for example en-US or fr. Leave empty to keep the current language.
+   */
+  language?: string;
+  /**
+   * Make viewers show the document title instead of the file name
+   */
+  showTitle?: boolean;
+  /**
+   * Make the tab key follow the document structure on every page
+   */
+  tabOrder?: boolean;
+  /**
+   * Document title, written to the document information and to the XMP metadata. Leave empty to keep the current title.
+   */
+  title?: string;
+}
 export interface AccessibilityReportRequest {
   /**
    * Profile to check against
@@ -1768,6 +1786,7 @@ export type ToolEndpoint =
   | "/api/v1/misc/show-javascript"
   | "/api/v1/misc/unlock-pdf-forms"
   | "/api/v1/misc/update-metadata"
+  | "/api/v1/security/accessibility-basics"
   | "/api/v1/security/accessibility-report"
   | "/api/v1/security/add-password"
   | "/api/v1/security/add-watermark"
@@ -1881,6 +1900,7 @@ export interface ToolApiParams {
   "/api/v1/misc/show-javascript": MiscShowJavascriptRequest;
   "/api/v1/misc/unlock-pdf-forms": MiscUnlockPdfFormsRequest;
   "/api/v1/misc/update-metadata": MetadataRequest;
+  "/api/v1/security/accessibility-basics": AccessibilityBasicsRequest;
   "/api/v1/security/accessibility-report": AccessibilityReportRequest;
   "/api/v1/security/add-password": AddPasswordRequest;
   "/api/v1/security/add-watermark": AddWatermarkRequest;
@@ -1995,6 +2015,7 @@ export const TOOL_ENDPOINTS = [
   "/api/v1/misc/show-javascript",
   "/api/v1/misc/unlock-pdf-forms",
   "/api/v1/misc/update-metadata",
+  "/api/v1/security/accessibility-basics",
   "/api/v1/security/accessibility-report",
   "/api/v1/security/add-password",
   "/api/v1/security/add-watermark",

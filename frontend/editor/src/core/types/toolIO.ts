@@ -755,6 +755,11 @@ export const TOOL_IO: ToolIOTable = {
     produces: "PDF",
     arity: "SISO",
   },
+  "/api/v1/security/accessibility-basics": {
+    accepts: ["PDF"],
+    produces: "PDF",
+    arity: "SISO",
+  },
   "/api/v1/security/accessibility-report": {
     accepts: ["PDF"],
     produces: "JSON",
