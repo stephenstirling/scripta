@@ -141,7 +141,7 @@ class EditLinksControllerTest {
 
     @Test
     @DisplayName("refuses a page list that is outside the document")
-    void refusesPagesOutsideDocument() {
+    void refusesPagesOutsideDocument() throws Exception {
         EditLinksRequest request = request(pdf(2));
         request.setRemoveOnPages("5");
 
