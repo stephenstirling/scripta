@@ -1043,6 +1043,16 @@ export interface PDFWithPageNums {
    */
   pageNumbers?: string;
 }
+export interface PageLabelsRequest {
+  /**
+   * Remove all page labels instead of setting them
+   */
+  clear?: boolean;
+  /**
+   * JSON array of label ranges. Each range has startPage (from 1), style (DECIMAL, UPPER_ROMAN, LOWER_ROMAN, UPPER_LETTERS, LOWER_LETTERS or NONE), prefix (optional) and startValue (optional, from 1). A range runs until the next one starts. Ignored when clear is true.
+   */
+  ranges?: string;
+}
 export interface PageRotationRequest {
   /**
    * The comparison type, accepts Greater, Equal, Less than
@@ -1778,6 +1788,7 @@ export type ToolEndpoint =
   | "/api/v1/misc/flatten-portfolio"
   | "/api/v1/misc/list-attachments"
   | "/api/v1/misc/ocr-pdf"
+  | "/api/v1/misc/page-labels"
   | "/api/v1/misc/remove-blanks"
   | "/api/v1/misc/rename-attachment"
   | "/api/v1/misc/repair"
@@ -1892,6 +1903,7 @@ export interface ToolApiParams {
   "/api/v1/misc/flatten-portfolio": FlattenPortfolioRequest;
   "/api/v1/misc/list-attachments": ListAttachmentsRequest;
   "/api/v1/misc/ocr-pdf": ProcessPdfWithOcrRequest;
+  "/api/v1/misc/page-labels": PageLabelsRequest;
   "/api/v1/misc/remove-blanks": RemoveBlankPagesRequest;
   "/api/v1/misc/rename-attachment": RenameAttachmentRequest;
   "/api/v1/misc/repair": MiscRepairRequest;
@@ -2007,6 +2019,7 @@ export const TOOL_ENDPOINTS = [
   "/api/v1/misc/flatten-portfolio",
   "/api/v1/misc/list-attachments",
   "/api/v1/misc/ocr-pdf",
+  "/api/v1/misc/page-labels",
   "/api/v1/misc/remove-blanks",
   "/api/v1/misc/rename-attachment",
   "/api/v1/misc/repair",

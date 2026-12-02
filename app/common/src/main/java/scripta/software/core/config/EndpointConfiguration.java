@@ -366,6 +366,7 @@ public class EndpointConfiguration {
         addEndpointToGroup("PageOps", "add-page-numbers");
         addEndpointToGroup("PageOps", "add-header-footer");
         addEndpointToGroup("PageOps", "add-bates-numbers");
+        addEndpointToGroup("PageOps", "page-labels");
         addEndpointToGroup("PageOps", "extract-pages");
 
         // Adding endpoints to "Convert" group (Frontend has 15 convert endpoints)
@@ -527,6 +528,7 @@ public class EndpointConfiguration {
         addEndpointToGroup("Java", "add-page-numbers");
         addEndpointToGroup("Java", "add-header-footer");
         addEndpointToGroup("Java", "add-bates-numbers");
+        addEndpointToGroup("Java", "page-labels");
         addEndpointToGroup("Java", "auto-rename");
         addEndpointToGroup("Java", "auto-split-pdf");
         addEndpointToGroup("Java", "sanitize-pdf");
