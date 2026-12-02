@@ -96,7 +96,7 @@ class AccessibilityReportControllerTest {
     @DisplayName("a password-protected file is reported as encrypted")
     void encryptedFiles() throws Exception {
         when(reportService.report(any(byte[].class), any()))
-                .thenThrow(new InvalidPasswordException("password required"));
+                .thenThrow(InvalidPasswordException.class);
 
         RuntimeException error =
                 assertThrows(
