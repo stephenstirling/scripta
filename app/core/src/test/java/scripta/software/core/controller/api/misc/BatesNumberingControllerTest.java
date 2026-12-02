@@ -171,8 +171,8 @@ class BatesNumberingControllerTest {
     }
 
     @Test
-    @DisplayName("Digits are clamped to 1..15")
-    void digitsAreClamped() {
+    @DisplayName("Labels are zero-padded to the digit count")
+    void labelsArePaddedToTheDigits() {
         AddBatesNumbersRequest request = new AddBatesNumbersRequest();
         assertThat(BatesNumberingController.batesLabel(request, 1, 7)).isEqualTo("7");
         assertThat(BatesNumberingController.batesLabel(request, 3, 7)).isEqualTo("007");
@@ -189,5 +189,58 @@ class BatesNumberingControllerTest {
         negative.setStartNumber(-1);
         assertThatThrownBy(() -> controller.addBatesNumbers(negative))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    @DisplayName("Digits outside 1..15 are clamped")
+    void digitsAreClamped() throws Exception {
+        AddBatesNumbersRequest tooFew = request(pdf("a.pdf", 1));
+        tooFew.setStartNumber(7);
+        tooFew.setDigits(0);
+        assertThat(pageTexts(body(controller.addBatesNumbers(tooFew)))).containsExactly("ACME7");
+
+        AddBatesNumbersRequest tooMany = request(pdf("a.pdf", 1));
+        tooMany.setStartNumber(7);
+        tooMany.setDigits(99);
+        assertThat(pageTexts(body(controller.addBatesNumbers(tooMany))))
+                .containsExactly("ACME" + "0".repeat(14) + "7");
+    }
+
+    @Test
+    @DisplayName("Numbers that outgrow the digit count are rejected before stamping")
+    void rejectsNumbersThatOutgrowTheDigits() throws Exception {
+        AddBatesNumbersRequest request = request(pdf("a.pdf", 10));
+        request.setDigits(3);
+        request.setStartNumber(995); // 995..1004
+
+        assertThatThrownBy(() -> controller.addBatesNumbers(request))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("1004");
+    }
+
+    @Test
+    @DisplayName("Numbering that outgrows the digits in a later file is rejected too")
+    void rejectsNumbersThatOutgrowTheDigitsInALaterFile() throws Exception {
+        AddBatesNumbersRequest request = request(pdf("a.pdf", 2), pdf("b.pdf", 3));
+        request.setDigits(3);
+        request.setStartNumber(998); // a: 998-999 fits, b: 1000-1002 does not
+
+        assertThatThrownBy(() -> controller.addBatesNumbers(request))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("1002");
+    }
+
+    @Test
+    @DisplayName("Numbers that exactly fill the digit count are accepted")
+    void acceptsNumbersThatExactlyFit() throws Exception {
+        AddBatesNumbersRequest request = request(pdf("a.pdf", 10));
+        request.setDigits(3);
+        request.setStartNumber(990); // 990..999
+
+        List<String> texts = pageTexts(body(controller.addBatesNumbers(request)));
+
+        assertThat(texts).hasSize(10);
+        assertThat(texts.getFirst()).isEqualTo("ACME990");
+        assertThat(texts.getLast()).isEqualTo("ACME999");
     }
 }

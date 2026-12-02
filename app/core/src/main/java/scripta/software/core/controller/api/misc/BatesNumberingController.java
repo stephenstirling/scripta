@@ -78,7 +78,7 @@ public class BatesNumberingController {
                     "error.bates.negativeStart", "The starting number cannot be negative");
         }
         int digits = Math.max(1, Math.min(MAX_DIGITS, request.getDigits()));
-        float fontSize = request.getFontSize() > 0 ? request.getFontSize() : 10f;
+        float fontSize = PageTextStamper.normalizeFontSize(request.getFontSize());
 
         List<StampedFile> outputs = new ArrayList<>();
         Set<String> usedNames = new HashSet<>();
@@ -92,6 +92,7 @@ public class BatesNumberingController {
                 TempFile out = tempFileManager.createManagedTempFile(".pdf");
                 outputs.add(new StampedFile(out, null));
                 try (PDDocument document = pdfDocumentFactory.load(input)) {
+                    requireNumbersFit(next, document.getNumberOfPages(), digits);
                     PageTextStamper stamper =
                             new PageTextStamper(
                                     document,
@@ -129,6 +130,26 @@ public class BatesNumberingController {
             for (StampedFile output : outputs) {
                 output.file().close();
             }
+        }
+    }
+
+    /**
+     * Fails before any page is stamped when the numbers for {@code pages} pages starting at
+     * {@code first} would need more than {@code digits} digits. Bates numbers are fixed width, so a
+     * set must not quietly change width partway through.
+     */
+    static void requireNumbersFit(long first, int pages, int digits) {
+        if (pages <= 0) {
+            return;
+        }
+        long last = first + pages - 1;
+        if (String.valueOf(last).length() > digits) {
+            throw ExceptionUtils.createIllegalArgumentException(
+                    "error.bates.digitsOverflow",
+                    "The numbers would reach {0}, which needs more than {1} digits. Raise the"
+                            + " number of digits or lower the starting number",
+                    String.valueOf(last),
+                    String.valueOf(digits));
         }
     }
 

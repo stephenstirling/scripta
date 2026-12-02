@@ -70,8 +70,8 @@ class WebMvcConfigTest {
     class AddInterceptors {
 
         @Test
-        @DisplayName("registers both interceptors in order")
-        void registersBothInterceptors() {
+        @DisplayName("registers the endpoint, metrics and DocuSign guard interceptors")
+        void registersTheInterceptors() {
             InterceptorRegistry registry = mock(InterceptorRegistry.class);
             InterceptorRegistration registration = mock(InterceptorRegistration.class);
             when(registry.addInterceptor(any())).thenReturn(registration);
@@ -80,6 +80,7 @@ class WebMvcConfigTest {
 
             verify(registry).addInterceptor(endpointInterceptor);
             verify(registry).addInterceptor(pdfMetricsInterceptor);
+            verify(registry).addInterceptor(any(DocuSignRequestGuard.class));
         }
     }
 

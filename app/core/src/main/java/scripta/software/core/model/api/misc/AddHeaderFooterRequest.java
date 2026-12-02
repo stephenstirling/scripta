@@ -62,8 +62,9 @@ public class AddHeaderFooterRequest extends PDFFile {
     private String customMargin;
 
     @Schema(
-            description = "Font size in points",
+            description = "Font size in points (larger values are capped at 200)",
             minimum = "1",
+            maximum = "200",
             defaultValue = "10",
             requiredMode = RequiredMode.NOT_REQUIRED)
     private float fontSize = 10f;

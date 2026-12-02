@@ -3,6 +3,24 @@
 // (SwaggerDoc.json). Regenerate with: task frontend:tool-models
 // Tools that take only a file input have no parameters; their model is Record<string, never>.
 
+export interface AccessibilityBasicsRequest {
+  /**
+   * Document language as a BCP 47 tag, for example en-US or fr. Leave empty to keep the current language.
+   */
+  language?: string;
+  /**
+   * Make viewers show the document title instead of the file name
+   */
+  showTitle?: boolean;
+  /**
+   * Make the tab key follow the document structure on every page
+   */
+  tabOrder?: boolean;
+  /**
+   * Document title, written to the document information and to the XMP metadata. Leave empty to keep the current title.
+   */
+  title?: string;
+}
 export interface AccessibilityReportRequest {
   /**
    * Profile to check against
@@ -1025,6 +1043,16 @@ export interface PDFWithPageNums {
    */
   pageNumbers?: string;
 }
+export interface PageLabelsRequest {
+  /**
+   * Remove all page labels instead of setting them
+   */
+  clear?: boolean;
+  /**
+   * JSON array of label ranges. Each range has startPage (from 1), style (DECIMAL, UPPER_ROMAN, LOWER_ROMAN, UPPER_LETTERS, LOWER_LETTERS or NONE), prefix (optional) and startValue (optional, from 1). A range runs until the next one starts. Ignored when clear is true.
+   */
+  ranges?: string;
+}
 export interface PageRotationRequest {
   /**
    * The comparison type, accepts Greater, Equal, Less than
@@ -1760,6 +1788,7 @@ export type ToolEndpoint =
   | "/api/v1/misc/flatten-portfolio"
   | "/api/v1/misc/list-attachments"
   | "/api/v1/misc/ocr-pdf"
+  | "/api/v1/misc/page-labels"
   | "/api/v1/misc/remove-blanks"
   | "/api/v1/misc/rename-attachment"
   | "/api/v1/misc/repair"
@@ -1768,6 +1797,7 @@ export type ToolEndpoint =
   | "/api/v1/misc/show-javascript"
   | "/api/v1/misc/unlock-pdf-forms"
   | "/api/v1/misc/update-metadata"
+  | "/api/v1/security/accessibility-basics"
   | "/api/v1/security/accessibility-report"
   | "/api/v1/security/add-password"
   | "/api/v1/security/add-watermark"
@@ -1873,6 +1903,7 @@ export interface ToolApiParams {
   "/api/v1/misc/flatten-portfolio": FlattenPortfolioRequest;
   "/api/v1/misc/list-attachments": ListAttachmentsRequest;
   "/api/v1/misc/ocr-pdf": ProcessPdfWithOcrRequest;
+  "/api/v1/misc/page-labels": PageLabelsRequest;
   "/api/v1/misc/remove-blanks": RemoveBlankPagesRequest;
   "/api/v1/misc/rename-attachment": RenameAttachmentRequest;
   "/api/v1/misc/repair": MiscRepairRequest;
@@ -1881,6 +1912,7 @@ export interface ToolApiParams {
   "/api/v1/misc/show-javascript": MiscShowJavascriptRequest;
   "/api/v1/misc/unlock-pdf-forms": MiscUnlockPdfFormsRequest;
   "/api/v1/misc/update-metadata": MetadataRequest;
+  "/api/v1/security/accessibility-basics": AccessibilityBasicsRequest;
   "/api/v1/security/accessibility-report": AccessibilityReportRequest;
   "/api/v1/security/add-password": AddPasswordRequest;
   "/api/v1/security/add-watermark": AddWatermarkRequest;
@@ -1987,6 +2019,7 @@ export const TOOL_ENDPOINTS = [
   "/api/v1/misc/flatten-portfolio",
   "/api/v1/misc/list-attachments",
   "/api/v1/misc/ocr-pdf",
+  "/api/v1/misc/page-labels",
   "/api/v1/misc/remove-blanks",
   "/api/v1/misc/rename-attachment",
   "/api/v1/misc/repair",
@@ -1995,6 +2028,7 @@ export const TOOL_ENDPOINTS = [
   "/api/v1/misc/show-javascript",
   "/api/v1/misc/unlock-pdf-forms",
   "/api/v1/misc/update-metadata",
+  "/api/v1/security/accessibility-basics",
   "/api/v1/security/accessibility-report",
   "/api/v1/security/add-password",
   "/api/v1/security/add-watermark",

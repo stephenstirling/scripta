@@ -63,6 +63,7 @@ import { scannerImageSplitOperationConfig } from "@app/hooks/tools/scannerImageS
 import { addPageNumbersOperationConfig } from "@app/components/tools/addPageNumbers/useAddPageNumbersOperation";
 import { headerFooterOperationConfig } from "@app/components/tools/headerFooter/useHeaderFooterOperation";
 import { batesNumberingOperationConfig } from "@app/components/tools/batesNumbering/useBatesNumberingOperation";
+import { pageLabelsOperationConfig } from "@app/hooks/tools/pageLabels/usePageLabelsOperation";
 import { extractPagesOperationConfig } from "@app/hooks/tools/extractPages/useExtractPagesOperation";
 import { ENDPOINTS as SPLIT_ENDPOINT_NAMES } from "@app/constants/splitConstants";
 import { ToolId } from "@app/types/toolId";
@@ -677,6 +678,58 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
         endpoints: ["add-bates-numbers"],
         operationConfig: asRegistryConfig(batesNumberingOperationConfig),
         synonyms: getSynonyms(t, "batesNumbering"),
+      },
+      pageLabels: {
+        icon: <Icon name="list" size="1.5rem" />,
+        name: t("home.pageLabels.title", "Page Labels"),
+        component: lazy(() => import("@app/tools/PageLabels")),
+        description: t(
+          "home.pageLabels.desc",
+          "Number pages i, ii, iii before 1, 2, 3, or add prefixes like A-1",
+        ),
+        categoryId: ToolCategoryId.STANDARD_TOOLS,
+        subcategoryId: SubcategoryId.PAGE_FORMATTING,
+        maxFiles: -1,
+        endpoints: ["page-labels"],
+        operationConfig: asRegistryConfig(pageLabelsOperationConfig),
+        synonyms: getSynonyms(t, "pageLabels"),
+        // Not wired into the pipeline builder yet: no automation settings screen.
+        supportsAutomate: false,
+        automationSettings: null,
+      },
+      accessibilityReport: {
+        icon: <Icon name="list-checks" size="1.5rem" />,
+        name: t("home.accessibilityReport.title", "Accessibility Check"),
+        component: lazy(() => import("@app/tools/AccessibilityReport")),
+        description: t(
+          "home.accessibilityReport.desc",
+          "Check a PDF against PDF/UA and see what to fix",
+        ),
+        categoryId: ToolCategoryId.STANDARD_TOOLS,
+        subcategoryId: SubcategoryId.VERIFICATION,
+        maxFiles: -1,
+        endpoints: ["accessibility-report"],
+        synonyms: getSynonyms(t, "accessibilityReport"),
+        // Reports on a file rather than transforming it, so it cannot run as an automation step.
+        supportsAutomate: false,
+        automationSettings: null,
+      },
+      accessibilityBasics: {
+        icon: <Icon name="wrench" size="1.5rem" />,
+        name: t("home.accessibilityBasics.title", "Accessibility Basics"),
+        component: lazy(() => import("@app/tools/AccessibilityBasics")),
+        description: t(
+          "home.accessibilityBasics.desc",
+          "Set the document language and title, and make the tab order follow the structure",
+        ),
+        categoryId: ToolCategoryId.STANDARD_TOOLS,
+        subcategoryId: SubcategoryId.DOCUMENT_REVIEW,
+        maxFiles: -1,
+        endpoints: ["accessibility-basics"],
+        synonyms: getSynonyms(t, "accessibilityBasics"),
+        // Not wired into the pipeline builder yet: no automation settings screen.
+        supportsAutomate: false,
+        automationSettings: null,
       },
       docuSign: {
         icon: <Icon name="send" size="1.5rem" />,

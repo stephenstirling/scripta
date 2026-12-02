@@ -60,6 +60,16 @@ export interface DocuSignSendOptions {
 const BASE = "/api/v1/docusign";
 const QUIET = { suppressErrorToast: true } as const;
 
+/**
+ * Calls that change something carry this header. The server refuses them without it, which stops
+ * other websites from making them through the user's browser (cross-site request forgery): a page
+ * can't add a custom header to a cross-origin request without a CORS preflight Scripta won't allow.
+ */
+const MUTATING = {
+  ...QUIET,
+  headers: { "X-Requested-With": "XMLHttpRequest" },
+} as const;
+
 /** The server's explanation for a failed call, or a generic fallback. */
 export function docuSignErrorMessage(error: unknown, fallback: string): string {
   const message = (
@@ -81,7 +91,7 @@ export const docuSignService = {
       await apiClient.put<DocuSignStatus>(
         `${BASE}/config`,
         { integrationKey, environment },
-        QUIET,
+        MUTATING,
       )
     ).data;
   },
@@ -93,7 +103,7 @@ export const docuSignService = {
 
   async disconnect(): Promise<DocuSignStatus> {
     return (
-      await apiClient.post<DocuSignStatus>(`${BASE}/disconnect`, null, QUIET)
+      await apiClient.post<DocuSignStatus>(`${BASE}/disconnect`, null, MUTATING)
     ).data;
   },
 
@@ -106,7 +116,7 @@ export const docuSignService = {
     form.append("sequential", String(options.sequential));
     form.append("signaturePage", String(options.signaturePage));
     return (
-      await apiClient.post<DocuSignSentEnvelope>(`${BASE}/send`, form, QUIET)
+      await apiClient.post<DocuSignSentEnvelope>(`${BASE}/send`, form, MUTATING)
     ).data;
   },
 

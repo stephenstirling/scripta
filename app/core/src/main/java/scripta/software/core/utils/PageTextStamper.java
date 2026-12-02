@@ -35,6 +35,18 @@ import lombok.extern.slf4j.Slf4j;
 @Slf4j
 public class PageTextStamper {
 
+    /** Font size used when the requested one is missing, not positive or not a number. */
+    public static final float DEFAULT_FONT_SIZE = 10f;
+
+    /** Largest font size drawn; bigger requests are capped. */
+    public static final float MAX_FONT_SIZE = 200f;
+
+    /**
+     * Text too wide for its space is shrunk to fit, but not below this share of the requested size.
+     * Past that it stays readable and is kept on the page at its anchor, running off the far edge.
+     */
+    static final float MIN_SHRINK = 0.4f;
+
     private static final String FONT_DIR = "static/fonts/";
     private static final String DEFAULT_UNICODE_FONT = "NotoSans-Regular.ttf";
 
@@ -54,7 +66,7 @@ public class PageTextStamper {
     public PageTextStamper(
             PDDocument document, String fontType, float fontSize, Color color, float marginFactor) {
         this.document = document;
-        this.fontSize = fontSize;
+        this.fontSize = normalizeFontSize(fontSize);
         this.color = color == null ? Color.BLACK : color;
         this.marginFactor = marginFactor;
         String type = fontType == null ? "" : fontType.toLowerCase(Locale.ROOT);
@@ -72,6 +84,30 @@ public class PageTextStamper {
                 unicodeStyleFont = DEFAULT_UNICODE_FONT;
             }
         }
+    }
+
+    /**
+     * A font size that is safe to draw: the default when the request is not positive or not a finite
+     * number (NaN, Infinity), and at most {@link #MAX_FONT_SIZE}.
+     */
+    public static float normalizeFontSize(float requested) {
+        if (!Float.isFinite(requested) || requested <= 0f) {
+            return DEFAULT_FONT_SIZE;
+        }
+        return Math.min(requested, MAX_FONT_SIZE);
+    }
+
+    /**
+     * The font size that makes text fit: {@code fontSize} when it already fits in {@code maxWidth},
+     * otherwise scaled down, but not below {@link #MIN_SHRINK} of {@code fontSize}.
+     *
+     * @param textWidth the text's width at {@code fontSize}
+     */
+    static float fitFontSize(float fontSize, float textWidth, float maxWidth) {
+        if (textWidth <= maxWidth || textWidth <= 0f) {
+            return fontSize;
+        }
+        return Math.max(fontSize * (maxWidth / textWidth), fontSize * MIN_SHRINK);
     }
 
     /** Margin as a fraction of the page: small/medium/large/x-large; anything else is medium. */
@@ -96,13 +132,23 @@ public class PageTextStamper {
         }
     }
 
+    /** Draws {@code rawText} using the whole width between the margins; see the overload below. */
+    public void stamp(PDPage page, int position, String rawText) throws IOException {
+        stamp(page, position, rawText, 1f);
+    }
+
     /**
      * Draws {@code rawText} on {@code page}. Line breaks and other control characters become
-     * spaces; blank text draws nothing.
+     * spaces; blank text draws nothing. Text wider than its space is drawn smaller (down to
+     * {@link #MIN_SHRINK} of the font size) so it isn't cut off by the page edge, and is never
+     * placed left of the margin.
      *
      * @param position 1-9, clamped into range
+     * @param widthShare the most of the width between the margins the text may take, from 0 to 1;
+     *     less than 1 keeps neighbouring slots on one row from overlapping
      */
-    public void stamp(PDPage page, int position, String rawText) throws IOException {
+    public void stamp(PDPage page, int position, String rawText, float widthShare)
+            throws IOException {
         String text = sanitize(rawText);
         if (text.isBlank()) {
             return;
@@ -119,15 +165,6 @@ public class PageTextStamper {
         int col = ((pos - 1) % 3) + 1; // 1 = left, 2 = centre, 3 = right
         int row = ((pos - 1) / 3) + 1; // 1 = top, 2 = middle, 3 = bottom
 
-        float textWidth = font.getStringWidth(text) / 1000f * fontSize;
-        float ascent = fontSize * 0.75f;
-        float descent = -fontSize * 0.25f;
-        PDFontDescriptor descriptor = font.getFontDescriptor();
-        if (descriptor != null && descriptor.getAscent() != 0) {
-            ascent = descriptor.getAscent() / 1000f * fontSize;
-            descent = descriptor.getDescent() / 1000f * fontSize;
-        }
-
         PDRectangle box = page.getCropBox();
         int rotation = ((page.getRotation() % 360) + 360) % 360;
         boolean quarterTurn = rotation == 90 || rotation == 270;
@@ -136,6 +173,19 @@ public class PageTextStamper {
         float marginX = marginFactor * visualWidth;
         float marginY = marginFactor * visualHeight;
 
+        float widthAtOnePoint = font.getStringWidth(text) / 1000f;
+        float share = Math.max(0.05f, Math.min(1f, widthShare));
+        float maxWidth = Math.max(visualWidth - 2 * marginX, 1f) * share;
+        float size = fitFontSize(fontSize, widthAtOnePoint * fontSize, maxWidth);
+        float textWidth = widthAtOnePoint * size;
+        float ascent = size * 0.75f;
+        float descent = -size * 0.25f;
+        PDFontDescriptor descriptor = font.getFontDescriptor();
+        if (descriptor != null && descriptor.getAscent() != 0) {
+            ascent = descriptor.getAscent() / 1000f * size;
+            descent = descriptor.getDescent() / 1000f * size;
+        }
+
         // Baseline origin in the reader's frame: origin at the visible bottom-left corner.
         float vx =
                 switch (col) {
@@ -143,6 +193,7 @@ public class PageTextStamper {
                     case 2 -> (visualWidth - textWidth) / 2f;
                     default -> visualWidth - marginX - textWidth;
                 };
+        vx = Math.max(vx, marginX); // text too wide even when shrunk starts at the margin
         float vy =
                 switch (row) {
                     case 1 -> visualHeight - marginY - ascent;
@@ -154,7 +205,7 @@ public class PageTextStamper {
                 new PDPageContentStream(
                         document, page, PDPageContentStream.AppendMode.APPEND, true, true)) {
             stream.beginText();
-            stream.setFont(font, fontSize);
+            stream.setFont(font, size);
             stream.setNonStrokingColor(color);
             stream.setTextMatrix(toUserSpace(box, rotation, vx, vy));
             stream.showText(text);

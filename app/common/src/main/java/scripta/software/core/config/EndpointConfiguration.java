@@ -366,6 +366,7 @@ public class EndpointConfiguration {
         addEndpointToGroup("PageOps", "add-page-numbers");
         addEndpointToGroup("PageOps", "add-header-footer");
         addEndpointToGroup("PageOps", "add-bates-numbers");
+        addEndpointToGroup("PageOps", "page-labels");
         addEndpointToGroup("PageOps", "extract-pages");
 
         // Adding endpoints to "Convert" group (Frontend has 15 convert endpoints)
@@ -404,6 +405,7 @@ public class EndpointConfiguration {
         addEndpointToGroup("Security", "cert-sign");
         addEndpointToGroup("Security", "remove-cert-sign");
         addEndpointToGroup("Security", "sanitize-pdf");
+        addEndpointToGroup("Security", "accessibility-basics");
         addEndpointToGroup("Security", "timestamp-pdf");
         addEndpointToGroup("Security", "auto-redact");
         addEndpointToGroup("Security", "validate-signature");
@@ -526,9 +528,11 @@ public class EndpointConfiguration {
         addEndpointToGroup("Java", "add-page-numbers");
         addEndpointToGroup("Java", "add-header-footer");
         addEndpointToGroup("Java", "add-bates-numbers");
+        addEndpointToGroup("Java", "page-labels");
         addEndpointToGroup("Java", "auto-rename");
         addEndpointToGroup("Java", "auto-split-pdf");
         addEndpointToGroup("Java", "sanitize-pdf");
+        addEndpointToGroup("Java", "accessibility-basics");
         addEndpointToGroup("Java", "timestamp-pdf");
         addEndpointToGroup("Java", "crop");
         addEndpointToGroup("Java", "get-info-on-pdf");
@@ -671,9 +675,10 @@ public class EndpointConfiguration {
             }
         }
 
+        // Only the tagger-backed endpoint needs the proprietary service. The accessibility report
+        // checks against PDF/UA with veraPDF, so it follows that group like verify-pdf does.
         if (!pdfUaAvailable) {
             disableEndpoint("pdf-to-ua");
-            disableEndpoint("accessibility-report");
         }
 
         // Only FormDetectionModelManager (proprietary) can enable this; default it off so a core

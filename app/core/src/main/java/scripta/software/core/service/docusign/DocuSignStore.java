@@ -10,11 +10,19 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.StandardOpenOption;
 import java.nio.file.attribute.PosixFilePermissions;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.stream.Stream;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -23,9 +31,21 @@ import scripta.software.common.configuration.InstallationPathConfig;
 /**
  * File-backed holder of {@link DocuSignState}. Reads and writes are serialised, so a token refresh
  * and a concurrent send cannot overwrite each other.
+ *
+ * <p>A settings file that can't be understood (cut off, emptied, edited by hand, not JSON) doesn't
+ * stop DocuSign from working: it is set aside as {@code docusign.json.corrupt-<time>} and the store
+ * starts empty, so the integration key can be entered and the account connected again.
  */
 @Component
 public class DocuSignStore {
+
+    private static final Logger log = LoggerFactory.getLogger(DocuSignStore.class);
+
+    /** How many set-aside copies of unreadable settings are kept; older ones are deleted. */
+    static final int MAX_CORRUPT_BACKUPS = 3;
+
+    private static final DateTimeFormatter BACKUP_STAMP =
+            DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmssSSS").withZone(ZoneOffset.UTC);
 
     private static final JsonMapper JSON =
             JsonMapper.builder()
@@ -66,10 +86,65 @@ public class DocuSignStore {
         if (!Files.isRegularFile(file)) {
             return new DocuSignState();
         }
+        byte[] bytes;
         try {
-            return JSON.readValue(Files.readString(file), DocuSignState.class);
+            bytes = Files.readAllBytes(file);
         } catch (IOException e) {
+            // The disk or permissions, not the content: the file may be fine, so leave it alone.
             throw new UncheckedIOException(e);
+        }
+        String problem;
+        try {
+            DocuSignState state = JSON.readValue(bytes, DocuSignState.class);
+            if (state != null) {
+                return state;
+            }
+            problem = "it holds no settings";
+        } catch (JacksonException e) {
+            // Only the type is logged: the message can quote part of the file, which holds tokens.
+            problem = e.getClass().getSimpleName();
+        }
+        return setAsideUnreadableFile(problem);
+    }
+
+    /** Moves the file that can't be read out of the way and returns empty settings. */
+    private DocuSignState setAsideUnreadableFile(String problem) {
+        Path parent = file.toAbsolutePath().getParent();
+        String stamp = BACKUP_STAMP.format(Instant.now());
+        Path backup = parent.resolve(file.getFileName() + ".corrupt-" + stamp);
+        try {
+            Files.move(file, backup, StandardCopyOption.REPLACE_EXISTING);
+            log.warn(
+                    "The DocuSign settings in {} could not be read ({}). They were moved to {}; "
+                            + "enter the integration key and connect DocuSign again",
+                    file,
+                    problem,
+                    backup.getFileName());
+            pruneBackups(parent);
+        } catch (IOException e) {
+            log.error(
+                    "The DocuSign settings in {} could not be read ({}) and could not be moved"
+                            + " aside ({}); starting with empty settings",
+                    file,
+                    problem,
+                    e.getClass().getSimpleName());
+        }
+        return new DocuSignState();
+    }
+
+    /** Keeps the newest {@link #MAX_CORRUPT_BACKUPS} set-aside files. */
+    private void pruneBackups(Path parent) {
+        String prefix = file.getFileName() + ".corrupt-";
+        try (Stream<Path> files = Files.list(parent)) {
+            List<Path> backups =
+                    files.filter(p -> p.getFileName().toString().startsWith(prefix))
+                            .sorted() // the time in the name makes this oldest first
+                            .toList();
+            for (Path old : backups.subList(0, Math.max(0, backups.size() - MAX_CORRUPT_BACKUPS))) {
+                Files.deleteIfExists(old);
+            }
+        } catch (IOException e) {
+            // Extra copies of unreadable settings are harmless to leave.
         }
     }
 
