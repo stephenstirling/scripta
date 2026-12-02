@@ -40,6 +40,8 @@ export const CORE_REGULAR_TOOL_IDS = [
   "addPageNumbers",
   "headerFooter",
   "batesNumbering",
+  "accessibilityReport",
+  "accessibilityBasics",
   "docuSign",
   "redact",
   "flatten",

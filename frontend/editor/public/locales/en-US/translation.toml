@@ -255,6 +255,83 @@ image = "Image"
 saved = "Saved"
 text = "Text"
 
+[accessibilityBasics]
+note = "These fixes clear common checker failures, but they do not tag the file or make it accessible by themselves. Run the accessibility check to see what is left."
+results = "Fixed file"
+submit = "Apply fixes"
+
+[accessibilityBasics.error]
+failed = "An error occurred while applying the accessibility fixes."
+
+[accessibilityBasics.language]
+desc = "A language tag such as en-US or fr. Screen readers use it to pick the right voice. Leave empty to keep the current language."
+error = "Use a language tag such as en-US or fr."
+label = "Document language"
+
+[accessibilityBasics.showTitle]
+desc = "Viewers show the document title instead of the file name."
+label = "Show the title in the window"
+
+[accessibilityBasics.steps]
+settings = "Settings"
+
+[accessibilityBasics.tabOrder]
+desc = "Sets the tab order on every page to follow the document structure."
+label = "Tab key follows the structure"
+
+[accessibilityBasics.title]
+desc = "Announced by assistive technology and shown in the window. Leave empty to keep the current title."
+label = "Document title"
+
+[accessibilityReport]
+fixBasics = "Fix the basics"
+note = "The check holds the file to the standard whether or not it claims to meet it. Automatic checks cannot judge reading order, colour contrast or whether descriptions make sense, so the report lists those for you to review."
+processing = "Checking accessibility..."
+results = "Accessibility Report"
+submit = "Check accessibility"
+validationError = "The {{standard}} rules could not be run on this file."
+
+[accessibilityReport.checks]
+title = "Quick checks"
+
+[accessibilityReport.error]
+allFailed = "Unable to check the selected files."
+unexpected = "Unexpected error during the check."
+
+[accessibilityReport.figures]
+page = "Page {{page}} ({{count}})"
+title = "Figures without a description ({{count}})"
+unknownPage = "Unknown page ({{count}})"
+
+[accessibilityReport.manual]
+title = "Still needs a person"
+
+[accessibilityReport.profile]
+label = "Standard to check"
+ua1 = "PDF/UA-1 (most widely required)"
+ua2 = "PDF/UA-2"
+
+[accessibilityReport.result]
+failed = "Problems found"
+passed = "No problems found"
+
+[accessibilityReport.rules]
+clause = "Clause {{clause}}"
+showAll = "Show all {{count}}"
+times = "{{count}} time(s)"
+title = "{{standard}} rules that failed ({{count}})"
+truncated = "Only the {{shown}} most frequent rules are listed."
+
+[accessibilityReport.settings]
+title = "Check Settings"
+
+[accessibilityReport.status]
+complete = "Check complete"
+failed = "Failed"
+passed = "Passed"
+skipped = "Skipped"
+warning = "Warning"
+
 [addPageNumbers]
 customize = "Customize Appearance"
 customNumberDesc = "e.g., \"Page {n}\" or leave blank for just numbers"
@@ -4696,6 +4773,16 @@ title = "Header & footer results"
 [headerFooter.steps]
 appearance = "Appearance"
 text = "Header & footer text"
+
+[home.accessibilityBasics]
+desc = "Set the document language and title, and make the tab order follow the structure"
+tags = "accessibility,document language,title,display title,tab order,pdf/ua,screen reader,metadata"
+title = "Accessibility Basics"
+
+[home.accessibilityReport]
+desc = "Check a PDF against PDF/UA and see what to fix"
+tags = "accessibility,pdf/ua,check,checker,validate,wcag,section 508,screen reader,tagged pdf,alt text,compliance"
+title = "Accessibility Check"
 
 [home.addAttachments]
 desc = "View, add, extract, rename, or delete embedded PDF attachments"
