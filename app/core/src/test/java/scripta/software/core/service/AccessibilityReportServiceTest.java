@@ -72,7 +72,7 @@ class AccessibilityReportServiceTest {
         PDStructureTreeRoot root = document.getDocumentCatalog().getStructureTreeRoot();
         PDStructureElement documentElement = (PDStructureElement) root.getKids().getFirst();
         PDStructureElement figure =
-                new PDStructureElement(StandardStructureTypes.FIGURE, documentElement);
+                new PDStructureElement(StandardStructureTypes.FIG, documentElement);
         figure.setPage(document.getPage(0));
         if (description != null) {
             figure.setAlternateDescription(description);
