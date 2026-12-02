@@ -37,6 +37,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(endpointInterceptor);
         registry.addInterceptor(pdfMetricsInterceptor);
+        registry.addInterceptor(new DocuSignRequestGuard());
     }
 
     @Override
