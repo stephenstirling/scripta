@@ -48,7 +48,7 @@ const PageLabels = (props: BaseToolProps) => {
     review: {
       isVisible: base.hasResults,
       operation: base.operation,
-      title: t("pageLabels.results", "Labelled file"),
+      title: t("pageLabels.results.title", "Labelled file"),
       onFileClick: base.handleThumbnailClick,
       onUndo: base.handleUndo,
     },
