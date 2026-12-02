@@ -567,6 +567,40 @@ export interface DeleteAttachmentRequest {
    */
   attachmentName: string;
 }
+export interface EditLinksRequest {
+  /**
+   * Make printed web addresses (http://, https:// or www.) clickable where they are not links already
+   */
+  linkPrintedUrls?: boolean;
+  /**
+   * Pages searched for printed web addresses. Accepts ranges such as 1,3,5-9, or 'all'. Blank means every page.
+   */
+  linkPrintedUrlsOnPages?: string;
+  /**
+   * JSON array of links to add. Each has page (from 1), x and y (points from the top-left of the page), width and height (points, above 0), and either url or targetPage (from 1).
+   */
+  newLinks?: string;
+  /**
+   * Remove every link in the document
+   */
+  removeAll?: boolean;
+  /**
+   * Remove every link on these pages. Accepts ranges such as 1,3,5-9, or 'all'.
+   */
+  removeOnPages?: string;
+  /**
+   * Remove links whose web address contains this text, ignoring case. Page links are not affected.
+   */
+  removeUrlContaining?: string;
+  /**
+   * Text to find inside the web address of every link, case-sensitive. Used with replaceTo.
+   */
+  replaceFrom?: string;
+  /**
+   * Text that replaces replaceFrom. May be empty.
+   */
+  replaceTo?: string;
+}
 export interface EditTableOfContentsRequest {
   /**
    * Bookmark structure in JSON format
@@ -1780,6 +1814,7 @@ export type ToolEndpoint =
   | "/api/v1/misc/create-portfolio"
   | "/api/v1/misc/decompress-pdf"
   | "/api/v1/misc/delete-attachment"
+  | "/api/v1/misc/edit-links"
   | "/api/v1/misc/extract-attachments"
   | "/api/v1/misc/extract-image-scans"
   | "/api/v1/misc/extract-images"
@@ -1895,6 +1930,7 @@ export interface ToolApiParams {
   "/api/v1/misc/create-portfolio": CreatePortfolioRequest;
   "/api/v1/misc/decompress-pdf": MiscDecompressPdfRequest;
   "/api/v1/misc/delete-attachment": DeleteAttachmentRequest;
+  "/api/v1/misc/edit-links": EditLinksRequest;
   "/api/v1/misc/extract-attachments": ExtractAttachmentsRequest;
   "/api/v1/misc/extract-image-scans": ExtractImageScansRequest;
   "/api/v1/misc/extract-images": PDFExtractImagesRequest;
@@ -2011,6 +2047,7 @@ export const TOOL_ENDPOINTS = [
   "/api/v1/misc/create-portfolio",
   "/api/v1/misc/decompress-pdf",
   "/api/v1/misc/delete-attachment",
+  "/api/v1/misc/edit-links",
   "/api/v1/misc/extract-attachments",
   "/api/v1/misc/extract-image-scans",
   "/api/v1/misc/extract-images",
