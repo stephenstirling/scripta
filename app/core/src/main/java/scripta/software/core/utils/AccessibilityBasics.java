@@ -16,6 +16,7 @@ import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.common.PDMetadata;
 import org.apache.xmpbox.XMPMetadata;
 import org.apache.xmpbox.schema.DublinCoreSchema;
+import org.apache.xmpbox.type.BadFieldValueException;
 import org.apache.xmpbox.xml.DomXmpParser;
 import org.apache.xmpbox.xml.XmpSerializer;
 
@@ -97,8 +98,13 @@ public final class AccessibilityBasics {
         if (dublinCore == null) {
             dublinCore = xmp.createAndAddDublinCoreSchema();
         }
-        boolean unchanged =
-                title.equals(information.getTitle()) && title.equals(dublinCore.getTitle());
+        boolean unchanged;
+        try {
+            unchanged =
+                    title.equals(information.getTitle()) && title.equals(dublinCore.getTitle());
+        } catch (BadFieldValueException e) {
+            throw xmpError(e);
+        }
         if (unchanged) {
             return false;
         }
