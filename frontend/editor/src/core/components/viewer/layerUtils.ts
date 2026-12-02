@@ -62,7 +62,7 @@ export async function readPdfLayers(file: Blob): Promise<LayerInfo[]> {
       visible: group.visible ?? true,
     }));
   } finally {
-    await pdfDoc.destroy();
+    await pdfDoc.loadingTask.destroy();
   }
 }
 

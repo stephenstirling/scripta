@@ -64,7 +64,7 @@ const detectSignaturesInFile = async (
     }
 
     // Clean up PDF.js document
-    pdf.destroy();
+    void pdf.loadingTask.destroy();
 
     return {
       hasSignatures: totalSignatures > 0,

@@ -21,14 +21,14 @@ const buildPdf = async (options: {
     doc.catalog.set(PDFName.of("Collection"), doc.context.obj({}));
   }
   const bytes = await doc.save();
-  const file = new File([bytes as BlobPart], "portfolio.pdf", {
+  const file = new File([bytes], "portfolio.pdf", {
     type: "application/pdf",
   });
   // setupTests stubs Blob.arrayBuffer with fixed bytes, which no parser can read.
   Object.defineProperty(file, "arrayBuffer", {
     configurable: true,
     writable: true,
-    value: async () => bytes.buffer.slice(0) as ArrayBuffer,
+    value: async () => bytes.buffer.slice(0),
   });
   return file;
 };

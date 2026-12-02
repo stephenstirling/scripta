@@ -96,8 +96,6 @@ class PDFWorkerManager {
             disableStream: options.disableStream ?? true,
             stopAtErrors: options.stopAtErrors ?? false,
             verbosity: options.verbosity ?? 0,
-            // Suppress warnings about unimplemented widget types and other non-critical issues
-            isEvalSupported: false,
           }
         : {
             ...pdfData,
@@ -105,8 +103,6 @@ class PDFWorkerManager {
             disableStream: options.disableStream ?? true,
             stopAtErrors: options.stopAtErrors ?? false,
             verbosity: options.verbosity ?? 0,
-            // Suppress warnings about unimplemented widget types and other non-critical issues
-            isEvalSupported: false,
           },
     );
 
@@ -154,7 +150,7 @@ class PDFWorkerManager {
     }
     this.destroyingDocuments.add(pdf);
     try {
-      await pdf.destroy();
+      await pdf.loadingTask.destroy();
     } catch {
       // Still remove from tracking if destroy fails.
     } finally {
@@ -216,7 +212,7 @@ class PDFWorkerManager {
     // Force destroy all documents
     this.activeDocuments.forEach((pdf) => {
       try {
-        void pdf.destroy();
+        void pdf.loadingTask.destroy();
       } catch {
         // Ignore errors
       }
