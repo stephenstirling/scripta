@@ -8,6 +8,7 @@ import java.net.InetSocketAddress;
 import java.net.URI;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -225,6 +226,17 @@ class DocuSignServiceTest {
                 .isInstanceOf(DocuSignException.class)
                 .extracting(e -> ((DocuSignException) e).getStatus())
                 .isEqualTo(409);
+    }
+
+    @Test
+    void aCorruptSettingsFileLeavesDocuSignToBeSetUpAgain() throws IOException {
+        Files.writeString(tempDir.resolve("docusign.json"), "{ truncated");
+
+        assertThat(service.status().configured()).isFalse();
+        assertThat(service.status().connected()).isFalse();
+
+        connect(); // the whole sign-in works again from scratch
+        assertThat(service.status().connected()).isTrue();
     }
 
     @Test
