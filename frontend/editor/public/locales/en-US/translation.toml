@@ -4998,6 +4998,11 @@ desc = "Overlay one PDF on top of another"
 tags = "overlay,combine,merge,layer,superimpose,overlay PDF,layer PDFs,combine PDFs,stack,overlay pages,background,foreground,composite"
 title = "Overlay PDFs"
 
+[home.pageLabels]
+desc = "Number pages i, ii, iii before 1, 2, 3, or add prefixes like A-1"
+tags = "page labels,page numbers,numbering,roman numerals,front matter,prefix,label pages,page numbering,appendix"
+title = "Page Labels"
+
 [home.pageLayout]
 desc = "Merge multiple pages of a PDF document into a single page"
 tags = "layout,arrange,combine,N-up,2-up,4-up,multiple per page,pages per sheet,layout pages,tile,grid layout,multi-page layout,combine on page,handout"
@@ -5714,6 +5719,39 @@ selectAll = "Check All"
 
 [pageExtracter]
 title = "Extract Pages"
+
+[pageLabels]
+add = "Add a row"
+duplicate = "Another row starts here"
+from = "From page"
+note = "Each row starts a numbering at a page and runs until the next row starts. Page content does not change."
+prefix = "Prefix"
+previewLabel = "How the pages will read"
+remove = "Remove this row"
+startAt = "Start at"
+styleLabel = "Style"
+submit = "Apply page labels"
+
+[pageLabels.clear]
+desc = "Viewers then number pages by their position in the file."
+label = "Remove all page labels"
+
+[pageLabels.error]
+failed = "An error occurred while setting page labels."
+
+[pageLabels.results]
+title = "Labelled file"
+
+[pageLabels.steps]
+labels = "Page labels"
+
+[pageLabels.style]
+DECIMAL = "1, 2, 3"
+LOWER_LETTERS = "a, b, c"
+LOWER_ROMAN = "i, ii, iii"
+NONE = "Prefix only"
+UPPER_LETTERS = "A, B, C"
+UPPER_ROMAN = "I, II, III"
 
 [pageLayout]
 addBorder = "Add Borders"

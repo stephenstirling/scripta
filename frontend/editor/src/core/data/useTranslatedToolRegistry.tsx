@@ -63,6 +63,7 @@ import { scannerImageSplitOperationConfig } from "@app/hooks/tools/scannerImageS
 import { addPageNumbersOperationConfig } from "@app/components/tools/addPageNumbers/useAddPageNumbersOperation";
 import { headerFooterOperationConfig } from "@app/components/tools/headerFooter/useHeaderFooterOperation";
 import { batesNumberingOperationConfig } from "@app/components/tools/batesNumbering/useBatesNumberingOperation";
+import { pageLabelsOperationConfig } from "@app/hooks/tools/pageLabels/usePageLabelsOperation";
 import { extractPagesOperationConfig } from "@app/hooks/tools/extractPages/useExtractPagesOperation";
 import { ENDPOINTS as SPLIT_ENDPOINT_NAMES } from "@app/constants/splitConstants";
 import { ToolId } from "@app/types/toolId";
@@ -677,6 +678,24 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
         endpoints: ["add-bates-numbers"],
         operationConfig: asRegistryConfig(batesNumberingOperationConfig),
         synonyms: getSynonyms(t, "batesNumbering"),
+      },
+      pageLabels: {
+        icon: <Icon name="list" size="1.5rem" />,
+        name: t("home.pageLabels.title", "Page Labels"),
+        component: lazy(() => import("@app/tools/PageLabels")),
+        description: t(
+          "home.pageLabels.desc",
+          "Number pages i, ii, iii before 1, 2, 3, or add prefixes like A-1",
+        ),
+        categoryId: ToolCategoryId.STANDARD_TOOLS,
+        subcategoryId: SubcategoryId.PAGE_FORMATTING,
+        maxFiles: -1,
+        endpoints: ["page-labels"],
+        operationConfig: asRegistryConfig(pageLabelsOperationConfig),
+        synonyms: getSynonyms(t, "pageLabels"),
+        // Not wired into the pipeline builder yet: no automation settings screen.
+        supportsAutomate: false,
+        automationSettings: null,
       },
       accessibilityReport: {
         icon: <Icon name="list-checks" size="1.5rem" />,
