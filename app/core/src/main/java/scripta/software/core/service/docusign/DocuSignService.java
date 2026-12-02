@@ -58,6 +58,9 @@ public class DocuSignService {
     private final Function<String, DocuSignClient> clients;
     private final Map<String, PendingSignIn> pendingSignIns = new ConcurrentHashMap<>();
 
+    /** Held while a token refresh runs; see {@link #currentState()}. */
+    private final Object refreshLock = new Object();
+
     @Autowired
     public DocuSignService(DocuSignStore store) {
         this(store, environment -> new DocuSignClient(oauthBase(environment)));
@@ -234,28 +237,8 @@ public class DocuSignService {
 
     /** A usable connection, refreshing the access token first when it is about to lapse. */
     private Connection connection() {
-        DocuSignState state = store.read();
-        if (state.getRefreshToken() == null || state.getAccountId() == null) {
-            throw new DocuSignException(409, "Connect DocuSign first");
-        }
+        DocuSignState state = currentState();
         DocuSignClient client = clients.apply(state.getEnvironment());
-        String accessToken = state.getAccessToken();
-        long now = Instant.now().getEpochSecond();
-        if (accessToken == null || state.getAccessTokenExpiresAt() - TOKEN_EXPIRY_MARGIN_SECONDS <= now) {
-            Tokens tokens;
-            try {
-                tokens = client.refresh(state.getIntegrationKey(), state.getRefreshToken());
-            } catch (DocuSignException e) {
-                if (e.getStatus() == 400 || e.getStatus() == 401) {
-                    store.update(DocuSignService::clearSignIn);
-                    throw new DocuSignException(
-                            409, "The DocuSign sign-in has expired. Connect DocuSign again.");
-                }
-                throw e;
-            }
-            store.update(s -> applyTokens(s, tokens));
-            accessToken = tokens.accessToken();
-        }
         Account account =
                 new Account(
                         state.getAccountId(),
@@ -263,7 +246,76 @@ public class DocuSignService {
                         state.getBaseUri(),
                         state.getUserName(),
                         state.getEmail());
-        return new Connection(client, account, accessToken);
+        return new Connection(client, account, state.getAccessToken());
+    }
+
+    /**
+     * The stored sign-in, with an access token that is good for a while. When it has lapsed this
+     * refreshes it, one request at a time: DocuSign may retire a refresh token once it has been
+     * used, so two requests refreshing together could have the second refused, which would
+     * disconnect a sign-in that is fine. A request that waited for another's refresh finds the new
+     * token and uses it.
+     */
+    private DocuSignState currentState() {
+        DocuSignState state = store.read();
+        requireConnected(state);
+        if (!needsRefresh(state)) {
+            return state;
+        }
+        synchronized (refreshLock) {
+            state = store.read(); // the request ahead of this one may have refreshed already
+            requireConnected(state);
+            if (!needsRefresh(state)) {
+                return state;
+            }
+
+            String refreshToken = state.getRefreshToken();
+            Tokens tokens;
+            try {
+                tokens =
+                        clients.apply(state.getEnvironment())
+                                .refresh(state.getIntegrationKey(), refreshToken);
+            } catch (DocuSignException e) {
+                if (e.getStatus() == 400 || e.getStatus() == 401) {
+                    // Only drop the sign-in this refresh token belongs to, not a newer one.
+                    store.update(
+                            s -> {
+                                if (refreshToken.equals(s.getRefreshToken())) {
+                                    clearSignIn(s);
+                                }
+                            });
+                    throw new DocuSignException(
+                            409, "The DocuSign sign-in has expired. Connect DocuSign again.");
+                }
+                throw e;
+            }
+            boolean stored =
+                    store.updateAndGet(
+                            s -> {
+                                if (!refreshToken.equals(s.getRefreshToken())) {
+                                    return false; // disconnected or signed in again meanwhile
+                                }
+                                applyTokens(s, tokens);
+                                return true;
+                            });
+            if (!stored) {
+                throw new DocuSignException(
+                        409, "The DocuSign connection changed. Try again.");
+            }
+            return store.read();
+        }
+    }
+
+    private static void requireConnected(DocuSignState state) {
+        if (state.getRefreshToken() == null || state.getAccountId() == null) {
+            throw new DocuSignException(409, "Connect DocuSign first");
+        }
+    }
+
+    private static boolean needsRefresh(DocuSignState state) {
+        return state.getAccessToken() == null
+                || state.getAccessTokenExpiresAt() - TOKEN_EXPIRY_MARGIN_SECONDS
+                        <= Instant.now().getEpochSecond();
     }
 
     private static void applyTokens(DocuSignState state, Tokens tokens) {

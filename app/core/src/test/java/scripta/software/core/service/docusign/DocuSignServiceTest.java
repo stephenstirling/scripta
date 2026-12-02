@@ -16,6 +16,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.junit.jupiter.api.AfterEach;
@@ -48,6 +53,8 @@ class DocuSignServiceTest {
     private final AtomicInteger tokenCounter = new AtomicInteger();
     private volatile int tokenStatus = 200;
     private volatile long expiresIn = 3600;
+    private volatile long refreshDelayMillis = 0;
+    private volatile boolean refreshTokensAreOneTimeUse = false;
     private DocuSignService service;
     private DocuSignStore store;
 
@@ -80,7 +87,21 @@ class DocuSignServiceTest {
         byte[] response;
         String type = "application/json";
         if (path.equals("/oauth/token")) {
-            status = tokenStatus;
+            boolean refreshing = body.contains("grant_type=refresh_token");
+            if (refreshing && refreshDelayMillis > 0) {
+                try {
+                    Thread.sleep(refreshDelayMillis);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }
+            // A refresh token other than the latest one issued is refused, as if it were retired.
+            boolean retired =
+                    refreshing
+                            && refreshTokensAreOneTimeUse
+                            && !("refresh-" + tokenCounter.get())
+                                    .equals(parseForm(body).get("refresh_token"));
+            status = retired ? 400 : tokenStatus;
             response =
                     status == 200
                             ? json(
@@ -135,12 +156,55 @@ class DocuSignServiceTest {
     }
 
     private Map<String, String> formBody(Call call) {
+        return parseForm(call.body());
+    }
+
+    private static Map<String, String> parseForm(String body) {
         Map<String, String> result = new HashMap<>();
-        for (String pair : call.body().split("&")) {
+        for (String pair : body.split("&")) {
             String[] kv = pair.split("=", 2);
             result.put(kv[0], URLDecoder.decode(kv[1], StandardCharsets.UTF_8));
         }
         return result;
+    }
+
+    private long refreshCalls() {
+        return calls.stream()
+                .filter(c -> c.path().equals("/oauth/token"))
+                .filter(c -> c.body().contains("grant_type=refresh_token"))
+                .count();
+    }
+
+    /** Runs {@code envelopeStatus} on several threads at once; returns how many succeeded. */
+    private int concurrentEnvelopeStatusCalls(int threads) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        try {
+            CountDownLatch go = new CountDownLatch(1);
+            List<Future<Boolean>> results = new ArrayList<>();
+            for (int i = 0; i < threads; i++) {
+                results.add(
+                        pool.submit(
+                                () -> {
+                                    go.await();
+                                    try {
+                                        service.envelopeStatus("ENV-1");
+                                        return true;
+                                    } catch (DocuSignException e) {
+                                        return false;
+                                    }
+                                }));
+            }
+            go.countDown();
+            int succeeded = 0;
+            for (Future<Boolean> result : results) {
+                if (result.get(20, TimeUnit.SECONDS)) {
+                    succeeded++;
+                }
+            }
+            return succeeded;
+        } finally {
+            pool.shutdownNow();
+        }
     }
 
     private Call lastCall(String path) {
@@ -321,6 +385,58 @@ class DocuSignServiceTest {
                 .extracting(e -> ((DocuSignException) e).getStatus())
                 .isEqualTo(409);
         assertThat(service.status().connected()).isFalse();
+    }
+
+    @Test
+    void requestsThatRefreshTogetherShareOneRefresh() throws Exception {
+        connect();
+        store.update(s -> s.setAccessTokenExpiresAt(0)); // expired; the refresh issues an hour
+        refreshDelayMillis = 300;
+
+        assertThat(concurrentEnvelopeStatusCalls(4)).isEqualTo(4);
+
+        assertThat(refreshCalls()).isEqualTo(1);
+        assertThat(store.read().getRefreshToken()).isEqualTo("refresh-2");
+    }
+
+    @Test
+    void aRetiredRefreshTokenIsNotReusedByAConcurrentRequest() throws Exception {
+        connect();
+        store.update(s -> s.setAccessTokenExpiresAt(0));
+        refreshTokensAreOneTimeUse = true;
+        refreshDelayMillis = 300;
+
+        // Every request must work, and the sign-in must survive: a second refresh with the
+        // retired token would be refused and would disconnect it.
+        assertThat(concurrentEnvelopeStatusCalls(4)).isEqualTo(4);
+
+        assertThat(service.status().connected()).isTrue();
+    }
+
+    @Test
+    void disconnectingDuringARefreshKeepsTheTokensGone() throws Exception {
+        connect();
+        store.update(s -> s.setAccessTokenExpiresAt(0));
+        refreshDelayMillis = 500;
+
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        try {
+            Future<?> request = pool.submit(() -> service.envelopeStatus("ENV-1"));
+            long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+            while (refreshCalls() == 0 && System.nanoTime() < deadline) {
+                Thread.sleep(10); // wait until the refresh is in flight
+            }
+            service.disconnect();
+
+            assertThatThrownBy(() -> request.get(20, TimeUnit.SECONDS))
+                    .hasCauseInstanceOf(DocuSignException.class);
+        } finally {
+            pool.shutdownNow();
+        }
+
+        assertThat(service.status().connected()).isFalse();
+        assertThat(store.read().getRefreshToken()).isNull();
+        assertThat(store.read().getAccessToken()).isNull();
     }
 
     @Test
