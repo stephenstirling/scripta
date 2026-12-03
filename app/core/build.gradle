@@ -74,7 +74,7 @@ dependencies {
         exclude group: 'commons-collections', module: 'commons-collections'
     }
     // POI: only XSSF (modern Excel) is used, not HSSF/FormulaEvaluator which need commons-math3.
-    implementation('org.apache.poi:poi-ooxml:5.5.1') {
+    implementation('org.apache.poi:poi-ooxml:6.0.0') {
         exclude group: 'org.apache.commons', module: 'commons-math3'
     }
 
