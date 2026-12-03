@@ -11,6 +11,7 @@ import static org.mockito.Mockito.when;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
@@ -161,7 +162,12 @@ class ConvertPDFToPDFAMoreTest {
             document.getDocument().setVersion(1.3f);
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             document.save(baos);
-            return baos.toByteArray();
+            // PDFBox will not downgrade a newly created document's header version. The mock
+            // output needs a genuine PDF 1.3 header, not just PDF/X metadata claiming it is 1.3.
+            String serialized = new String(baos.toByteArray(), StandardCharsets.ISO_8859_1);
+            serialized = serialized.replaceFirst("%PDF-1\\.[0-9]", "%PDF-1.3");
+            serialized = serialized.replaceAll("/Version\\s*/1\\.[0-9]+", "");
+            return serialized.getBytes(StandardCharsets.ISO_8859_1);
         }
     }
 
