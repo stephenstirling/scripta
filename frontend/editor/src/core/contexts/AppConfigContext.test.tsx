@@ -16,6 +16,8 @@ vi.mock("@app/services/apiClient");
 describe("AppConfigContext", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    // Reset, not just clear: a test that queued more answers than it used must not hand them to the next.
+    vi.mocked(apiClient.get).mockReset();
     // Mock window.location.pathname
     Object.defineProperty(window, "location", {
       value: { pathname: "/" },

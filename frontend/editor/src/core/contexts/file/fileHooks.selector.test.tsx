@@ -121,9 +121,7 @@ describe("file hooks — selector subscriptions", () => {
 
 describe("useFileSelectors — render-phase misuse guard", () => {
   const guardErrors = (spy: ReturnType<typeof vi.spyOn>) =>
-    spy.mock.calls.filter((args) =>
-      String(args[0]).includes("[useFileSelectors]"),
-    );
+    spy.mock.calls.filter((args: unknown[]) => String(args[0]).includes("[useFileSelectors]"));
 
   function RenderTimeMisuse() {
     const selectors = useFileSelectors();
@@ -171,9 +169,7 @@ describe("useFileContext — render-phase misuse guard", () => {
   // of the SELECTION slice through its exposed selectors would silently go
   // stale. The guard covers exactly those selectors and nothing else.
   const guardErrors = (spy: ReturnType<typeof vi.spyOn>) =>
-    spy.mock.calls.filter((args) =>
-      String(args[0]).includes("[useFileContext]"),
-    );
+    spy.mock.calls.filter((args: unknown[]) => String(args[0]).includes("[useFileContext]"));
 
   const renderWithGuard = (node: React.ReactNode) => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
@@ -208,9 +204,7 @@ describe("useFileContext — render-phase misuse guard", () => {
   }
 
   it("flags a selection read during render", () => {
-    expect(
-      renderWithGuard(<SelectionReadDuringRender />).length,
-    ).toBeGreaterThan(0);
+    expect(renderWithGuard(<SelectionReadDuringRender />).length).toBeGreaterThan(0);
   });
 
   it("does not flag reads of a slice it subscribes to", () => {

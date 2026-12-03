@@ -8,6 +8,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { CreateSessionFlow } from "@app/components/shared/signing/CreateSessionFlow";
 import UserSelector from "@app/components/shared/UserSelector";
 import { qk } from "@app/query/keys";
+import type { SignatureSettings } from "@app/components/tools/certSign/SignatureSettingsInput";
 
 const viewport = vi.hoisted(() => ({ mobile: false }));
 vi.mock("@app/hooks/useIsMobile", () => ({
@@ -26,9 +27,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({
     i18n: { language: "en-US" },
     t: (key: string, fallback?: string, values?: Record<string, unknown>) =>
-      (fallback ?? key).replace(/{{(\w+)}}/g, (_, name) =>
-        String(values?.[name] ?? name),
-      ),
+      (fallback ?? key).replace(/{{(\w+)}}/g, (_, name) => String(values?.[name] ?? name)),
   }),
 }));
 vi.mock("@app/auth/UseSession", () => ({
@@ -74,7 +73,7 @@ function Harness({
   initialIds = [],
   initialFileSelected = true,
 }: {
-  onSubmit: ReturnType<typeof vi.fn>;
+  onSubmit: (signatureSettings: SignatureSettings) => void;
   creating?: boolean;
   initialIds?: number[];
   initialFileSelected?: boolean;
@@ -127,12 +126,7 @@ function show({
     <QueryClientProvider client={client}>
       <MemoryRouter>
         <MantineProvider env="test">
-          <Harness
-            onSubmit={onSubmit}
-            creating={creating}
-            initialIds={initialIds}
-            initialFileSelected={initialFileSelected}
-          />
+          <Harness onSubmit={onSubmit} creating={creating} initialIds={initialIds} initialFileSelected={initialFileSelected} />
         </MantineProvider>
       </MemoryRouter>
     </QueryClientProvider>
@@ -152,30 +146,17 @@ it("guides mobile creation through three pages and retains the draft when going 
   const { user, onSubmit } = show({ mobile: true, initialFileSelected: false });
   expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Participants" })).toBeDisabled();
-  expect(
-    screen.queryByRole("button", { name: "Send signing request" }),
-  ).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Send signing request" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Choose PDF" }));
   await user.click(screen.getByRole("button", { name: "Next" }));
-  expect(screen.getByRole("button", { name: "Participants" })).toHaveAttribute(
-    "aria-current",
-    "step",
-  );
+  expect(screen.getByRole("button", { name: "Participants" })).toHaveAttribute("aria-current", "step");
   expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
-  expect(
-    screen.queryByRole("button", { name: "Change PDF" }),
-  ).not.toBeInTheDocument();
-  expect(
-    screen.queryByRole("button", { name: "Clear date" }),
-  ).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Change PDF" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "Clear date" })).not.toBeInTheDocument();
   await user.click(screen.getByRole("checkbox", { name: /Bob/ }));
   await user.click(screen.getByRole("button", { name: "Next" }));
-  expect(
-    screen.getByRole("button", { name: "Dates & options" }),
-  ).toHaveAttribute("aria-current", "step");
-  await user.click(
-    screen.getByRole("button", { name: "Sunday, October 25, 2026" }),
-  );
+  expect(screen.getByRole("button", { name: "Dates & options" })).toHaveAttribute("aria-current", "step");
+  await user.click(screen.getByRole("button", { name: "Sunday, October 25, 2026" }));
   await user.click(
     screen.getByRole("button", {
       name: "Appearance and summary page (optional)",
@@ -195,19 +176,11 @@ it("guides mobile creation through three pages and retains the draft when going 
   await user.click(screen.getByRole("button", { name: "Next" }));
   expect(screen.getByRole("checkbox", { name: /Bob/ })).toBeChecked();
   await user.click(screen.getByRole("button", { name: "Next" }));
-  expect(screen.getByLabelText("Date sent to API")).toHaveTextContent(
-    "2026-10-25",
-  );
-  expect(
-    screen.getByRole("switch", { name: "Include Signature Summary Page" }),
-  ).toBeChecked();
+  expect(screen.getByLabelText("Date sent to API")).toHaveTextContent("2026-10-25");
+  expect(screen.getByRole("switch", { name: "Include Signature Summary Page" })).toBeChecked();
   expect(onSubmit).not.toHaveBeenCalled();
-  await user.click(
-    screen.getByRole("button", { name: "Send signing request" }),
-  );
-  expect(onSubmit).toHaveBeenCalledExactlyOnceWith(
-    expect.objectContaining({ includeSummaryPage: true }),
-  );
+  await user.click(screen.getByRole("button", { name: "Send signing request" }));
+  expect(onSubmit).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ includeSummaryPage: true }));
 }, 15000);
 
 it("preserves the mobile page and signature settings across desktop resizing", async () => {
@@ -226,19 +199,11 @@ it("preserves the mobile page and signature settings across desktop resizing", a
   resize(false);
   expect(screen.getByRole("button", { name: "Change PDF" })).toBeVisible();
   expect(screen.getByRole("checkbox", { name: /Bob/ })).toBeChecked();
-  expect(
-    screen.getByRole("switch", { name: "Include Signature Summary Page" }),
-  ).toBeChecked();
+  expect(screen.getByRole("switch", { name: "Include Signature Summary Page" })).toBeChecked();
   resize(true);
-  expect(
-    screen.getByRole("button", { name: "Dates & options" }),
-  ).toHaveAttribute("aria-current", "step");
-  expect(
-    screen.getByRole("switch", { name: "Include Signature Summary Page" }),
-  ).toBeChecked();
-  expect(
-    screen.queryByRole("button", { name: "Change PDF" }),
-  ).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Dates & options" })).toHaveAttribute("aria-current", "step");
+  expect(screen.getByRole("switch", { name: "Include Signature Summary Page" })).toBeChecked();
+  expect(screen.queryByRole("button", { name: "Change PDF" })).not.toBeInTheDocument();
 });
 
 it("locks mobile navigation during submission", () => {
@@ -252,16 +217,10 @@ it("selects participants inline, retaining checked people while searching", asyn
   const { user } = show();
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   expect(screen.getAllByRole("checkbox")).toHaveLength(3);
-  expect(
-    screen.queryByRole("checkbox", { name: /Internal/ }),
-  ).not.toBeInTheDocument();
-  expect(
-    screen.getByRole("button", { name: "Send signing request" }),
-  ).toBeDisabled();
+  expect(screen.queryByRole("checkbox", { name: /Internal/ })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Send signing request" })).toBeDisabled();
   await user.click(screen.getByRole("checkbox", { name: /Bob/ }));
-  expect(
-    screen.getByRole("button", { name: "Send signing request" }),
-  ).toBeEnabled();
+  expect(screen.getByRole("button", { name: "Send signing request" })).toBeEnabled();
   const search = screen.getByRole("textbox", {
     name: "Search people or teams",
   });
@@ -274,9 +233,7 @@ it("selects participants inline, retaining checked people while searching", asyn
   expect(screen.getByRole("checkbox", { name: /Alice/ })).toBeChecked();
   await user.click(screen.getByRole("checkbox", { name: /Bob/ }));
   await user.click(screen.getByRole("checkbox", { name: /Alice/ }));
-  expect(
-    screen.getByRole("button", { name: "Send signing request" }),
-  ).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Send signing request" })).toBeDisabled();
 });
 it.each([{ availableUsers: users }, { availableUsers: [users[0]] }])(
   "allows the owner as the only signer, including a directory scoped to their own account",
@@ -284,38 +241,24 @@ it.each([{ availableUsers: users }, { availableUsers: [users[0]] }])(
     const { user, onSubmit } = show({ availableUsers });
     const self = screen.getByRole("checkbox", { name: "Owner (@owner) (You)" });
     await user.click(self);
-    expect(screen.getByLabelText("Selected participant IDs")).toHaveTextContent(
-      "1",
-    );
-    await user.click(
-      screen.getByRole("button", { name: "Send signing request" }),
-    );
+    expect(screen.getByLabelText("Selected participant IDs")).toHaveTextContent("1");
+    await user.click(screen.getByRole("button", { name: "Send signing request" }));
     expect(onSubmit).toHaveBeenCalledOnce();
     await user.click(self);
-    expect(
-      screen.getByRole("button", { name: "Send signing request" }),
-    ).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Send signing request" })).toBeDisabled();
   },
 );
 
 it("keeps the owner selected while adding other participants", async () => {
   const { user } = show();
-  await user.click(
-    screen.getByRole("checkbox", { name: "Owner (@owner) (You)" }),
-  );
+  await user.click(screen.getByRole("checkbox", { name: "Owner (@owner) (You)" }));
   await user.click(screen.getByRole("checkbox", { name: /Bob/ }));
-  expect(screen.getByLabelText("Selected participant IDs")).toHaveTextContent(
-    "1,2",
-  );
+  expect(screen.getByLabelText("Selected participant IDs")).toHaveTextContent("1,2");
 });
 it("round-trips calendar dates without timezone conversion and allows clearing the deadline", async () => {
   const { user } = show();
-  await user.click(
-    screen.getByRole("button", { name: "Sunday, October 25, 2026" }),
-  );
-  expect(screen.getByLabelText("Date sent to API")).toHaveTextContent(
-    "2026-10-25",
-  );
+  await user.click(screen.getByRole("button", { name: "Sunday, October 25, 2026" }));
+  expect(screen.getByLabelText("Date sent to API")).toHaveTextContent("2026-10-25");
   await user.click(screen.getByRole("button", { name: "Clear date" }));
   expect(screen.getByLabelText("Date sent to API")).toBeEmptyDOMElement();
   expect(screen.getByText("No due date")).toBeInTheDocument();
@@ -325,13 +268,9 @@ it("round-trips calendar dates without timezone conversion and allows clearing t
 
 it("moves signing guidance into focusable tooltips while preserving submitted signature settings", async () => {
   const { user, onSubmit } = show({ initialIds: [2] });
-  expect(
-    screen.queryByText(/^Participants can sign in any order/),
-  ).not.toBeInTheDocument();
+  expect(screen.queryByText(/^Participants can sign in any order/)).not.toBeInTheDocument();
   fireEvent.focus(screen.getByRole("button", { name: "About signing order" }));
-  expect(screen.getByRole("tooltip")).toHaveTextContent(
-    "Participants can sign in any order",
-  );
+  expect(screen.getByRole("tooltip")).toHaveTextContent("Participants can sign in any order");
   fireEvent.blur(screen.getByRole("button", { name: "About signing order" }));
   await user.click(
     screen.getByRole("button", {
@@ -344,37 +283,21 @@ it("moves signing guidance into focusable tooltips while preserving submitted si
       name: "Include Signature Summary Page",
     }),
   );
-  expect(screen.getByRole("tooltip")).toHaveTextContent(
-    "wet signatures are unaffected",
-  );
-  fireEvent.blur(
-    screen.getByRole("button", { name: "Include Signature Summary Page" }),
-  );
-  await user.click(
-    screen.getByRole("switch", { name: "Include Signature Summary Page" }),
-  );
-  await user.click(
-    screen.getByRole("button", { name: "Send signing request" }),
-  );
-  expect(onSubmit).toHaveBeenCalledWith(
-    expect.objectContaining({ includeSummaryPage: true, showSignature: false }),
-  );
+  expect(screen.getByRole("tooltip")).toHaveTextContent("wet signatures are unaffected");
+  fireEvent.blur(screen.getByRole("button", { name: "Include Signature Summary Page" }));
+  await user.click(screen.getByRole("switch", { name: "Include Signature Summary Page" }));
+  await user.click(screen.getByRole("button", { name: "Send signing request" }));
+  expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ includeSummaryPage: true, showSignature: false }));
 });
 
 it("locks participants, dates and sending while creation is in progress", () => {
   show({ creating: true, initialIds: [2] });
-  expect(
-    screen.getByRole("textbox", { name: "Search people or teams" }),
-  ).toBeDisabled();
+  expect(screen.getByRole("textbox", { name: "Search people or teams" })).toBeDisabled();
   expect(screen.getByRole("checkbox", { name: /Bob/ })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Clear date" })).toBeDisabled();
-  expect(
-    screen.getByRole("button", { name: "Sunday, October 25, 2026" }),
-  ).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Sunday, October 25, 2026" })).toBeDisabled();
   expect(screen.getByRole("button", { name: "Next month" })).toBeDisabled();
-  expect(
-    screen.getByRole("button", { name: "Send signing request" }),
-  ).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Send signing request" })).toBeDisabled();
 });
 
 it("preserves the existing dropdown selector for other callers", async () => {
@@ -394,13 +317,9 @@ it("preserves the existing dropdown selector for other callers", async () => {
   );
   const user = userEvent.setup();
   await user.click(screen.getByRole("textbox", { name: "Recipients" }));
-  expect(
-    screen.queryByRole("option", { name: /Internal/ }),
-  ).not.toBeInTheDocument();
+  expect(screen.queryByRole("option", { name: /Internal/ })).not.toBeInTheDocument();
   await user.click(screen.getByRole("option", { name: /Alice/ }));
   expect(onChange).toHaveBeenCalledWith([2, 3]);
-  await user.click(
-    screen.getByRole("option", { name: "Owner (@owner) (You)" }),
-  );
+  await user.click(screen.getByRole("option", { name: "Owner (@owner) (You)" }));
   expect(onChange).toHaveBeenLastCalledWith([2, 1]);
 });
