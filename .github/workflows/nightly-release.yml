@@ -1,10 +1,11 @@
 name: Nightly release
 
-# Each night, when the version in build.gradle has no release tag yet (a PR raised it), tag it and run
-# windows.yml on the tag, which builds the installer and publishes the release, so Integra offers the update.
-# windows.yml refuses a tag that doesn't match build.gradle, so a release needs that raise; merges without one
-# wait for the next raise. Run it from the Actions tab to release now. A tag pushed with the workflow's own token
-# doesn't start other workflows, so windows.yml is started explicitly (workflow_dispatch on the tag).
+# Each night, when main has changed since the last release, tag a new version and run windows.yml on the tag,
+# which builds the installer and publishes the release, so Integra offers the update. The version is the one in
+# build.gradle when a PR raised it; otherwise the newest release's patch number plus one, written into
+# build.gradle and the launcher on a release commit that only the tag points to (main is never pushed to), since
+# windows.yml refuses a tag that doesn't match build.gradle. Run it from the Actions tab to release now. A tag
+# pushed with the workflow's own token doesn't start other workflows, so windows.yml is started explicitly.
 on:
   schedule:
     - cron: '29 7 * * *'   # 07:29 UTC: 2:29 AM in New York
@@ -31,14 +32,38 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --tags --force --quiet
-          version=$(grep -oP "^\s*version = '\K[0-9]+\.[0-9]+\.[0-9]+(?=')" build.gradle | head -n1)
-          if [ -z "$version" ]; then echo "::error::No version in build.gradle"; exit 1; fi
-          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
-            echo "v$version is already released; raise the version in build.gradle to release again."
+          gradle=$(grep -oP "^\s*version = '\K[0-9]+\.[0-9]+\.[0-9]+(?=')" build.gradle | head -n1)
+          if [ -z "$gradle" ]; then echo "::error::No version in build.gradle"; exit 1; fi
+          if ! git rev-parse -q --verify "refs/tags/v$gradle" >/dev/null; then
+            echo "Releasing v$gradle, raised in build.gradle."
+            echo "tag=v$gradle" >> "$GITHUB_OUTPUT"
+            echo "bump=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          echo "Releasing v$version."
-          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          latest=$(git tag -l 'v[0-9]*.[0-9]*.[0-9]*' | sed 's/^v//' | sort -V | tail -n1)
+          if [ "$(git rev-list --count "v$latest..HEAD")" -eq 0 ]; then
+            echo "Nothing merged since v$latest."
+            exit 0
+          fi
+          IFS=. read -r major minor patch <<< "$latest"
+          next="$major.$minor.$((patch + 1))"
+          echo "Releasing v$next: main has changed since v$latest."
+          echo "tag=v$next" >> "$GITHUB_OUTPUT"
+          echo "bump=true" >> "$GITHUB_OUTPUT"
+
+      - name: Write the version into a release commit
+        if: steps.next.outputs.bump == 'true'
+        env:
+          TAG: ${{ steps.next.outputs.tag }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          sed -i -E "0,/^(\s*version = ')[0-9]+\.[0-9]+\.[0-9]+(')/s//\1${version}\2/" build.gradle
+          sed -i -E "s#<Version>[0-9]+\.[0-9]+\.[0-9]+</Version>#<Version>${version}</Version>#" launcher/Scripta/Scripta.csproj
+          grep -q "version = '${version}'" build.gradle || { echo "::error::build.gradle version not updated"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Release ${TAG}"
 
       - name: Tag and start the Windows build
         if: steps.next.outputs.tag != ''
