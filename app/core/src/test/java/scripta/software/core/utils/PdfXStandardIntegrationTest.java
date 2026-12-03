@@ -87,7 +87,7 @@ class PdfXStandardIntegrationTest {
                                 "-dNODISPLAY",
                                 "-dNOSAFER",
                                 "-sOutPath=" + forwardSlashes(profile),
-                                profileScript.toAbsolutePath().toString(),
+                                forwardSlashes(profileScript),
                                 "-c",
                                 "quit"));
         assertThat(profileResult.exitCode())
@@ -98,16 +98,16 @@ class PdfXStandardIntegrationTest {
         Files.writeString(definition, standard.definitionFile(profile, "Scripta PDF/X integration"));
         List<String> command = new ArrayList<>();
         command.add(executable);
-        command.add("--permit-file-read=" + work.toAbsolutePath());
-        command.add("--permit-file-read=" + input.toAbsolutePath());
-        command.add("--permit-file-write=" + work.toAbsolutePath());
+        command.add("--permit-file-read=" + forwardSlashes(work));
+        command.add("--permit-file-read=" + forwardSlashes(input));
+        command.add("--permit-file-write=" + forwardSlashes(work));
         command.addAll(standard.ghostscriptSwitches(version, profile));
         command.add("-dNOPAUSE");
         command.add("-dBATCH");
         command.add("-dNOOUTERSAVE");
-        command.add("-sOutputFile=" + output.toAbsolutePath());
-        command.add(definition.toAbsolutePath().toString());
-        command.add(input.toAbsolutePath().toString());
+        command.add("-sOutputFile=" + forwardSlashes(output));
+        command.add(forwardSlashes(definition));
+        command.add(forwardSlashes(input));
 
         Result conversion = run(command);
         assertThat(conversion.exitCode())
