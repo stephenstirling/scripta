@@ -98,16 +98,24 @@ class PdfXStandardIntegrationTest {
         Files.writeString(definition, standard.definitionFile(profile, "Scripta PDF/X integration"));
         List<String> command = new ArrayList<>();
         command.add(executable);
-        command.add("--permit-file-read=" + forwardSlashes(work));
-        command.add("--permit-file-read=" + forwardSlashes(input));
-        command.add("--permit-file-write=" + forwardSlashes(work));
+        String workPath = forwardSlashes(work);
+        String inputPath = forwardSlashes(input);
+        String definitionPath = forwardSlashes(definition);
+        String profilePath = forwardSlashes(profile);
+        String outputPath = forwardSlashes(output);
+        command.add("--permit-file-read=" + workPath);
+        command.add("--permit-file-read=" + inputPath);
+        command.add("--permit-file-read=" + definitionPath);
+        command.add("--permit-file-read=" + profilePath);
+        command.add("--permit-file-write=" + workPath);
+        command.add("--permit-file-write=" + outputPath);
         command.addAll(standard.ghostscriptSwitches(version, profile));
         command.add("-dNOPAUSE");
         command.add("-dBATCH");
         command.add("-dNOOUTERSAVE");
-        command.add("-sOutputFile=" + forwardSlashes(output));
-        command.add(forwardSlashes(definition));
-        command.add(forwardSlashes(input));
+        command.add("-sOutputFile=" + outputPath);
+        command.add(definitionPath);
+        command.add(inputPath);
 
         Result conversion = run(command);
         assertThat(conversion.exitCode())
