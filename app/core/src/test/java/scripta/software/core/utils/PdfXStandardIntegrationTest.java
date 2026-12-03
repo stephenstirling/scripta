@@ -13,6 +13,7 @@ import java.util.List;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSName;
+import org.apache.pdfbox.cos.COSStream;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
@@ -134,9 +135,11 @@ class PdfXStandardIntegrationTest {
                                                     intent.getCOSObject().getNameAsString(COSName.S)))
                             .findFirst()
                             .orElseThrow(() -> new AssertionError("Missing GTS_PDFX output intent"));
-            PDStream embeddedProfile = outputIntent.getDestOutputProfile();
-            assertThat(embeddedProfile).isNotNull();
-            int declaredComponents = embeddedProfile.getCOSObject().getInt(COSName.N, -1);
+            Object profileObject =
+                    outputIntent.getCOSObject().getDictionaryObject(COSName.getPDFName("DestOutputProfile"));
+            assertThat(profileObject).isInstanceOf(COSStream.class);
+            COSStream embeddedProfile = (COSStream) profileObject;
+            int declaredComponents = embeddedProfile.getInt(COSName.N, -1);
             try (InputStream stream = embeddedProfile.createInputStream()) {
                 ICC_Profile icc = ICC_Profile.getInstance(stream);
                 assertThat(icc.getNumComponents()).isEqualTo(4);
