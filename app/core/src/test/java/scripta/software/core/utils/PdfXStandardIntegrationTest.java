@@ -172,7 +172,7 @@ class PdfXStandardIntegrationTest {
     }
 
     private static String forwardSlashes(Path path) {
-        return path.toAbsolutePath().toString().replace('\\\\', '/');
+        return path.toAbsolutePath().toString().replace('\\', '/');
     }
 
     private record Result(int exitCode, String output) {}
