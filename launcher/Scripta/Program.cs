@@ -3,7 +3,8 @@ namespace Scripta.Launcher;
 internal static class Program
 {
     /// <summary>
-    /// Normal start opens the window. <c>--quit</c> closes a running Scripta. <c>--selftest &lt;file&gt;</c>
+    /// Normal start opens the window; file paths open those files (<c>--combine</c> puts them in the merge tool instead),
+    /// in the Scripta already running if there is one. <c>--quit</c> closes a running Scripta. <c>--selftest &lt;file&gt;</c>
     /// starts the engine without a window, writes the outcome to the file and exits; the build uses it
     /// to prove a packaged copy starts.
     /// </summary>
@@ -15,14 +16,15 @@ internal static class Program
         var selfTest = Array.IndexOf(args, "--selftest");
         if (selfTest >= 0) return SelfTest(selfTest + 1 < args.Length ? args[selfTest + 1] : "selftest.txt");
 
+        var files = FileRequest.FromArgs(args);
         if (!SingleInstance.TryClaim())
         {
-            SingleInstance.RequestShow();
+            if (files is null || !SingleInstance.SendFiles(files)) SingleInstance.RequestShow();
             return 0;
         }
 
         ApplicationConfiguration.Initialize();
-        Application.Run(new MainForm());
+        Application.Run(new MainForm(files));
         return 0;
     }
 
