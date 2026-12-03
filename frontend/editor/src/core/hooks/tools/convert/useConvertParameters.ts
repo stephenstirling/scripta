@@ -128,7 +128,7 @@ export const defaultParameters: ConvertParameters = {
     altText: "",
   },
   pdfxOptions: {
-    outputFormat: "pdfx",
+    outputFormat: "pdfx-3",
   },
   cbrOptions: {
     optimizeForEbook: false,

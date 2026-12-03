@@ -101,6 +101,8 @@ import scripta.software.common.util.TempFile;
 import scripta.software.common.util.TempFileManager;
 import scripta.software.common.util.WebResponseUtils;
 import scripta.software.core.model.api.converters.PdfToPdfARequest;
+import scripta.software.core.utils.PdfXStandard;
+import scripta.software.core.utils.PdfXStandard.GhostscriptVersion;
 
 @ConvertApi
 @Slf4j
@@ -485,49 +487,6 @@ public class ConvertPDFToPDFA {
         return pdfaDefFile;
     }
 
-    private static List<String> buildGhostscriptCommandX(
-            Path inputPdf,
-            Path outputPdf,
-            ColorProfiles colorProfiles,
-            Path workingDir,
-            PdfXProfile profile) {
-
-        List<String> command = new ArrayList<>(25);
-        command.add("gs");
-        command.add("--permit-file-read=" + workingDir.toAbsolutePath());
-        command.add("--permit-file-read=" + colorProfiles.rgb().toAbsolutePath());
-        command.add("--permit-file-read=" + colorProfiles.gray().toAbsolutePath());
-        command.add("--permit-file-read=" + inputPdf.toAbsolutePath());
-        command.add("--permit-file-write=" + workingDir.toAbsolutePath());
-        command.add("-dPDFX=" + profile.getPdfxVersion());
-        command.add("-dCompatibilityLevel=" + profile.getCompatibilityLevel());
-        command.add("-sDEVICE=pdfwrite");
-        command.add("-sColorConversionStrategy=RGB");
-        command.add("-sOutputICCProfile=" + colorProfiles.rgb().toAbsolutePath());
-        command.add("-sDefaultRGBProfile=" + colorProfiles.rgb().toAbsolutePath());
-        command.add("-sDefaultGrayProfile=" + colorProfiles.gray().toAbsolutePath());
-        command.add("-dEmbedAllFonts=true");
-        command.add("-dSubsetFonts=true");
-        command.add("-dCompressFonts=true");
-        command.add("-dNOSUBSTFONTS=false"); // Allow font substitution for problematic fonts
-
-        // Explicitly tune downsampling/compression for high-quality print
-        command.add("-dColorImageDownsampleType=/Bicubic");
-        command.add("-dColorImageResolution=300");
-        command.add("-dGrayImageDownsampleType=/Bicubic");
-        command.add("-dGrayImageResolution=300");
-        command.add("-dMonoImageDownsampleType=/Bicubic");
-        command.add("-dMonoImageResolution=1200");
-
-        command.add("-dNOPAUSE");
-        command.add("-dBATCH");
-        command.add("-dNOOUTERSAVE");
-        command.add("-sOutputFile=" + outputPdf.toAbsolutePath());
-        command.add(inputPdf.toAbsolutePath().toString());
-
-        return command;
-    }
-
     private static void embedMissingFonts(
             PDDocument loDoc, PDDocument baseDoc, Set<String> missingFonts) throws IOException {
         List<PDPage> loPages = new ArrayList<>(loDoc.getNumberOfPages());
@@ -641,7 +600,7 @@ public class ConvertPDFToPDFA {
 
     private ResponseEntity<Resource> handlePdfXConversion(
             MultipartFile inputFile, String outputFormat) throws Exception {
-        PdfXProfile profile = PdfXProfile.fromRequest(outputFormat);
+        PdfXStandard profile = PdfXStandard.fromRequest(outputFormat);
 
         String originalFileName = Filenames.toSimpleFileName(inputFile.getOriginalFilename());
         if (originalFileName == null || originalFileName.trim().isEmpty()) {
@@ -658,15 +617,29 @@ public class ConvertPDFToPDFA {
 
         try {
             // PDF/X conversion uses Ghostscript (no fallback currently)
-            if (!isGhostscriptAvailable()) {
-                throw ExceptionUtils.createGhostscriptRequiredException("PDF/X conversion");
+            GhostscriptVersion gsVersion =
+                    ghostscriptVersion()
+                            .orElseThrow(
+                                    () ->
+                                            ExceptionUtils.createGhostscriptRequiredException(
+                                                    "PDF/X conversion"));
+            if (!profile.supportedBy(gsVersion)) {
+                throw new ResponseStatusException(
+                        HttpStatus.UNPROCESSABLE_ENTITY,
+                        profile.displayName()
+                                + " needs Ghostscript "
+                                + PdfXStandard.NUMBERED_PDFX
+                                + " or newer; this server has "
+                                + gsVersion
+                                + ". PDF/X-3 works with it.");
             }
 
-            log.info("Using Ghostscript for PDF/X conversion to {}", profile.getDisplayName());
-            byte[] converted = convertWithGhostscriptX(inputPath, workingDir, profile);
-            String outputFilename = baseFileName + profile.outputSuffix();
+            log.info("Using Ghostscript {} for PDF/X conversion to {}", gsVersion, profile.displayName());
+            byte[] converted =
+                    convertWithGhostscriptX(inputPath, workingDir, profile, gsVersion, baseFileName);
+            String outputFilename = baseFileName + profile.fileSuffix();
 
-            log.info("PDF/X conversion completed successfully to {}", profile.getDisplayName());
+            log.info("PDF/X conversion completed successfully to {}", profile.displayName());
 
             TempFile tempOut = tempFileManager.createManagedTempFile(".pdf");
             try {
@@ -688,6 +661,20 @@ public class ConvertPDFToPDFA {
             throw ExceptionUtils.createPdfaConversionFailedException(e);
         } finally {
             deleteQuietly(workingDir);
+        }
+    }
+
+    private Optional<GhostscriptVersion> ghostscriptVersion() {
+        try {
+            ProcessExecutorResult result =
+                    ProcessExecutor.getInstance(ProcessExecutor.Processes.GHOSTSCRIPT)
+                            .runCommandWithOutputHandling(Arrays.asList("gs", "--version"));
+            return result.getRc() == 0
+                    ? GhostscriptVersion.parse(result.getMessages())
+                    : Optional.empty();
+        } catch (Exception e) {
+            log.debug("Ghostscript version check failed", e);
+            return Optional.empty();
         }
     }
 
@@ -1806,17 +1793,34 @@ public class ConvertPDFToPDFA {
         }
     }
 
-    private byte[] convertWithGhostscriptX(Path inputPdf, Path workingDir, PdfXProfile profile)
+    private byte[] convertWithGhostscriptX(
+            Path inputPdf,
+            Path workingDir,
+            PdfXStandard profile,
+            GhostscriptVersion gsVersion,
+            String title)
             throws IOException, InterruptedException {
         Path outputPdf = workingDir.resolve("gs_output_pdfx.pdf");
-        ColorProfiles colorProfiles = prepareColorProfiles(workingDir);
+        Path cmykProfile = copyGhostscriptCmykProfile(workingDir);
+        Path definition = workingDir.resolve("pdfx_def.ps");
+        Files.writeString(definition, profile.definitionFile(cmykProfile, title));
 
         // Sanitize the PDF before PDF/X conversion for better Ghostscript compatibility
         Path sanitizedInputPdf = sanitizePdfWithPdfBox(inputPdf, true);
         Path inputForGs = sanitizedInputPdf != null ? sanitizedInputPdf : inputPdf;
 
-        List<String> command =
-                buildGhostscriptCommandX(inputForGs, outputPdf, colorProfiles, workingDir, profile);
+        List<String> command = new ArrayList<>();
+        command.add("gs");
+        command.add("--permit-file-read=" + workingDir.toAbsolutePath());
+        command.add("--permit-file-read=" + inputForGs.toAbsolutePath());
+        command.add("--permit-file-write=" + workingDir.toAbsolutePath());
+        command.addAll(profile.ghostscriptSwitches(gsVersion, cmykProfile));
+        command.add("-dNOPAUSE");
+        command.add("-dBATCH");
+        command.add("-dNOOUTERSAVE");
+        command.add("-sOutputFile=" + outputPdf.toAbsolutePath());
+        command.add(definition.toAbsolutePath().toString());
+        command.add(inputForGs.toAbsolutePath().toString());
 
         log.info("Running Ghostscript PDF/X command: {}", String.join(" ", command));
 
@@ -1832,8 +1836,64 @@ public class ConvertPDFToPDFA {
         if (!Files.exists(outputPdf)) {
             throw new IOException("Ghostscript did not produce an output file");
         }
+        byte[] converted = Files.readAllBytes(outputPdf);
+        requirePdfXStructure(converted, profile);
+        return converted;
+    }
 
-        return Files.readAllBytes(outputPdf);
+    /**
+     * The CMYK profile every PDF/X colour is converted to and the output intent embeds:
+     * Ghostscript's own, copied out because on Windows it lives inside the program.
+     */
+    private Path copyGhostscriptCmykProfile(Path workingDir)
+            throws IOException, InterruptedException {
+        Path script = workingDir.resolve("copy_cmyk.ps");
+        Path profile = workingDir.resolve("cmyk.icc");
+        Files.writeString(script, PdfXStandard.COPY_CMYK_PROFILE);
+        ProcessExecutorResult result =
+                ProcessExecutor.getInstance(ProcessExecutor.Processes.GHOSTSCRIPT)
+                        .runCommandWithOutputHandling(
+                                List.of(
+                                        "gs",
+                                        "-q",
+                                        "-dNODISPLAY",
+                                        "-dNOSAFER",
+                                        "-sOutPath="
+                                                + profile.toAbsolutePath()
+                                                        .toString()
+                                                        .replace('\\', '/'),
+                                        script.toAbsolutePath().toString(),
+                                        "-c",
+                                        "quit"));
+        if (result.getRc() != 0 || !Files.isRegularFile(profile) || Files.size(profile) == 0) {
+            log.error("Copying Ghostscript's CMYK profile failed: {}", result.getMessages());
+            throw new IOException("Ghostscript's CMYK colour profile could not be read");
+        }
+        return profile;
+    }
+
+    /**
+     * No free tool checks PDF/X conformance, so at least the parts a print shop's preflight looks
+     * for first must be there: the version in the document information and a PDF/X output intent.
+     */
+    private static void requirePdfXStructure(byte[] pdf, PdfXStandard profile) throws IOException {
+        try (PDDocument document = Loader.loadPDF(pdf)) {
+            String version = document.getDocumentInformation().getCustomMetadataValue("GTS_PDFXVersion");
+            boolean pdfxIntent =
+                    document.getDocumentCatalog().getOutputIntents().stream()
+                            .anyMatch(
+                                    intent ->
+                                            "GTS_PDFX"
+                                                    .equals(
+                                                            intent.getCOSObject()
+                                                                    .getNameAsString(COSName.S)));
+            if (version == null || !version.startsWith("PDF/X") || !pdfxIntent) {
+                throw new IOException(
+                        "Ghostscript's output is missing the "
+                                + profile.displayName()
+                                + " identification or output intent");
+            }
+        }
     }
 
     /** Tags a converted PDF/A for level A; must run after Ghostscript, which discards tags. */
@@ -2657,50 +2717,6 @@ public class ConvertPDFToPDFA {
 
         Optional<Format> preflightFormat() {
             return Optional.ofNullable(preflightFormat);
-        }
-    }
-
-    @Getter
-    private enum PdfXProfile {
-        PDF_X("PDF/X", "_PDFX.pdf", "1.6", "2008", "pdfx");
-
-        private final String displayName;
-        private final String suffix;
-        private final String compatibilityLevel;
-        private final String pdfxVersion;
-        private final List<String> requestTokens;
-
-        PdfXProfile(
-                String displayName,
-                String suffix,
-                String compatibilityLevel,
-                String pdfxVersion,
-                String... requestTokens) {
-            this.displayName = displayName;
-            this.suffix = suffix;
-            this.compatibilityLevel = compatibilityLevel;
-            this.pdfxVersion = pdfxVersion;
-            this.requestTokens =
-                    Arrays.stream(requestTokens)
-                            .map(token -> token.toLowerCase(Locale.ROOT))
-                            .toList();
-        }
-
-        static PdfXProfile fromRequest(String requestToken) {
-            if (requestToken == null) {
-                return PDF_X;
-            }
-            String normalized = requestToken.trim().toLowerCase(Locale.ROOT);
-            Optional<PdfXProfile> match =
-                    Arrays.stream(values())
-                            .filter(profile -> profile.requestTokens.contains(normalized))
-                            .findFirst();
-
-            return match.orElse(PDF_X);
-        }
-
-        String outputSuffix() {
-            return suffix;
         }
     }
 

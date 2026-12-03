@@ -3352,6 +3352,7 @@ pdfaDigitalSignatureWarning = "The PDF contains a digital signature. This will b
 pdfaNote = "PDF/A-1b is more compatible, PDF/A-2b supports more features, PDF/A-3b supports embedded files."
 pdfaOptions = "PDF/A Options"
 pdfOptions = "PDF Options"
+pdfxNote = "Ask your printer which one they want. PDF/X-1a is the most widely accepted; PDF/X-4 keeps transparency. Colours are converted to CMYK for print."
 pdfToCbr = "PDF → CBR"
 pdfToCbz = "PDF → CBZ"
 pdfToEpub = "PDF → EPUB"
@@ -6071,6 +6072,12 @@ REMOVE_FIRST_AND_LAST = "Remove both the first and last pages from the document.
 REMOVE_LAST = "Remove the last page from the document."
 REVERSE_ORDER = "Flip the document so the last page becomes first and so on."
 SIDE_STITCH_BOOKLET_SORT = "Arrange pages for side‑stitch booklet printing (optimized for binding on the side)."
+
+[pdfStandard]
+editedBody = "Your change may mean it no longer meets {{standard}}. Make it {{standard}} again before you share or archive it."
+editedBodyCannotRemake = "Your change may mean it no longer meets {{standard}}, and Scripta can't check or make {{standard}}."
+editedTitle = "{{name}} was a {{standard}} file"
+remake = "Make it {{standard}} again"
 
 [pdfTextEditor]
 download = "Download"

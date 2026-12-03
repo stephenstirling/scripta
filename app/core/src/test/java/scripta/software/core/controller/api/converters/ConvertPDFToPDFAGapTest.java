@@ -48,6 +48,7 @@ import scripta.software.common.util.TempFileManager;
 import scripta.software.core.model.api.converters.PdfToPdfARequest;
 import scripta.software.core.model.api.security.PDFVerificationResult;
 import scripta.software.core.service.VeraPDFService;
+import scripta.software.core.utils.PdfXStandard;
 
 /**
  * Gap-filling unit tests for {@link ConvertPDFToPDFA}. Focuses on validation/option/error branches
@@ -227,44 +228,23 @@ class ConvertPDFToPDFAGapTest {
 
     // =======================================================================================
     @Nested
-    @DisplayName("PdfXProfile.fromRequest token resolution")
+    @DisplayName("PdfXStandard.fromRequest token resolution")
     class PdfXProfileResolution {
 
-        private Object resolveProfile(String token) throws Exception {
-            Class<?> enumClass = null;
-            for (Class<?> inner : ConvertPDFToPDFA.class.getDeclaredClasses()) {
-                if (inner.getSimpleName().equals("PdfXProfile")) {
-                    enumClass = inner;
-                }
-            }
-            assertThat(enumClass).isNotNull();
-            Method m = enumClass.getDeclaredMethod("fromRequest", String.class);
-            m.setAccessible(true);
-            return m.invoke(null, token);
-        }
-
-        private String suffixOf(Object profile) throws Exception {
-            Method m = profile.getClass().getDeclaredMethod("outputSuffix");
-            m.setAccessible(true);
-            return (String) m.invoke(profile);
+        @Test
+        @DisplayName("null, 'pdfx' and unknown tokens are PDF/X-3, which every Ghostscript makes")
+        void defaultsToX3() {
+            assertThat(PdfXStandard.fromRequest(null)).isEqualTo(PdfXStandard.X_3);
+            assertThat(PdfXStandard.fromRequest("pdfx")).isEqualTo(PdfXStandard.X_3);
+            assertThat(PdfXStandard.fromRequest("garbage")).isEqualTo(PdfXStandard.X_3);
         }
 
         @Test
-        @DisplayName("null token defaults to PDF/X")
-        void nullDefaultsToPdfX() throws Exception {
-            assertThat(suffixOf(resolveProfile(null))).isEqualTo("_PDFX.pdf");
-        }
-
-        @Test
-        @DisplayName("'pdfx' resolves to the PDF/X profile")
-        void pdfxResolves() throws Exception {
-            assertThat(suffixOf(resolveProfile("pdfx"))).isEqualTo("_PDFX.pdf");
-        }
-
-        @Test
-        @DisplayName("unknown token falls back to PDF/X")
-        void unknownFallsBack() throws Exception {
-            assertThat(suffixOf(resolveProfile("garbage"))).isEqualTo("_PDFX.pdf");
+        @DisplayName("each part has its own token and file name")
+        void partsResolve() {
+            assertThat(PdfXStandard.fromRequest("PDFX-1a").fileSuffix()).isEqualTo("_PDFX-1a.pdf");
+            assertThat(PdfXStandard.fromRequest("pdfx-3").fileSuffix()).isEqualTo("_PDFX-3.pdf");
+            assertThat(PdfXStandard.fromRequest("pdfx-4").fileSuffix()).isEqualTo("_PDFX-4.pdf");
         }
     }
 

@@ -31,6 +31,10 @@ editor. Files are processed on your server and never sent to a third party.
   corner you picked and read upright.
 - **Non-Latin text**: Cyrillic, Greek, Chinese, Japanese, Korean, Arabic, Hebrew, Thai and more work
   in page numbers, headers and Bates labels. A Unicode font is embedded automatically.
+- **PDF/X for print**: PDF/X-1a, PDF/X-3 or PDF/X-4, with colours converted to CMYK and the print profile
+  embedded (X-1a and X-4 need Ghostscript 10.05 or newer; the Windows app bundles it).
+- **Keeping PDF/A and PDF/X after edits**: when a file that was PDF/A, PDF/X or PDF/E is changed, Scripta says the
+  edit may have broken the standard and, for PDF/A and PDF/X, opens Convert ready to make it again.
 - **Windows integration** (the Windows app): double-clicking a PDF or using *Open with* opens it in Scripta, in the
   window already open if there is one. Scripta is listed as a PDF program, so it can be chosen in *Settings > Apps >
   Default apps* (or with Integra's *Set as default*). Select several PDFs in File Explorer, right-click and choose

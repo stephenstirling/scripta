@@ -204,7 +204,7 @@ const ConvertSettings = ({
       strict: false,
     });
     onParameterChange("pdfxOptions", {
-      outputFormat: "pdfx",
+      outputFormat: "pdfx-3",
     });
     onParameterChange("cbrOptions", {
       optimizeForEbook: false,
@@ -269,7 +269,7 @@ const ConvertSettings = ({
       strict: false,
     });
     onParameterChange("pdfxOptions", {
-      outputFormat: "pdfx",
+      outputFormat: "pdfx-3",
     });
     onParameterChange("cbrOptions", {
       optimizeForEbook: false,
