@@ -11,18 +11,21 @@ import static org.mockito.Mockito.when;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.PDPageContentStream;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.font.PDType1Font;
 import org.apache.pdfbox.pdmodel.font.Standard14Fonts;
+import org.apache.pdfbox.pdmodel.graphics.color.PDOutputIntent;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -38,6 +41,7 @@ import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mock.web.MockMultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import scripta.software.common.configuration.RuntimePathConfig;
 import scripta.software.common.service.PdfaLevelAServiceInterface;
@@ -117,18 +121,6 @@ class ConvertPDFToPDFAMoreTest {
         return m.invoke(null, token);
     }
 
-    private static Object resolvePdfXProfile(String token) throws Exception {
-        Class<?> enumClass = null;
-        for (Class<?> inner : ConvertPDFToPDFA.class.getDeclaredClasses()) {
-            if (inner.getSimpleName().equals("PdfXProfile")) {
-                enumClass = inner;
-            }
-        }
-        Method m = enumClass.getDeclaredMethod("fromRequest", String.class);
-        m.setAccessible(true);
-        return m.invoke(null, token);
-    }
-
     // ---- pdf builders ----------------------------------------------------------------------
 
     private PDDocument simplePdf() throws IOException {
@@ -150,6 +142,32 @@ class ConvertPDFToPDFAMoreTest {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             document.save(baos);
             return baos.toByteArray();
+        }
+    }
+
+    /** What Ghostscript writes for PDF/X: the version in the document information and the intent. */
+    private byte[] pdfxPdfBytes() throws IOException {
+        try (PDDocument document = simplePdf()) {
+            document.getDocumentInformation().setCustomMetadataValue("GTS_PDFXVersion", "PDF/X-3:2002");
+            try (var profile = getClass().getResourceAsStream("/icc/sRGB2014.icc")) {
+                if (profile == null) throw new IOException("Missing test ICC profile");
+                PDOutputIntent intent = new PDOutputIntent(document, profile);
+                intent.setInfo("Scripta test output intent");
+                intent.setOutputConditionIdentifier("Scripta test profile");
+                intent.getCOSObject().setName(COSName.S, "GTS_PDFX");
+                document.getDocumentCatalog().addOutputIntent(intent);
+            }
+            // PDFBox's default catalog version is 1.4 and PDDocument.setVersion cannot downgrade it.
+            document.getDocumentCatalog().getCOSObject().removeItem(COSName.VERSION);
+            document.getDocument().setVersion(1.3f);
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            document.save(baos);
+            // PDFBox will not downgrade a newly created document's header version. The mock
+            // output needs a genuine PDF 1.3 header, not just PDF/X metadata claiming it is 1.3.
+            String serialized = new String(baos.toByteArray(), StandardCharsets.ISO_8859_1);
+            serialized = serialized.replaceFirst("%PDF-1\\.[0-9]", "%PDF-1.3");
+            serialized = serialized.replaceAll("/Version\\s*/1\\.[0-9]+", "");
+            return serialized.getBytes(StandardCharsets.ISO_8859_1);
         }
     }
 
@@ -175,6 +193,7 @@ class ConvertPDFToPDFAMoreTest {
 
         ProcessExecutorResult okResult = mock(ProcessExecutorResult.class);
         lenient().when(okResult.getRc()).thenReturn(0);
+        lenient().when(okResult.getMessages()).thenReturn("10.05.1");
 
         ProcessExecutorResult gsResult = mock(ProcessExecutorResult.class);
         lenient().when(gsResult.getRc()).thenReturn(gsConvertRc);
@@ -194,9 +213,22 @@ class ConvertPDFToPDFAMoreTest {
                             if (outFileArg != null) {
                                 Path out = Path.of(outFileArg.substring("-sOutputFile=".length()));
                                 if (gsConvertRc == 0) {
-                                    Files.write(out, simplePdfBytes());
+                                    boolean pdfx = command.stream().anyMatch(a -> a.startsWith("-dPDFX"));
+                                    Files.write(out, pdfx ? pdfxPdfBytes() : simplePdfBytes());
                                 }
                                 return gsResult;
+                            }
+                            // Ghostscript copying out its CMYK profile for PDF/X
+                            String profileArg =
+                                    command.stream()
+                                            .filter(a -> a.startsWith("-sOutPath="))
+                                            .findFirst()
+                                            .orElse(null);
+                            if (profileArg != null) {
+                                Files.write(
+                                        Path.of(profileArg.substring("-sOutPath=".length())),
+                                        new byte[] {1});
+                                return okResult;
                             }
                             // qpdf normalize/clean writes its (last-arg) output file
                             if (command.contains("--normalize-content=y")) {
@@ -382,7 +414,7 @@ class ConvertPDFToPDFAMoreTest {
                         () ->
                                 WebResponseUtils.pdfFileToWebResponse(
                                         any(TempFile.class),
-                                        org.mockito.ArgumentMatchers.contains("_PDFX.pdf")));
+                                        org.mockito.ArgumentMatchers.contains("_PDFX-3.pdf")));
             }
         }
 
@@ -405,6 +437,26 @@ class ConvertPDFToPDFAMoreTest {
 
                 assertThatThrownBy(() -> newController().pdfToPdfA(request))
                         .isInstanceOf(ExceptionUtils.ToolRequiredException.class);
+            }
+        }
+        @Test
+        @DisplayName("PDF/X-4 on a Ghostscript older than 10.05 says which version it needs")
+        void pdfX4NeedsNewGhostscript() throws Exception {
+            PdfToPdfARequest request = new PdfToPdfARequest();
+            request.setFileInput(pdfFile());
+            request.setOutputFormat("pdfx-4");
+
+            try (MockedStatic<ProcessExecutor> pe = Mockito.mockStatic(ProcessExecutor.class)) {
+                ProcessExecutor executor = wireProcessExecutor(pe, 0);
+                ProcessExecutorResult old = mock(ProcessExecutorResult.class);
+                when(old.getRc()).thenReturn(0);
+                when(old.getMessages()).thenReturn("10.02.1");
+                when(executor.runCommandWithOutputHandling(List.of("gs", "--version")))
+                        .thenReturn(old);
+
+                assertThatThrownBy(() -> newController().pdfToPdfA(request))
+                        .isInstanceOf(ResponseStatusException.class)
+                        .hasMessageContaining("10.05");
             }
         }
     }
@@ -471,36 +523,6 @@ class ConvertPDFToPDFAMoreTest {
             assertThat(command.get(0)).isEqualTo("gs");
             assertThat(command).contains("-dPDFA=1", "-sDEVICE=pdfwrite", "-dEmbedAllFonts=true");
             assertThat(command).anyMatch(a -> a.startsWith("-sOutputFile="));
-        }
-
-        @Test
-        @DisplayName("buildGhostscriptCommandX wires PDF/X version and image tuning")
-        void buildsPdfXCommand() throws Exception {
-            Path workingDir = Files.createDirectories(tempDir.resolve("gsx"));
-            Path input = Files.write(workingDir.resolve("in.pdf"), simplePdfBytes());
-            Path output = workingDir.resolve("out.pdf");
-            Path rgb = Files.write(workingDir.resolve("rgb.icc"), new byte[] {1});
-            Path gray = Files.write(workingDir.resolve("gray.icc"), new byte[] {1});
-
-            Object colorProfiles = newColorProfiles(rgb, gray);
-            Object profile = resolvePdfXProfile("pdfx");
-
-            Method m =
-                    ConvertPDFToPDFA.class.getDeclaredMethod(
-                            "buildGhostscriptCommandX",
-                            Path.class,
-                            Path.class,
-                            colorProfiles.getClass(),
-                            Path.class,
-                            profile.getClass());
-            m.setAccessible(true);
-            @SuppressWarnings("unchecked")
-            List<String> command =
-                    (List<String>)
-                            m.invoke(null, input, output, colorProfiles, workingDir, profile);
-
-            assertThat(command).contains("-dPDFX=2008", "-sDEVICE=pdfwrite");
-            assertThat(command).anyMatch(a -> a.startsWith("-dColorImageResolution="));
         }
 
         @Test

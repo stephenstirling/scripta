@@ -5,6 +5,7 @@ import { Box, Loader, Center, Stack, Text } from "@mantine/core";
 import { Button } from "@app/ui/Button";
 import { useToolWorkflow } from "@app/contexts/ToolWorkflowContext";
 import { useFileHandler } from "@app/hooks/useFileHandler";
+import { usePdfStandardWatch } from "@app/hooks/usePdfStandardWatch";
 import { useOpenFilesFromHost } from "@app/hooks/useOpenFilesFromHost";
 import { useAllFiles } from "@app/contexts/FileContext";
 import { useNavigationState, useNavigationActions } from "@app/contexts/NavigationContext";
@@ -36,6 +37,7 @@ export default function Workbench() {
   // A flow that owns the canvas outright (desktop onboarding's Downloads sweep).
   // Null in every other case, which is every case in core.
   const takeover = useWorkbenchTakeover();
+  usePdfStandardWatch();
   useOpenFilesFromHost();
   const strip = useTitleBarStrip();
 

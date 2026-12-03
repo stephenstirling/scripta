@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useEndpointEnabled } from "@app/hooks/useEndpointConfig";
 import { useAllFiles, useFileSelection } from "@app/contexts/FileContext";
@@ -13,6 +13,7 @@ import ConvertSettings from "@app/components/tools/convert/ConvertSettings";
 import { useConvertParameters } from "@app/hooks/tools/convert/useConvertParameters";
 import { useConvertOperation } from "@app/hooks/tools/convert/useConvertOperation";
 import { BaseToolProps, ToolComponent } from "@app/types/tool";
+import { onConvertPreset, takeConvertPreset } from "@app/services/convertPreset";
 
 const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
   const { t } = useTranslation();
@@ -40,17 +41,14 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
   const convertParams = useConvertParameters();
   const convertOperation = useConvertOperation(convertParams.parameters);
 
-  const { enabled: endpointEnabled, loading: endpointLoading } =
-    useEndpointEnabled(convertParams.getEndpointName());
+  const { enabled: endpointEnabled, loading: endpointLoading } = useEndpointEnabled(convertParams.getEndpointName());
 
   // Prevent reset immediately after operation completes (when consumeFiles auto-selects outputs)
   const skipNextSelectionResetRef = useRef(false);
   const previousSelectionRef = useRef<string>("");
 
   const hasResults =
-    convertOperation.files.length > 0 ||
-    convertOperation.downloadUrl !== null ||
-    !!convertOperation.errorMessage;
+    convertOperation.files.length > 0 || convertOperation.downloadUrl !== null || !!convertOperation.errorMessage;
   const settingsCollapsed = hasResults;
 
   // When operation completes, flag the next selection change to skip reset
@@ -93,31 +91,40 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
     }
   }, [selectedFiles]);
 
+  // A conversion asked for elsewhere ("make this PDF/A-2b again"). Applied in an effect declared
+  // after the selection effect above, so the file-type defaults that effect sets don't overwrite it.
+  const [presetTick, setPresetTick] = useState(0);
+  useEffect(() => onConvertPreset(() => setPresetTick((tick) => tick + 1)), []);
+  useEffect(() => {
+    const preset = takeConvertPreset();
+    if (!preset) return;
+    convertParams.setParameters((prev) => ({
+      ...prev,
+      fromExtension: "pdf",
+      toExtension: preset.toExtension,
+      ...(preset.toExtension === "pdfa"
+        ? { pdfaOptions: { ...prev.pdfaOptions, outputFormat: preset.outputFormat } }
+        : { pdfxOptions: { ...prev.pdfxOptions, outputFormat: preset.outputFormat } }),
+    }));
+  }, [presetTick]);
+
   useEffect(() => {
     // Reset when user changes conversion parameters (but not during operation)
     if (!convertOperation.isLoading && !skipNextSelectionResetRef.current) {
       convertOperation.resetResults();
       onPreviewFile?.(null);
     }
-  }, [
-    convertParams.parameters.fromExtension,
-    convertParams.parameters.toExtension,
-  ]);
+  }, [convertParams.parameters.fromExtension, convertParams.parameters.toExtension]);
 
   const handleConvert = async () => {
     try {
-      await convertOperation.executeOperation(
-        convertParams.parameters,
-        selectedFiles,
-      );
+      await convertOperation.executeOperation(convertParams.parameters, selectedFiles);
       if (convertOperation.files && onComplete) {
         onComplete(convertOperation.files);
       }
     } catch (error) {
       if (onError) {
-        onError(
-          error instanceof Error ? error.message : "Convert operation failed",
-        );
+        onError(error instanceof Error ? error.message : "Convert operation failed");
       }
     }
   };
@@ -138,11 +145,7 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
     onPreviewFile?.(null);
   };
 
-  const eligibleFiles =
-    convertOperation.getEligibleFiles?.(
-      convertParams.parameters,
-      selectedFiles,
-    ) ?? selectedFiles;
+  const eligibleFiles = convertOperation.getEligibleFiles?.(convertParams.parameters, selectedFiles) ?? selectedFiles;
 
   return createToolFlow({
     files: {

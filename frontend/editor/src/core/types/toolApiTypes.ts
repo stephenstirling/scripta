@@ -1118,7 +1118,7 @@ export interface PageSizeRequest {
 }
 export interface PdfToPdfARequest {
   /**
-   * The output format type (PDF/A or PDF/X)
+   * The output format type (PDF/A or PDF/X). pdfx is PDF/X-3; pdfx-1a and pdfx-4 need Ghostscript 10.05 or newer.
    */
   outputFormat:
     | "pdfa"
@@ -1130,7 +1130,10 @@ export interface PdfToPdfARequest {
     | "pdfa-1a"
     | "pdfa-2a"
     | "pdfa-3a"
-    | "pdfx";
+    | "pdfx"
+    | "pdfx-1a"
+    | "pdfx-3"
+    | "pdfx-4";
   /**
    * Also declare PDF/UA accessibility alongside PDF/A. Only applies to the level A formats, and the claim is written only if it validates.
    */

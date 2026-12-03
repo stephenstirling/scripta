@@ -467,7 +467,7 @@ describe("convert (format-routed custom tool)", () => {
     expect(back.operation).toBe("/api/v1/convert/pdf/pdfa");
     expect(back.params).toMatchObject({
       toExtension: "pdfx",
-      pdfxOptions: { outputFormat: "pdfx" },
+      pdfxOptions: { outputFormat: "pdfx-3" },
     });
   });
 });

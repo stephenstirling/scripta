@@ -19,7 +19,21 @@ jobs:
           distribution: temurin
           java-version: "25"
       - uses: gradle/actions/setup-gradle@v5
+      # Match the Docker base image: its PATH-based Ghostscript is built from this exact release.
+      - name: Install Docker-matched Ghostscript 10.08.0
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential curl ca-certificates libfontconfig1-dev
+          curl -fsSL --retry 3 https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10080/ghostscript-10.08.0.tar.gz | tar xz
+          cd ghostscript-10.08.0
+          ./configure --prefix=/usr/local --without-x --disable-cups --disable-gtk
+          make -j"$(nproc)"
+          sudo make install
+          gs --version
       - name: Build and test (core)
+        env:
+          SCRIPTA_REQUIRE_PDFX_105: "true"
         run: ./gradlew build -PnoSpotless --no-daemon --continue 2>&1 | tee gradle.log; exit ${PIPESTATUS[0]}
         shell: bash
       - name: Report failures as annotations
@@ -60,3 +74,35 @@ jobs:
       - run: npx oxlint --config oxlint.config.ts --max-warnings=0
       - run: npx vitest run --root editor --project core
       - run: npx vite build editor --mode core
+
+  windows-pdfx:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Stage Ghostscript in the Windows bundled-tools layout
+        shell: pwsh
+        run: |
+          choco install ghostscript -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "Installing Ghostscript failed" }
+          $exe = Get-ChildItem "C:\Program Files\gs" -Recurse -Filter gswin64c.exe |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $exe) { throw "gswin64c.exe was not installed" }
+          $installRoot = $exe.Directory.Parent
+          $dest = Join-Path $env:GITHUB_WORKSPACE "tools\ghostscript"
+          New-Item -ItemType Directory -Force -Path $dest | Out-Null
+          Copy-Item "$($installRoot.FullName)\*" $dest -Recurse -Force
+          if (-not (Test-Path (Join-Path $dest "bin\gswin64c.exe"))) {
+            throw "Ghostscript was not staged in the bundled layout"
+          }
+          & (Join-Path $dest "bin\gswin64c.exe") --version
+          if ($LASTEXITCODE -ne 0) { throw "Staged Ghostscript does not run" }
+      - name: Test PDF/X conversion with bundled Ghostscript
+        env:
+          SCRIPTA_TEST_TOOLS_PATH: ${{ github.workspace }}\tools
+          SCRIPTA_REQUIRE_PDFX_105: "true"
+        run: ./gradlew.bat :scripta:test --tests "*PdfXStandardIntegrationTest" -PnoSpotless --no-daemon

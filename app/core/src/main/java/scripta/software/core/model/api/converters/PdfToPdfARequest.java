@@ -12,11 +12,13 @@ import scripta.software.common.model.api.PDFFile;
 public class PdfToPdfARequest extends PDFFile {
 
     @Schema(
-            description = "The output format type (PDF/A or PDF/X)",
+            description =
+                    "The output format type (PDF/A or PDF/X). pdfx is PDF/X-3; pdfx-1a and pdfx-4"
+                            + " need Ghostscript 10.05 or newer.",
             requiredMode = Schema.RequiredMode.REQUIRED,
             allowableValues = {
                 "pdfa", "pdfa-1", "pdfa-2", "pdfa-2b", "pdfa-3", "pdfa-3b", "pdfa-1a", "pdfa-2a",
-                "pdfa-3a", "pdfx"
+                "pdfa-3a", "pdfx", "pdfx-1a", "pdfx-3", "pdfx-4"
             })
     private String outputFormat;
 
