@@ -66,6 +66,16 @@ public enum PdfXStandard {
         return pdfxVersion;
     }
 
+    /** The optional PDF/X-1a conformance marker written alongside the version. */
+    public String pdfxConformance() {
+        return pdfxConformance;
+    }
+
+    /** PDF version required by this part. */
+    public String compatibilityLevel() {
+        return compatibilityLevel;
+    }
+
     /**
      * The standard a request names ({@code pdfx-1a}, {@code pdfx-3}, {@code pdfx-4}); a bare
      * {@code pdfx} or anything unknown is X-3, the part every Ghostscript can make.
