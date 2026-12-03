@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAllFiles, useFileSelection } from "@app/contexts/FileContext";
 import { useToolWorkflowActions } from "@app/contexts/ToolWorkflowContext";
@@ -20,6 +20,8 @@ export function usePdfStandardWatch() {
   // By lineage root: undefined = not read yet, null = no standard.
   const standards = useRef(new Map<string, PdfStandard | null>());
   const warned = useRef(new Set<string>());
+  // A completed async metadata read must re-run the scan: an edit can arrive while it is pending.
+  const [, setReadRevision] = useState(0);
 
   useEffect(() => {
     for (const stub of fileStubs) {
@@ -30,8 +32,13 @@ export function usePdfStandardWatch() {
         if (!file || !file.name.toLowerCase().endsWith(".pdf")) continue;
         standards.current.set(root, null);
         void readPdfStandard(file)
-          .then((standard) => standards.current.set(root, standard))
-          .catch(() => {});
+          .then((standard) => {
+            standards.current.set(root, standard);
+            setReadRevision((revision) => revision + 1);
+          })
+          .catch(() => {
+            standards.current.set(root, null);
+          });
         continue;
       }
 
