@@ -32,6 +32,8 @@ jobs:
           sudo make install
           gs --version
       - name: Build and test (core)
+        env:
+          SCRIPTA_REQUIRE_PDFX_105: "true"
         run: ./gradlew build -PnoSpotless --no-daemon --continue 2>&1 | tee gradle.log; exit ${PIPESTATUS[0]}
         shell: bash
       - name: Report failures as annotations
