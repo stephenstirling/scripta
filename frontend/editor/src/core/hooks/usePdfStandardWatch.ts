@@ -21,7 +21,7 @@ export function usePdfStandardWatch() {
   const standards = useRef(new Map<string, PdfStandard | null>());
   const warned = useRef(new Set<string>());
   // A completed async metadata read must re-run the scan: an edit can arrive while it is pending.
-  const [, setReadRevision] = useState(0);
+  const [readRevision, setReadRevision] = useState(0);
 
   useEffect(() => {
     for (const stub of fileStubs) {
@@ -83,5 +83,5 @@ export function usePdfStandardWatch() {
         expandable: false,
       });
     }
-  }, [fileStubs, files, setSelectedFiles, handleToolSelect, t]);
+  }, [fileStubs, files, setSelectedFiles, handleToolSelect, t, readRevision]);
 }
