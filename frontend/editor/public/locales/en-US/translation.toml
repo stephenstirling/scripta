@@ -5205,6 +5205,10 @@ desc = "Add a custom watermark to your PDF document."
 tags = "stamp,mark,overlay,watermark,branding,logo,confidential,draft,copyright,trademark,text overlay,image overlay,background text"
 title = "Add Watermark"
 
+[hostFiles]
+openFailedSingle = "A file couldn't be opened"
+openFailedSome = "{{failed}} files couldn't be opened"
+
 [HTMLToPDF]
 header = "HTML To PDF"
 tags = "markup,web-content,transformation,convert"

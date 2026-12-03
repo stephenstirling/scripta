@@ -21,10 +21,13 @@ internal sealed class MainForm : Form
         Font = new Font("Segoe UI", 14F),
     };
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill };
+    private readonly HostFiles _files;
     private bool _closing;
 
-    public MainForm()
+    public MainForm(FileRequest? files = null)
     {
+        _files = new HostFiles(this);
+        if (files is not null) _files.Add(files);
         Text = "Scripta";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize = new Size(900, 600);
@@ -38,7 +41,11 @@ internal sealed class MainForm : Form
 
         Shown += async (_, _) => await StartAsync();
         FormClosing += OnFormClosing;
-        SingleInstance.Listen(this);
+        SingleInstance.Listen(this, request =>
+        {
+            _files.Add(request);
+            if (IsHandleCreated) BeginInvoke(new Action(ShowAndActivate));
+        });
     }
 
     /// <summary>Brings the window forward when a second copy of the app is started.</summary>
@@ -57,6 +64,7 @@ internal sealed class MainForm : Form
             var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: userData);
             await _web.EnsureCoreWebView2Async(environment);
             ConfigureWebView(_web.CoreWebView2);
+            _files.Attach(_web.CoreWebView2, IsEngineAddress);
 
             if (!await _engine.WaitUntilReadyAsync(StartupTimeout))
             {

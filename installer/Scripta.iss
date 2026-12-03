@@ -55,6 +55,8 @@ LZMANumBlockThreads=4
 
 ; Scripta is closed by its own --quit (see [Code]) before files are replaced, which also stops the engine
 ; behind the window; Windows' Restart Manager can't see that the two belong together.
+; Scripta registers as a PDF program (see [Registry]); Windows refreshes Open with and Default apps afterwards.
+ChangesAssociations=yes
 CloseApplications=no
 RestartApplications=no
 
@@ -69,6 +71,31 @@ Type: filesandordirs; Name: "{app}\tools"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Registry]
+; Scripta as a program that opens PDFs, so it is offered in Open with and in Settings > Apps > Default apps.
+; Windows doesn't let a program make itself the default: the person chooses it there (Integra's "Set as default...").
+; HKA is the current user's or the machine's registry, matching the install mode; uninstalling removes it all.
+Root: HKA; Subkey: "Software\Classes\Scripta.PDF"; ValueType: string; ValueData: "PDF Document"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Scripta.PDF"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "PDF Document"
+Root: HKA; Subkey: "Software\Classes\Scripta.PDF\DefaultIcon"; ValueType: string; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\Scripta.PDF\shell\open\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.pdf\OpenWithProgids"; ValueType: string; ValueName: "Scripta.PDF"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\Applications\Scripta.exe"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Applications\Scripta.exe\SupportedTypes"; ValueType: string; ValueName: ".pdf"; ValueData: ""
+Root: HKA; Subkey: "Software\Classes\Applications\Scripta.exe\shell\open\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" ""%1"""
+Root: HKA; Subkey: "Software\Scripta\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Scripta\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "View, edit, combine and convert PDFs"
+Root: HKA; Subkey: "Software\Scripta\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Scripta\Capabilities\FileAssociations"; ValueType: string; ValueName: ".pdf"; ValueData: "Scripta.PDF"
+Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Scripta"; ValueData: "Software\Scripta\Capabilities"; Flags: uninsdeletevalue
+; Right-click "Combine into one PDF" on any selection of PDFs. Explorer starts one Scripta per selected file; the
+; first collects the others' files (FileRequest, HostFiles) and opens them together in the merge tool. Without a
+; signed package, Windows 11 lists it under "Show more options".
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCombine"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Combine into one PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCombine"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCombine"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCombine\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --combine ""%1"""
 
 [Icons]
 Name: "{autoprograms}\Scripta"; Filename: "{app}\Scripta.exe"

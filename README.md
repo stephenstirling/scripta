@@ -31,6 +31,10 @@ editor. Files are processed on your server and never sent to a third party.
   corner you picked and read upright.
 - **Non-Latin text**: Cyrillic, Greek, Chinese, Japanese, Korean, Arabic, Hebrew, Thai and more work
   in page numbers, headers and Bates labels. A Unicode font is embedded automatically.
+- **Windows integration** (the Windows app): double-clicking a PDF or using *Open with* opens it in Scripta, in the
+  window already open if there is one. Scripta is listed as a PDF program, so it can be chosen in *Settings > Apps >
+  Default apps* (or with Integra's *Set as default*). Select several PDFs in File Explorer, right-click and choose
+  *Show more options > Combine into one PDF with Scripta* to open them together in the merge tool.
 
 ## Run it
 
