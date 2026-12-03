@@ -1,12 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPluginRegistration, type PluginRegistry } from "@embedpdf/core";
 import type { InitialDocumentOptions } from "@embedpdf/plugin-document-manager";
 import { EmbedPDF, useDocumentState } from "@embedpdf/core/react";
@@ -16,29 +8,17 @@ import { useAppConfig } from "@app/contexts/AppConfigContext";
 import { useSignaturePreviewHistory } from "@app/hooks/signing/useSignaturePreviewHistory";
 
 // Import the essential plugins
-import {
-  Viewport,
-  ViewportPluginPackage,
-} from "@embedpdf/plugin-viewport/react";
+import { Viewport, ViewportPluginPackage } from "@embedpdf/plugin-viewport/react";
 import { Scroller, ScrollPluginPackage } from "@embedpdf/plugin-scroll/react";
 import { DocumentManagerPluginPackage } from "@embedpdf/plugin-document-manager/react";
 import { RenderPluginPackage } from "@embedpdf/plugin-render/react";
 import { ZoomPluginPackage, ZoomMode } from "@embedpdf/plugin-zoom/react";
 import { InteractionManagerPluginPackage } from "@embedpdf/plugin-interaction-manager/react";
-import {
-  SelectionLayer,
-  SelectionPluginPackage,
-} from "@embedpdf/plugin-selection/react";
-import {
-  TilingLayer,
-  TilingPluginPackage,
-} from "@embedpdf/plugin-tiling/react";
+import { SelectionLayer, SelectionPluginPackage } from "@embedpdf/plugin-selection/react";
+import { TilingLayer, TilingPluginPackage } from "@embedpdf/plugin-tiling/react";
 import { PanPluginPackage } from "@embedpdf/plugin-pan/react";
 import { VIEWER_PAN_CONFIG } from "@app/components/viewer/viewerPanConfig";
-import {
-  ViewerGlobalPointerProvider,
-  ViewerPagePointerProvider,
-} from "@app/components/viewer/ViewerPointerProviders";
+import { ViewerGlobalPointerProvider, ViewerPagePointerProvider } from "@app/components/viewer/ViewerPointerProviders";
 import { SpreadPluginPackage, SpreadMode } from "@embedpdf/plugin-spread/react";
 import { SearchPluginPackage } from "@embedpdf/plugin-search/react";
 import { ThumbnailPluginPackage } from "@embedpdf/plugin-thumbnail/react";
@@ -48,22 +28,13 @@ import { BookmarkPluginPackage } from "@embedpdf/plugin-bookmark/react";
 import { AttachmentPluginPackage } from "@embedpdf/plugin-attachment/react";
 import { PrintPluginPackage } from "@embedpdf/plugin-print/react";
 import { HistoryPluginPackage } from "@embedpdf/plugin-history/react";
-import {
-  AnnotationLayer,
-  AnnotationPluginPackage,
-} from "@embedpdf/plugin-annotation/react";
+import { AnnotationLayer, AnnotationPluginPackage } from "@embedpdf/plugin-annotation/react";
 import type { AnnotationEvent } from "@embedpdf/plugin-annotation";
 import type { BoxedAnnotationRenderer } from "@embedpdf/plugin-annotation/react";
-import {
-  PdfAnnotationBorderStyle,
-  PdfAnnotationSubtype,
-} from "@embedpdf/models";
+import { PdfAnnotationBorderStyle, PdfAnnotationSubtype } from "@embedpdf/models";
 import type { PdfAnnotationObject, Rect } from "@embedpdf/models";
 import { registerAnnotationTools } from "@app/components/viewer/annotationTools";
-import {
-  RedactionPluginPackage,
-  RedactionLayer,
-} from "@embedpdf/plugin-redaction/react";
+import { RedactionPluginPackage, RedactionLayer } from "@embedpdf/plugin-redaction/react";
 import { CustomSearchLayer } from "@app/components/viewer/CustomSearchLayer";
 import { ZoomAPIBridge } from "@app/components/viewer/ZoomAPIBridge";
 import { Center, Loader, Stack, Text } from "@mantine/core";
@@ -85,10 +56,7 @@ import type {
   SignaturePreview,
   SignatureOverlayAPI,
 } from "@app/components/viewer/viewerTypes";
-import {
-  SignaturePreviewLayer,
-  type SignaturePreviewLayerProps,
-} from "@app/components/viewer/SignaturePreviewLayer";
+import { SignaturePreviewLayer, type SignaturePreviewLayerProps } from "@app/components/viewer/SignaturePreviewLayer";
 import { ExportAPIBridge } from "@app/components/viewer/ExportAPIBridge";
 import { BookmarkAPIBridge } from "@app/components/viewer/BookmarkAPIBridge";
 import { AttachmentAPIBridge } from "@app/components/viewer/AttachmentAPIBridge";
@@ -106,12 +74,10 @@ import {
   type DocumentRestoreEvent,
   type DocumentRestoreRequest,
 } from "@app/components/viewer/DocumentRestoreBridge";
+import { RememberedViewBridge, type RememberedView } from "@app/components/viewer/RememberedViewBridge";
 import { AnnotationDeletedMenu } from "@app/components/viewer/AnnotationDeletedMenu";
 import { TextSelectionMenu } from "@app/components/viewer/TextSelectionMenu";
-import {
-  RedactionPendingTracker,
-  RedactionPendingTrackerAPI,
-} from "@app/components/viewer/RedactionPendingTracker";
+import { RedactionPendingTracker, RedactionPendingTrackerAPI } from "@app/components/viewer/RedactionPendingTracker";
 import { RedactionAPIBridge } from "@app/components/viewer/RedactionAPIBridge";
 import { DocumentPermissionsAPIBridge } from "@app/components/viewer/DocumentPermissionsAPIBridge";
 import { DocumentReadyWrapper } from "@app/components/viewer/DocumentReadyWrapper";
@@ -183,6 +149,8 @@ interface LocalEmbedPDFProps {
   restorePending?: boolean;
   restoreRequest?: DocumentRestoreRequest | null;
   onRestoreEvent?: (event: DocumentRestoreEvent) => void;
+  /** Where this document was left the last time it was open in the viewer (another tab was chosen since). */
+  rememberedView?: RememberedView | null;
 }
 
 interface ViewerPageContainerProps {
@@ -198,8 +166,7 @@ interface ViewerPageContainerProps {
 }
 
 function normalizePageRotation(rotation: number | null | undefined): number {
-  const value =
-    typeof rotation === "number" && Number.isFinite(rotation) ? rotation : 0;
+  const value = typeof rotation === "number" && Number.isFinite(rotation) ? rotation : 0;
   return ((Math.round(value) % 4) + 4) % 4;
 }
 
@@ -282,8 +249,7 @@ const LINK_RENDERERS: BoxedAnnotationRenderer[] = [
     matchesPreview: (preview) => preview.type === PdfAnnotationSubtype.LINK,
     render: ({ currentObject, scale }) => {
       if (currentObject.type !== PdfAnnotationSubtype.LINK) return <></>;
-      const { rect, strokeColor, strokeWidth, strokeStyle, strokeDashArray } =
-        currentObject;
+      const { rect, strokeColor, strokeWidth, strokeStyle, strokeDashArray } = currentObject;
       return (
         <LinkStyling
           rect={rect}
@@ -337,9 +303,7 @@ function ViewerPageContainer({
   restorePending = false,
 }: ViewerPageContainerProps) {
   const documentState = useDocumentState(documentId);
-  const pageRotation = normalizePageRotation(
-    documentState?.document?.pages?.[pageIndex]?.rotation,
-  );
+  const pageRotation = normalizePageRotation(documentState?.document?.pages?.[pageIndex]?.rotation);
 
   useLayoutEffect(() => {
     if (!restorePending) return;
@@ -373,10 +337,7 @@ function ViewerPageContainer({
   );
 }
 
-type SignatureOverlayOptions = Omit<
-  SignaturePreviewLayerProps,
-  "pageIndex" | "pageWidth" | "pageHeight"
->;
+type SignatureOverlayOptions = Omit<SignaturePreviewLayerProps, "pageIndex" | "pageWidth" | "pageHeight">;
 
 type PdfRenderMode = NonNullable<LocalEmbedPDFProps["pdfRenderMode"]>;
 
@@ -417,11 +378,7 @@ interface ViewerPageOptions extends PageLayerOptions {
   restorePending: boolean;
 }
 
-function PageTiles({
-  documentId,
-  pageIndex,
-  renderMode,
-}: PageLayerProps & { renderMode: PdfRenderMode }) {
+function PageTiles({ documentId, pageIndex, renderMode }: PageLayerProps & { renderMode: PdfRenderMode }) {
   return (
     <div
       style={{
@@ -509,12 +466,7 @@ function FormFillLayers({
     <>
       {/* ButtonAppearanceOverlay: renders PDF-native button visuals as bitmaps */}
       {file && (
-        <ButtonAppearanceOverlay
-          pageIndex={page.pageIndex}
-          pdfSource={file}
-          pageWidth={page.width}
-          pageHeight={page.height}
-        />
+        <ButtonAppearanceOverlay pageIndex={page.pageIndex} pdfSource={file} pageWidth={page.width} pageHeight={page.height} />
       )}
       {/* FormFieldOverlay for interactive form filling */}
       <FormFieldOverlay
@@ -553,12 +505,7 @@ function AnnotationEditingLayers({
         pageIndex={pageIndex}
         annotationRenderers={LINK_RENDERERS}
         selectionOutline={{ color: "#007ACC" }}
-        selectionMenu={(props) => (
-          <AnnotationSelectionMenu
-            {...props}
-            onAnchor={onAnnotationMenuAnchor}
-          />
-        )}
+        selectionMenu={(props) => <AnnotationSelectionMenu {...props} onAnchor={onAnnotationMenuAnchor} />}
         style={
           !showBakedAnnotations
             ? {
@@ -599,11 +546,7 @@ function PageLayers({
   const { isAnnotationMode } = useViewer();
   return (
     <>
-      <PageTiles
-        documentId={documentId}
-        pageIndex={pageIndex}
-        renderMode={pdfRenderMode}
-      />
+      <PageTiles documentId={documentId} pageIndex={pageIndex} renderMode={pdfRenderMode} />
       <CustomSearchLayer documentId={documentId} pageIndex={pageIndex} />
       <PageTextSelection documentId={documentId} pageIndex={pageIndex} />
       <FormFillLayers
@@ -635,11 +578,7 @@ function PageLayers({
         onAnnotationMenuAnchor={onAnnotationMenuAnchor}
       />
       {/* LinkLayer: uses EmbedPDF annotation state for link rendering */}
-      <LinkLayer
-        documentId={documentId}
-        pageIndex={pageIndex}
-        selectionActive={isAnnotationMode}
-      />
+      <LinkLayer documentId={documentId} pageIndex={pageIndex} selectionActive={isAnnotationMode} />
       {readOnlySignaturePreviews && (
         <SignaturePreviewLayer
           pageIndex={pageIndex}
@@ -653,22 +592,13 @@ function PageLayers({
       )}
       {/* Signature preview overlay (opt-in; off by default) */}
       {signatureOverlay && (
-        <SignaturePreviewLayer
-          pageIndex={pageIndex}
-          pageWidth={width}
-          pageHeight={height}
-          {...signatureOverlay}
-        />
+        <SignaturePreviewLayer pageIndex={pageIndex} pageWidth={width} pageHeight={height} {...signatureOverlay} />
       )}
     </>
   );
 }
 
-function ViewerPage({
-  onPageLayout,
-  restorePending,
-  ...layers
-}: PageGeometry & ViewerPageOptions) {
+function ViewerPage({ onPageLayout, restorePending, ...layers }: PageGeometry & ViewerPageOptions) {
   const { documentId, pageIndex } = layers;
   return (
     <Rotate documentId={documentId} pageIndex={pageIndex}>
@@ -738,31 +668,18 @@ interface DocumentCommentsProps {
   rightOffset: string;
 }
 
-function DocumentComments({
-  enabled,
-  documentId,
-  authorName,
-  visible,
-  rightOffset,
-}: DocumentCommentsProps) {
+function DocumentComments({ enabled, documentId, authorName, visible, rightOffset }: DocumentCommentsProps) {
   if (!enabled) return null;
   return (
     <CommentAuthorProvider displayName={authorName}>
-      <CommentsSidebar
-        documentId={documentId}
-        visible={visible}
-        rightOffset={rightOffset}
-      />
+      <CommentsSidebar documentId={documentId} visible={visible} rightOffset={rightOffset} />
     </CommentAuthorProvider>
   );
 }
 
 type EditingBridgesProps = Pick<
   LocalEmbedPDFProps,
-  | "historyApiRef"
-  | "signatureApiRef"
-  | "annotationApiRef"
-  | "redactionTrackerRef"
+  "historyApiRef" | "signatureApiRef" | "annotationApiRef" | "redactionTrackerRef"
 > & {
   enableAnnotations: boolean;
   enableRedaction: boolean;
@@ -794,14 +711,8 @@ function EditingBridges({
   return (
     <>
       <HistoryAPIBridge ref={historyApiRef} />
-      <AnnotationMenuEvents
-        getAnchor={getAnnotationAnchor}
-        onDeleted={onAnnotationDeleted}
-      />
-      <AnnotationDeletedMenu
-        anchor={deletedAnnotationMenu}
-        onDismiss={onDismissDeletedAnnotationMenu}
-      />
+      <AnnotationMenuEvents getAnchor={getAnnotationAnchor} onDeleted={onAnnotationDeleted} />
+      <AnnotationDeletedMenu anchor={deletedAnnotationMenu} onDismiss={onDismissDeletedAnnotationMenu} />
       {/* Always render RedactionAPIBridge when in manual redaction mode so buttons can switch from annotation mode */}
       {redactionActive && <RedactionAPIBridge />}
       {/* Always render SignatureAPIBridge so annotation tools (draw) can be activated even when starting in redaction mode */}
@@ -846,14 +757,13 @@ export function LocalEmbedPDF({
   onDocumentSwapFailed,
   restorePending = false,
   restoreRequest = null,
+  rememberedView = null,
   onRestoreEvent,
 }: LocalEmbedPDFProps) {
   const { t } = useTranslation();
   const { config } = useAppConfig();
   const [pdfUrl, setPdfUrl] = useState<string | null>(() => url ?? null);
-  const [, setAnnotations] = useState<
-    Array<{ id: string; pageIndex: number; rect: Rect }>
-  >([]);
+  const [, setAnnotations] = useState<Array<{ id: string; pageIndex: number; rect: Rect }>>([]);
   const [commentAuthorName, setCommentAuthorName] = useState<string>("Guest");
 
   const {
@@ -869,12 +779,8 @@ export function LocalEmbedPDF({
   // Mount the overlay for controlled previews, placement mode, or once any
   // signature is placed — so leaving placement mode doesn't hide placements.
   const signatureOverlayEnabled =
-    signaturePreviews !== undefined ||
-    signaturePlacementMode ||
-    localSignaturePreviews.length > 0;
-  const [selectedSignatureId, setSelectedSignatureId] = useState<string | null>(
-    null,
-  );
+    signaturePreviews !== undefined || signaturePlacementMode || localSignaturePreviews.length > 0;
+  const [selectedSignatureId, setSelectedSignatureId] = useState<string | null>(null);
 
   // Keep internal state in sync when the caller supplies controlled previews.
   useEffect(() => {
@@ -897,16 +803,11 @@ export function LocalEmbedPDF({
       },
       deleteSelected: () => {
         if (!selectedSignatureId) return;
-        const next = localSignaturePreviews.filter(
-          (p) => p.id !== selectedSignatureId,
-        );
+        const next = localSignaturePreviews.filter((p) => p.id !== selectedSignatureId);
         setSelectedSignatureId(null);
         handleSignaturePreviewsChange(next);
       },
-      hasSelected: () =>
-        localSignaturePreviews.some(
-          (preview) => preview.id === selectedSignatureId,
-        ),
+      hasSelected: () => localSignaturePreviews.some((preview) => preview.id === selectedSignatureId),
       undo: () => {
         if (!signaturePreviewsReadOnly) undoSignaturePreview();
       },
@@ -943,8 +844,7 @@ export function LocalEmbedPDF({
 
   // Stable key — avoids recreating the blob URL (and crashing ViewportPlugin) when
   // FileContext produces new File object references for the same file content.
-  const fileStableKey =
-    fileId ?? (file ? `${(file as File).name}-${file.size}` : null);
+  const fileStableKey = fileId ?? (file ? `${(file as File).name}-${file.size}` : null);
 
   // Keyed by fileStableKey to avoid recomputing on every FileContext re-render.
   const exportFileName = useMemo(() => {
@@ -968,19 +868,13 @@ export function LocalEmbedPDF({
   const openedContentKeyRef = useRef<string | null>(null);
   // Anchors survive deselection per annotation id, so a delete that happens
   // while no menu is open (keyboard, sidebar) still has somewhere to appear.
-  const annotationAnchorsByIdRef = useRef<Map<string, AnnotationMenuAnchor>>(
-    new Map(),
-  );
-  const [deletedAnnotationMenu, setDeletedAnnotationMenu] =
-    useState<AnnotationMenuAnchor | null>(null);
-  const handleAnnotationMenuAnchor = useCallback(
-    (anchor: AnnotationMenuAnchor | null) => {
-      if (anchor) {
-        annotationAnchorsByIdRef.current.set(anchor.annotationId, anchor);
-      }
-    },
-    [],
-  );
+  const annotationAnchorsByIdRef = useRef<Map<string, AnnotationMenuAnchor>>(new Map());
+  const [deletedAnnotationMenu, setDeletedAnnotationMenu] = useState<AnnotationMenuAnchor | null>(null);
+  const handleAnnotationMenuAnchor = useCallback((anchor: AnnotationMenuAnchor | null) => {
+    if (anchor) {
+      annotationAnchorsByIdRef.current.set(anchor.annotationId, anchor);
+    }
+  }, []);
   const getAnnotationAnchor = useCallback(
     (annotationId: string) =>
       // Only the anchor keyed by this annotation: falling back to the
@@ -988,14 +882,8 @@ export function LocalEmbedPDF({
       annotationAnchorsByIdRef.current.get(annotationId) ?? null,
     [],
   );
-  const handleAnnotationDeleted = useCallback(
-    (anchor: AnnotationMenuAnchor) => setDeletedAnnotationMenu(anchor),
-    [],
-  );
-  const dismissDeletedAnnotationMenu = useCallback(
-    () => setDeletedAnnotationMenu(null),
-    [],
-  );
+  const handleAnnotationDeleted = useCallback((anchor: AnnotationMenuAnchor) => setDeletedAnnotationMenu(anchor), []);
+  const dismissDeletedAnnotationMenu = useCallback(() => setDeletedAnnotationMenu(null), []);
   // The published blob URL is revoked by its replacement or on unmount, never
   // by the effect run that decided to skip a swap.
   const publishedObjectUrlRef = useRef<string | null>(null);
@@ -1011,11 +899,7 @@ export function LocalEmbedPDF({
     }
     let cancelled = false;
     let objectUrl: string | null = null;
-    const openDocument = (
-      buffer: ArrayBuffer,
-      name: string,
-      contentKey: string | null,
-    ) => {
+    const openDocument = (buffer: ArrayBuffer, name: string, contentKey: string | null) => {
       // A repeat run for the same content (a rename, a FileContext churn) must
       // not reopen the document.
       if (!contentKey || openedContentKeyRef.current === contentKey) return;
@@ -1028,10 +912,7 @@ export function LocalEmbedPDF({
       setPendingDocument({ buffer, name });
     };
     const fail = (source: string) => (err: unknown) => {
-      console.error(
-        `[LocalEmbedPDF] Failed to read ${source} arrayBuffer:`,
-        err,
-      );
+      console.error(`[LocalEmbedPDF] Failed to read ${source} arrayBuffer:`, err);
     };
     if (file && typeof file.arrayBuffer === "function") {
       file
@@ -1104,10 +985,7 @@ export function LocalEmbedPDF({
   const handleDocumentSwapFailed = useCallback(
     (error: unknown) => {
       // The outgoing document stays active; the replacement never landed.
-      console.warn(
-        "[LocalEmbedPDF] Replacement document failed to open:",
-        error,
-      );
+      console.warn("[LocalEmbedPDF] Replacement document failed to open:", error);
       onDocumentSwapFailed?.(error);
       setPendingDocument(null);
     },
@@ -1138,9 +1016,7 @@ export function LocalEmbedPDF({
         : [{ url: initialSource.url, name: initialSource.name }];
 
     // Calculate 3.5rem in pixels dynamically based on root font size
-    const rootFontSize = parseFloat(
-      getComputedStyle(document.documentElement).fontSize,
-    );
+    const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
     const viewportGap = rootFontSize * 3.5;
 
     return [
@@ -1273,11 +1149,7 @@ export function LocalEmbedPDF({
           <Text size="lg" fw={600} c="dimmed">
             {t("viewer.cannotPreviewFile")}
           </Text>
-          <Text
-            c="dimmed"
-            size="sm"
-            style={{ textAlign: "center", maxWidth: "400px" }}
-          >
+          <Text c="dimmed" size="sm" style={{ textAlign: "center", maxWidth: "400px" }}>
             {t("viewer.onlyPdfSupported")}
           </Text>
           <PrivateContent>
@@ -1302,11 +1174,7 @@ export function LocalEmbedPDF({
             {t("viewer.loadingEngine", "Loading PDF Engine...")}
           </Text>
           {engineTimeout && (
-            <Text
-              c="var(--color-red-dark)"
-              size="xs"
-              style={{ textAlign: "center", maxWidth: "360px" }}
-            >
+            <Text c="var(--color-red-dark)" size="xs" style={{ textAlign: "center", maxWidth: "360px" }}>
               {t(
                 "viewer.engineSlowWarning",
                 "PDF engine initialization is taking longer than expected. Please check your browser WebAssembly and Worker settings, or reload the page.",
@@ -1324,10 +1192,7 @@ export function LocalEmbedPDF({
         <Stack align="center" gap="md">
           <div style={{ fontSize: "24px" }}>⚠️</div>
           <Text c="red" size="sm">
-            {t(
-              "viewer.engineLoadError",
-              "Failed to initialize PDF viewer engine",
-            )}
+            {t("viewer.engineLoadError", "Failed to initialize PDF viewer engine")}
           </Text>
           <Text c="dimmed" size="xs">
             {error.message}
@@ -1375,11 +1240,7 @@ export function LocalEmbedPDF({
           if (activeTool?.id && activeTool.id !== "select") {
             (
               annotationApi as unknown as {
-                updateAnnotation?: (
-                  page: number,
-                  id: string,
-                  patch: Record<string, unknown>,
-                ) => void;
+                updateAnnotation?: (page: number, id: string, patch: Record<string, unknown>) => void;
               }
             ).updateAnnotation?.(event.pageIndex, annotationId, {
               customData: {
@@ -1404,9 +1265,7 @@ export function LocalEmbedPDF({
           onSignatureAdded(event.annotation);
         }
       } else if (event.type === "delete" && event.committed) {
-        setAnnotations((prev) =>
-          prev.filter((ann) => ann.id !== event.annotation.id),
-        );
+        setAnnotations((prev) => prev.filter((ann) => ann.id !== event.annotation.id));
       }
     });
   };
@@ -1455,21 +1314,14 @@ export function LocalEmbedPDF({
         <span className="sr-only" aria-live="polite" aria-atomic="true">
           {swapAnnouncement}
         </span>
-        <EmbedPDF
-          engine={engine}
-          plugins={plugins}
-          onInitialized={handleInitialized}
-        >
+        <EmbedPDF engine={engine} plugins={plugins} onInitialized={handleInitialized}>
           <DocumentSwapBridge
             pending={pendingDocument}
             onSwapped={handleDocumentSwapped}
             onFailed={handleDocumentSwapFailed}
           />
-          <DocumentRestoreBridge
-            request={restoreRequest}
-            restorePending={restorePending}
-            onEvent={onRestoreEvent}
-          />
+          <DocumentRestoreBridge request={restoreRequest} restorePending={restorePending} onEvent={onRestoreEvent} />
+          <RememberedViewBridge view={rememberedView} />
           <ZoomAPIBridge />
           <ScrollAPIBridge />
           <SelectionAPIBridge />
@@ -1507,10 +1359,7 @@ export function LocalEmbedPDF({
           >
             {(documentId) => (
               <>
-                <DocumentViewport
-                  documentId={documentId}
-                  pageOptions={pageOptions}
-                />
+                <DocumentViewport documentId={documentId} pageOptions={pageOptions} />
                 <DocumentComments
                   enabled={enableAnnotations}
                   documentId={documentId}

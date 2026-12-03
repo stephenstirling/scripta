@@ -6,10 +6,7 @@ import type { SpreadMode } from "@embedpdf/plugin-spread/react";
 import { useSpreadCapability } from "@embedpdf/plugin-spread/react";
 import { useRotateCapability } from "@embedpdf/plugin-rotate/react";
 import { useScrollCapability } from "@embedpdf/plugin-scroll/react";
-import {
-  useViewportCapability,
-  useViewportPlugin,
-} from "@embedpdf/plugin-viewport/react";
+import { useViewportCapability, useViewportPlugin } from "@embedpdf/plugin-viewport/react";
 import { useActiveDocumentId } from "@app/components/viewer/useActiveDocumentId";
 import { useDocumentReady } from "@app/components/viewer/hooks/useDocumentReady";
 
@@ -41,10 +38,9 @@ interface DocumentRestoreBridgeProps {
 // Answers that are not the carried value; a dropped request does not count.
 const MAX_REFUSALS = 5;
 
-const zoomMatches = (state: ZoomDocumentState, target: ZoomLevel) =>
+export const zoomMatches = (state: ZoomDocumentState, target: ZoomLevel) =>
   typeof target === "number"
-    ? typeof state.zoomLevel === "number" &&
-      Math.abs(state.currentZoomLevel - target) < 0.001
+    ? typeof state.zoomLevel === "number" && Math.abs(state.currentZoomLevel - target) < 0.001
     : state.zoomLevel === target;
 
 /**
@@ -53,11 +49,7 @@ const zoomMatches = (state: ZoomDocumentState, target: ZoomLevel) =>
  * every later plugin event re-checks; the viewport applies plugin scrolls a
  * frame later, so those requests are forwarded for the viewer to correct.
  */
-export function DocumentRestoreBridge({
-  request,
-  restorePending,
-  onEvent,
-}: DocumentRestoreBridgeProps) {
+export function DocumentRestoreBridge({ request, restorePending, onEvent }: DocumentRestoreBridgeProps) {
   const activeDocumentId = useActiveDocumentId();
   const documentReady = useDocumentReady();
   const addressed = request !== null && request.documentId === activeDocumentId;
@@ -116,8 +108,7 @@ function DocumentRestoreBridgeInner({
   const layoutReadyRef = useRef(false);
 
   useLayoutEffect(() => {
-    const forDocument = (event: { documentId: string }) =>
-      event.documentId === documentId;
+    const forDocument = (event: { documentId: string }) => event.documentId === documentId;
     const emit = (event: DocumentRestoreEvent) => onEventRef.current?.(event);
     const answered = (kind: CarriedKind) => () => {
       if (requestedRef.current[kind]) {
@@ -155,16 +146,7 @@ function DocumentRestoreBridgeInner({
     return () => {
       for (const unsubscribe of unsubscribes) unsubscribe?.();
     };
-  }, [
-    zoom,
-    spread,
-    rotate,
-    scroll,
-    viewport,
-    viewportPlugin,
-    documentId,
-    bump,
-  ]);
+  }, [zoom, spread, rotate, scroll, viewport, viewportPlugin, documentId, bump]);
 
   useLayoutEffect(() => {
     if (!request || !layoutReadyRef.current) return;
@@ -176,11 +158,7 @@ function DocumentRestoreBridgeInner({
       onEventRef.current?.({ type: kind });
     };
     // Never confirmed in the run that requested it: the pages have not re-rendered.
-    const reconcile = (
-      kind: CarriedKind,
-      matches: () => boolean,
-      apply: () => void,
-    ) => {
+    const reconcile = (kind: CarriedKind, matches: () => boolean, apply: () => void) => {
       if (landed[kind]) return;
       if (matches() || refusals[kind] >= MAX_REFUSALS) {
         settle(kind);
@@ -224,9 +202,7 @@ function DocumentRestoreBridgeInner({
       const target = request.zoom;
       reconcile(
         "zoom",
-        () =>
-          zoomMatches(scope.getState(), target) &&
-          (typeof target === "number" || zoomPassSeenRef.current),
+        () => zoomMatches(scope.getState(), target) && (typeof target === "number" || zoomPassSeenRef.current),
         () => scope.requestZoom(target),
       );
     }
