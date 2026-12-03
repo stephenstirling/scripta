@@ -1,4 +1,4 @@
-import { describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 /**
  * A WASM instantiate that fails must reject, not hang. `instantiateWasm` reports
@@ -31,6 +31,11 @@ async function loadService() {
 }
 
 describe("pdfium bootstrap", () => {
+  // Each test spies on WebAssembly.instantiate afresh; a spy left in place would carry its call count over.
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   test("rejects when instantiating the pre-compiled module fails", async () => {
     const failure = new Error("LinkError: import mismatch");
     vi.spyOn(WebAssembly, "instantiate").mockRejectedValue(failure);

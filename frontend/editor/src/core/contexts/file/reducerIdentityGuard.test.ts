@@ -1,14 +1,9 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { withReducerIdentityGuard } from "@app/contexts/file/FileReducer";
-import type {
-  FileContextState,
-  FileContextAction,
-  ScriptaFileStub,
-} from "@app/types/fileContext";
+import type { FileContextState, FileContextAction, ScriptaFileStub } from "@app/types/fileContext";
 import type { FileId } from "@app/types/file";
 
-const stub = (id: string): ScriptaFileStub =>
-  ({ id: id as FileId, name: `${id}.pdf` }) as ScriptaFileStub;
+const stub = (id: string): ScriptaFileStub => ({ id: id as FileId, name: `${id}.pdf` }) as ScriptaFileStub;
 
 function baseState(): FileContextState {
   return {
@@ -26,7 +21,7 @@ function baseState(): FileContextState {
 }
 
 const guardErrors = (spy: ReturnType<typeof vi.spyOn>) =>
-  spy.mock.calls.filter((a) => String(a[0]).includes("[FileReducer]"));
+  spy.mock.calls.filter((a: unknown[]) => String(a[0]).includes("[FileReducer]"));
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -60,9 +55,7 @@ describe("withReducerIdentityGuard", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
     const guarded = withReducerIdentityGuard((s) => s);
     const state = baseState();
-    expect(
-      guarded(state, { type: "NOOP" } as unknown as FileContextAction),
-    ).toBe(state);
+    expect(guarded(state, { type: "NOOP" } as unknown as FileContextAction)).toBe(state);
     expect(guardErrors(spy)).toHaveLength(0);
   });
 
