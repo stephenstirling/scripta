@@ -1811,16 +1811,20 @@ public class ConvertPDFToPDFA {
 
         List<String> command = new ArrayList<>();
         command.add("gs");
-        command.add("--permit-file-read=" + workingDir.toAbsolutePath());
-        command.add("--permit-file-read=" + inputForGs.toAbsolutePath());
-        command.add("--permit-file-write=" + workingDir.toAbsolutePath());
+        // Ghostscript's SAFER path matching is case/path-separator sensitive on Windows. Use the
+        // same forward-slash form for permissions and every path passed to the interpreter.
+        String workPath = ghostscriptPath(workingDir);
+        String inputPath = ghostscriptPath(inputForGs);
+        command.add("--permit-file-read=" + workPath);
+        command.add("--permit-file-read=" + inputPath);
+        command.add("--permit-file-write=" + workPath);
         command.addAll(profile.ghostscriptSwitches(gsVersion, cmykProfile));
         command.add("-dNOPAUSE");
         command.add("-dBATCH");
         command.add("-dNOOUTERSAVE");
-        command.add("-sOutputFile=" + outputPdf.toAbsolutePath());
-        command.add(definition.toAbsolutePath().toString());
-        command.add(inputForGs.toAbsolutePath().toString());
+        command.add("-sOutputFile=" + ghostscriptPath(outputPdf));
+        command.add(ghostscriptPath(definition));
+        command.add(inputPath);
 
         log.info("Running Ghostscript PDF/X command: {}", String.join(" ", command));
 
@@ -1839,6 +1843,11 @@ public class ConvertPDFToPDFA {
         byte[] converted = Files.readAllBytes(outputPdf);
         requirePdfXStructure(converted, profile);
         return converted;
+    }
+
+    /** Normalizes paths so Ghostscript SAFER permissions match paths opened by PostScript. */
+    private static String ghostscriptPath(Path path) {
+        return path.toAbsolutePath().toString().replace('\\\\', '/');
     }
 
     /**
@@ -1862,7 +1871,7 @@ public class ConvertPDFToPDFA {
                                                 + profile.toAbsolutePath()
                                                         .toString()
                                                         .replace('\\', '/'),
-                                        script.toAbsolutePath().toString(),
+                                        ghostscriptPath(script),
                                         "-c",
                                         "quit"));
         if (result.getRc() != 0 || !Files.isRegularFile(profile) || Files.size(profile) == 0) {
