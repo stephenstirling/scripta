@@ -1922,11 +1922,12 @@ public class ConvertPDFToPDFA {
                                                     "Ghostscript output is missing the "
                                                             + profile.displayName()
                                                             + " output intent"));
-            PDStream outputProfile = pdfxIntent.getDestOutputProfile();
-            if (outputProfile == null) {
+            COSBase profileBase =
+                    pdfxIntent.getCOSObject().getDictionaryObject(COSName.getPDFName("DestOutputProfile"));
+            if (!(profileBase instanceof COSStream outputProfile)) {
                 throw new IOException("PDF/X output intent has no embedded ICC profile");
             }
-            int declaredComponents = outputProfile.getCOSObject().getInt(COSName.N, -1);
+            int declaredComponents = outputProfile.getInt(COSName.N, -1);
             try (InputStream profileStream = outputProfile.createInputStream()) {
                 ICC_Profile icc = ICC_Profile.getInstance(profileStream);
                 if (declaredComponents != icc.getNumComponents()) {
