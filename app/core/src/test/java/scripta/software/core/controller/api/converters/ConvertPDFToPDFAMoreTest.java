@@ -147,7 +147,6 @@ class ConvertPDFToPDFAMoreTest {
     /** What Ghostscript writes for PDF/X: the version in the document information and the intent. */
     private byte[] pdfxPdfBytes() throws IOException {
         try (PDDocument document = simplePdf()) {
-            document.setVersion(1.3f);
             document.getDocumentInformation().setCustomMetadataValue("GTS_PDFXVersion", "PDF/X-3:2002");
             try (var profile = getClass().getResourceAsStream("/icc/sRGB2014.icc")) {
                 if (profile == null) throw new IOException("Missing test ICC profile");
@@ -157,6 +156,9 @@ class ConvertPDFToPDFAMoreTest {
                 intent.getCOSObject().setName(COSName.S, "GTS_PDFX");
                 document.getDocumentCatalog().addOutputIntent(intent);
             }
+            // PDFBox's default catalog version is 1.4 and PDDocument.setVersion cannot downgrade it.
+            document.getDocumentCatalog().getCOSObject().removeItem(COSName.VERSION);
+            document.getDocument().setVersion(1.3f);
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             document.save(baos);
             return baos.toByteArray();
