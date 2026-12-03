@@ -10,6 +10,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSName;
@@ -174,11 +176,33 @@ class PdfXStandardIntegrationTest {
     private static Result run(List<String> command) throws Exception {
         Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
         ByteArrayOutputStream output = new ByteArrayOutputStream();
-        try (InputStream stream = process.getInputStream()) {
-            stream.transferTo(output);
+        AtomicReference<IOException> readFailure = new AtomicReference<>();
+        Thread reader =
+                Thread.ofVirtual()
+                        .start(
+                                () -> {
+                                    try (InputStream stream = process.getInputStream()) {
+                                        stream.transferTo(output);
+                                    } catch (IOException e) {
+                                        readFailure.set(e);
+                                    }
+                                });
+        if (!process.waitFor(120, TimeUnit.SECONDS)) {
+            process.destroyForcibly();
+            process.waitFor();
+            reader.join();
+            throw new IOException(
+                    "Ghostscript command timed out: "
+                            + String.join(" ", command)
+                            + System.lineSeparator()
+                            + output.toString(java.nio.charset.StandardCharsets.UTF_8));
         }
-        int exitCode = process.waitFor();
-        return new Result(exitCode, output.toString(java.nio.charset.StandardCharsets.UTF_8));
+        reader.join();
+        if (readFailure.get() != null) {
+            throw readFailure.get();
+        }
+        return new Result(
+                process.exitValue(), output.toString(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     private static String forwardSlashes(Path path) {
