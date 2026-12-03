@@ -105,4 +105,4 @@ jobs:
         env:
           SCRIPTA_TEST_TOOLS_PATH: ${{ github.workspace }}\tools
           SCRIPTA_REQUIRE_PDFX_105: "true"
-        run: ./gradlew.bat :scripta:test --tests "*PdfXStandardIntegrationTest" --no-daemon
+        run: ./gradlew.bat :scripta:test --tests "*PdfXStandardIntegrationTest" -PnoSpotless --no-daemon
