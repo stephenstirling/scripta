@@ -175,6 +175,8 @@ class PdfXStandardIntegrationTest {
 
     private static Result run(List<String> command) throws Exception {
         Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
+        // These commands are non-interactive; close stdin so Ghostscript cannot wait for input.
+        process.getOutputStream().close();
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         AtomicReference<IOException> readFailure = new AtomicReference<>();
         Thread reader =
