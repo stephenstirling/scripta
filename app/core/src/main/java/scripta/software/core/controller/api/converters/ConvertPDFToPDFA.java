@@ -1873,25 +1873,71 @@ public class ConvertPDFToPDFA {
     }
 
     /**
-     * No free tool checks PDF/X conformance, so at least the parts a print shop's preflight looks
-     * for first must be there: the version in the document information and a PDF/X output intent.
+     * Structural checks are not a substitute for a PDF/X preflight, but reject output that merely
+     * has a generic PDF/X marker. Verify this exact part, its required PDF version, and a readable
+     * ICC profile attached to an actual GTS_PDFX output intent.
      */
     private static void requirePdfXStructure(byte[] pdf, PdfXStandard profile) throws IOException {
         try (PDDocument document = Loader.loadPDF(pdf)) {
-            String version = document.getDocumentInformation().getCustomMetadataValue("GTS_PDFXVersion");
-            boolean pdfxIntent =
+            var info = document.getDocumentInformation();
+            String version = info.getCustomMetadataValue("GTS_PDFXVersion");
+            String conformance = info.getCustomMetadataValue("GTS_PDFXConformance");
+            if (!profile.pdfxVersion().equals(version)) {
+                throw new IOException(
+                        "Ghostscript output identifies "
+                                + version
+                                + " instead of "
+                                + profile.displayName());
+            }
+            if (profile.pdfxConformance() != null
+                    && !profile.pdfxConformance().equals(conformance)) {
+                throw new IOException(
+                        "Ghostscript output is missing the "
+                                + profile.displayName()
+                                + " conformance identifier");
+            }
+
+            float expectedPdfVersion = Float.parseFloat(profile.compatibilityLevel());
+            if (Math.abs(document.getVersion() - expectedPdfVersion) > 0.001f) {
+                throw new IOException(
+                        profile.displayName()
+                                + " must be PDF "
+                                + profile.compatibilityLevel()
+                                + " but Ghostscript produced PDF "
+                                + document.getVersion());
+            }
+
+            PDOutputIntent pdfxIntent =
                     document.getDocumentCatalog().getOutputIntents().stream()
-                            .anyMatch(
+                            .filter(
                                     intent ->
                                             "GTS_PDFX"
                                                     .equals(
                                                             intent.getCOSObject()
-                                                                    .getNameAsString(COSName.S)));
-            if (version == null || !version.startsWith("PDF/X") || !pdfxIntent) {
-                throw new IOException(
-                        "Ghostscript's output is missing the "
-                                + profile.displayName()
-                                + " identification or output intent");
+                                                                    .getNameAsString(COSName.S)))
+                            .findFirst()
+                            .orElseThrow(
+                                    () ->
+                                            new IOException(
+                                                    "Ghostscript output is missing the "
+                                                            + profile.displayName()
+                                                            + " output intent"));
+            PDStream outputProfile = pdfxIntent.getDestOutputProfile();
+            if (outputProfile == null) {
+                throw new IOException("PDF/X output intent has no embedded ICC profile");
+            }
+            int declaredComponents = outputProfile.getCOSObject().getInt(COSName.N, -1);
+            try (InputStream profileStream = outputProfile.createInputStream()) {
+                ICC_Profile icc = ICC_Profile.getInstance(profileStream);
+                if (declaredComponents != icc.getNumComponents()) {
+                    throw new IOException(
+                            "PDF/X output intent ICC profile declares "
+                                    + declaredComponents
+                                    + " components but contains "
+                                    + icc.getNumComponents());
+                }
+            } catch (IllegalArgumentException e) {
+                throw new IOException("PDF/X output intent contains an invalid ICC profile", e);
             }
         }
     }
