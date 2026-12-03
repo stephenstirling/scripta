@@ -136,6 +136,19 @@
   color: var(--c-text);
 }
 
+.title-bar-tab[data-dragging] {
+  opacity: 0.5;
+}
+
+/* Where a dragged tab will land: a bar on the side it goes. */
+.title-bar-tab[data-drop="before"] {
+  box-shadow: inset 2px 0 0 var(--c-primary);
+}
+
+.title-bar-tab[data-drop="after"] {
+  box-shadow: inset -2px 0 0 var(--c-primary);
+}
+
 .title-bar-tab__label {
   display: inline-flex;
   align-items: center;

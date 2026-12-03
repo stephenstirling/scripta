@@ -1,10 +1,4 @@
-import React, {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { SpreadMode } from "@embedpdf/plugin-spread/react";
 import type { ZoomLevel } from "@embedpdf/plugin-zoom/react";
@@ -12,18 +6,10 @@ import { Box, Center, Text, Stack } from "@mantine/core";
 import { Button } from "@app/ui/Button";
 import { ActionIcon } from "@app/ui/ActionIcon";
 import { Icon } from "@app/ui/Icon";
-import {
-  useAllFiles,
-  useFileSelector,
-  useFileSelectors,
-  useFileActions,
-} from "@app/contexts/FileContext";
+import { useAllFiles, useFileSelector, useFileSelectors, useFileActions } from "@app/contexts/FileContext";
 import { useFileWithUrl } from "@app/hooks/useFileWithUrl";
 import { ZoomMode } from "@embedpdf/plugin-zoom/react";
-import type {
-  DocumentRestoreEvent,
-  DocumentRestoreRequest,
-} from "@app/components/viewer/DocumentRestoreBridge";
+import type { DocumentRestoreEvent, DocumentRestoreRequest } from "@app/components/viewer/DocumentRestoreBridge";
 import { useViewer } from "@app/contexts/ViewerContext";
 import { LocalEmbedPDF } from "@app/components/viewer/LocalEmbedPDF";
 import { PdfViewerToolbar } from "@app/components/viewer/PdfViewerToolbar";
@@ -31,17 +17,11 @@ import { ThumbnailSidebar } from "@app/components/viewer/ThumbnailSidebar";
 import { BookmarkSidebar } from "@app/components/viewer/BookmarkSidebar";
 import { AttachmentSidebar } from "@app/components/viewer/AttachmentSidebar";
 import { LayerSidebar } from "@app/components/viewer/LayerSidebar";
-import {
-  useNavigationGuard,
-  useNavigationState,
-} from "@app/contexts/NavigationContext";
+import { useNavigationGuard, useNavigationState } from "@app/contexts/NavigationContext";
 import { useSignature } from "@app/contexts/SignatureContext";
 import { useRedaction } from "@app/contexts/RedactionContext";
 import type { RedactionPendingTrackerAPI } from "@app/components/viewer/RedactionPendingTracker";
-import type {
-  SignaturePreview,
-  SignatureOverlayAPI,
-} from "@app/components/viewer/viewerTypes";
+import type { SignaturePreview, SignatureOverlayAPI } from "@app/components/viewer/viewerTypes";
 import { createScriptaFilesAndStubs } from "@app/services/fileStubHelpers";
 import {
   isScriptaFile,
@@ -52,10 +32,7 @@ import {
 } from "@app/types/fileContext";
 import { useViewerWorkbenchBarButtons } from "@app/components/viewer/useViewerWorkbenchBarButtons";
 import { StampPlacementOverlay } from "@app/components/viewer/StampPlacementOverlay";
-import {
-  RulerOverlay,
-  type RulerOverlayHandle,
-} from "@app/components/viewer/RulerOverlay";
+import { RulerOverlay, type RulerOverlayHandle } from "@app/components/viewer/RulerOverlay";
 import { useWheelZoom } from "@app/hooks/useWheelZoom";
 import { useFormFill } from "@app/tools/formFill/FormFillContext";
 import { FormSaveBar } from "@app/tools/formFill/FormSaveBar";
@@ -65,6 +42,7 @@ import { useMeasurementManager } from "@app/hooks/useMeasurementManager";
 import { ScaleCalibrationDialog } from "@app/components/viewer/ScaleCalibrationDialog";
 import { usePolicyFileBadges } from "@app/hooks/usePolicyFileBadges";
 import { alert } from "@app/components/toast";
+import type { RememberedView } from "@app/components/viewer/RememberedViewBridge";
 
 // ──────────────────────────────────────────────────────────────────────────────
 
@@ -89,22 +67,25 @@ export interface EmbedPdfViewerProps {
  *  replaces the bytes under an unchanged fileId, and an outline cached under the
  *  id alone would then describe a document nobody is looking at. Preload keys are
  *  matched against this, so both call sites must derive it the same way. */
-const documentCacheKey = (file: ScriptaFile): string =>
-  `${file.fileId}|${file.quickKey}`;
+const documentCacheKey = (file: ScriptaFile): string => `${file.fileId}|${file.quickKey}`;
 
 // Guards only; a restore completes on plugin events. A missed event costs a
 // wrong-scale frame after the hide cap, not a blank viewer until the other.
 const RESTORE_SETTLE_CAP_MS = 15_000;
+
+/**
+ * Where each open document was left, by lineage root, so choosing its tab again returns there. Outlives the
+ * viewer so a trip to another view keeps it. Entries are a few numbers and lineage ids are never reused, so a
+ * closed document's entry is simply left.
+ */
+const rememberedViews = new Map<string, RememberedView>();
 const HIDE_CAP_MS = 5_000;
 
 const findScrollableAncestor = (el: HTMLElement | null): HTMLElement | null => {
   let node = el?.parentElement ?? null;
   while (node) {
     const style = getComputedStyle(node);
-    if (
-      node.scrollHeight > node.clientHeight + 5 &&
-      /auto|scroll/.test(style.overflowY)
-    ) {
+    if (node.scrollHeight > node.clientHeight + 5 && /auto|scroll/.test(style.overflowY)) {
       return node;
     }
     node = node.parentElement;
@@ -148,6 +129,7 @@ const EmbedPdfViewerContent = ({
     getSpreadState,
     getZoomState,
     registerImmediateZoomUpdate,
+    registerImmediateScrollUpdate,
     getRotationState,
     zoomRestorePendingRef,
     notifyZoomRestoreSettled,
@@ -171,10 +153,7 @@ const EmbedPdfViewerContent = ({
   // Track initial rotation to detect changes
   const initialRotationRef = useRef<number | null>(null);
   useEffect(() => {
-    if (
-      initialRotationRef.current === null &&
-      rotationState.rotation !== undefined
-    ) {
+    if (initialRotationRef.current === null && rotationState.rotation !== undefined) {
       initialRotationRef.current = rotationState.rotation;
     }
   }, [rotationState.rotation]);
@@ -211,8 +190,7 @@ const EmbedPdfViewerContent = ({
   const pendingRotationRestoreRef = useRef<number | null>(null);
   const pendingZoomRestoreRef = useRef<ZoomLevel | null>(null);
   const pendingSpreadRestoreRef = useRef<SpreadMode | null>(null);
-  const [restoreRequest, setRestoreRequest] =
-    useState<DocumentRestoreRequest | null>(null);
+  const [restoreRequest, setRestoreRequest] = useState<DocumentRestoreRequest | null>(null);
   const replacementLayoutReadyRef = useRef(false);
   // From layout-ready; the scroll bridge can still hold the outgoing document's.
   const replacementTotalPagesRef = useRef(0);
@@ -311,9 +289,7 @@ const EmbedPdfViewerContent = ({
     clearRestoreCap();
     restoreCapTimerRef.current = setTimeout(() => {
       restoreCapTimerRef.current = null;
-      console.warn(
-        "[EmbedPdfViewer] Carried view state never settled on the replacement; showing it as is.",
-      );
+      console.warn("[EmbedPdfViewer] Carried view state never settled on the replacement; showing it as is.");
       abandonRestore();
     }, RESTORE_SETTLE_CAP_MS);
   }, [clearRestoreCap, abandonRestore]);
@@ -355,9 +331,7 @@ const EmbedPdfViewerContent = ({
       scrollRestoreAttemptsRef.current = 0;
       pendingScrollSwappedRef.current = false;
 
-      const element = document.querySelector<HTMLElement>(
-        `[data-page-index="${page - 1}"]`,
-      );
+      const element = document.querySelector<HTMLElement>(`[data-page-index="${page - 1}"]`);
       const scroller = findScrollableAncestor(element);
       if (!element || !scroller) {
         pendingScrollPositionRef.current = null;
@@ -367,11 +341,9 @@ const EmbedPdfViewerContent = ({
         return;
       }
       const scrollerTop = scroller.getBoundingClientRect().top;
-      const pageTopInContent =
-        element.getBoundingClientRect().top - scrollerTop + scroller.scrollTop;
+      const pageTopInContent = element.getBoundingClientRect().top - scrollerTop + scroller.scrollTop;
       const offsetPx = scroller.scrollTop - pageTopInContent;
-      const offsetFraction =
-        element.clientHeight > 0 ? offsetPx / element.clientHeight : 0;
+      const offsetFraction = element.clientHeight > 0 ? offsetPx / element.clientHeight : 0;
       pendingScrollPositionRef.current = {
         page,
         offsetPx,
@@ -399,14 +371,10 @@ const EmbedPdfViewerContent = ({
       // A clamped index can also exist in the outgoing document.
       if (pending.element?.isConnected) return null;
     }
-    const totalPages = pending.expectSwap
-      ? replacementTotalPagesRef.current
-      : getScrollState().totalPages;
+    const totalPages = pending.expectSwap ? replacementTotalPagesRef.current : getScrollState().totalPages;
     if (totalPages < 1) return null;
     const targetPage = Math.min(pending.page, totalPages);
-    const page = document.querySelector<HTMLElement>(
-      `[data-page-index="${targetPage - 1}"]`,
-    );
+    const page = document.querySelector<HTMLElement>(`[data-page-index="${targetPage - 1}"]`);
     if (!page) return null;
     pending.page = targetPage;
     return page;
@@ -414,40 +382,24 @@ const EmbedPdfViewerContent = ({
 
   const applyScrollNow = useCallback((): boolean => {
     const pending = pendingScrollPositionRef.current;
-    if (
-      !pending ||
-      pending.offsetPx === null ||
-      pending.offsetFraction === null
-    ) {
+    if (!pending || pending.offsetPx === null || pending.offsetFraction === null) {
       finishScrollRestore();
       return false;
     }
     const pageEl = resolvePendingScrollPage();
-    const scroller =
-      pending.scroller && pending.scroller.isConnected
-        ? pending.scroller
-        : findScrollableAncestor(pageEl);
+    const scroller = pending.scroller && pending.scroller.isConnected ? pending.scroller : findScrollableAncestor(pageEl);
     if (!pageEl || !scroller) return false;
     pending.scroller = scroller;
 
     const layoutSignature = `${pageEl.clientHeight}|${scroller.scrollHeight}`;
     const lastTarget = swapTargetRef.current;
-    if (
-      layoutSignature === swapLayoutRef.current &&
-      lastTarget !== null &&
-      Math.abs(scroller.scrollTop - lastTarget) <= 1
-    ) {
+    if (layoutSignature === swapLayoutRef.current && lastTarget !== null && Math.abs(scroller.scrollTop - lastTarget) <= 1) {
       return true;
     }
-    const heightChanged =
-      pending.pageHeight !== null &&
-      Math.abs(pageEl.clientHeight - pending.pageHeight) > 1;
-    const offset = heightChanged
-      ? pending.offsetFraction * pageEl.clientHeight
-      : pending.offsetPx;
+    const heightChanged = pending.pageHeight !== null && Math.abs(pageEl.clientHeight - pending.pageHeight) > 1;
+    const offset = heightChanged ? pending.offsetFraction * pageEl.clientHeight : pending.offsetPx;
     const scrollerTop = scroller.getBoundingClientRect().top;
-    const pageTopInContent =
-      pageEl.getBoundingClientRect().top - scrollerTop + scroller.scrollTop;
+    const pageTopInContent = pageEl.getBoundingClientRect().top - scrollerTop + scroller.scrollTop;
     const target = Math.max(0, pageTopInContent + offset);
     swapLayoutRef.current = layoutSignature;
     swapTargetRef.current = target;
@@ -473,23 +425,13 @@ const EmbedPdfViewerContent = ({
     if (!applyScrollNow()) return false;
     pendingScrollSwappedRef.current = true;
     return true;
-  }, [
-    applyScrollNow,
-    hideSwappedDocument,
-    attachScrollIntentListeners,
-    resolvePendingScrollPage,
-  ]);
+  }, [applyScrollNow, hideSwappedDocument, attachScrollIntentListeners, resolvePendingScrollPage]);
 
   const formApplyInProgressRef = useRef(false);
   const applyChangesInFlightRef = useRef<Promise<void> | null>(null);
 
   // Get redaction context
-  const {
-    redactionsApplied,
-    setRedactionsApplied,
-    deactivateRedact,
-    setRedactionMode,
-  } = useRedaction();
+  const { redactionsApplied, setRedactionsApplied, deactivateRedact, setRedactionMode } = useRedaction();
 
   // Ref for redaction pending tracker API
   const redactionTrackerRef = useRef<RedactionPendingTrackerAPI>(null);
@@ -524,10 +466,7 @@ const EmbedPdfViewerContent = ({
   const { fetchFields: fetchFormFields, setProviderMode } = useFormFill();
 
   const isInAnnotationTool =
-    selectedTool === "sign" ||
-    selectedTool === "addText" ||
-    selectedTool === "addImage" ||
-    selectedTool === "annotate";
+    selectedTool === "sign" || selectedTool === "addText" || selectedTool === "addImage" || selectedTool === "annotate";
   const isManualRedactMode = selectedTool === "redact";
 
   // Live layer visibility is controlled via showBakedAnnotations CSS; unmounting
@@ -565,10 +504,8 @@ const EmbedPdfViewerContent = ({
   // Preserve scroll position when switching between annotation and redaction tools
   // Using useLayoutEffect to capture synchronously before DOM updates
   useLayoutEffect(() => {
-    const annotationsChanged =
-      prevEnableAnnotationsRef.current !== shouldEnableAnnotations;
-    const redactionChanged =
-      prevEnableRedactionRef.current !== shouldEnableRedaction;
+    const annotationsChanged = prevEnableAnnotationsRef.current !== shouldEnableAnnotations;
+    const redactionChanged = prevEnableRedactionRef.current !== shouldEnableRedaction;
 
     if (annotationsChanged || redactionChanged) {
       // Read scroll state directly AND use the tracked value - take whichever is valid
@@ -597,13 +534,9 @@ const EmbedPdfViewerContent = ({
       setAnnotationMode(true);
     }
   }, [isInAnnotationTool, setAnnotationMode]);
-  const isPlacementOverlayActive = Boolean(
-    isInAnnotationTool && isPlacementMode && signatureConfig,
-  );
+  const isPlacementOverlayActive = Boolean(isInAnnotationTool && isPlacementMode && signatureConfig);
 
-  const [signatureLineZoom, setSignatureLineZoom] = useState<number | null>(
-    null,
-  );
+  const [signatureLineZoom, setSignatureLineZoom] = useState<number | null>(null);
   useEffect(() => {
     if (selectedTool !== "sign") {
       setSignatureLineZoom(null);
@@ -621,9 +554,7 @@ const EmbedPdfViewerContent = ({
     if (previewFile) {
       return previewFile;
     } else if (activeFiles.length > 0) {
-      const byId = activeFileId
-        ? activeFiles.find((f) => isScriptaFile(f) && f.fileId === activeFileId)
-        : null;
+      const byId = activeFileId ? activeFiles.find((f) => isScriptaFile(f) && f.fileId === activeFileId) : null;
       return byId || activeFiles[0];
     }
     return null;
@@ -632,15 +563,11 @@ const EmbedPdfViewerContent = ({
   // Identity of the bytes: the viewer's mount key, its blob URL and form-fill
   // state all have to turn over when a disk reload swaps the file under an
   // unchanged fileId. Keep aligned with FormFill.
-  const currentFileId = React.useMemo(
-    () => getFormFillFileId(currentFile),
-    [currentFile],
-  );
+  const currentFileId = React.useMemo(() => getFormFillFileId(currentFile), [currentFile]);
 
   // The workbench record to act on. Bare id, not the content key above: the
   // consume/undo paths below pass it back as a FileId.
-  const currentFileStableId =
-    currentFile && isScriptaFile(currentFile) ? currentFile.fileId : null;
+  const currentFileStableId = currentFile && isScriptaFile(currentFile) ? currentFile.fileId : null;
   const fileWithUrl = useFileWithUrl(currentFile, currentFileId);
 
   // Lineage root of the open document: saves and tool outputs add a child record,
@@ -671,9 +598,7 @@ const EmbedPdfViewerContent = ({
 
   // Check if the current file is encrypted (gate the viewer to prevent PDFium crash)
   const isCurrentFileEncrypted = useFileSelector((s) =>
-    currentFile && isScriptaFile(currentFile)
-      ? s.files.byId[currentFile.fileId]?.processedFile?.isEncrypted === true
-      : false,
+    currentFile && isScriptaFile(currentFile) ? s.files.byId[currentFile.fileId]?.processedFile?.isEncrypted === true : false,
   );
 
   const bookmarkCacheKey = React.useMemo(() => {
@@ -704,9 +629,7 @@ const EmbedPdfViewerContent = ({
       return [bookmarkCacheKey].filter(Boolean) as string[];
     }
 
-    return activeFiles
-      .map((file) => (isScriptaFile(file) ? documentCacheKey(file) : undefined))
-      .filter(Boolean) as string[];
+    return activeFiles.map((file) => (isScriptaFile(file) ? documentCacheKey(file) : undefined)).filter(Boolean) as string[];
   }, [activeFiles, previewFile, bookmarkCacheKey]);
 
   useWheelZoom({
@@ -718,9 +641,7 @@ const EmbedPdfViewerContent = ({
   const viewerKeyCommand = useViewerKeyCommand();
 
   const policyFileBadges = usePolicyFileBadges();
-  const policyEnforcing =
-    !!activeFileId &&
-    (policyFileBadges.get(activeFileId) ?? []).some((p) => p.enforcing);
+  const policyEnforcing = !!activeFileId && (policyFileBadges.get(activeFileId) ?? []).some((p) => p.enforcing);
   // Use a ref so the keydown handler always reads the latest value without
   // needing to be in the effect's dependency array.
   const policyEnforcingRef = useRef(false);
@@ -741,9 +662,7 @@ const EmbedPdfViewerContent = ({
       if (mod) {
         const target = event.target as Element;
         const isInTextInput =
-          target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          (target as HTMLElement).isContentEditable;
+          target.tagName === "INPUT" || target.tagName === "TEXTAREA" || (target as HTMLElement).isContentEditable;
 
         if (!isInTextInput) {
           const wasOverridden = viewerKeyCommand(event);
@@ -890,10 +809,7 @@ const EmbedPdfViewerContent = ({
   const documentIdentityRef = useRef<DocumentIdentity | null>(null);
   useEffect(() => {
     const previous = documentIdentityRef.current;
-    const current =
-      currentFileStableId && currentFileId
-        ? { id: currentFileStableId, key: currentFileId }
-        : null;
+    const current = currentFileStableId && currentFileId ? { id: currentFileStableId, key: currentFileId } : null;
     documentIdentityRef.current = current;
 
     if (!documentBytesReplaced(previous, current)) return;
@@ -903,12 +819,7 @@ const EmbedPdfViewerContent = ({
     savedHistoryRevisionRef.current = 0;
     setHasUnsavedChanges(false);
     setRedactionsApplied(false);
-  }, [
-    currentFileStableId,
-    currentFileId,
-    setHasUnsavedChanges,
-    setRedactionsApplied,
-  ]);
+  }, [currentFileStableId, currentFileId, setHasUnsavedChanges, setRedactionsApplied]);
 
   const previousSignaturesAppliedRef = useRef(signaturesApplied);
   useEffect(() => {
@@ -935,8 +846,7 @@ const EmbedPdfViewerContent = ({
       if (!canUndo && savedHistoryRevisionRef.current === 0) {
         historyRevisionRef.current = 0;
         hasAnnotationChangesRef.current = false;
-        const hasPendingRedactions =
-          (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
+        const hasPendingRedactions = (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
         if (!hasPendingRedactions && !redactionsApplied) {
           setHasUnsavedChanges(false);
         }
@@ -946,8 +856,7 @@ const EmbedPdfViewerContent = ({
       if (suppressHistoryDirtyRef.current) return;
       // A revision equal to the save point means the annotations match the
       // exported bytes again (for example an undo that lands back on them).
-      const annotationDirty =
-        historyRevisionRef.current !== savedHistoryRevisionRef.current;
+      const annotationDirty = historyRevisionRef.current !== savedHistoryRevisionRef.current;
       hasAnnotationChangesRef.current = annotationDirty;
       if (annotationDirty) {
         setHasUnsavedChanges(true);
@@ -955,8 +864,7 @@ const EmbedPdfViewerContent = ({
       }
       // Undo back to the saved state disarms the warning, but redactions keep
       // their own claim on the flag.
-      const hasPendingRedactions =
-        (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
+      const hasPendingRedactions = (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
       if (!hasPendingRedactions && !redactionsApplied) {
         setHasUnsavedChanges(false);
       }
@@ -968,12 +876,7 @@ const EmbedPdfViewerContent = ({
         unsubscribe();
       }
     };
-  }, [
-    historyApiRef.current,
-    setHasUnsavedChanges,
-    redactionsApplied,
-    redactionTrackerRef,
-  ]);
+  }, [historyApiRef.current, setHasUnsavedChanges, redactionsApplied, redactionTrackerRef]);
 
   // Register checker for unsaved changes (annotations only for now)
   useEffect(() => {
@@ -986,15 +889,12 @@ const EmbedPdfViewerContent = ({
       const hasAnnotationChanges = hasAnnotationChangesRef.current;
 
       // Check for pending redactions
-      const hasPendingRedactions =
-        (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
+      const hasPendingRedactions = (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
 
       // Always consider applied redactions as unsaved until export
       const hasAppliedRedactions = redactionsApplied;
 
-      return (
-        hasAnnotationChanges || hasPendingRedactions || hasAppliedRedactions
-      );
+      return hasAnnotationChanges || hasPendingRedactions || hasAppliedRedactions;
     };
 
     registerUnsavedChangesChecker(checkForChanges);
@@ -1020,13 +920,10 @@ const EmbedPdfViewerContent = ({
     if (!currentFile || activeFileIds.length === 0) return;
 
     const saveChanges = async () => {
-      console.log(
-        "[Viewer] Applying changes - exporting PDF with annotations/redactions",
-      );
+      console.log("[Viewer] Applying changes - exporting PDF with annotations/redactions");
 
       // Step 0: Commit any pending redactions before export
-      const hadPendingRedactions =
-        (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
+      const hadPendingRedactions = (redactionTrackerRef.current?.getPendingCount() ?? 0) > 0;
 
       // Mark redactions as applied BEFORE committing, so the button stays enabled during the save process
       // This ensures the button doesn't become disabled when pendingCount becomes 0
@@ -1061,11 +958,7 @@ const EmbedPdfViewerContent = ({
       const parentStub = selectors.getScriptaFileStub(currentFileId);
       if (!parentStub) throw new Error("Parent stub not found");
 
-      const { scriptaFiles, stubs } = await createScriptaFilesAndStubs(
-        [file],
-        parentStub,
-        selectedTool ?? "multiTool",
-      );
+      const { scriptaFiles, stubs } = await createScriptaFilesAndStubs([file], parentStub, selectedTool ?? "multiTool");
 
       // The live document already renders what was exported, and a reopen would
       // reset the scroll, so the save must not reopen it.
@@ -1084,8 +977,7 @@ const EmbedPdfViewerContent = ({
       // The exported bytes cover everything up to this revision; an edit that
       // landed while the save was in flight stays unsaved.
       savedHistoryRevisionRef.current = exportRevision;
-      hasAnnotationChangesRef.current =
-        historyRevisionRef.current !== exportRevision;
+      hasAnnotationChangesRef.current = historyRevisionRef.current !== exportRevision;
       suppressHistoryDirtyRef.current = false;
       setHasUnsavedChanges(hasAnnotationChangesRef.current);
       setRedactionsApplied(false);
@@ -1100,10 +992,7 @@ const EmbedPdfViewerContent = ({
           body:
             error instanceof Error && error.message
               ? error.message
-              : t(
-                  "viewer.saveChangesErrorBody",
-                  "The document could not be saved. Try again.",
-                ),
+              : t("viewer.saveChangesErrorBody", "The document could not be saved. Try again."),
           alertType: "error",
         });
         throw error;
@@ -1135,9 +1024,7 @@ const EmbedPdfViewerContent = ({
 
       formApplyInProgressRef.current = true;
       try {
-        console.log(
-          "[Viewer] Applying form fill changes - reloading filled PDF",
-        );
+        console.log("[Viewer] Applying form fill changes - reloading filled PDF");
 
         // Convert Blob to File
         const filename = currentFile.name || "document.pdf";
@@ -1153,11 +1040,7 @@ const EmbedPdfViewerContent = ({
         if (!parentStub) throw new Error("Parent stub not found");
 
         // Create ScriptaFiles and stubs for version history
-        const { scriptaFiles, stubs } = await createScriptaFilesAndStubs(
-          [file],
-          parentStub,
-          selectedTool ?? "multiTool",
-        );
+        const { scriptaFiles, stubs } = await createScriptaFilesAndStubs([file], parentStub, selectedTool ?? "multiTool");
 
         const newFileId = stubs[0]?.id;
         if (newFileId) setActiveFileId(newFileId);
@@ -1172,14 +1055,7 @@ const EmbedPdfViewerContent = ({
         formApplyInProgressRef.current = false;
       }
     },
-    [
-      currentFile,
-      activeFiles,
-      actions,
-      selectors,
-      activeFileIds.length,
-      rotationState.rotation,
-    ],
+    [currentFile, activeFiles, actions, selectors, activeFileIds.length, rotationState.rotation],
   );
 
   useEffect(() => {
@@ -1213,11 +1089,7 @@ const EmbedPdfViewerContent = ({
         const parentStub = selectors.getScriptaFileStub(currentFileId);
         if (!parentStub) throw new Error("Parent stub not found");
 
-        const { scriptaFiles, stubs } = await createScriptaFilesAndStubs(
-          [file],
-          parentStub,
-          selectedTool ?? "multiTool",
-        );
+        const { scriptaFiles, stubs } = await createScriptaFilesAndStubs([file], parentStub, selectedTool ?? "multiTool");
 
         const newFileId = stubs[0]?.id;
         if (newFileId) setActiveFileId(newFileId);
@@ -1229,14 +1101,7 @@ const EmbedPdfViewerContent = ({
         layerApplyInProgressRef.current = false;
       }
     },
-    [
-      currentFile,
-      activeFiles,
-      actions,
-      selectors,
-      activeFileIds.length,
-      rotationState.rotation,
-    ],
+    [currentFile, activeFiles, actions, selectors, activeFileIds.length, rotationState.rotation],
   );
 
   // Discard pending redactions but save already-applied ones
@@ -1250,9 +1115,7 @@ const EmbedPdfViewerContent = ({
     }
 
     try {
-      console.log(
-        "[Viewer] Discarding pending marks but saving applied redactions",
-      );
+      console.log("[Viewer] Discarding pending marks but saving applied redactions");
 
       // Export PDF WITHOUT committing pending marks - this saves only applied redactions
       const arrayBuffer = await exportActions.saveAsCopy();
@@ -1272,11 +1135,7 @@ const EmbedPdfViewerContent = ({
       const parentStub = selectors.getScriptaFileStub(currentFileId);
       if (!parentStub) throw new Error("Parent stub not found");
 
-      const { scriptaFiles, stubs } = await createScriptaFilesAndStubs(
-        [file],
-        parentStub,
-        selectedTool ?? "multiTool",
-      );
+      const { scriptaFiles, stubs } = await createScriptaFilesAndStubs([file], parentStub, selectedTool ?? "multiTool");
 
       const newFileId = stubs[0]?.id;
       if (newFileId) setActiveFileId(newFileId);
@@ -1349,12 +1208,43 @@ const EmbedPdfViewerContent = ({
     content: string | null;
     encrypted: boolean;
   } | null>(null);
+  const [rememberedView, setRememberedView] = useState<RememberedView | null>(null);
+  // Recorded as the reader moves, not read at the switch: by then the outgoing
+  // document's bridges have unmounted and report page 1. Moves to the next root
+  // only after its remembered view is read, so the outgoing document's last
+  // reports during the switch are filed under its own root.
+  const viewRootRef = useRef<string | null>(null);
+  useEffect(() => {
+    const record = (page: number) => {
+      const root = viewRootRef.current;
+      if (!root || page < 1) return;
+      const zoom = getZoomState();
+      // Automatic re-evaluates against the next layout; keep the numeric scale.
+      const level =
+        zoom.level === ZoomMode.Automatic && typeof zoom.currentZoom === "number"
+          ? zoom.currentZoom
+          : (zoom.level ?? zoom.currentZoom);
+      rememberedViews.set(root, { page, zoom: level });
+    };
+    const offScroll = registerImmediateScrollUpdate((page) => record(page));
+    const offZoom = registerImmediateZoomUpdate(() => record(getScrollState().currentPage));
+    return () => {
+      offScroll?.();
+      offZoom?.();
+    };
+  }, [registerImmediateScrollUpdate, registerImmediateZoomUpdate, getScrollState, getZoomState]);
   useLayoutEffect(() => {
     const root = currentFileRootId ?? null;
     const content = currentFileId;
     const encrypted = isCurrentFileEncrypted;
     const previous = previousDocumentRef.current;
     previousDocumentRef.current = { root, content, encrypted };
+
+    // A different document (another tab): return to where it was left.
+    if (previous?.root !== root) {
+      setRememberedView(root ? (rememberedViews.get(root) ?? null) : null);
+    }
+    viewRootRef.current = root;
 
     if (!previous || !root || !content) return;
     if (previous.encrypted || encrypted) return;
@@ -1381,8 +1271,7 @@ const EmbedPdfViewerContent = ({
       const zoom = getZoomState();
       // Automatic re-evaluates against the unmounted shell; preserve the numeric scale.
       const level =
-        zoom.level === ZoomMode.Automatic &&
-        typeof zoom.currentZoom === "number"
+        zoom.level === ZoomMode.Automatic && typeof zoom.currentZoom === "number"
           ? zoom.currentZoom
           : (zoom.level ?? zoom.currentZoom);
       if (level !== undefined && level !== null) {
@@ -1444,10 +1333,7 @@ const EmbedPdfViewerContent = ({
       const currentState = getScrollState();
       const targetPage = Math.min(pageToRestore, currentState.totalPages);
       // A captured, finished or released restore is never snapped to the page top.
-      if (
-        pendingScrollPositionRef.current ||
-        pendingScrollRestoreRef.current === null
-      ) {
+      if (pendingScrollPositionRef.current || pendingScrollRestoreRef.current === null) {
         return;
       }
 
@@ -1480,13 +1366,7 @@ const EmbedPdfViewerContent = ({
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [
-    restoreTick,
-    scrollState.totalPages,
-    scrollActions,
-    getScrollState,
-    finishScrollRestore,
-  ]);
+  }, [restoreTick, scrollState.totalPages, scrollActions, getScrollState, finishScrollRestore]);
 
   const handleDocumentSwapped = useCallback((documentId: string) => {
     documentSwappedRef.current = true;
@@ -1496,11 +1376,7 @@ const EmbedPdfViewerContent = ({
     const zoom = pendingZoomRestoreRef.current;
     const spread = pendingSpreadRestoreRef.current;
     const rotation = pendingRotationRestoreRef.current;
-    setRestoreRequest(
-      zoom === null && spread === null && rotation === null
-        ? null
-        : { documentId, zoom, spread, rotation },
-    );
+    setRestoreRequest(zoom === null && spread === null && rotation === null ? null : { documentId, zoom, spread, rotation });
     setRestoreTick((tick) => tick + 1);
   }, []);
   const handleDocumentSwapFailed = useCallback(() => {
@@ -1550,16 +1426,12 @@ const EmbedPdfViewerContent = ({
           pluginScrollsRef.current += 1;
           const correct = (retry: boolean) => {
             const scroller = pendingScrollPositionRef.current?.scroller;
-            const landed =
-              !scroller || Math.abs(scroller.scrollTop - event.top) <= 1;
+            const landed = !scroller || Math.abs(scroller.scrollTop - event.top) <= 1;
             if (!landed && retry) {
               requestAnimationFrame(() => correct(false));
               return;
             }
-            pluginScrollsRef.current = Math.max(
-              0,
-              pluginScrollsRef.current - 1,
-            );
+            pluginScrollsRef.current = Math.max(0, pluginScrollsRef.current - 1);
             applyPendingScrollPosition();
             maybeFinishRestore();
           };
@@ -1603,10 +1475,7 @@ const EmbedPdfViewerContent = ({
       const currentState = getScrollState();
       const targetPage = Math.min(pageToRestore, currentState.totalPages);
 
-      if (
-        pendingScrollPositionRef.current ||
-        pendingScrollRestoreRef.current === null
-      ) {
+      if (pendingScrollPositionRef.current || pendingScrollRestoreRef.current === null) {
         return;
       }
 
@@ -1617,10 +1486,7 @@ const EmbedPdfViewerContent = ({
         // Check if scroll succeeded after a brief delay
         setTimeout(() => {
           const afterState = getScrollState();
-          if (
-            afterState.currentPage === targetPage ||
-            scrollRestoreAttemptsRef.current >= maxAttempts
-          ) {
+          if (afterState.currentPage === targetPage || scrollRestoreAttemptsRef.current >= maxAttempts) {
             // Success or max attempts reached - clear pending
             pendingScrollRestoreRef.current = null;
             scrollRestoreAttemptsRef.current = 0;
@@ -1701,17 +1567,11 @@ const EmbedPdfViewerContent = ({
   // Generate a unique identifier for the current file to detect file changes
   useEffect(() => {
     const fileChanged = currentFileId !== formFillFileIdRef.current;
-    const providerChanged =
-      formFillProviderRef.current !== isFormFillToolActive;
+    const providerChanged = formFillProviderRef.current !== isFormFillToolActive;
     formFillProviderRef.current = isFormFillToolActive;
 
     if (fileChanged) {
-      console.log(
-        "[FormFill] File changed. Old:",
-        formFillFileIdRef.current,
-        "New:",
-        currentFileId,
-      );
+      console.log("[FormFill] File changed. Old:", formFillFileIdRef.current, "New:", currentFileId);
       formFillFileIdRef.current = currentFileId;
       // NOTE: Don't call resetFormFill() here — fetchFormFields() handles
       // clearing old state internally. Calling reset() before fetch() would
@@ -1719,21 +1579,11 @@ const EmbedPdfViewerContent = ({
       // the effect re-fires before the async fetch completes.
     }
 
-    if (
-      currentFile &&
-      !isCurrentFileEncrypted &&
-      (fileChanged || providerChanged)
-    ) {
+    if (currentFile && !isCurrentFileEncrypted && (fileChanged || providerChanged)) {
       console.log("[FormFill] Fetching form fields for:", currentFileId);
       fetchFormFields(currentFile, currentFileId ?? undefined);
     }
-  }, [
-    isFormFillToolActive,
-    currentFile,
-    currentFileId,
-    fetchFormFields,
-    isCurrentFileEncrypted,
-  ]);
+  }, [isFormFillToolActive, currentFile, currentFileId, fetchFormFields, isCurrentFileEncrypted]);
 
   const sidebarWidthRem = 15;
   const commentsSidebarWidthRem = 15;
@@ -1779,23 +1629,13 @@ const EmbedPdfViewerContent = ({
 
       {!effectiveFile ? (
         <Center style={{ flex: 1 }}>
-          <Text c="var(--color-red-dark)">
-            {t(
-              "viewer.error.noFileProvided",
-              "Error: No file provided to viewer",
-            )}
-          </Text>
+          <Text c="var(--color-red-dark)">{t("viewer.error.noFileProvided", "Error: No file provided to viewer")}</Text>
         </Center>
       ) : isCurrentFileEncrypted ? (
         <Center style={{ flex: 1 }}>
           <Stack align="center" gap="md">
             <Icon name="lock" size={48} style={{ opacity: 0.5 }} />
-            <Text fw={500}>
-              {t(
-                "encryptedPdfUnlock.viewerLocked",
-                "This PDF is password-protected",
-              )}
-            </Text>
+            <Text fw={500}>{t("encryptedPdfUnlock.viewerLocked", "This PDF is password-protected")}</Text>
             <Button
               onClick={() => {
                 if (currentFile && isScriptaFile(currentFile)) {
@@ -1830,6 +1670,7 @@ const EmbedPdfViewerContent = ({
               onDocumentSwapFailed={handleDocumentSwapFailed}
               restorePending={restorePending}
               restoreRequest={restoreRequest}
+              rememberedView={rememberedView}
               onRestoreEvent={handleRestoreEvent}
               pdfRenderMode={pdfRenderMode}
               file={effectiveFile.file}
@@ -1853,9 +1694,7 @@ const EmbedPdfViewerContent = ({
               signatureApiRef={signatureApiRef}
               annotationApiRef={annotationApiRef}
               historyApiRef={historyApiRef}
-              redactionTrackerRef={
-                redactionTrackerRef as React.RefObject<RedactionPendingTrackerAPI>
-              }
+              redactionTrackerRef={redactionTrackerRef as React.RefObject<RedactionPendingTrackerAPI>}
               fileId={currentFileId}
               isCommentsSidebarVisible={isCommentsSidebarVisible}
               commentsSidebarRightOffset={`${(isThumbnailSidebarVisible ? sidebarWidthRem : 0) + (isBookmarkSidebarVisible ? sidebarWidthRem : 0) + (isAttachmentSidebarVisible ? sidebarWidthRem : 0) + (isLayerSidebarVisible ? sidebarWidthRem : 0)}rem`}
@@ -1924,20 +1763,13 @@ const EmbedPdfViewerContent = ({
           }}
         >
           <div style={{ pointerEvents: "auto" }}>
-            <PdfViewerToolbar
-              currentPage={scrollState.currentPage}
-              totalPages={scrollState.totalPages}
-            />
+            <PdfViewerToolbar currentPage={scrollState.currentPage} totalPages={scrollState.totalPages} />
           </div>
         </div>
       )}
 
       {/* Thumbnail Sidebar */}
-      <ThumbnailSidebar
-        visible={isThumbnailSidebarVisible}
-        onToggle={toggleThumbnailSidebar}
-        activeFileId={activeFileId}
-      />
+      <ThumbnailSidebar visible={isThumbnailSidebarVisible} onToggle={toggleThumbnailSidebar} activeFileId={activeFileId} />
       <BookmarkSidebar
         visible={isBookmarkSidebarVisible}
         thumbnailVisible={isThumbnailSidebarVisible}
