@@ -1815,15 +1815,21 @@ public class ConvertPDFToPDFA {
         // same forward-slash form for permissions and every path passed to the interpreter.
         String workPath = ghostscriptPath(workingDir);
         String inputPath = ghostscriptPath(inputForGs);
+        String definitionPath = ghostscriptPath(definition);
+        String profilePath = ghostscriptPath(cmykProfile);
+        String outputPath = ghostscriptPath(outputPdf);
         command.add("--permit-file-read=" + workPath);
         command.add("--permit-file-read=" + inputPath);
+        command.add("--permit-file-read=" + definitionPath);
+        command.add("--permit-file-read=" + profilePath);
         command.add("--permit-file-write=" + workPath);
+        command.add("--permit-file-write=" + outputPath);
         command.addAll(profile.ghostscriptSwitches(gsVersion, cmykProfile));
         command.add("-dNOPAUSE");
         command.add("-dBATCH");
         command.add("-dNOOUTERSAVE");
-        command.add("-sOutputFile=" + ghostscriptPath(outputPdf));
-        command.add(ghostscriptPath(definition));
+        command.add("-sOutputFile=" + outputPath);
+        command.add(definitionPath);
         command.add(inputPath);
 
         log.info("Running Ghostscript PDF/X command: {}", String.join(" ", command));
