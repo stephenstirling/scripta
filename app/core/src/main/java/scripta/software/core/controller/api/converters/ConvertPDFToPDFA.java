@@ -1847,7 +1847,7 @@ public class ConvertPDFToPDFA {
 
     /** Normalizes paths so Ghostscript SAFER permissions match paths opened by PostScript. */
     private static String ghostscriptPath(Path path) {
-        return path.toAbsolutePath().toString().replace('\\\\', '/');
+        return path.toAbsolutePath().toString().replace('\\', '/');
     }
 
     /**
