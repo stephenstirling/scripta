@@ -148,6 +148,7 @@ class ConvertPDFToPDFAMoreTest {
     /** What Ghostscript writes for PDF/X: the version in the document information and the intent. */
     private byte[] pdfxPdfBytes() throws IOException {
         try (PDDocument document = simplePdf()) {
+            document.setVersion(1.3f);
             document.getDocumentInformation().setCustomMetadataValue("GTS_PDFXVersion", "PDF/X-3:2002");
             try (var profile = getClass().getResourceAsStream("/icc/sRGB2014.icc")) {
                 if (profile == null) throw new IOException("Missing test ICC profile");
