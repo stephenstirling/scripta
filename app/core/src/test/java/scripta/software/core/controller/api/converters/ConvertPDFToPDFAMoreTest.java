@@ -149,10 +149,14 @@ class ConvertPDFToPDFAMoreTest {
     private byte[] pdfxPdfBytes() throws IOException {
         try (PDDocument document = simplePdf()) {
             document.getDocumentInformation().setCustomMetadataValue("GTS_PDFXVersion", "PDF/X-3:2002");
-            PDOutputIntent intent =
-                    new PDOutputIntent(document, new ByteArrayInputStream(new byte[] {0}));
-            intent.getCOSObject().setName(COSName.S, "GTS_PDFX");
-            document.getDocumentCatalog().addOutputIntent(intent);
+            try (var profile = getClass().getResourceAsStream("/icc/sRGB2014.icc")) {
+                if (profile == null) throw new IOException("Missing test ICC profile");
+                PDOutputIntent intent = new PDOutputIntent(document, profile);
+                intent.setInfo("Scripta test output intent");
+                intent.setOutputConditionIdentifier("Scripta test profile");
+                intent.getCOSObject().setName(COSName.S, "GTS_PDFX");
+                document.getDocumentCatalog().addOutputIntent(intent);
+            }
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             document.save(baos);
             return baos.toByteArray();
