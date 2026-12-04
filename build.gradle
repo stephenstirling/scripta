@@ -30,6 +30,7 @@ ext {
     springSecuritySamlVersion = "7.1.1"
     openSamlVersion = "5.2.1"
     commonmarkVersion = "0.30.0"
+    languagetoolVersion = "6.6"
     googleJavaFormatVersion = "1.35.0"
     logback = "1.6.3"
     commonsIoVersion = "2.22.0"

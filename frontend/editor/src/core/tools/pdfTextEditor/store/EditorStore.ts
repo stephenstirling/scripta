@@ -89,6 +89,8 @@ export interface EditorViewState {
   /** Show per-page rulers and alignment guides. */
   showRulers: boolean;
   findOpen: boolean;
+  /** The spelling and grammar bar (ProofreadBar). */
+  proofreadOpen: boolean;
   helpOpen: boolean;
   mobileSheet: MobileSheet | null;
 }
@@ -117,6 +119,7 @@ const INITIAL: EditorViewState = {
   widthMode: "grow",
   showRulers: false,
   findOpen: false,
+  proofreadOpen: false,
   helpOpen: false,
   mobileSheet: null,
 };
@@ -224,6 +227,11 @@ export class EditorStore {
   setFindOpen(findOpen: boolean): void {
     if (this.state.findOpen === findOpen) return;
     this.patch({ findOpen });
+  }
+
+  setProofreadOpen(proofreadOpen: boolean): void {
+    if (this.state.proofreadOpen === proofreadOpen) return;
+    this.patch({ proofreadOpen });
   }
 
   setHelpOpen(helpOpen: boolean): void {

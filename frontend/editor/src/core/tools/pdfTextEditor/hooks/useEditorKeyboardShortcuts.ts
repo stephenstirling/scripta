@@ -17,6 +17,8 @@ interface KeyboardShortcutCallbacks {
   onSelectAll: () => void;
   onToggleHelp: () => void;
   onOpenFind: () => void;
+  /** F7, as in word processors. */
+  onOpenProofread: () => void;
   onFindNext: (reverse: boolean) => void;
   onEscape: () => void;
   onMergeSelection: () => void;
@@ -34,6 +36,7 @@ export function useEditorKeyboardShortcuts(cbs: KeyboardShortcutCallbacks) {
     onSelectAll,
     onToggleHelp,
     onOpenFind,
+    onOpenProofread,
     onFindNext,
     onEscape,
     onMergeSelection,
@@ -122,6 +125,11 @@ export function useEditorKeyboardShortcuts(cbs: KeyboardShortcutCallbacks) {
         onFindNext(e.shiftKey);
         return;
       }
+      if (e.key === "F7") {
+        e.preventDefault();
+        onOpenProofread();
+        return;
+      }
       if (e.key === "Escape") {
         if (isFocusInContentEditable()) return;
         e.preventDefault();
@@ -184,6 +192,7 @@ export function useEditorKeyboardShortcuts(cbs: KeyboardShortcutCallbacks) {
     onSelectAll,
     onToggleHelp,
     onOpenFind,
+    onOpenProofread,
     onFindNext,
     onEscape,
     onMergeSelection,
