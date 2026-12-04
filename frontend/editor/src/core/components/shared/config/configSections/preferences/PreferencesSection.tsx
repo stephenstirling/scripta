@@ -7,6 +7,8 @@ import { EditorDefaultsCard } from "@app/components/shared/config/configSections
 import { DownloadsCard } from "@app/components/shared/config/configSections/preferences/DownloadsCard";
 import { SoftwareUpdatesCard } from "@app/components/shared/config/configSections/preferences/SoftwareUpdatesCard";
 import { HotkeysCard } from "@app/components/shared/config/configSections/preferences/HotkeysCard";
+import { PrinterCard } from "@app/components/shared/config/configSections/preferences/PrinterCard";
+import { webViewHost } from "@app/services/webViewHost";
 import type {
   DesktopInstall,
   DesktopUpdateModeControl,
@@ -76,6 +78,14 @@ export default function PreferencesSection({
               <EditorDefaultsCard />
               {editorDefaultsSlot}
             </SettingsCard>
+            {webViewHost() && (
+              <SettingsCard
+                id="printing"
+                title={t("settings.preferences.printing", "Printing")}
+              >
+                <PrinterCard />
+              </SettingsCard>
+            )}
           </>
         )}
 

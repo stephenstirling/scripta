@@ -5,14 +5,17 @@ internal static class Program
     /// <summary>
     /// Normal start opens the window; file paths open those files, or with a <see cref="FileRequest.Actions"/> switch
     /// (<c>--combine</c>, <c>--convert</c>…) start that tool on them; <c>--scan</c> and <c>--browse</c> are the jump
-    /// list's tasks. All go to the Scripta already running if there is one. <c>--quit</c> closes a running Scripta. <c>--selftest &lt;file&gt;</c>
+    /// list's tasks. All go to the Scripta already running if there is one. <c>--quit</c> closes a running Scripta and
+    /// the print watcher. <c>--print-watch</c> runs <see cref="PrintWatcher"/>. <c>--selftest &lt;file&gt;</c>
     /// starts the engine without a window, writes the outcome to the file and exits; the build uses it
     /// to prove a packaged copy starts.
     /// </summary>
     [STAThread]
     private static int Main(string[] args)
     {
-        if (args.Contains("--quit")) return SingleInstance.RequestQuit() ? 0 : 1;
+        // Both must be gone before an update can replace Scripta.exe.
+        if (args.Contains("--quit")) return PrintWatcher.RequestQuit() & SingleInstance.RequestQuit() ? 0 : 1;
+        if (args.Contains("--print-watch")) return PrintWatcher.Run();
 
         var selfTest = Array.IndexOf(args, "--selftest");
         if (selfTest >= 0) return SelfTest(selfTest + 1 < args.Length ? args[selfTest + 1] : "selftest.txt");

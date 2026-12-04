@@ -11,8 +11,10 @@ namespace Scripta.Launcher;
 ///
 /// Besides <see cref="HostFiles"/> and <see cref="HostScanner"/>, the page may post
 /// <c>{"type":"scripta.theme","dark":bool}</c> (the title bar follows it) and
-/// <c>{"type":"scripta.notify","title","body"}</c> (a Windows notification, shown only while the window isn't in use);
-/// frontend/editor/src/core/services/hostWindow.ts sends both and must stay in step.
+/// <c>{"type":"scripta.notify","title","body"}</c> (a Windows notification, shown only while the window isn't in use)
+/// and <c>{"type":"scripta.printer","requestId","action":"status"|"add"|"remove"}</c>, answered with
+/// <c>{"type":"scripta.printer.reply","requestId","installed",("error")}</c>;
+/// frontend/editor/src/core/services/hostWindow.ts sends them and must stay in step.
 /// </summary>
 internal sealed class MainForm : Form
 {
@@ -176,6 +178,9 @@ internal sealed class MainForm : Form
                     _dark = dark.GetBoolean();
                     TitleBar.SetDark(Handle, _dark);
                     break;
+                case "scripta.printer" when StringField(root, "requestId") is { } requestId:
+                    _ = ChangePrinterAsync(requestId, StringField(root, "action"));
+                    break;
                 case "scripta.notify" when StringField(root, "title") is { } title:
                     var inUse = ActiveForm == this && WindowState != FormWindowState.Minimized;
                     if (!inUse)
@@ -187,6 +192,34 @@ internal sealed class MainForm : Form
         catch (JsonException)
         {
         }
+    }
+
+    // Adding or removing waits on Windows' administrator prompt, so it runs off the UI thread.
+    private async Task ChangePrinterAsync(string requestId, string? action)
+    {
+        string? error = null;
+        try
+        {
+            await Task.Run(() =>
+            {
+                if (action == "add") ScriptaPrinter.Add();
+                else if (action == "remove") ScriptaPrinter.Remove();
+            });
+        }
+        catch (ScriptaPrinter.PrinterException e)
+        {
+            error = e.Message;
+        }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or IOException
+                                      or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            error = $"Windows couldn't change the Scripta printer: {e.Message}";
+        }
+        var reply = JsonSerializer.Serialize(new
+        {
+            type = "scripta.printer.reply", requestId, installed = ScriptaPrinter.IsInstalled(), error,
+        });
+        _web.CoreWebView2?.PostWebMessageAsJson(reply);
     }
 
     private static string? StringField(JsonElement root, string name) =>
