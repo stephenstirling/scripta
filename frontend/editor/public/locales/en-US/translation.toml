@@ -7758,6 +7758,22 @@ label = "SMTP Port"
 description = "Username for SMTP authentication"
 label = "SMTP Username"
 
+[proofreading]
+checking = "Checking the document…"
+clean = "No spelling or grammar issues found."
+close = "Close spelling and grammar"
+englishOnly = "Grammar checks are available in English. Spelling is still underlined as you type."
+failed = "The check couldn't run. Try again in a moment."
+ignore = "Ignore"
+next = "Next issue"
+open = "Check spelling and grammar (F7)"
+openLabel = "Check spelling and grammar"
+position = "{{current}} of {{total}}"
+previous = "Previous issue"
+remove = "Remove"
+suggestions_one = "1 grammar suggestion"
+suggestions_other = "{{count}} grammar suggestions"
+
 [quickAccess]
 allTools = "Tools"
 automate = "Automate"

@@ -50,9 +50,9 @@ afterEach(() => {
 });
 
 describe("spellcheck default state", () => {
-  it("is off and automatic with nothing persisted", () => {
+  it("is on and automatic with nothing persisted", () => {
     expect(getSpellcheckPreference()).toEqual({
-      enabled: false,
+      enabled: true,
       lang: SPELLCHECK_AUTO,
     });
   });
@@ -60,7 +60,7 @@ describe("spellcheck default state", () => {
   it("returns a stable snapshot reference until it changes", () => {
     const first = getSpellcheckPreference();
     expect(getSpellcheckPreference()).toBe(first);
-    setSpellcheckEnabled(true);
+    setSpellcheckEnabled(false);
     expect(getSpellcheckPreference()).not.toBe(first);
   });
 
@@ -100,7 +100,7 @@ describe("spellcheck persistence", () => {
     realStorage.setItem(STORAGE_KEY, "{not json");
     __resetSpellcheckForTests();
     expect(getSpellcheckPreference()).toEqual({
-      enabled: false,
+      enabled: true,
       lang: SPELLCHECK_AUTO,
     });
   });
@@ -108,7 +108,7 @@ describe("spellcheck persistence", () => {
   it("ignores a stored value that is not an object", () => {
     realStorage.setItem(STORAGE_KEY, '"enabled"');
     __resetSpellcheckForTests();
-    expect(getSpellcheckPreference().enabled).toBe(false);
+    expect(getSpellcheckPreference().enabled).toBe(true);
   });
 
   it("keeps the valid half of a partially wrong-typed entry", () => {
@@ -123,16 +123,16 @@ describe("spellcheck persistence", () => {
   it("degrades to memory when localStorage throws", () => {
     setStorage(throwingStorage());
     __resetSpellcheckForTests();
-    expect(getSpellcheckPreference().enabled).toBe(false);
-    expect(() => setSpellcheckEnabled(true)).not.toThrow();
     expect(getSpellcheckPreference().enabled).toBe(true);
+    expect(() => setSpellcheckEnabled(false)).not.toThrow();
+    expect(getSpellcheckPreference().enabled).toBe(false);
   });
 
   it("degrades to memory when localStorage is absent", () => {
     setStorage(undefined);
     __resetSpellcheckForTests();
     expect(getSpellcheckPreference()).toEqual({
-      enabled: false,
+      enabled: true,
       lang: SPELLCHECK_AUTO,
     });
     expect(() => setSpellcheckLang("es")).not.toThrow();
@@ -141,6 +141,9 @@ describe("spellcheck persistence", () => {
 });
 
 describe("spellcheck subscribers", () => {
+  // Each case turns it on from off, the opposite of the default.
+  beforeEach(() => setSpellcheckEnabled(false));
+
   it("notifies on change and stops after unsubscribe", () => {
     const seen: boolean[] = [];
     const unsubscribe = subscribeSpellcheck((p) => seen.push(p.enabled));

@@ -16,11 +16,13 @@ import {
   TextInput,
   Menu,
   Modal,
+  Space,
 } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Button } from "@app/ui/Button";
 import { ActionIcon } from "@app/ui/ActionIcon";
 import { Icon, type IconName } from "@app/ui/Icon";
+import { GrammarHints } from "@app/components/shared/GrammarHints";
 import { useAnnotation } from "@embedpdf/plugin-annotation/react";
 import {
   getSidebarAnnotationsWithRepliesGroupedByPage,
@@ -548,41 +550,45 @@ function CommentComposer({ value, onChange, onSubmit }: CommentComposerProps) {
   const { t } = useTranslation();
   const canSubmit = value.trim().length > 0;
   return (
-    <Group gap="xs" wrap="nowrap" align="flex-end">
-      <Textarea
-        placeholder={t(
-          "viewer.comments.addCommentPlaceholder",
-          "Add comment...",
-        )}
-        size="sm"
-        autosize
-        minRows={1}
-        maxRows={6}
-        value={value}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" && !e.shiftKey && canSubmit) {
-            e.preventDefault();
-            onSubmit();
-          }
-        }}
-        onChange={(e) => onChange((e?.currentTarget ?? e?.target)?.value ?? "")}
-        style={{ flex: 1, minWidth: 0 }}
-        styles={{ input: { borderColor: "var(--mantine-color-blue-3)" } }}
-        autoFocus
-      />
-      <Tooltip label={t("viewer.comments.addComment", "Add comment")}>
-        <ActionIcon
-          variant="primary"
-          size="md"
-          aria-label={t("viewer.comments.addComment", "Add comment")}
-          onClick={onSubmit}
-          disabled={!canSubmit}
-          style={{ height: "36px", width: "36px", flexShrink: 0 }}
-        >
-          <Icon name="check" size={18} />
-        </ActionIcon>
-      </Tooltip>
-    </Group>
+    <>
+      <Group gap="xs" wrap="nowrap" align="flex-end">
+        <Textarea
+          placeholder={t(
+            "viewer.comments.addCommentPlaceholder",
+            "Add comment...",
+          )}
+          size="sm"
+          autosize
+          minRows={1}
+          maxRows={6}
+          value={value}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && canSubmit) {
+              e.preventDefault();
+              onSubmit();
+            }
+          }}
+          onChange={(e) => onChange((e?.currentTarget ?? e?.target)?.value ?? "")}
+          style={{ flex: 1, minWidth: 0 }}
+          styles={{ input: { borderColor: "var(--mantine-color-blue-3)" } }}
+          spellCheck
+          autoFocus
+        />
+        <Tooltip label={t("viewer.comments.addComment", "Add comment")}>
+          <ActionIcon
+            variant="primary"
+            size="md"
+            aria-label={t("viewer.comments.addComment", "Add comment")}
+            onClick={onSubmit}
+            disabled={!canSubmit}
+            style={{ height: "36px", width: "36px", flexShrink: 0 }}
+          >
+            <Icon name="check" size={18} />
+          </ActionIcon>
+        </Tooltip>
+      </Group>
+      <GrammarHints text={value} onChange={onChange} />
+    </>
   );
 }
 
@@ -602,8 +608,10 @@ function ReplyEditor({ value, onChange, onSave }: ReplyEditorProps) {
         value={value}
         onChange={(e) => onChange((e?.currentTarget ?? e?.target)?.value ?? "")}
         styles={{ root: { width: "100%" } }}
-        mb="xs"
+        spellCheck
       />
+      <GrammarHints text={value} onChange={onChange} />
+      <Space h="xs" />
       <Group gap={4} wrap="nowrap" justify="flex-end">
         <Tooltip label={t("viewer.comments.saveReply", "Save reply")}>
           <ActionIcon

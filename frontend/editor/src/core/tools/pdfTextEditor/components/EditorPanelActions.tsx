@@ -15,6 +15,7 @@ interface Props {
   onSave: () => void;
   onDownload: () => void;
   onOpenFind: () => void;
+  onOpenProofread: () => void;
   onShowHelp: () => void;
 }
 
@@ -27,6 +28,7 @@ export function EditorPanelActions({
   onSave,
   onDownload,
   onOpenFind,
+  onOpenProofread,
   onShowHelp,
 }: Props) {
   const { t } = useTranslation();
@@ -84,6 +86,19 @@ export function EditorPanelActions({
             data-testid="pdf-editor-download"
             aria-label={t("pdfTextEditor.download", "Download")}
             leftSection={<Icon name="download" size={20} />}
+          />
+        </Tooltip>
+        <Tooltip
+          label={t("proofreading.open", "Check spelling and grammar (F7)")}
+        >
+          <Button
+            size="sm"
+            variant="secondary"
+            accent="neutral"
+            onClick={onOpenProofread}
+            data-testid="pdf-editor-open-proofread"
+            aria-label={t("proofreading.openLabel", "Check spelling and grammar")}
+            leftSection={<Icon name="spell-check" size={20} />}
           />
         </Tooltip>
         {compact && (

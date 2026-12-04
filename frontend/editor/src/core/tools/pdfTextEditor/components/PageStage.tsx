@@ -19,6 +19,7 @@ import { Button } from "@app/ui/Button";
 import { Icon } from "@app/ui/Icon";
 import { fitToWidthScale } from "@app/tools/pdfTextEditor/util/fitToWidth";
 import { FindBar } from "@app/tools/pdfTextEditor/components/FindBar";
+import { ProofreadBar } from "@app/tools/pdfTextEditor/components/ProofreadBar";
 import { useToolbarController } from "@app/tools/pdfTextEditor/hooks/useToolbarController";
 import { ZoomPill } from "@app/tools/pdfTextEditor/components/ZoomPill";
 import { MarqueeSelector } from "@app/tools/pdfTextEditor/components/MarqueeSelector";
@@ -204,6 +205,13 @@ export function PageStage() {
           store={store}
           pages={state.pages}
           onClose={() => store.setFindOpen(false)}
+        />
+      )}
+      {state.proofreadOpen && state.hasDocument && (
+        <ProofreadBar
+          store={store}
+          pages={state.pages}
+          onClose={() => store.setProofreadOpen(false)}
         />
       )}
       <Box

@@ -18,6 +18,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useFieldValue } from "@app/tools/formFill/FormFillContext";
 import type { FormField } from "@app/tools/formFill/types";
+import { GrammarHints } from "@app/components/shared/GrammarHints";
 
 function FieldInputInner({
   field,
@@ -37,7 +38,29 @@ function FieldInputInner({
     case "text":
       if (field.multiline) {
         return (
-          <Textarea
+          <>
+            <Textarea
+              size="xs"
+              value={value}
+              onChange={(e) => onChange(e.currentTarget.value)}
+              placeholder={
+                field.tooltip ||
+                `${t("formFill.placeholderEnter", "Enter")} ${field.label}`
+              }
+              disabled={field.readOnly}
+              autosize
+              minRows={2}
+              maxRows={5}
+              spellCheck
+              styles={{ input: { fontSize: "0.8125rem" } }}
+            />
+            <GrammarHints text={value} onChange={onChange} disabled={field.readOnly} />
+          </>
+        );
+      }
+      return (
+        <>
+          <TextInput
             size="xs"
             value={value}
             onChange={(e) => onChange(e.currentTarget.value)}
@@ -46,25 +69,11 @@ function FieldInputInner({
               `${t("formFill.placeholderEnter", "Enter")} ${field.label}`
             }
             disabled={field.readOnly}
-            autosize
-            minRows={2}
-            maxRows={5}
+            spellCheck
             styles={{ input: { fontSize: "0.8125rem" } }}
           />
-        );
-      }
-      return (
-        <TextInput
-          size="xs"
-          value={value}
-          onChange={(e) => onChange(e.currentTarget.value)}
-          placeholder={
-            field.tooltip ||
-            `${t("formFill.placeholderEnter", "Enter")} ${field.label}`
-          }
-          disabled={field.readOnly}
-          styles={{ input: { fontSize: "0.8125rem" } }}
-        />
+          <GrammarHints text={value} onChange={onChange} disabled={field.readOnly} />
+        </>
       );
 
     case "checkbox": {

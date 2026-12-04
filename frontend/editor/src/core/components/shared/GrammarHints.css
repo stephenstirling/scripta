@@ -1,0 +1,19 @@
+.grammar-hints__toggle {
+  margin-top: 0.25rem;
+}
+
+.grammar-hints__list {
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.grammar-hints__item + .grammar-hints__item {
+  border-top: 1px solid var(--c-border-subtle);
+  padding-top: 0.5rem;
+}
+
+.grammar-hints__flagged {
+  background: var(--c-primary-subtle);
+  color: var(--c-text);
+  border-radius: 2px;
+}

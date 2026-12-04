@@ -1,0 +1,18 @@
+.pdf-editor-proofread__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 44rem;
+  align-self: center;
+}
+
+.pdf-editor-proofread__issue {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.pdf-editor-proofread__flagged {
+  background: var(--c-primary-subtle);
+  color: var(--c-text);
+  border-radius: 2px;
+}

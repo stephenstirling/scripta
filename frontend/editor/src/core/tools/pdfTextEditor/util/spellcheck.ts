@@ -32,11 +32,11 @@ export const SPELLCHECK_LANGUAGES: readonly SpellcheckLanguage[] = [
   { tag: "hi", label: "Hindi" },
 ];
 
-// Off by default: an unfocused overlay renders its text transparent, so
-// stray squiggles would sit over the PDFium bitmap with nothing under them.
+// On by default. Only the text box being edited is checked (TextRunOverlay), because an unfocused
+// overlay renders its text transparent and squiggles would sit over the PDFium bitmap.
 export const DEFAULT_SPELLCHECK_PREFERENCE: SpellcheckPreference =
   Object.freeze({
-    enabled: false,
+    enabled: true,
     lang: SPELLCHECK_AUTO,
   });
 

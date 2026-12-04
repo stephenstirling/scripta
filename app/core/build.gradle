@@ -46,6 +46,10 @@ dependencies {
     implementation "org.commonmark:commonmark:$commonmarkVersion" // https://mvnrepository.com/artifact/org.commonmark/commonmark
     implementation "org.commonmark:commonmark-ext-gfm-tables:$commonmarkVersion"
 
+    // Spelling and grammar checks for text people type (ProofreadingService). English only: each language module
+    // adds tens of MB, and the browser's own spell checker covers spelling in the others.
+    implementation "org.languagetool:language-en:$languagetoolVersion"
+
     // Office Convert: PDF to Office, legacy .ppt output, and Office to PDF without LibreOffice.
     implementation "com.stirling:stirling-office-convert:$officeConvertVersion"
     implementation "com.stirling:stirling-office-convert-legacy:$officeConvertVersion"

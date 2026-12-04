@@ -521,6 +521,15 @@ export default function PdfTextEditor(_props: BaseToolProps) {
     if (reps.length > 0) store.selection.selectMany(reps);
   }, [store]);
 
+  const toggleProofread = useCallback(() => {
+    if (store.getState().proofreadOpen) {
+      store.setProofreadOpen(false);
+      return;
+    }
+    pinWorkbench();
+    store.setProofreadOpen(true);
+  }, [store, pinWorkbench]);
+
   useEditorKeyboardShortcuts({
     store,
     onUndo: useCallback(() => store.undo(), [store]),
@@ -542,6 +551,7 @@ export default function PdfTextEditor(_props: BaseToolProps) {
       [store],
     ),
     onOpenFind: useCallback(() => store.setFindOpen(true), [store]),
+    onOpenProofread: toggleProofread,
     onFindNext: handleFindNext,
     onEscape: handleEscape,
     onMergeSelection: handleMergeSelection,
@@ -777,6 +787,7 @@ export default function PdfTextEditor(_props: BaseToolProps) {
             pinWorkbench();
             store.setFindOpen(true);
           }}
+          onOpenProofread={toggleProofread}
           onShowHelp={() => store.setHelpOpen(true)}
         />
       )}
