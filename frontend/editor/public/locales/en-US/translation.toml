@@ -5210,6 +5210,12 @@ title = "Add Watermark"
 openFailedSingle = "A file couldn't be opened"
 openFailedSome = "{{failed}} files couldn't be opened"
 
+[hostNotifications]
+doneBody_one = "Your file is ready."
+doneBody_other = "{{count}} files are ready."
+doneTitle = "Scripta finished"
+failedTitle = "Scripta couldn't finish"
+
 [HTMLToPDF]
 header = "HTML To PDF"
 tags = "markup,web-content,transformation,convert"

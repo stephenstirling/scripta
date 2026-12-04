@@ -24,6 +24,7 @@ import {
 // SUI shared design-system tokens (used by @app/ui); key on `data-theme`.
 import "@app/tokens/tokens.css";
 import "@app/theme/index.css";
+import { tellHostTheme } from "@app/services/hostWindow";
 
 interface ThemeContextType {
   themeMode: ThemeMode;
@@ -83,6 +84,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     root.setAttribute("data-theme", colorScheme);
     root.setAttribute("data-app-theme", "custom");
     root.setAttribute("data-accent", "default");
+    tellHostTheme(colorScheme === "dark");
   }, [colorScheme]);
 
   const value = useMemo<ThemeContextType>(

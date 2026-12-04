@@ -50,7 +50,10 @@ import { notifyToolCompleted } from "@app/services/toolUsageTracker";
 import { useWillUseCloud } from "@app/hooks/useWillUseCloud";
 import { useCreditCheck } from "@app/hooks/useCreditCheck";
 import { useToolRunComplete } from "@app/hooks/useToolRunComplete";
-import { notifyPdfProcessingComplete } from "@app/services/desktopNotificationService";
+import {
+  notifyPdfProcessingComplete,
+  notifyPdfProcessingFailed,
+} from "@app/services/desktopNotificationService";
 import {
   buildInputTracking,
   buildOutputPairs,
@@ -773,6 +776,7 @@ export const useToolOperation = <TParams>(
           config.getErrorMessage?.(error) || extractErrorMessage(error);
         actions.setError(errorMessage);
         actions.setStatus("");
+        notifyPdfProcessingFailed(errorMessage);
       } finally {
         window.removeEventListener(FILE_EVENTS.markError, errorListener);
         actions.setLoading(false);

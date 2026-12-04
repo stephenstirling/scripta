@@ -1,11 +1,9 @@
 /**
  * A conversion another part of the app asks the Convert tool to set up, such as "make this
- * PDF/A-2b again". Held until Convert takes it, whether Convert is already open or opens next.
+ * PDF/A-2b again", or "make these into PDFs" from Explorer. Held until Convert takes it, whether
+ * Convert is already open or opens next.
  */
-export interface ConvertPreset {
-  toExtension: "pdfa" | "pdfx";
-  outputFormat: string;
-}
+export type ConvertPreset = { toExtension: "pdfa" | "pdfx"; outputFormat: string } | { toExtension: "pdf" };
 
 let pending: ConvertPreset | null = null;
 const listeners = new Set<() => void>();

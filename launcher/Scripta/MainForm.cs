@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.Json;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
@@ -7,6 +8,11 @@ namespace Scripta.Launcher;
 /// <summary>
 /// The Scripta window: a status line while the engine starts, then the UI in a WebView2 control. The
 /// window never navigates away from the engine's own address; links to other sites open in the browser.
+///
+/// Besides <see cref="HostFiles"/> and <see cref="HostScanner"/>, the page may post
+/// <c>{"type":"scripta.theme","dark":bool}</c> (the title bar follows it) and
+/// <c>{"type":"scripta.notify","title","body"}</c> (a Windows notification, shown only while the window isn't in use);
+/// frontend/editor/src/core/services/hostWindow.ts sends both and must stay in step.
 /// </summary>
 internal sealed class MainForm : Form
 {
@@ -23,31 +29,72 @@ internal sealed class MainForm : Form
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill };
     private readonly HostFiles _files;
     private readonly HostScanner _scanner;
+    private bool _dark = TitleBar.SystemPrefersDark();
     private bool _closing;
 
-    public MainForm(FileRequest? files = null)
+    public MainForm(FileRequest? request = null)
     {
         _files = new HostFiles(this);
         _scanner = new HostScanner(this, _files);
-        if (files is not null) _files.Add(files);
         Text = "Scripta";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize = new Size(900, 600);
         Size = new Size(1360, 880);
         StartPosition = FormStartPosition.CenterScreen;
+        WindowPlacement.Load(_engine.DataDir)?.ApplyTo(this);
+        PaintStartupColours();
         Controls.Add(_web);
         Controls.Add(_status);
         // The web view starts underneath the status line rather than hidden: a control that was never
         // visible has no window handle for WebView2 to attach to.
         _status.BringToFront();
 
-        Shown += async (_, _) => await StartAsync();
+        HandleCreated += (_, _) => TitleBar.SetDark(Handle, _dark);
+        Shown += async (_, _) =>
+        {
+            if (request is not null) Perform(request);
+            JumpList.Publish(new[]
+            {
+                ("Scan a document", FileRequest.Scan),
+                ("Open a file…", FileRequest.Browse),
+            });
+            await StartAsync();
+        };
         FormClosing += OnFormClosing;
-        SingleInstance.Listen(this, request =>
+        SingleInstance.Listen(this, incoming =>
+        {
+            if (IsHandleCreated) BeginInvoke(new Action(() => { ShowAndActivate(); Perform(incoming); }));
+            else HandleCreated += (_, _) => BeginInvoke(new Action(() => Perform(incoming)));
+        });
+    }
+
+    /// <summary>UI thread. "Open a file…" asks for the files here; everything else goes to the page.</summary>
+    private void Perform(FileRequest request)
+    {
+        if (request.Action != FileRequest.Browse)
         {
             _files.Add(request);
-            if (IsHandleCreated) BeginInvoke(new Action(ShowAndActivate));
-        });
+            return;
+        }
+        using var dialog = new OpenFileDialog
+        {
+            Title = "Open in Scripta",
+            Multiselect = true,
+            Filter = "PDF files (*.pdf)|*.pdf|All files (*.*)|*.*",
+        };
+        if (dialog.ShowDialog(this) == DialogResult.OK && FileRequest.Checked(FileRequest.Open, dialog.FileNames) is { } chosen)
+            _files.Add(chosen);
+    }
+
+    // The page paints itself in its own theme; until it loads, the window matches Windows' app mode instead of
+    // flashing white.
+    private void PaintStartupColours()
+    {
+        if (!_dark) return;
+        BackColor = Color.FromArgb(0x1e, 0x1e, 0x1e);
+        _status.BackColor = BackColor;
+        _status.ForeColor = Color.FromArgb(0xe6, 0xe6, 0xe6);
+        _web.DefaultBackgroundColor = BackColor;
     }
 
     /// <summary>Brings the window forward when a second copy of the app is started.</summary>
@@ -68,6 +115,10 @@ internal sealed class MainForm : Form
             ConfigureWebView(_web.CoreWebView2);
             _files.Attach(_web.CoreWebView2, IsEngineAddress);
             _scanner.Attach(_web.CoreWebView2, IsEngineAddress);
+            _web.CoreWebView2.WebMessageReceived += (_, e) =>
+            {
+                if (IsEngineAddress(e.Source)) OnPageMessage(e.WebMessageAsJson);
+            };
 
             if (!await _engine.WaitUntilReadyAsync(StartupTimeout))
             {
@@ -112,6 +163,35 @@ internal sealed class MainForm : Form
         };
     }
 
+    private void OnPageMessage(string json)
+    {
+        try
+        {
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+            if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("type", out var type)) return;
+            switch (type.GetString())
+            {
+                case "scripta.theme" when root.TryGetProperty("dark", out var dark) && dark.ValueKind is JsonValueKind.True or JsonValueKind.False:
+                    _dark = dark.GetBoolean();
+                    TitleBar.SetDark(Handle, _dark);
+                    break;
+                case "scripta.notify" when StringField(root, "title") is { } title:
+                    var inUse = ActiveForm == this && WindowState != FormWindowState.Minimized;
+                    if (!inUse)
+                        Notifications.Show(title, StringField(root, "body") ?? "",
+                            () => BeginInvoke(new Action(ShowAndActivate)));
+                    break;
+            }
+        }
+        catch (JsonException)
+        {
+        }
+    }
+
+    private static string? StringField(JsonElement root, string name) =>
+        root.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
+
     private bool IsEngineAddress(string uri) =>
         Uri.TryCreate(uri, UriKind.Absolute, out var parsed)
         && parsed.Port == _engine.Port
@@ -135,6 +215,7 @@ internal sealed class MainForm : Form
     {
         if (_closing) return;
         _closing = true;
+        WindowPlacement.Save(this, _engine.DataDir);
         Hide();
         _engine.Dispose();
         _scanner.Dispose();

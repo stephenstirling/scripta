@@ -96,9 +96,113 @@ Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCo
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCombine"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCombine"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
 Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCombine\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --combine ""%1"""
+; The same pattern for the other actions FileRequest knows (keep the two in step): Compress and Make searchable
+; on PDFs, and Convert to PDF on the documents, spreadsheets, slides and pictures the Convert tool reads.
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCompress"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Compress with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCompress"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCompress"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCompress\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --compress ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaOcr"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Make searchable with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaOcr"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaOcr"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaOcr\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --ocr ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.doc\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.doc\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.doc\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.doc\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.docx\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.docx\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.docx\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.docx\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odt\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.rtf\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.rtf\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.rtf\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.rtf\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.txt\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.txt\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.txt\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.txt\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.md\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.md\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.md\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.md\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.html\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.html\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.html\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.html\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.htm\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.htm\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.htm\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.htm\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xls\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xls\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xls\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xls\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xlsx\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xlsx\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xlsx\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.xlsx\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ods\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ods\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ods\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ods\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.csv\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.csv\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.csv\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.csv\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ppt\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ppt\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ppt\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.ppt\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pptx\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pptx\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pptx\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.pptx\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odp\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odp\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odp\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.odp\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.png\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpg\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.jpeg\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.gif\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.gif\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.gif\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.gif\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bmp\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bmp\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bmp\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.bmp\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tif\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tif\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tif\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tif\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tiff\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tiff\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tiff\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.tiff\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.webp\shell\ScriptaConvert"; ValueType: string; ValueName: "MUIVerb"; ValueData: "Convert to PDF with Scripta"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.webp\shell\ScriptaConvert"; ValueType: string; ValueName: "Icon"; ValueData: "{app}\Scripta.exe,0"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.webp\shell\ScriptaConvert"; ValueType: string; ValueName: "MultiSelectModel"; ValueData: "Player"
+Root: HKA; Subkey: "Software\Classes\SystemFileAssociations\.webp\shell\ScriptaConvert\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" --convert ""%1"""
 
 [Icons]
-Name: "{autoprograms}\Scripta"; Filename: "{app}\Scripta.exe"
+; The id ties the taskbar button, jump list and notifications to this shortcut; it must equal AppIdentity in the
+; launcher, or Windows drops Scripta's notifications.
+Name: "{autoprograms}\Scripta"; Filename: "{app}\Scripta.exe"; AppUserModelID: "StephenStirling.Scripta"
 Name: "{autodesktop}\Scripta"; Filename: "{app}\Scripta.exe"; Tasks: desktopicon
 
 [Run]

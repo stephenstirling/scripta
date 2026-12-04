@@ -22,6 +22,7 @@ import WorkbenchFloatingSearch from "@app/components/shared/WorkbenchFloatingSea
 import LandingPage from "@app/components/shared/LandingPage";
 import DismissAllErrorsButton from "@app/components/shared/DismissAllErrorsButton";
 import { NotificationBell } from "@app/components/notifications/NotificationBell";
+import ScanModal from "@app/components/shared/ScanModal";
 
 // Workbench panels are loaded on demand. Viewer pulls in pdfjs-dist and the
 // full @embedpdf plugin set; FileEditor/PageTracks are only needed once a file
@@ -38,7 +39,7 @@ export default function Workbench() {
   // Null in every other case, which is every case in core.
   const takeover = useWorkbenchTakeover();
   usePdfStandardWatch();
-  useOpenFilesFromHost();
+  const hostScan = useOpenFilesFromHost();
   const strip = useTitleBarStrip();
 
   // Use context-based hooks to eliminate all prop drilling
@@ -274,6 +275,7 @@ export default function Workbench() {
           {renderMainContent()}
         </Suspense>
       </Box>
+      <ScanModal opened={hostScan.scanRequested} onClose={hostScan.closeScan} />
     </Box>
   );
 }
