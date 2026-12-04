@@ -8,6 +8,8 @@ import { useAppConfig } from "@app/contexts/AppConfigContext";
 import UpdateModal from "@app/components/shared/UpdateModal";
 import { updateService, UpdateSummary } from "@app/services/updateService";
 import { useFrontendVersionInfo } from "@app/hooks/useFrontendVersionInfo";
+import { useHostUpdateSource } from "@app/hooks/useHostUpdateSource";
+import { openIntegra } from "@app/services/hostWindow";
 import { Z_INDEX_OVER_CONFIG_MODAL } from "@app/styles/zIndex";
 import type { SoftwareUpdatesCardProps } from "@app/components/shared/config/configSections/preferences/preferencesCardProps";
 import {
@@ -35,6 +37,9 @@ export function SoftwareUpdatesCard({
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const { appVersion, backendVersion, mismatchVersion } =
     useFrontendVersionInfo(config?.appVersion);
+  // Integra updates the copies it installed, so those don't check GitHub themselves.
+  const updateSource = useHostUpdateSource();
+  const integra = updateSource.kind === "integra";
   const frontendVersionLabel = appVersion ?? t("common.loading", "Loading..."); // null = loading, shown only when appVersion !== undefined
 
   // The version update checks run against: the Tauri app version on desktop,
@@ -44,10 +49,10 @@ export function SoftwareUpdatesCard({
   // Check for updates on mount. The card is not rendered at all when the update
   // UI is hidden (SaaS build, managed-disabled desktop), so no call ever fires.
   useEffect(() => {
-    if (currentVersion) {
+    if (currentVersion && updateSource.kind === "self") {
       checkForUpdate();
     }
-  }, [currentVersion, config?.machineType]);
+  }, [currentVersion, config?.machineType, updateSource.kind]);
 
   const checkForUpdate = async () => {
     if (!currentVersion) return;
@@ -94,10 +99,15 @@ export function SoftwareUpdatesCard({
         <Stack gap="md">
           <Group justify="space-between" align="center">
             <Text size="xs" c="dimmed">
-              {t(
-                "settings.general.updates.description",
-                "Check for updates and view version information",
-              )}
+              {integra
+                ? t(
+                    "settings.general.updates.fromIntegra",
+                    "Updates come from Integra, which installed Scripta. It checks for new versions and installs them.",
+                  )
+                : t(
+                    "settings.general.updates.description",
+                    "Check for updates and view version information",
+                  )}
             </Text>
             {updateSummary && (
               <Badge
@@ -151,19 +161,31 @@ export function SoftwareUpdatesCard({
               )}
             </div>
             <Group gap="sm">
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={checkForUpdate}
-                loading={checkingUpdate}
-                disabled={!currentVersion}
-                leftSection={<Icon name="refresh-cw" size="1rem" />}
-              >
-                {t(
-                  "settings.general.updates.checkForUpdates",
-                  "Check for Updates",
-                )}
-              </Button>
+              {integra && updateSource.canOpenIntegra && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={openIntegra}
+                  leftSection={<Icon name="external-link" size="1rem" />}
+                >
+                  {t("settings.general.updates.openIntegra", "Open Integra")}
+                </Button>
+              )}
+              {!integra && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={checkForUpdate}
+                  loading={checkingUpdate}
+                  disabled={!currentVersion}
+                  leftSection={<Icon name="refresh-cw" size="1rem" />}
+                >
+                  {t(
+                    "settings.general.updates.checkForUpdates",
+                    "Check for Updates",
+                  )}
+                </Button>
+              )}
               {updateSummary && (
                 <Button
                   size="sm"

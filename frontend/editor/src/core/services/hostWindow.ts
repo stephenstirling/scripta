@@ -17,8 +17,9 @@ let lastPrinterRequest = 0;
  * Things only Scripta's own Windows window can do for the page; in a browser each is a no-op.
  *
  * Contract with launcher/Scripta/MainForm.cs, which must stay in step: `{ type: "scripta.theme", dark }`,
- * `{ type: "scripta.notify", title, body }`, and `{ type: "scripta.printer", requestId, action }` answered by
- * `{ type: "scripta.printer.reply", requestId, installed, error? }`.
+ * `{ type: "scripta.notify", title, body }`, `{ type: "scripta.printer", requestId, action }` answered by
+ * `{ type: "scripta.printer.reply", requestId, installed, error? }`, `{ type: "scripta.updates", requestId }` answered by
+ * `{ type: "scripta.updates.reply", requestId, integra, canOpenIntegra }`, and `{ type: "scripta.openIntegra" }`.
  */
 export function tellHostTheme(dark: boolean): void {
   webViewHost()?.postMessage({ type: "scripta.theme", dark });
@@ -55,4 +56,59 @@ export function changeHostPrinter(action: "status" | "add" | "remove"): Promise<
     host.addEventListener("message", onMessage);
     host.postMessage({ type: "scripta.printer", requestId, action });
   });
+}
+
+/** Who keeps this copy of Scripta up to date. */
+export interface HostUpdateSource {
+  /** Integra installed Scripta and updates it, so Scripta doesn't check for updates itself. */
+  integra: boolean;
+  /** Integra is on this PC, so it can be opened from Scripta. */
+  canOpenIntegra: boolean;
+}
+
+interface UpdatesReply extends HostUpdateSource {
+  type: "scripta.updates.reply";
+  requestId: string;
+}
+
+let lastUpdatesRequest = 0;
+
+export function isUpdatesReply(data: unknown): data is UpdatesReply {
+  if (typeof data !== "object" || data === null) return false;
+  const reply = data as Partial<UpdatesReply>;
+  return (
+    reply.type === "scripta.updates.reply" &&
+    typeof reply.requestId === "string" &&
+    typeof reply.integra === "boolean" &&
+    typeof reply.canOpenIntegra === "boolean"
+  );
+}
+
+/**
+ * Asks the Scripta window who updates Scripta. Undefined outside the Scripta window. A window too old to answer
+ * resolves to "Scripta updates itself" after `timeoutMs`, so the page's own update check still runs there.
+ */
+export function askHostUpdateSource(timeoutMs = 2000): Promise<HostUpdateSource> | undefined {
+  const host = webViewHost();
+  if (!host) return undefined;
+  const requestId = `updates-${Date.now()}-${++lastUpdatesRequest}`;
+  return new Promise((resolve) => {
+    const finish = (source: HostUpdateSource) => {
+      clearTimeout(timer);
+      host.removeEventListener("message", onMessage);
+      resolve(source);
+    };
+    const onMessage = (event: MessageEvent<unknown>) => {
+      if (!isUpdatesReply(event.data) || event.data.requestId !== requestId) return;
+      finish({ integra: event.data.integra, canOpenIntegra: event.data.canOpenIntegra });
+    };
+    const timer = setTimeout(() => finish({ integra: false, canOpenIntegra: false }), timeoutMs);
+    host.addEventListener("message", onMessage);
+    host.postMessage({ type: "scripta.updates", requestId });
+  });
+}
+
+/** Starts Integra, which shows and installs Scripta's updates. */
+export function openIntegra(): void {
+  webViewHost()?.postMessage({ type: "scripta.openIntegra" });
 }
