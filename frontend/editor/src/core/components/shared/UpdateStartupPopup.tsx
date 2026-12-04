@@ -5,6 +5,7 @@ import { useIsMobile } from "@app/hooks/useIsMobile";
 import { updateService, type UpdateSummary } from "@app/services/updateService";
 import { isUpdatePopupAllowed } from "@app/components/shared/updatePopupGate";
 import UpdateModal from "@app/components/shared/UpdateModal";
+import { useHostUpdateSource } from "@app/hooks/useHostUpdateSource";
 
 /**
  * How long to wait after mount before checking for an update. Matches the
@@ -42,7 +43,9 @@ export function UpdateStartupPopup() {
   const [showModal, setShowModal] = useState(false);
   const hasChecked = useRef(false);
 
-  const allowed = isUpdatePopupAllowed(config, isMobile);
+  // Waits to hear who updates Scripta: a copy Integra installed never shows its own update prompt.
+  const updateSource = useHostUpdateSource();
+  const allowed = isUpdatePopupAllowed(config, isMobile) && updateSource.kind === "self";
 
   useEffect(() => {
     if (hasChecked.current) return;
