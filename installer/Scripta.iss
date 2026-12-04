@@ -221,14 +221,41 @@ begin
     Exec(Exe, '--quit', '', SW_HIDE, ewWaitUntilTerminated, Code);
 end;
 
+// Windows 11's own right-click menu: Register-ExplorerMenu.ps1 registers the signed identity package over the
+// install folder, or removes it. It never fails the install; it logs to %LOCALAPPDATA%\Scripta\explorer-menu.log.
+procedure ExplorerMenu(const Arguments: String);
+var
+  Script: String;
+  Code: Integer;
+begin
+  Script := ExpandConstant('{app}\Register-ExplorerMenu.ps1');
+  if FileExists(Script) then
+    Exec('powershell.exe', '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + Script + '" ' + Arguments,
+      '', SW_HIDE, ewWaitUntilTerminated, Code);
+end;
+
+// An update first removes the old registration, which also frees the old ScriptaShell.dll for replacing.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   QuitScripta(ExpandConstant('{app}\Scripta.exe'));
+  ExplorerMenu('-Unregister');
   Result := '';
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    ExplorerMenu('');
 end;
 
 function InitializeUninstall(): Boolean;
 begin
   QuitScripta(ExpandConstant('{app}\Scripta.exe'));
   Result := True;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+    ExplorerMenu('-Unregister');
 end;

@@ -1,0 +1,4 @@
+LIBRARY "ScriptaShell"
+EXPORTS
+    DllCanUnloadNow=ScriptaDllCanUnloadNow PRIVATE
+    DllGetClassObject=ScriptaDllGetClassObject PRIVATE

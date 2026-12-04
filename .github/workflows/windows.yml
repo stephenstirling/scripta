@@ -120,6 +120,40 @@ jobs:
           Copy-Item launcher-out/Scripta.exe packaged/Scripta/Scripta.exe
           Write-Host "Scripta.exe: $([math]::Round((Get-Item packaged/Scripta/Scripta.exe).Length / 1MB, 1)) MB"
 
+      # Windows 11's own right-click menu (launcher/ScriptaShell). The add-in is always built and installed;
+      # Windows only loads it through the signed identity package, made when the signing secrets exist. Without
+      # them the release still has the classic menu under "Show more options".
+      - name: Build the Windows 11 menu add-in
+        shell: pwsh
+        env:
+          PFX_BASE64: ${{ secrets.SCRIPTA_SIGNING_PFX_BASE64 }}
+          SCRIPTA_PFX_PASSWORD: ${{ secrets.SCRIPTA_SIGNING_PFX_PASSWORD }}
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -property installationPath
+          & "$vs\MSBuild\Current\Bin\MSBuild.exe" launcher/ScriptaShell/ScriptaShell.vcxproj /m /p:Configuration=Release /p:Platform=x64 "/p:OutDir=$PWD\shell-out\"
+          if ($LASTEXITCODE -ne 0) { throw "Building ScriptaShell.dll failed" }
+          Copy-Item shell-out/ScriptaShell.dll packaged/Scripta/ScriptaShell.dll
+          New-Item -ItemType Directory -Force packaged/Scripta/Assets | Out-Null
+          Copy-Item launcher/ScriptaShell/Identity/Scripta.png packaged/Scripta/Assets/Scripta.png
+          Copy-Item launcher/ScriptaShell/Register-ExplorerMenu.ps1 packaged/Scripta/Register-ExplorerMenu.ps1
+
+          if (-not $env:PFX_BASE64 -or -not $env:SCRIPTA_PFX_PASSWORD) {
+            Write-Host "No signing secrets: the Windows 11 menu stays under Show more options in this build."
+            exit 0
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP 'scripta-signing.pfx'
+          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_BASE64))
+          try {
+            ./launcher/ScriptaShell/Build-IdentityPackage.ps1 -Version $env:APP_VERSION -ExternalRoot packaged/Scripta `
+              -PfxPath $pfx -OutPath packaged/Scripta/Scripta.Identity.msix
+            # The public half, which the installer trusts so Windows accepts the package (installer/Scripta.iss).
+            $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:SCRIPTA_PFX_PASSWORD)
+            [IO.File]::WriteAllBytes("packaged/Scripta/Scripta-signing.cer", $certificate.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
+            Write-Host "Signing certificate thumbprint: $($certificate.Thumbprint)"
+          } finally {
+            Remove-Item $pfx -Force
+          }
+
       # The window app cannot extend PATH, so the engine finds this copy through scripta.tools-path.
       - name: Bundle Tesseract
         shell: pwsh
