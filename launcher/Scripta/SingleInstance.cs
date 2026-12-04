@@ -55,7 +55,7 @@ internal static class SingleInstance
         return false;
     }
 
-    /// <summary>Hands files to the running Scripta, which also comes forward. False when it couldn't be reached.</summary>
+    /// <summary>Hands a request to the running Scripta, which also comes forward. False when it couldn't be reached.</summary>
     public static bool SendFiles(FileRequest request)
     {
         AllowSetForegroundWindow(AsfwAny);
@@ -105,9 +105,9 @@ internal static class SingleInstance
                     PipeTransmissionMode.Byte, PipeOptions.CurrentUserOnly);
                 pipe.WaitForConnection();
                 // Only the paths that exist count: another program of this user could write here too.
-                if (JsonSerializer.Deserialize<FileRequest>(pipe) is { Paths: { } paths } request &&
-                    FileRequest.FromArgs(paths) is { } checkedPaths)
-                    onFiles(checkedPaths with { Combine = request.Combine });
+                if (JsonSerializer.Deserialize<FileRequest>(pipe) is { } request &&
+                    FileRequest.Checked(request.Action, request.Paths) is { } checkedRequest)
+                    onFiles(checkedRequest);
             }
             catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException)
             {

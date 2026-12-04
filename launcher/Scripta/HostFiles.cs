@@ -4,12 +4,13 @@ using Microsoft.Web.WebView2.Core;
 namespace Scripta.Launcher;
 
 /// <summary>
-/// Gets files Windows handed Scripta into the page. Requests that arrive close together (Explorer starts one Scripta
-/// per selected file) are joined into one, held until the page says it is listening, then sent as a message whose
-/// urls serve each file's bytes from a made-up host that only this window answers.
+/// Gets what Windows asked of Scripta into the page. Requests for the same action that arrive close together (Explorer
+/// starts one Scripta per selected file) are joined into one, held until the page says it is listening, then sent as a
+/// message whose urls serve each file's bytes from a made-up host that only this window answers.
 ///
 /// Contract with frontend/editor/src/core/hooks/useOpenFilesFromHost.ts, which must stay in step: the page posts
-/// <c>{"type":"scripta.ready"}</c>; this sends <c>{"type":"scripta.openFiles","mode":"open"|"combine","files":[{"name","url"}]}</c>.
+/// <c>{"type":"scripta.ready"}</c>; this sends <c>{"type":"scripta.openFiles","mode":&lt;a file action&gt;,"files":[{"name","url"}]}</c>
+/// for <see cref="FileRequest.Actions"/> that take files, and <c>{"type":"scripta.hostAction","action":"scan"}</c>.
 /// UI thread only, except <see cref="Add"/> and <see cref="Publish"/>.
 /// </summary>
 internal sealed class HostFiles
@@ -21,8 +22,8 @@ internal sealed class HostFiles
     private readonly Control _owner;
     private readonly System.Windows.Forms.Timer _join;
     private readonly object _gate = new();
-    private readonly List<string> _openPaths = new();
-    private readonly List<string> _combinePaths = new();
+    private readonly Dictionary<string, List<string>> _pending = new(StringComparer.Ordinal); // guarded by _gate
+    private readonly List<string> _pendingActions = new(); // guarded by _gate
     private readonly Queue<string> _outbox = new();
     private readonly Dictionary<string, string> _served = new(StringComparer.Ordinal); // guarded by _gate
     private CoreWebView2? _core;
@@ -38,7 +39,18 @@ internal sealed class HostFiles
     /// <summary>Any thread. The files are sent once no more arrive for a moment and the page is listening.</summary>
     public void Add(FileRequest request)
     {
-        lock (_gate) (request.Combine ? _combinePaths : _openPaths).AddRange(request.Paths);
+        lock (_gate)
+        {
+            if (!request.NeedsFiles)
+            {
+                if (!_pendingActions.Contains(request.Action)) _pendingActions.Add(request.Action);
+            }
+            else
+            {
+                if (!_pending.TryGetValue(request.Action, out var paths)) _pending[request.Action] = paths = new List<string>();
+                paths.AddRange(request.Paths);
+            }
+        }
         if (_owner.IsHandleCreated) _owner.BeginInvoke(new Action(RestartJoin));
         else _owner.HandleCreated += (_, _) => _owner.BeginInvoke(new Action(RestartJoin));
     }
@@ -73,16 +85,24 @@ internal sealed class HostFiles
 
     private void Flush()
     {
-        string[] open, combine;
+        (string Action, string[] Paths)[] batches;
+        string[] actions;
         lock (_gate)
         {
-            open = _openPaths.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-            combine = _combinePaths.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-            _openPaths.Clear();
-            _combinePaths.Clear();
+            batches = _pending
+                .Select(p => (p.Key, p.Value.Distinct(StringComparer.OrdinalIgnoreCase).ToArray()))
+                .ToArray();
+            actions = _pendingActions.ToArray();
+            _pending.Clear();
+            _pendingActions.Clear();
         }
-        if (open.Length > 0) _outbox.Enqueue(Message("open", open));
-        if (combine.Length > 0) _outbox.Enqueue(Message("combine", combine));
+        foreach (var (action, paths) in batches)
+        {
+            _outbox.Enqueue(Message(action, paths));
+            foreach (var path in paths) RecentDocuments.Add(path);
+        }
+        foreach (var action in actions)
+            _outbox.Enqueue(JsonSerializer.Serialize(new { type = "scripta.hostAction", action }));
         Send();
     }
 
@@ -111,8 +131,9 @@ internal sealed class HostFiles
             var type = Path.GetExtension(path).ToLowerInvariant() switch
             {
                 ".pdf" => "application/pdf",
-                ".jpg" => "image/jpeg",
+                ".jpg" or ".jpeg" => "image/jpeg",
                 ".png" => "image/png",
+                // Anything else is left for the page to recognise by the file's name.
                 _ => "application/octet-stream",
             };
             // The page is on the engine's own origin, so the response must allow it to read across origins.

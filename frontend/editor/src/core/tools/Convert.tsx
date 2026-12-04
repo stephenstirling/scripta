@@ -98,6 +98,11 @@ const Convert = ({ onPreviewFile, onComplete, onError }: BaseToolProps) => {
   useEffect(() => {
     const preset = takeConvertPreset();
     if (!preset) return;
+    if (preset.toExtension === "pdf") {
+      // The source format comes from the files, which the selection effect has already read.
+      convertParams.setParameters((prev) => ({ ...prev, toExtension: "pdf" }));
+      return;
+    }
     convertParams.setParameters((prev) => ({
       ...prev,
       fromExtension: "pdf",
