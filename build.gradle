@@ -123,7 +123,7 @@ springBoot {
 
 allprojects {
     group = 'scripta.software'
-    version = '3.4.0'
+    version = '3.4.2'
 
     configurations.configureEach {
         exclude group: "org.springframework.boot", module: "spring-boot-starter-tomcat"
