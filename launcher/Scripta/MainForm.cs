@@ -22,11 +22,13 @@ internal sealed class MainForm : Form
     };
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill };
     private readonly HostFiles _files;
+    private readonly HostScanner _scanner;
     private bool _closing;
 
     public MainForm(FileRequest? files = null)
     {
         _files = new HostFiles(this);
+        _scanner = new HostScanner(this, _files);
         if (files is not null) _files.Add(files);
         Text = "Scripta";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -65,6 +67,7 @@ internal sealed class MainForm : Form
             await _web.EnsureCoreWebView2Async(environment);
             ConfigureWebView(_web.CoreWebView2);
             _files.Attach(_web.CoreWebView2, IsEngineAddress);
+            _scanner.Attach(_web.CoreWebView2, IsEngineAddress);
 
             if (!await _engine.WaitUntilReadyAsync(StartupTimeout))
             {
@@ -134,5 +137,6 @@ internal sealed class MainForm : Form
         _closing = true;
         Hide();
         _engine.Dispose();
+        _scanner.Dispose();
     }
 }

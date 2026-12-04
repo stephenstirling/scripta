@@ -6,6 +6,7 @@ import { useNavigationActions } from "@app/contexts/NavigationContext";
 import { useToolWorkflowActions } from "@app/contexts/ToolWorkflowContext";
 import { useViewer } from "@app/contexts/ViewerContext";
 import { alert } from "@app/components/toast";
+import { webViewHost } from "@app/services/webViewHost";
 
 /**
  * Files the program hosting this page asks it to open: a PDF double-clicked in Windows, or several chosen
@@ -24,16 +25,6 @@ export interface OpenFilesRequest {
   type: "scripta.openFiles";
   mode: "open" | "combine";
   files: HostFile[];
-}
-
-interface WebViewHost {
-  postMessage(message: unknown): void;
-  addEventListener(type: "message", listener: (event: MessageEvent<unknown>) => void): void;
-  removeEventListener(type: "message", listener: (event: MessageEvent<unknown>) => void): void;
-}
-
-function webViewHost(): WebViewHost | undefined {
-  return (window as Window & { chrome?: { webview?: WebViewHost } }).chrome?.webview;
 }
 
 export function isOpenFilesRequest(data: unknown): data is OpenFilesRequest {
