@@ -10,7 +10,7 @@ namespace Scripta.Launcher;
 ///
 /// Contract with frontend/editor/src/core/hooks/useOpenFilesFromHost.ts, which must stay in step: the page posts
 /// <c>{"type":"scripta.ready"}</c>; this sends <c>{"type":"scripta.openFiles","mode":"open"|"combine","files":[{"name","url"}]}</c>.
-/// UI thread only, except <see cref="Add"/>.
+/// UI thread only, except <see cref="Add"/> and <see cref="Publish"/>.
 /// </summary>
 internal sealed class HostFiles
 {
@@ -24,7 +24,7 @@ internal sealed class HostFiles
     private readonly List<string> _openPaths = new();
     private readonly List<string> _combinePaths = new();
     private readonly Queue<string> _outbox = new();
-    private readonly Dictionary<string, string> _served = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> _served = new(StringComparer.Ordinal); // guarded by _gate
     private CoreWebView2? _core;
     private bool _pageListening;
 
@@ -41,6 +41,14 @@ internal sealed class HostFiles
         lock (_gate) (request.Combine ? _combinePaths : _openPaths).AddRange(request.Paths);
         if (_owner.IsHandleCreated) _owner.BeginInvoke(new Action(RestartJoin));
         else _owner.HandleCreated += (_, _) => _owner.BeginInvoke(new Action(RestartJoin));
+    }
+
+    /// <summary>Any thread. A url, readable by this window's page only, that serves the file at <paramref name="path"/>.</summary>
+    public string Publish(string path)
+    {
+        var token = Guid.NewGuid().ToString("N");
+        lock (_gate) _served[token] = path;
+        return FileHost + token;
     }
 
     public void Attach(CoreWebView2 core, Func<string, bool> isPageAddress)
@@ -86,24 +94,27 @@ internal sealed class HostFiles
 
     private string Message(string mode, string[] paths)
     {
-        var files = paths.Select(path =>
-        {
-            var token = Guid.NewGuid().ToString("N");
-            _served[token] = path;
-            return new { name = Path.GetFileName(path), url = FileHost + token };
-        }).ToArray();
+        var files = paths.Select(path => new { name = Path.GetFileName(path), url = Publish(path) }).ToArray();
         return JsonSerializer.Serialize(new { type = "scripta.openFiles", mode, files });
     }
 
     private CoreWebView2WebResourceResponse Serve(CoreWebView2 core, string uri)
     {
         var token = uri.Length > FileHost.Length ? uri[FileHost.Length..] : "";
-        if (!_served.TryGetValue(token, out var path))
+        string? path;
+        lock (_gate) _served.TryGetValue(token, out path);
+        if (path is null)
             return core.Environment.CreateWebResourceResponse(null, 404, "Not Found", "");
         try
         {
             var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-            var type = Path.GetExtension(path).Equals(".pdf", StringComparison.OrdinalIgnoreCase) ? "application/pdf" : "application/octet-stream";
+            var type = Path.GetExtension(path).ToLowerInvariant() switch
+            {
+                ".pdf" => "application/pdf",
+                ".jpg" => "image/jpeg",
+                ".png" => "image/png",
+                _ => "application/octet-stream",
+            };
             // The page is on the engine's own origin, so the response must allow it to read across origins.
             return core.Environment.CreateWebResourceResponse(stream, 200, "OK",
                 $"Content-Type: {type}\r\nAccess-Control-Allow-Origin: *");
