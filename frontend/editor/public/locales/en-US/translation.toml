@@ -8657,7 +8657,15 @@ description = "How the editor looks and behaves for you, and your account."
 downloads = "Downloads"
 downloadsDescription = "What happens to ZIP files that a tool gives back."
 editorDefaults = "Editor defaults"
+printing = "Printing"
 title = "Preferences"
+
+[settings.printer]
+add = "Add printer"
+installed = "Choose Scripta in any app's Print window and what you print opens here as a PDF."
+label = "Scripta printer"
+notInstalled = "Adds a printer called Scripta to every app's Print window. Windows asks an administrator once."
+remove = "Remove printer"
 
 [settings.security]
 description = "Update your password to keep your account secure."

@@ -242,10 +242,37 @@ begin
   Result := '';
 end;
 
+// Keep in step with PrintWatcher and ScriptaPrinter in the launcher.
+const
+  RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+  PrinterRunValue = 'ScriptaPrinter';
+  PrinterKey = 'SYSTEM\CurrentControlSet\Control\Print\Printers\Scripta';
+
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  Command: String;
+  Code: Integer;
 begin
   if CurStep = ssPostInstall then
+  begin
     ExplorerMenu('');
+    // Setup closed the print watcher (Scripta.exe --quit) to replace Scripta.exe; start it again if it was on.
+    if RegQueryStringValue(HKCU, RunKey, PrinterRunValue, Command) then
+      Exec(ExpandConstant('{app}\Scripta.exe'), '--print-watch', '', SW_HIDE, ewNoWait, Code);
+  end;
+end;
+
+// The printer belongs to the PC, not the program folder: removing it needs an administrator, so Windows asks.
+procedure RemovePrinter();
+var
+  Code: Integer;
+begin
+  RegDeleteValue(HKCU, RunKey, PrinterRunValue);
+  if RegKeyExists(HKLM, PrinterKey) then
+    ShellExec('runas', 'powershell.exe',
+      '-NoProfile -NonInteractive -WindowStyle Hidden -Command "Get-Printer -Name ''Scripta'' -ErrorAction SilentlyContinue | Remove-Printer; ' +
+      'Get-PrinterPort -Name ''' + ExpandConstant('{localappdata}\Scripta\printed\incoming.pdf') + ''' -ErrorAction SilentlyContinue | Remove-PrinterPort"',
+      '', SW_HIDE, ewWaitUntilTerminated, Code);
 end;
 
 function InitializeUninstall(): Boolean;
@@ -257,5 +284,8 @@ end;
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then
+  begin
     ExplorerMenu('-Unregister');
+    RemovePrinter();
+  end;
 end;
