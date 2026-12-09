@@ -168,7 +168,7 @@ export function SoftwareUpdatesCard({
                   onClick={openIntegra}
                   leftSection={<Icon name="external-link" size="1rem" />}
                 >
-                  {t("settings.general.updates.openIntegra", "Open Integra")}
+                  {t("settings.general.updates.openIntegra", "Open Integra Updates")}
                 </Button>
               )}
               {!integra && (
