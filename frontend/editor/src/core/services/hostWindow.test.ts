@@ -1,10 +1,27 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { changeHostPrinter, isPrinterReply } from "@app/services/hostWindow";
+import { changeHostPrinter, isPrinterReply, openIntegra } from "@app/services/hostWindow";
 
 type Listener = (event: MessageEvent<unknown>) => void;
 
 afterEach(() => {
   delete (window as unknown as { chrome?: unknown }).chrome;
+});
+
+describe("hostWindow Integra updates", () => {
+  it("does nothing outside the Scripta window", () => {
+    expect(() => openIntegra()).not.toThrow();
+  });
+
+  it("asks the Windows host to open Integra on its Updates page", () => {
+    const postMessage = vi.fn();
+    (window as unknown as { chrome: unknown }).chrome = {
+      webview: { postMessage, addEventListener: vi.fn(), removeEventListener: vi.fn() },
+    };
+
+    openIntegra();
+
+    expect(postMessage).toHaveBeenCalledWith({ type: "scripta.openIntegra" });
+  });
 });
 
 describe("hostWindow printer", () => {

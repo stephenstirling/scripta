@@ -67,7 +67,11 @@ internal static class IntegraUpdates
         if (ExePath() is not { } exe) return;
         try
         {
-            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe) { UseShellExecute = true });
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe)
+            {
+                Arguments = "--updates",
+                UseShellExecute = true,
+            });
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException)
         {
