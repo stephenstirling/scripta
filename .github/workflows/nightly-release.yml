@@ -1,14 +1,12 @@
 name: Nightly release
 
-# Each night, when main has changed since the last release, tag a new version and run windows.yml on the tag,
+# Run by hand only (Actions tab, "Run workflow"), after the owner says go: when main has changed since the last release, tag a new version and run windows.yml on the tag,
 # which builds the installer and publishes the release, so Integra offers the update. The version is the one in
 # build.gradle when a PR raised it; otherwise the newest release's patch number plus one, written into
 # build.gradle and the launcher on a release commit that only the tag points to (main is never pushed to), since
-# windows.yml refuses a tag that doesn't match build.gradle. Run it from the Actions tab to release now. A tag
+# windows.yml refuses a tag that doesn't match build.gradle. There is no schedule: releases never happen on their own. A tag
 # pushed with the workflow's own token doesn't start other workflows, so windows.yml is started explicitly.
 on:
-  schedule:
-    - cron: '29 7 * * *'   # 07:29 UTC: 2:29 AM in New York
   workflow_dispatch:
 
 permissions:
