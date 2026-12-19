@@ -8,6 +8,9 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.util.List;
 
 import lombok.extern.slf4j.Slf4j;
@@ -18,6 +21,11 @@ import scripta.software.common.util.YamlHelper;
  * A naive, line-based approach to merging "settings.yml" with "settings.yml.template" while
  * preserving exact whitespace, blank lines, and inline comments -- but we only rewrite the file if
  * the merged content actually differs.
+ *
+ * <p>The merge is skipped when neither file has changed since the last one: it parses both files on
+ * every start (about half a second of the desktop app's startup) and, given the same two inputs,
+ * writes the same output. {@code settings.yml.merge-stamp} beside the settings file holds the
+ * fingerprint of the template and the settings file as that merge left them.
  */
 @Slf4j
 public class ConfigInitializer {
@@ -62,6 +70,16 @@ public class ConfigInitializer {
             if (templateResource == null) {
                 throw new IOException("Resource not found: settings.yml.template");
             }
+            byte[] template;
+            try (InputStream in = templateResource.openStream()) {
+                template = in.readAllBytes();
+            }
+            Path stampPath = Path.of(destPath + ".merge-stamp");
+            if (fingerprint(template, destPath).equals(readStamp(stampPath))) {
+                log.info("Settings file and template unchanged since the last merge; skipped.");
+                ensureCustomSettingsExists();
+                return;
+            }
 
             // Copy template to a temp location so we can read lines
             Path tempTemplatePath = Files.createTempFile("settings.yml", ".template");
@@ -95,13 +113,46 @@ public class ConfigInitializer {
 
             Files.deleteIfExists(tempTemplatePath);
             Files.deleteIfExists(settingTempPath);
+            writeStamp(stampPath, fingerprint(template, destPath));
         }
 
-        // 3) Ensure custom settings file exists
+        ensureCustomSettingsExists();
+    }
+
+    private void ensureCustomSettingsExists() throws IOException {
         Path customSettingsPath = Path.of(InstallationPathConfig.getCustomSettingsPath());
         if (Files.notExists(customSettingsPath)) {
             Files.createFile(customSettingsPath);
             log.info("Created custom_settings file: {}", customSettingsPath);
+        }
+    }
+
+    private static String fingerprint(byte[] template, Path settings) throws IOException {
+        return sha256(template) + " " + sha256(Files.readAllBytes(settings));
+    }
+
+    private static String sha256(byte[] bytes) {
+        try {
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is part of every Java runtime", e);
+        }
+    }
+
+    private static String readStamp(Path stampPath) {
+        try {
+            return Files.exists(stampPath) ? Files.readString(stampPath).trim() : "";
+        } catch (IOException e) {
+            return "";
+        }
+    }
+
+    // A stamp that can't be written only means the next start merges again.
+    private static void writeStamp(Path stampPath, String fingerprint) {
+        try {
+            Files.writeString(stampPath, fingerprint);
+        } catch (IOException e) {
+            log.debug("Could not record the settings merge in {}: {}", stampPath, e.getMessage());
         }
     }
 
