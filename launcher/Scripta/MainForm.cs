@@ -15,8 +15,9 @@ namespace Scripta.Launcher;
 /// and <c>{"type":"scripta.printer","requestId","action":"status"|"add"|"remove"}</c>, answered with
 /// <c>{"type":"scripta.printer.reply","requestId","installed",("error")}</c>, <c>{"type":"scripta.updates","requestId"}</c>,
 /// answered with <c>{"type":"scripta.updates.reply","requestId","integra","canOpenIntegra"}</c> (see <see cref="IntegraUpdates"/>),
-/// and <c>{"type":"scripta.openIntegra"}</c>;
-/// frontend/editor/src/core/services/hostWindow.ts sends them and must stay in step.
+/// <c>{"type":"scripta.openIntegra"}</c>, and <c>{"type":"scripta.exit"}</c> (the file menu's Exit: closes the window,
+/// which stops the engine); frontend/editor/src/core/services/hostWindow.ts sends them and must stay in step.
+/// The page may read the clipboard (the file menu's New, From clipboard) without WebView2 asking first.
 /// </summary>
 internal sealed class MainForm : Form
 {
@@ -154,6 +155,11 @@ internal sealed class MainForm : Form
         core.Settings.IsZoomControlEnabled = true;
 
         core.NavigationCompleted += (_, _) => _loading.Visible = false;
+        core.PermissionRequested += (_, e) =>
+        {
+            if (e.PermissionKind == CoreWebView2PermissionKind.ClipboardRead && IsEngineAddress(e.Uri))
+                e.State = CoreWebView2PermissionState.Allow;
+        };
         core.NavigationStarting += (_, e) =>
         {
             if (IsEngineAddress(e.Uri) || e.Uri.StartsWith("about:", StringComparison.Ordinal)) return;
@@ -199,6 +205,10 @@ internal sealed class MainForm : Form
                     break;
                 case "scripta.openIntegra":
                     IntegraUpdates.Open();
+                    break;
+                case "scripta.exit":
+                    // After this message's handler returns, so WebView2 isn't torn down inside its own callback.
+                    BeginInvoke(new Action(Close));
                     break;
                 case "scripta.notify" when StringField(root, "title") is { } title:
                     var inUse = ActiveForm == this && WindowState != FormWindowState.Minimized;

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { changeHostPrinter, isPrinterReply, openIntegra } from "@app/services/hostWindow";
+import { canExitApp, changeHostPrinter, exitApp, isPrinterReply, openIntegra } from "@app/services/hostWindow";
 
 type Listener = (event: MessageEvent<unknown>) => void;
 
@@ -57,5 +57,22 @@ describe("hostWindow printer", () => {
     await expect(changeHostPrinter("add")).resolves.toEqual({ installed: false, error: "No permission." });
     expect(postMessage).toHaveBeenCalledWith(expect.objectContaining({ type: "scripta.printer", action: "add" }));
     expect(listeners.size).toBe(0);
+  });
+});
+
+describe("hostWindow exit", () => {
+  it("is offered only inside the Scripta window", () => {
+    expect(canExitApp()).toBe(false);
+    expect(() => exitApp()).not.toThrow();
+  });
+
+  it("asks the Windows host to close", () => {
+    const postMessage = vi.fn();
+    (window as unknown as { chrome: unknown }).chrome = {
+      webview: { postMessage, addEventListener: vi.fn(), removeEventListener: vi.fn() },
+    };
+    expect(canExitApp()).toBe(true);
+    exitApp();
+    expect(postMessage).toHaveBeenCalledWith({ type: "scripta.exit" });
   });
 });
