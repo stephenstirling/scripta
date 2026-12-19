@@ -71,6 +71,28 @@ tasks:
       - task: frontend:typecheck:core
       - task: test
 
+  comment-lint:
+    desc: "Check comment quality on what the working tree adds"
+    cmds:
+      - node scripts/lint/comment-lint.mjs {{.CLI_ARGS}}
+
+  comment-lint:branch:
+    desc: "Check comment quality on everything this branch adds over its base"
+    vars:
+      BASE: '{{.BASE | default "origin/main"}}'
+    cmds:
+      - node scripts/lint/comment-lint.mjs --since {{.BASE}}
+
+  comment-lint:all:
+    desc: "Report every comment finding in the tree (never fails)"
+    cmds:
+      - node scripts/lint/comment-lint.mjs --all
+
+  comment-lint:selftest:
+    desc: "Check both comment-lint engines against the fixture corpus"
+    cmds:
+      - node scripts/lint/comment-lint.mjs --selftest
+
   clean:
     desc: "Remove build output"
     cmds:

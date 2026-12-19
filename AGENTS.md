@@ -56,7 +56,7 @@ A TODO needs an issue, not an owner: `// TODO(#1234): re-enable the gate once ac
 
 A comment block over ~12 lines outside a file or type header usually means the code needs restructuring, or that the prose is product documentation and belongs in the docs repo.
 
-`task comment-lint` checks the mechanical part of this on the lines you add, and runs inside `task pre-commit`. Reasoning, worked examples and the linter's own rules: @docs/developer/CODE_COMMENTS.md
+`task comment-lint` checks the mechanical part of this on the lines you add, and runs as a Claude Code `Stop` hook. Reasoning, worked examples and the linter's own rules: @docs/developer/CODE_COMMENTS.md
 
 ## Common Development Commands
 
