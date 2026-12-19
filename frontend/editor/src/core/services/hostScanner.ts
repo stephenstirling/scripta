@@ -96,11 +96,15 @@ export async function pagesToPdf(pages: ScannedPage[]): Promise<Uint8Array> {
   for (const page of pages) {
     const response = await fetch(page.url);
     if (!response.ok) throw new Error(`A scanned page couldn't be read (${response.status}).`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const image = isPng(bytes) ? await document.embedPng(bytes) : await document.embedJpg(bytes);
-    const width = (image.width * POINTS_PER_INCH) / page.resolution;
-    const height = (image.height * POINTS_PER_INCH) / page.resolution;
-    document.addPage([width, height]).drawImage(image, { x: 0, y: 0, width, height });
+    await addImagePage(document, new Uint8Array(await response.arrayBuffer()), page.resolution);
   }
   return document.save();
+}
+
+/** Adds a page the size of a PNG or JPEG printed at `resolution` pixels per inch, filled by it. */
+export async function addImagePage(document: PDFDocument, bytes: Uint8Array, resolution: number): Promise<void> {
+  const image = isPng(bytes) ? await document.embedPng(bytes) : await document.embedJpg(bytes);
+  const width = (image.width * POINTS_PER_INCH) / resolution;
+  const height = (image.height * POINTS_PER_INCH) / resolution;
+  document.addPage([width, height]).drawImage(image, { x: 0, y: 0, width, height });
 }
