@@ -103,7 +103,8 @@ internal sealed class Engine : IDisposable
             {
                 // Not listening yet.
             }
-            await Task.Delay(500, cancel).ConfigureAwait(false);
+            // Each check is one loopback request, and every interval of polling is time the window sits waiting.
+            await Task.Delay(100, cancel).ConfigureAwait(false);
         }
         return false;
     }

@@ -23,4 +23,9 @@
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- The loading screen's logo; the 150px tile the Windows 11 menu package also uses. -->
+    <EmbeddedResource Include="..\ScriptaShell\Identity\Scripta.png" LogicalName="Scripta.png" />
+  </ItemGroup>
+
 </Project>
