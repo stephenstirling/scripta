@@ -153,6 +153,10 @@ internal sealed class MainForm : Form
         core.Settings.AreDevToolsEnabled = false;
         core.Settings.IsStatusBarEnabled = false;
         core.Settings.IsZoomControlEnabled = true;
+        // Scripta is an app, not a browser: no saving or printing the page, finding in it, reloading, zooming it from
+        // the keyboard or new windows. WebView2 ran those even when the page had handled the key. Text editing keys
+        // (cut, copy, paste, undo, redo, select all) and movement keys are kept, and the page still gets every key.
+        core.Settings.AreBrowserAcceleratorKeysEnabled = false;
 
         core.NavigationCompleted += (_, _) => _loading.Visible = false;
         core.PermissionRequested += (_, e) =>
