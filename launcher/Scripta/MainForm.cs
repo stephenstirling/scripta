@@ -37,7 +37,7 @@ internal sealed class MainForm : Form
     public MainForm(FileRequest? request = null)
     {
         // Java takes seconds to be ready, so it starts while the window is still being built rather than after.
-        _engineStarted = Task.Run(_engine.Start);
+        _engineStarted = Task.Run(() => _engine.Start());
         _files = new HostFiles(this);
         _scanner = new HostScanner(this, _files);
         Text = "Scripta";
