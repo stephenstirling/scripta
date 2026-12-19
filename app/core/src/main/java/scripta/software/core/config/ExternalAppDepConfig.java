@@ -97,10 +97,11 @@ public class ExternalAppDepConfig {
                                                 return null;
                                             })
                             .toList();
+            // Importing OpenCV makes this the slowest probe, so it runs alongside the others rather
+            // than after them; unlike them it has no overall time limit, as before.
+            Future<?> python = pool.submit(this::checkPythonAndOpenCV);
             invokeAllWithTimeout(tasks, DEFAULT_TIMEOUT.plusSeconds(3));
-
-            // Python / OpenCV special handling
-            checkPythonAndOpenCV();
+            await(python);
 
             dependenciesChecked = true;
         } finally {
@@ -281,6 +282,19 @@ public class ExternalAppDepConfig {
             return m.find() ? Optional.of(m.group(1)) : Optional.empty();
         } catch (Exception e) {
             return Optional.empty();
+        }
+    }
+
+    /** Waits for the task, failing the way a direct call would. */
+    private static void await(Future<?> task) {
+        try {
+            task.get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException e) {
+            if (e.getCause() instanceof RuntimeException runtime) throw runtime;
+            if (e.getCause() instanceof Error error) throw error;
+            throw new IllegalStateException(e.getCause());
         }
     }
 
