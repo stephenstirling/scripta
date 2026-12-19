@@ -9581,6 +9581,22 @@ switchToLight = "Switch to light mode"
 textRecognised = "Text recognised"
 toolTabs = "Tools"
 
+[titleBar.fileMenu]
+blankPdf = "Blank PDF"
+clearRecent = "Clear list"
+close = "Close file"
+exit = "Exit"
+fromClipboard = "From clipboard"
+fromFiles = "From files…"
+fromScanner = "From scanner…"
+new = "New"
+newFailed = "The new document couldn't be made"
+open = "Open…"
+openRecent = "Open recent"
+print = "Print…"
+save = "Save"
+saveAs = "Save as…"
+
 [toast]
 dismiss = "Dismiss"
 toggleDetails = "Toggle details"
