@@ -1,8 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { fileMenuShortcut, fileMenuShortcutLabel } from "@app/components/layout/fileMenuShortcuts";
+import {
+  fileMenuShortcut,
+  fileMenuShortcutLabel,
+} from "@app/components/layout/fileMenuShortcuts";
 
-function key(key: string, mods: Partial<KeyboardEventInit> = {}): KeyboardEvent {
-  return new KeyboardEvent("keydown", { key, code: `Key${key.toUpperCase()}`, ctrlKey: true, ...mods });
+function key(
+  key: string,
+  mods: Partial<KeyboardEventInit> = {},
+): KeyboardEvent {
+  return new KeyboardEvent("keydown", {
+    key,
+    code: `Key${key.toUpperCase()}`,
+    ctrlKey: true,
+    ...mods,
+  });
 }
 
 describe("fileMenuShortcut", () => {
@@ -11,11 +22,17 @@ describe("fileMenuShortcut", () => {
     expect(fileMenuShortcut(key("s"))).toBe("save");
     expect(fileMenuShortcut(key("S", { shiftKey: true }))).toBe("saveAs");
     expect(fileMenuShortcut(key("p"))).toBe("print");
-    expect(fileMenuShortcut(key("p", { ctrlKey: false, metaKey: true }))).toBe("print");
+    expect(fileMenuShortcut(key("p", { ctrlKey: false, metaKey: true }))).toBe(
+      "print",
+    );
   });
 
   it("reads the key's place, so another keyboard layout still works", () => {
-    expect(fileMenuShortcut(new KeyboardEvent("keydown", { key: "ы", code: "KeyS", ctrlKey: true }))).toBe("save");
+    expect(
+      fileMenuShortcut(
+        new KeyboardEvent("keydown", { key: "ы", code: "KeyS", ctrlKey: true }),
+      ),
+    ).toBe("save");
   });
 
   it("leaves other combinations alone", () => {

@@ -25,7 +25,10 @@ const TOOL_FOR_MODE = {
  * Adds files to the workspace and shows them: "open" in the viewer, the others in their tool with the files
  * selected. Combining fewer than two files has nothing to combine, so it opens the one file instead.
  */
-export function useOpenFiles(): (files: File[], mode: OpenFilesMode) => Promise<void> {
+export function useOpenFiles(): (
+  files: File[],
+  mode: OpenFilesMode,
+) => Promise<void> {
   const { addFiles } = useFileHandler();
   const { setSelectedFiles } = useFileSelection();
   const { actions: navActions } = useNavigationActions();

@@ -24,7 +24,11 @@ export async function blankPdf(name: string): Promise<File> {
 /** One page the picture's size. PNG and JPEG only, which is what the clipboard gives a page. */
 export async function imageToPdf(image: Blob, name: string): Promise<File> {
   const document = await PDFDocument.create();
-  await addImagePage(document, new Uint8Array(await image.arrayBuffer()), SCREEN_RESOLUTION);
+  await addImagePage(
+    document,
+    new Uint8Array(await image.arrayBuffer()),
+    SCREEN_RESOLUTION,
+  );
   return pdfFile(await document.save(), name);
 }
 
@@ -34,12 +38,21 @@ export async function imageToPdf(image: Blob, name: string): Promise<File> {
  */
 export async function textToPdf(text: string, name: string): Promise<File> {
   const form = new FormData();
-  form.append("fileInput", new File(["﻿" + text], "clipboard.txt", { type: "text/plain" }));
-  const response = await apiClient.post<Blob>(CONVERSION_ENDPOINTS["office-pdf"], form, { responseType: "blob" });
+  form.append(
+    "fileInput",
+    new File(["﻿" + text], "clipboard.txt", { type: "text/plain" }),
+  );
+  const response = await apiClient.post<Blob>(
+    CONVERSION_ENDPOINTS["office-pdf"],
+    form,
+    { responseType: "blob" },
+  );
   return new File([response.data], name, { type: "application/pdf" });
 }
 
-export type ClipboardContent = { kind: "image"; image: Blob } | { kind: "text"; text: string };
+export type ClipboardContent =
+  | { kind: "image"; image: Blob }
+  | { kind: "text"; text: string };
 
 /**
  * What on the clipboard can become a PDF, a picture before text; null when there is neither, or the page may not
@@ -53,7 +66,9 @@ export async function readClipboard(): Promise<ClipboardContent | null> {
     return null;
   }
   for (const item of items) {
-    const type = item.types.find((t) => t === "image/png" || t === "image/jpeg");
+    const type = item.types.find(
+      (t) => t === "image/png" || t === "image/jpeg",
+    );
     if (type) return { kind: "image", image: await item.getType(type) };
   }
   for (const item of items) {

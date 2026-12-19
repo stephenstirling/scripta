@@ -38,14 +38,17 @@ export function useRecentFiles() {
   }, [fileStubs]);
 
   const load = useCallback(
-    async (): Promise<ScriptaFileStub[]> => recentEntries(ids, await loadLeafMetadata()),
+    async (): Promise<ScriptaFileStub[]> =>
+      recentEntries(ids, await loadLeafMetadata()),
     [ids, loadLeafMetadata],
   );
 
   const open = useCallback(
     async (stub: ScriptaFileStub) => {
       const chain = versionChainId(stub);
-      const alreadyOpen = fileStubs.find((open) => versionChainId(open) === chain);
+      const alreadyOpen = fileStubs.find(
+        (open) => versionChainId(open) === chain,
+      );
       if (alreadyOpen) {
         setActiveFileId(alreadyOpen.id);
         navActions.setWorkbench("viewer");
