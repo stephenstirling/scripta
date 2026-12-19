@@ -6,7 +6,7 @@ using Microsoft.Web.WebView2.WinForms;
 namespace Scripta.Launcher;
 
 /// <summary>
-/// The Scripta window: a status line while the engine starts, then the UI in a WebView2 control. The
+/// The Scripta window: a <see cref="LoadingScreen"/> while the engine starts, then the UI in a WebView2 control. The
 /// window never navigates away from the engine's own address; links to other sites open in the browser.
 ///
 /// Besides <see cref="HostFiles"/> and <see cref="HostScanner"/>, the page may post
@@ -21,15 +21,13 @@ namespace Scripta.Launcher;
 internal sealed class MainForm : Form
 {
     private static readonly TimeSpan StartupTimeout = TimeSpan.FromMinutes(3);
+    // Past this, the wait is unusual (first start after an install or update, while Windows scans the new files),
+    // so the loading screen says so rather than looking stuck.
+    private static readonly TimeSpan SlowStart = TimeSpan.FromSeconds(15);
 
     private readonly Engine _engine = new();
-    private readonly Label _status = new()
-    {
-        Text = "Starting Scripta…",
-        Dock = DockStyle.Fill,
-        TextAlign = ContentAlignment.MiddleCenter,
-        Font = new Font("Segoe UI", 14F),
-    };
+    private readonly Task _engineStarted;
+    private readonly LoadingScreen _loading = new() { Dock = DockStyle.Fill };
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill };
     private readonly HostFiles _files;
     private readonly HostScanner _scanner;
@@ -38,6 +36,8 @@ internal sealed class MainForm : Form
 
     public MainForm(FileRequest? request = null)
     {
+        // Java takes seconds to be ready, so it starts while the window is still being built rather than after.
+        _engineStarted = Task.Run(_engine.Start);
         _files = new HostFiles(this);
         _scanner = new HostScanner(this, _files);
         Text = "Scripta";
@@ -48,10 +48,10 @@ internal sealed class MainForm : Form
         WindowPlacement.Load(_engine.DataDir)?.ApplyTo(this);
         PaintStartupColours();
         Controls.Add(_web);
-        Controls.Add(_status);
-        // The web view starts underneath the status line rather than hidden: a control that was never
+        Controls.Add(_loading);
+        // The web view starts underneath the loading screen rather than hidden: a control that was never
         // visible has no window handle for WebView2 to attach to.
-        _status.BringToFront();
+        _loading.BringToFront();
 
         HandleCreated += (_, _) => TitleBar.SetDark(Handle, _dark);
         Shown += async (_, _) =>
@@ -94,10 +94,8 @@ internal sealed class MainForm : Form
     // flashing white.
     private void PaintStartupColours()
     {
-        if (!_dark) return;
-        BackColor = Color.FromArgb(0x1e, 0x1e, 0x1e);
-        _status.BackColor = BackColor;
-        _status.ForeColor = Color.FromArgb(0xe6, 0xe6, 0xe6);
+        _loading.Dark = _dark;
+        BackColor = _loading.BackColor;
         _web.DefaultBackgroundColor = BackColor;
     }
 
@@ -112,7 +110,8 @@ internal sealed class MainForm : Form
     {
         try
         {
-            _engine.Start();
+            await _engineStarted;
+            _ = SaySlowStartAsync();
             var userData = Path.Combine(_engine.DataDir, "WebView2");
             var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: userData);
             await _web.EnsureCoreWebView2Async(environment);
@@ -142,13 +141,19 @@ internal sealed class MainForm : Form
         }
     }
 
+    private async Task SaySlowStartAsync()
+    {
+        await Task.Delay(SlowStart);
+        if (_loading.Visible) _loading.Status = "Still starting. The first start after an update takes longer…";
+    }
+
     private void ConfigureWebView(CoreWebView2 core)
     {
         core.Settings.AreDevToolsEnabled = false;
         core.Settings.IsStatusBarEnabled = false;
         core.Settings.IsZoomControlEnabled = true;
 
-        core.NavigationCompleted += (_, _) => _status.Visible = false;
+        core.NavigationCompleted += (_, _) => _loading.Visible = false;
         core.NavigationStarting += (_, e) =>
         {
             if (IsEngineAddress(e.Uri) || e.Uri.StartsWith("about:", StringComparison.Ordinal)) return;
