@@ -1,6 +1,7 @@
 package scripta.software.core.config;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -15,12 +16,15 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.io.ByteArrayInputStream;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -310,6 +314,34 @@ class ExternalAppDepConfigMoreTest {
 
             verify(endpointConfiguration)
                     .disableGroup("Weasyprint", EndpointConfiguration.DisableReason.DEPENDENCY);
+        }
+    }
+
+    /** The Python check runs on the pool, so a failure in it must still fail startup as before. */
+    @Nested
+    @DisplayName("await")
+    class Await {
+
+        @Test
+        @DisplayName("rethrows the task's own runtime exception")
+        void rethrowsRuntimeCause() {
+            IllegalStateException failure = new IllegalStateException("probe failed");
+
+            assertThatThrownBy(
+                            () ->
+                                    invoke(
+                                            "await",
+                                            new Class<?>[] {Future.class},
+                                            CompletableFuture.failedFuture(failure)))
+                    .isInstanceOf(InvocationTargetException.class)
+                    .cause()
+                    .isSameAs(failure);
+        }
+
+        @Test
+        @DisplayName("returns once the task has finished")
+        void returnsWhenDone() throws Exception {
+            invoke("await", new Class<?>[] {Future.class}, CompletableFuture.completedFuture(null));
         }
     }
 }

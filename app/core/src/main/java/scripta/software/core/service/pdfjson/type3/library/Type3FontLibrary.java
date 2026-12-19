@@ -25,6 +25,11 @@ import scripta.software.core.service.pdfjson.type3.Type3FontSignatureCalculator;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
 
+/**
+ * Converted programs for common Type 3 fonts, matched by signature or name. The index and its fonts
+ * are read on first use rather than at startup: only PDF-to-JSON editing of Type 3 fonts needs
+ * them, and reading them took about 0.4 s of every start.
+ */
 @Slf4j
 @Component
 @RequiredArgsConstructor
@@ -39,9 +44,30 @@ public class Type3FontLibrary {
     private final Map<String, Type3FontLibraryEntry> signatureIndex = new ConcurrentHashMap<>();
     private final Map<String, Type3FontLibraryEntry> aliasIndex = new ConcurrentHashMap<>();
     private List<Type3FontLibraryEntry> entries = List.of();
+    private volatile boolean initialised;
 
-    @jakarta.annotation.PostConstruct
-    void initialise() {
+    private void ensureInitialised() {
+        if (initialised) {
+            return;
+        }
+        synchronized (this) {
+            if (!initialised) {
+                initialise();
+            }
+        }
+    }
+
+    // Marked done even when reading fails: a missing or broken index disables the library, as it
+    // did when this ran at startup, rather than being read again on every match.
+    private void initialise() {
+        try {
+            readIndex();
+        } finally {
+            initialised = true;
+        }
+    }
+
+    private void readIndex() {
         if (applicationProperties.getPdfEditor() != null
                 && applicationProperties.getPdfEditor().getType3() != null
                 && applicationProperties.getPdfEditor().getType3().getLibrary() != null) {
@@ -111,10 +137,12 @@ public class Type3FontLibrary {
     }
 
     public boolean isLoaded() {
+        ensureInitialised();
         return !entries.isEmpty();
     }
 
     public Type3FontLibraryMatch match(PDType3Font font, String fontUid) throws IOException {
+        ensureInitialised();
         if (font == null || entries.isEmpty()) {
             return null;
         }
