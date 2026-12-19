@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router-dom";
 import { alert } from "@app/components/toast";
 import { webViewHost } from "@app/services/webViewHost";
 import { isOpenFilesMode, useOpenFiles, type OpenFilesMode } from "@app/hooks/useOpenFiles";
+import { stripBasePath } from "@app/constants/app";
+import { DOCS_PATH } from "@app/routes/docsRoute";
+import { EDITOR_BASENAME } from "@app/routes/editorBasename";
 
 /**
  * What the program hosting this page asks of it: a PDF double-clicked in Windows, a right-click action on files in
@@ -58,6 +62,18 @@ export function useOpenFilesFromHost(): { scanRequested: boolean; closeScan: () 
   const [scanRequested, setScanRequested] = useState(false);
   const { t } = useTranslation();
   const openFiles = useOpenFiles();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+
+  // Settings and the documentation have no workbench to show the files in.
+  const showEditor = () => {
+    const path = stripBasePath(pathnameRef.current);
+    if (path.startsWith("/settings") || path.startsWith(DOCS_PATH)) navigate(EDITOR_BASENAME);
+  };
+  const showEditorRef = useRef(showEditor);
+  showEditorRef.current = showEditor;
 
   const openRef = useRef<(request: OpenFilesRequest) => Promise<void>>(async () => {});
   openRef.current = async (request) => {
@@ -75,6 +91,7 @@ export function useOpenFilesFromHost(): { scanRequested: boolean; closeScan: () 
         durationMs: 5000,
       });
     }
+    showEditorRef.current();
     await openFiles(files, request.mode);
   };
 
@@ -83,7 +100,10 @@ export function useOpenFilesFromHost(): { scanRequested: boolean; closeScan: () 
     if (!host) return;
     const onMessage = (event: MessageEvent<unknown>) => {
       if (isOpenFilesRequest(event.data)) void openRef.current(event.data);
-      else if (isScanRequest(event.data)) setScanRequested(true);
+      else if (isScanRequest(event.data)) {
+        showEditorRef.current();
+        setScanRequested(true);
+      }
     };
     host.addEventListener("message", onMessage);
     // Sent after the listener is attached, so a file the host queued during startup isn't lost.
