@@ -222,6 +222,25 @@ class Type3FontLibraryTest {
     }
 
     @Nested
+    @DisplayName("first use")
+    class FirstUse {
+
+        @Test
+        @DisplayName("reads the index on first use, not when the bean is created, and only once")
+        void readsIndexOnFirstUseOnly() {
+            ResourceLoader loader = spy(new DefaultResourceLoader());
+            Type3FontLibrary library =
+                    newLibrary(loader, propsWithIndex("classpath:/type3/library/index.json"));
+            verify(loader, never()).getResource(anyString());
+
+            assertTrue(library.isLoaded());
+            assertTrue(library.isLoaded());
+
+            verify(loader, times(1)).getResource("classpath:/type3/library/index.json");
+        }
+    }
+
+    @Nested
     @DisplayName("match()")
     class Match {
 
