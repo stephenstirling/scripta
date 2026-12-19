@@ -12,7 +12,8 @@
     <RootNamespace>Scripta.Launcher</RootNamespace>
     <ApplicationIcon>Scripta.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>3.4.0</Version>
+    <!-- Read from build.gradle, the one place Scripta's version is set. -->
+    <Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../../build.gradle')), "(?&lt;=version = ')\d+\.\d+\.\d+").Value)</Version>
     <Product>Scripta</Product>
     <Company>Stephen Stirling</Company>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
@@ -27,5 +28,9 @@
     <!-- The loading screen's logo; the 150px tile the Windows 11 menu package also uses. -->
     <EmbeddedResource Include="..\ScriptaShell\Identity\Scripta.png" LogicalName="Scripta.png" />
   </ItemGroup>
+
+  <Target Name="RequireVersion" BeforeTargets="PrepareForBuild" Condition="'$(Version)' == ''">
+    <Error Text="No version found in build.gradle (version = 'x.y.z')." />
+  </Target>
 
 </Project>

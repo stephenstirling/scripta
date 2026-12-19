@@ -3,7 +3,7 @@ name: Nightly release
 # Run by hand only (Actions tab, "Run workflow"), after the owner says go: when main has changed since the last release, tag a new version and run windows.yml on the tag,
 # which builds the installer and publishes the release, so Integra offers the update. The version is the one in
 # build.gradle when a PR raised it; otherwise the newest release's patch number plus one, written into
-# build.gradle and the launcher on a release commit that only the tag points to (main is never pushed to), since
+# build.gradle (the launcher reads it from there) on a release commit that only the tag points to (main is never pushed to), since
 # windows.yml refuses a tag that doesn't match build.gradle. There is no schedule: releases never happen on their own. A tag
 # pushed with the workflow's own token doesn't start other workflows, so windows.yml is started explicitly.
 on:
@@ -57,7 +57,6 @@ jobs:
           set -euo pipefail
           version="${TAG#v}"
           sed -i -E "0,/^(\s*version = ')[0-9]+\.[0-9]+\.[0-9]+(')/s//\1${version}\2/" build.gradle
-          sed -i -E "s#<Version>[0-9]+\.[0-9]+\.[0-9]+</Version>#<Version>${version}</Version>#" launcher/Scripta/Scripta.csproj
           grep -q "version = '${version}'" build.gradle || { echo "::error::build.gradle version not updated"; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
