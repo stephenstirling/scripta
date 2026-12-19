@@ -412,6 +412,9 @@ jobs:
       - name: Test install and uninstall
         shell: pwsh
         run: |
+          # Installed in a time zone other than the build's (UTC), so file timestamps that shift with the zone, which
+          # would stop the startup cache fitting the jars, fail here rather than on people's PCs.
+          Set-TimeZone -Id "AUS Eastern Standard Time"
           $setup = (Get-ChildItem release -Filter "Scripta-*-setup-x64.exe").FullName
           $dir = Join-Path $env:RUNNER_TEMP "Scripta install test"
           $p = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"" -PassThru -Wait

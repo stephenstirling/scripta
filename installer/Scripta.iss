@@ -60,6 +60,11 @@ ChangesAssociations=yes
 CloseApplications=no
 RestartApplications=no
 
+; Java's startup cache (app\scripta.aot) only fits jars with the exact timestamps it was recorded with. By default
+; Inno Setup rounds timestamps to 2 seconds and applies them in local time, so they would shift with the PC's time zone.
+TimeStampRounding=0
+TimeStampsInUTC=yes
+
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
