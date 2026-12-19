@@ -6,6 +6,7 @@ import static org.mockito.Mockito.mockStatic;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
@@ -111,6 +112,35 @@ class ConfigInitializerRestartTest {
             assertEquals("true", read(settings, "security", "ssoAutoLogin"));
             assertEquals(
                     "acme", read(settings, "premium", "proFeatures", "customMetadata", "author"));
+        }
+    }
+
+    @Test
+    void unchangedSettings_areNotMergedAgainOnRestart(@TempDir Path tmp) throws Exception {
+        Path settings = tmp.resolve("settings.yml");
+        Path custom = tmp.resolve("custom_settings.yml");
+
+        try (MockedStatic<InstallationPathConfig> paths =
+                mockStatic(InstallationPathConfig.class)) {
+            paths.when(InstallationPathConfig::getSettingsPath).thenReturn(settings.toString());
+            paths.when(InstallationPathConfig::getCustomSettingsPath).thenReturn(custom.toString());
+
+            ConfigInitializer init = new ConfigInitializer();
+            init.ensureConfigExists();
+            GeneralUtils.saveKeyToSettings("storage.sharing", Map.of("emailEnabled", true));
+            init.ensureConfigExists();
+            assertTrue(Files.exists(tmp.resolve("settings.yml.merge-stamp")));
+
+            FileTime untouched = FileTime.fromMillis(0);
+            Files.setLastModifiedTime(settings, untouched);
+            init.ensureConfigExists();
+            assertEquals(untouched, Files.getLastModifiedTime(settings));
+
+            // A change made after the last merge is still merged, and kept.
+            GeneralUtils.saveKeyToSettings("security.ssoAutoLogin", true);
+            init.ensureConfigExists();
+            assertEquals("true", read(settings, "security", "ssoAutoLogin"));
+            assertEquals("true", read(settings, "storage", "sharing", "emailEnabled"));
         }
     }
 
