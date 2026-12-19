@@ -54,6 +54,19 @@ describe("useFileMenuKeys", () => {
     expect(viewerKeys).toHaveBeenCalledTimes(1);
   });
 
+  it("works while a field that stops key events has focus", () => {
+    const run = vi.fn();
+    renderHook(() => useFileMenuKeys(run, false));
+    const field = document.createElement("input");
+    field.addEventListener("keydown", (e) => e.stopPropagation());
+    document.body.appendChild(field);
+
+    press({ key: "n", code: "KeyN", ctrlKey: true }, field);
+
+    expect(run).toHaveBeenCalledWith("new");
+    field.remove();
+  });
+
   it("stops listening when the menu unmounts", () => {
     const run = vi.fn();
     const { unmount } = renderHook(() => useFileMenuKeys(run, false));

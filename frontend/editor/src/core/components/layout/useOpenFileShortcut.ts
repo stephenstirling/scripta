@@ -31,7 +31,8 @@ export function useOpenFileShortcut(
       event.preventDefault();
       open();
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    // Captured, so a field that stops key events (a form field) can't swallow it.
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
   }, [actions]);
 }
