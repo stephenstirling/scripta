@@ -3,7 +3,7 @@ name: Windows build
 # Builds Scripta for Windows on a Windows runner as an ordinary installer, Scripta-<version>-setup-x64.exe
 # (installer/Scripta.iss), that Integra (or a person) runs. It installs Scripta.exe, a small window app
 # (launcher/Scripta) that starts the Java engine hidden and shows the UI in its own window, beside app/
-# (the engine jar), runtime/ (a trimmed Java runtime) and tools/ (bundled programs). Before anything is
+# (the engine, unpacked, with its startup cache), runtime/ (a trimmed Java runtime) and tools/ (bundled programs). Before anything is
 # uploaded, the engine must answer on /api/v1/info/status twice: once from the assembled folder and
 # once from a silent install, which is then uninstalled. Pushing a v* tag also attaches the installer
 # and its checksums to a GitHub release; branch pushes and manual runs only produce artifacts.
@@ -92,8 +92,14 @@ jobs:
           }
           "APP_VERSION=$version" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
 
-          New-Item -ItemType Directory -Force -Path packaged/Scripta/app | Out-Null
-          Copy-Item $jar.FullName packaged/Scripta/app/scripta.jar
+          # Unpacked into app/scripta.jar and app/lib/ rather than shipped as one jar of jars: Java's startup cache
+          # (see "Build the startup cache") only holds classes from plain jars, and opening the nested ones cost
+          # about 1.5 s of every start.
+          $staged = Join-Path $env:RUNNER_TEMP "scripta.jar"
+          Copy-Item $jar.FullName $staged
+          java -Djarmode=tools -jar $staged extract --destination packaged/Scripta/app
+          if ($LASTEXITCODE -ne 0) { throw "Unpacking the engine jar failed" }
+          if (-not (Test-Path packaged/Scripta/app/scripta.jar)) { throw "Unpacking did not produce app/scripta.jar" }
           # The restart helper must sit beside the main jar (JarPathUtil looks there).
           Copy-Item build/libs/restart-helper.jar packaged/Scripta/app/restart-helper.jar
 
@@ -348,6 +354,19 @@ jobs:
             Write-Host ("{0,-12} {1,8} MB" -f $_.Name, [math]::Round((Get-ChildItem $_.FullName -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1))
           }
 
+      # Java's startup cache (Engine.CachePath in the launcher) roughly halves the engine's start. It only fits the
+      # runtime and jars it was recorded with, so it is recorded here, from the packaged copy with its tools in place.
+      - name: Build the startup cache
+        shell: pwsh
+        run: |
+          $exe = (Resolve-Path "packaged/Scripta/Scripta.exe").Path
+          $result = Join-Path $env:RUNNER_TEMP "startup-cache.txt"
+          $build = Start-Process -FilePath $exe -ArgumentList "--build-startup-cache", "`"$result`"" -PassThru
+          if (-not $build.WaitForExit(1200000)) { $build.Kill($true); Write-Host "Building the startup cache timed out" }
+          $outcome = if (Test-Path $result) { (Get-Content $result -Raw).Trim() } else { "no result written" }
+          Write-Host "Startup cache: $outcome"
+          if ($outcome -notmatch "^BUILT") { throw "The startup cache was not built: $outcome" }
+
       # The engine must start, the way the window app starts it, and answer before it is worth
       # uploading. The self-test runs the window app's own start-up code without opening a window.
       - name: Smoke test the packaged program
@@ -366,6 +385,9 @@ jobs:
           $missing = $log | Where-Object { $_ -match "Missing dependency" -and $_ -notmatch "(?i)Missing dependency: (rar|unoconvert)\b" }
           if ($missing) { $missing | ForEach-Object { Write-Host "::error::$_" }; throw "The packaged program did not find some bundled tools" }
           if ($outcome -notmatch "^READY") { throw "The engine did not report UP: $outcome" }
+          # A cache Java refuses still lets the engine start, only slowly, so the refusal is looked for.
+          $refused = $log | Where-Object { $_ -match '\[error\s*\]\[aot\]' }
+          if ($refused) { $refused | ForEach-Object { Write-Host "::error::$_" }; throw "Java did not use the startup cache" }
           # With nothing running, --quit must succeed at once (Integra calls it before an update).
           $quit = Start-Process -FilePath $exe -ArgumentList "--quit" -PassThru -Wait
           if ($quit.ExitCode -ne 0) { throw "Scripta.exe --quit failed with $($quit.ExitCode)" }
@@ -390,12 +412,19 @@ jobs:
       - name: Test install and uninstall
         shell: pwsh
         run: |
+          # Installed in a time zone other than the build's (UTC), so file timestamps that shift with the zone, which
+          # would stop the startup cache fitting the jars, fail here rather than on people's PCs.
+          Set-TimeZone -Id "AUS Eastern Standard Time"
           $setup = (Get-ChildItem release -Filter "Scripta-*-setup-x64.exe").FullName
           $dir = Join-Path $env:RUNNER_TEMP "Scripta install test"
           $p = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"" -PassThru -Wait
           if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; throw "Setup failed with $($p.ExitCode)" }
           $exe = Join-Path $dir "Scripta.exe"
           if (-not (Test-Path $exe)) { throw "Scripta.exe was not installed" }
+          # The startup cache only fits jars with the timestamps it was recorded with, so the install must keep them.
+          & (Join-Path $dir "runtime\bin\java.exe") "-XX:AOTCache=$(Join-Path $dir 'app\scripta.aot')" -XX:AOTMode=on `
+            -cp (Join-Path $dir "app\scripta.jar") -version
+          if ($LASTEXITCODE -ne 0) { throw "The installed copy can't use its startup cache" }
           $shortcut = Join-Path ([Environment]::GetFolderPath("Programs")) "Scripta.lnk"
           if (-not (Test-Path $shortcut)) { throw "No Start menu entry at $shortcut" }
           $entry = Get-ChildItem "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall" |

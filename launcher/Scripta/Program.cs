@@ -8,7 +8,8 @@ internal static class Program
     /// list's tasks. All go to the Scripta already running if there is one. <c>--quit</c> closes a running Scripta and
     /// the print watcher. <c>--print-watch</c> runs <see cref="PrintWatcher"/>. <c>--selftest &lt;file&gt;</c>
     /// starts the engine without a window, writes the outcome to the file and exits; the build uses it
-    /// to prove a packaged copy starts.
+    /// to prove a packaged copy starts. <c>--build-startup-cache &lt;file&gt;</c> runs <see cref="StartupCache.Build"/>
+    /// the same way.
     /// </summary>
     [STAThread]
     private static int Main(string[] args)
@@ -19,6 +20,8 @@ internal static class Program
 
         var selfTest = Array.IndexOf(args, "--selftest");
         if (selfTest >= 0) return SelfTest(selfTest + 1 < args.Length ? args[selfTest + 1] : "selftest.txt");
+        var buildCache = Array.IndexOf(args, "--build-startup-cache");
+        if (buildCache >= 0) return StartupCache.Build(buildCache + 1 < args.Length ? args[buildCache + 1] : "startup-cache.txt");
 
         AppIdentity.Claim();
         var files = FileRequest.FromArgs(args);
