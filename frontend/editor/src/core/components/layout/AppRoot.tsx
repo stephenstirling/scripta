@@ -5,8 +5,7 @@ import { LoadingFallback } from "@app/components/shared/LoadingFallback";
 import { stripBasePath } from "@app/constants/app";
 import { DOCS_PATH, HAS_DOCS } from "@app/routes/docsRoute";
 import { StartupPrompts } from "@app/components/startup/StartupPrompts";
-import ScanModal from "@app/components/shared/ScanModal";
-import { useOpenFilesFromHost } from "@app/hooks/useOpenFilesFromHost";
+import { HostRequests } from "@app/components/layout/HostRequests";
 
 // Their own chunks: the settings tree (admin sections, account, licence flows)
 // and the docs manifest are both large, and most sessions open neither.
@@ -34,18 +33,6 @@ function AppContent() {
   }
 
   return <HomePage />;
-}
-
-/**
- * What Windows asks of Scripta: a double-clicked PDF, Explorer's right-click
- * verbs, the jump list's Scan. Here rather than in the workbench, so a request
- * made while Settings or the documentation is showing isn't lost.
- */
-function HostRequests() {
-  const hostScan = useOpenFilesFromHost();
-  return (
-    <ScanModal opened={hostScan.scanRequested} onClose={hostScan.closeScan} />
-  );
 }
 
 /** The editor's authenticated or login-disabled routes, including catch-all entries. */
