@@ -63,6 +63,21 @@ export interface WorkbenchExportFile {
  * Stands in for the bar's file-level download and close while a view that owns
  * what it shows is open. Each is optional; the bar's default runs for the rest.
  */
+/** What the bar's Save, Save as, Print and Close run, so the title bar's menu and shortcuts run the same. */
+export interface WorkbenchFileCommands {
+  save: () => Promise<void>;
+  saveAs: () => Promise<void>;
+  print: () => void;
+  close: () => Promise<void>;
+}
+
+/** Which of those the bar offers right now; Save also covers Save as. */
+export interface WorkbenchFileCommandsAvailable {
+  save: boolean;
+  print: boolean;
+  close: boolean;
+}
+
 export interface WorkbenchViewFileActions {
   /**
    * The files to download in place of the open ones, or null to cancel. The bar
