@@ -39,7 +39,7 @@ hazard, map) are the whole permitted set.
 1. **Comment-only diff.** Never rename, extract, reorder or restructure code in this
    pass. Where the right fix is a code change, report it as a suggestion.
 2. **Scope is what the branch adds or edits.** Comments the branch never touched are
-   the standing backlog (`task pre-commit:comment-lint:all`), not this review.
+   the standing backlog (`task comment-lint:all`), not this review.
 3. **Never delete information you cannot re-derive from the code in front of you.** If
    verifying the comment sent you into another file, a spec, or the git log, it is
    carrying information. Keep it; tighten at most.

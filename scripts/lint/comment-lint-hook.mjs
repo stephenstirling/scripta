@@ -31,7 +31,7 @@ const REPO = resolve(HERE, "..", "..");
 
 // Invoked through Task so the taskfile stays the one place that defines how the
 // linter is called.
-const TASK_NAME = "pre-commit:comment-lint:hook";
+const TASK_NAME = "comment-lint";
 const OFF = new Set(["0", "off", "false", "no"]);
 
 // The linter's own exit codes: 1 when it found something, 2 when its engine could

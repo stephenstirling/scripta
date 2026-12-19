@@ -165,7 +165,7 @@ contract is not obvious from the type.
 ```bash
 task comment-lint          # what the working tree adds over HEAD
 task comment-lint:branch   # what the branch adds over origin/main (BASE=<ref> to change)
-task pre-commit:comment-lint:ci    # the fixture corpus, then the diff
+task comment-lint:selftest # the fixture corpus
 ```
 
 `comment-lint` is the pre-commit question, so it reports nothing once you have
@@ -174,7 +174,7 @@ committed; on a CI pull request it compares against the target branch via
 the rules themselves rather than the code under review, so it runs on CI and before
 a rule change, not on every local commit.
 
-`task comment-lint` also runs inside `task pre-commit`, and as a Claude Code `Stop`
+`task comment-lint` also runs as a Claude Code `Stop`
 hook, so an agent is told before it finishes a turn and fixes the comment inside
 that turn. Stop rather than per file write: a run costs the same for one file as for
 twenty-five, and half of all writes in a turn go to a file already written in it.
