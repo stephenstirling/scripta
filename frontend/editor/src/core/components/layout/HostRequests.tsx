@@ -1,13 +1,16 @@
 import ScanModal from "@app/components/shared/ScanModal";
 import { useOpenFilesFromHost } from "@app/hooks/useOpenFilesFromHost";
+import { useHostKeys } from "@app/services/hostKeys";
 
 /**
  * What Windows asks of Scripta: a double-clicked PDF, Explorer's right-click
- * verbs, the jump list's Scan. Here rather than in the workbench, so a request
+ * verbs, the jump list's Scan, a shortcut pressed while the window rather than
+ * the page had focus. Here rather than in the workbench, so a request
  * made while Settings or the documentation is showing isn't lost.
  */
 export function HostRequests() {
   const hostScan = useOpenFilesFromHost();
+  useHostKeys();
   return (
     <ScanModal opened={hostScan.scanRequested} onClose={hostScan.closeScan} />
   );

@@ -17,7 +17,9 @@ namespace Scripta.Launcher;
 /// answered with <c>{"type":"scripta.updates.reply","requestId","integra","canOpenIntegra"}</c> (see <see cref="IntegraUpdates"/>),
 /// <c>{"type":"scripta.openIntegra"}</c>, and <c>{"type":"scripta.exit"}</c> (the file menu's Exit: closes the window,
 /// which stops the engine); frontend/editor/src/core/services/hostWindow.ts sends them and must stay in step.
-/// The page may read the clipboard (the file menu's New, From clipboard) without WebView2 asking first.
+/// The page may read the clipboard (the file menu's New, From clipboard) without WebView2 asking first. A Ctrl shortcut
+/// that reaches the window rather than the page is sent on as <c>{"type":"scripta.key","key","code","shift"}</c>
+/// (see <see cref="ProcessCmdKey"/>), which hostKeys.ts in the same folder replays.
 /// </summary>
 internal sealed class MainForm : Form
 {
@@ -277,6 +279,44 @@ internal sealed class MainForm : Form
         if (!Enabled || _loading.Visible || _web.CoreWebView2 is null || _web.ContainsFocus) return;
         if (ActiveForm == this) _web.Focus();
     }
+
+    /// <summary>
+    /// Keys come here only while Windows has left keyboard focus on the window itself rather than the page, where
+    /// Scripta's shortcuts would otherwise do nothing. A Ctrl shortcut is sent on to the page as if pressed there, and
+    /// focus goes back to the page for the next key.
+    /// </summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if ((keyData & Keys.Control) != 0 && (keyData & Keys.Alt) == 0 && !_loading.Visible
+            && _web.CoreWebView2 is { } core && PageKey(keyData & Keys.KeyCode) is var (key, code))
+        {
+            var shift = (keyData & Keys.Shift) != 0;
+            core.PostWebMessageAsJson(JsonSerializer.Serialize(new
+            {
+                type = "scripta.key",
+                key = shift && key.Length == 1 && char.IsLetter(key[0]) ? key.ToUpperInvariant() : shift && key == "=" ? "+" : key,
+                code,
+                shift,
+            }));
+            FocusPage();
+            return true;
+        }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    /// <summary>The page's names (KeyboardEvent key and code) for a key Scripta's shortcuts use; null for others.</summary>
+    private static (string Key, string Code)? PageKey(Keys key) => key switch
+    {
+        >= Keys.A and <= Keys.Z => (((char)('a' + (key - Keys.A))).ToString(), $"Key{(char)('A' + (key - Keys.A))}"),
+        >= Keys.D0 and <= Keys.D9 => (((char)('0' + (key - Keys.D0))).ToString(), $"Digit{key - Keys.D0}"),
+        Keys.Oemplus => ("=", "Equal"),
+        Keys.OemMinus => ("-", "Minus"),
+        Keys.Add => ("+", "NumpadAdd"),
+        Keys.Subtract => ("-", "NumpadSubtract"),
+        Keys.NumPad0 => ("0", "Numpad0"),
+        Keys.Tab => ("Tab", "Tab"),
+        _ => null,
+    };
 
     private static string? StringField(JsonElement root, string name) =>
         root.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
