@@ -255,6 +255,25 @@ internal sealed class MainForm : Form
         _web.CoreWebView2?.PostWebMessageAsJson(reply);
     }
 
+    /// <summary>
+    /// A dialog the page opens (Open, Save as, Print) disables this window. When it closes, Windows focuses the window
+    /// while it is still disabled, so the focus can't pass on to the page, and no key reached Scripta until a click.
+    /// Focus is passed on once the window is enabled again, and whenever the window itself takes it.
+    /// </summary>
+    protected override void WndProc(ref Message m)
+    {
+        base.WndProc(ref m);
+        const int WM_SETFOCUS = 0x0007, WM_ENABLE = 0x000A;
+        if (m.Msg == WM_SETFOCUS || (m.Msg == WM_ENABLE && m.WParam != IntPtr.Zero))
+            BeginInvoke(new Action(FocusPage));
+    }
+
+    private void FocusPage()
+    {
+        if (!Enabled || _loading.Visible || _web.CoreWebView2 is null || _web.ContainsFocus) return;
+        if (ActiveForm == this) _web.Focus();
+    }
+
     private static string? StringField(JsonElement root, string name) =>
         root.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;
 
