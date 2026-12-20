@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { isMacLike } from "@app/utils/hotkeys";
 
 export type ViewerFindZoomCommand = "find" | "zoomIn" | "zoomOut" | "zoomFit";
 
@@ -15,6 +16,11 @@ export function viewerFindZoomCommand(
     return "zoomOut";
   if (event.key === "0" || event.code === "Numpad0") return "zoomFit";
   return null;
+}
+
+/** Find's keys as tooltips show them on this platform. */
+export function findShortcutLabel(): string {
+  return isMacLike() ? "⌘F" : "Ctrl+F";
 }
 
 /**

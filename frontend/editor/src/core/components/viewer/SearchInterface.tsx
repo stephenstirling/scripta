@@ -3,6 +3,7 @@ import { Box, TextInput, Text, Group } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@app/ui/Icon";
 import { ActionIcon } from "@app/ui/ActionIcon";
+import { findShortcutLabel } from "@app/components/viewer/useViewerFindZoomKeys";
 import { ViewerContext } from "@app/contexts/ViewerContext";
 
 interface SearchInterfaceProps {
@@ -222,6 +223,10 @@ export function SearchInterface({ visible, onClose }: SearchInterfaceProps) {
         <TextInput
           ref={inputRef}
           placeholder={t("search.placeholder", "Enter search term...")}
+          title={t("workbenchBar.withShortcut", "{{label}} ({{shortcut}})", {
+            label: t("search.title", "Search PDF"),
+            shortcut: findShortcutLabel(),
+          })}
           value={searchQuery}
           onChange={(e) => {
             const newValue = e.currentTarget.value;

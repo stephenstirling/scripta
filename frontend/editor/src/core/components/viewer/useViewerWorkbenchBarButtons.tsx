@@ -11,6 +11,7 @@ import {
 import { Icon } from "@app/ui/Icon";
 import { Tooltip } from "@app/components/shared/Tooltip";
 import { SearchInterface } from "@app/components/viewer/SearchInterface";
+import { findShortcutLabel } from "@app/components/viewer/useViewerFindZoomKeys";
 import ViewerAnnotationControls from "@app/components/viewer/ViewerAnnotationControls";
 import { useSidebarContext } from "@app/contexts/SidebarContext";
 import { useWorkbenchBarTooltipSide } from "@app/hooks/useWorkbenchBarTooltipSide";
@@ -102,6 +103,15 @@ export function useViewerWorkbenchBarButtons(
   }, [isAnnotationsPath]);
 
   const searchLabel = t("workbenchBar.search", "Search PDF");
+  // The shortcut tells this apart from Search Scripta (Ctrl+K), which looks through the whole app.
+  const searchTooltip = t(
+    "workbenchBar.withShortcut",
+    "{{label}} ({{shortcut}})",
+    {
+      label: searchLabel,
+      shortcut: findShortcutLabel(),
+    },
+  );
   const panLabel = t("workbenchBar.panMode", "Pan Mode");
   const applyRedactionsLabel = t(
     "workbenchBar.applyRedactionsFirst",
@@ -193,7 +203,7 @@ export function useViewerWorkbenchBarButtons(
               <div style={{ display: "inline-flex" }}>
                 {/* Inside the Popover: Tooltip binds by cloning, and Popover passes no ref on. */}
                 <Tooltip
-                  content={searchLabel}
+                  content={searchTooltip}
                   position={tooltipPosition}
                   offset={12}
                   arrow

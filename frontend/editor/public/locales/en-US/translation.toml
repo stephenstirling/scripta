@@ -10272,6 +10272,7 @@ toggleComments = "Comments"
 toggleLayers = "Toggle Layers"
 toggleSidebar = "Toggle Sidebar"
 viewer = "Viewer"
+withShortcut = "{{label}} ({{shortcut}})"
 
 [workspace]
 title = "Workspace"
