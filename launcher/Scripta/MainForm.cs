@@ -152,7 +152,11 @@ internal sealed class MainForm : Form
     {
         core.Settings.AreDevToolsEnabled = false;
         core.Settings.IsStatusBarEnabled = false;
-        core.Settings.IsZoomControlEnabled = true;
+        // Ctrl+wheel and a touchpad pinch zoom the PDF, which the page handles, not the whole window; a window zoom
+        // left from before is put back to normal.
+        core.Settings.IsZoomControlEnabled = false;
+        core.Settings.IsPinchZoomEnabled = false;
+        _web.ZoomFactor = 1.0;
         // Scripta is an app, not a browser: no saving or printing the page, finding in it, reloading, zooming it from
         // the keyboard or new windows. WebView2 ran those even when the page had handled the key. Text editing keys
         // (cut, copy, paste, undo, redo, select all) and movement keys are kept, and the page still gets every key.
