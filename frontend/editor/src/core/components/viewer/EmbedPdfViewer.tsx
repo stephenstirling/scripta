@@ -38,6 +38,7 @@ import { useFormFill } from "@app/tools/formFill/FormFillContext";
 import { FormSaveBar } from "@app/tools/formFill/FormSaveBar";
 import { FORM_APPLY_EVENT } from "@app/tools/formFill/formFillEvents";
 import { useViewerKeyCommand } from "@app/hooks/useViewerKeyCommand";
+import { useViewerFindZoomKeys } from "@app/components/viewer/useViewerFindZoomKeys";
 import { useMeasurementManager } from "@app/hooks/useMeasurementManager";
 import { ScaleCalibrationDialog } from "@app/components/viewer/ScaleCalibrationDialog";
 import { usePolicyFileBadges } from "@app/hooks/usePolicyFileBadges";
@@ -640,6 +641,14 @@ const EmbedPdfViewerContent = ({
 
   const viewerKeyCommand = useViewerKeyCommand();
 
+  useViewerFindZoomKeys(!!effectiveFile && !isApplyingSignatures, (command) => {
+    if (command === "zoomIn") zoomActions.zoomIn();
+    else if (command === "zoomOut") zoomActions.zoomOut();
+    else if (command === "zoomFit") zoomActions.requestZoom(ZoomMode.FitWidth);
+    else if (isSearchInterfaceVisible) window.dispatchEvent(new CustomEvent("refocus-search-input"));
+    else searchInterfaceActions.open();
+  });
+
   const policyFileBadges = usePolicyFileBadges();
   const policyEnforcing = !!activeFileId && (policyFileBadges.get(activeFileId) ?? []).some((p) => p.enforcing);
   // Use a ref so the keydown handler always reads the latest value without
@@ -686,20 +695,6 @@ const EmbedPdfViewerContent = ({
                   }
                 }
                 return;
-              case "=":
-              case "+":
-                event.preventDefault();
-                zoomActions.zoomIn();
-                return;
-              case "-":
-              case "_":
-                event.preventDefault();
-                zoomActions.zoomOut();
-                return;
-              case "0":
-                event.preventDefault();
-                zoomActions.requestZoom(ZoomMode.FitWidth);
-                return;
             }
           }
         }
@@ -713,15 +708,6 @@ const EmbedPdfViewerContent = ({
       // Modifier key shortcuts (Ctrl/Cmd + key)
       if (mod) {
         switch (event.key) {
-          case "f":
-          case "F":
-            event.preventDefault();
-            if (isSearchInterfaceVisible) {
-              window.dispatchEvent(new CustomEvent("refocus-search-input"));
-            } else {
-              searchInterfaceActions.open();
-            }
-            return;
           case "s":
           case "S":
             // Ctrl+S: Save/apply changes
