@@ -117,8 +117,13 @@ export default function WorkbenchBar({
     clearFilesPageReturnRoute();
     navigate(target);
   }, [returnRoute, navigate]);
-  const { buttons, actions, allButtonsDisabled, viewFileActions } =
-    useWorkbenchBar();
+  const {
+    buttons,
+    actions,
+    allButtonsDisabled,
+    viewFileActions,
+    setFileCommands,
+  } = useWorkbenchBar();
   const { toolPanelMode, leftPanelView, customWorkbenchViews } =
     useToolWorkflow();
   const { selectedTool } = useNavigationState();
@@ -415,14 +420,35 @@ export default function WorkbenchBar({
 
   const actionsDisabled =
     totalItems === 0 || allButtonsDisabled || disableForFullscreen;
+  // Save, Save As and Close act on an open document. The library has none: it
+  // lists files, and opening one is what the other views are for.
+  const showsFileActions = !isCustomView && currentView !== "myFiles";
+  const exportDisabled = actionsDisabled || policyEnforcing;
+
+  // The title bar's menu and shortcuts run the same handlers, offered when the
+  // buttons are. Refreshed every render, as the handlers close over the files.
+  useEffect(() => {
+    setFileCommands(
+      {
+        save: () => handleExportAll(false),
+        saveAs: () => handleExportAll(true),
+        print: handlePrint,
+        close: handleClose,
+      },
+      {
+        save: showsFileActions && !exportDisabled,
+        print: currentView === "viewer" && !exportDisabled,
+        close: showsFileActions && !actionsDisabled,
+      },
+    );
+  });
+  useEffect(() => () => setFileCommands(null), [setFileCommands]);
 
   // Shared by the mobile overflow menu and the desktop icon cluster so the two
   // stay in step; each renders the same actions in its own shape.
   const globalActionProps: WorkbenchBarActionsProps = {
     currentView,
-    // Save, Save As and Close act on an open document. The library has none: it
-    // lists files, and opening one is what the other views are for.
-    showsFileActions: !isCustomView && currentView !== "myFiles",
+    showsFileActions,
     actionsDisabled,
     policyEnforcing,
     downloadLabel: downloadTooltip,

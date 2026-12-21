@@ -53,6 +53,9 @@ const h = vi.hoisted<{
 vi.mock("@app/pages/HomePage", () => ({ default: () => null }));
 vi.mock("@app/pages/SettingsPage", () => ({ default: () => null }));
 vi.mock("@app/components/docs/DocsPage", () => ({ default: () => null }));
+vi.mock("@app/components/layout/HostRequests", () => ({
+  HostRequests: () => null,
+}));
 vi.mock("@app/components/shared/NavigationWarningModal", () => ({
   default: () => null,
 }));

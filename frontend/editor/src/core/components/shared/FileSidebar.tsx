@@ -71,10 +71,17 @@ import { useFilesPage } from "@app/contexts/FilesPageContext";
 import type { FolderId, FolderRecord } from "@app/types/folder";
 import { useToolEligibleFileIds } from "@app/contexts/ToolFileEligibilityContext";
 import { useWorkbenchFileDrop } from "@app/components/layout/useWorkbenchFileDrop";
+import { CONVERT_SUPPORTED_FORMATS } from "@app/constants/convertSupportedFornats";
 import "@app/components/shared/FileSidebar.css";
 
 // Shared with the processor sidebar via tokens, so the two cannot drift.
 const SIDEBAR_WIDTH = "var(--sidebar-w)";
+const OPENABLE_FILE_TYPES = [
+  ".pdf",
+  ...CONVERT_SUPPORTED_FORMATS.filter((ext) => ext !== "pdf").map(
+    (ext) => `.${ext}`,
+  ),
+].join(",");
 
 // Stable empty props for rows without policies, so the memoized
 // FileItem isn't re-rendered by a fresh `?? []` identity on every list render.
@@ -1162,7 +1169,9 @@ const FileSidebar = forwardRef<HTMLDivElement, FileSidebarProps>(
             ref={nativeFileInputRef}
             type="file"
             multiple
-            // The global workspace accepts all formats for conversion, merging and extraction.
+            // PDFs and what Scripta converts, as the dialog's default; it also
+            // offers all files, which the workspace takes for extraction.
+            accept={OPENABLE_FILE_TYPES}
             style={{ display: "none" }}
             onChange={handleNativeFilePick}
             data-testid="file-input"

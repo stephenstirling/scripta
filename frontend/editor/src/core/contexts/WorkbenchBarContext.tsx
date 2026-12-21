@@ -3,13 +3,22 @@ import React, {
   useCallback,
   useContext,
   useMemo,
+  useRef,
   useState,
 } from "react";
 import {
   WorkbenchBarAction,
   WorkbenchBarButtonConfig,
+  WorkbenchFileCommands,
+  WorkbenchFileCommandsAvailable,
   WorkbenchViewFileActions,
 } from "@app/types/workbenchBar";
+
+const NO_FILE_COMMANDS: WorkbenchFileCommandsAvailable = {
+  save: false,
+  print: false,
+  close: false,
+};
 
 interface WorkbenchBarContextValue {
   buttons: WorkbenchBarButtonConfig[];
@@ -17,6 +26,13 @@ interface WorkbenchBarContextValue {
   allButtonsDisabled: boolean;
   viewFileActions: WorkbenchViewFileActions | null;
   setViewFileActions: (actions: WorkbenchViewFileActions | null) => void;
+  /** A ref, as the handlers change with every file; absent while no bar is mounted. */
+  fileCommands: React.RefObject<WorkbenchFileCommands | null>;
+  fileCommandsAvailable: WorkbenchFileCommandsAvailable;
+  setFileCommands: (
+    commands: WorkbenchFileCommands | null,
+    available?: WorkbenchFileCommandsAvailable,
+  ) => void;
   registerButtons: (buttons: WorkbenchBarButtonConfig[]) => void;
   unregisterButtons: (ids: string[]) => void;
   setAction: (id: string, action?: WorkbenchBarAction) => void;
@@ -41,6 +57,27 @@ export function WorkbenchBarProvider({
     useState<boolean>(false);
   const [viewFileActions, setViewFileActions] =
     useState<WorkbenchViewFileActions | null>(null);
+  const fileCommands = useRef<WorkbenchFileCommands | null>(null);
+  const [fileCommandsAvailable, setFileCommandsAvailable] =
+    useState<WorkbenchFileCommandsAvailable>(NO_FILE_COMMANDS);
+
+  const setFileCommands = useCallback(
+    (
+      commands: WorkbenchFileCommands | null,
+      available: WorkbenchFileCommandsAvailable = NO_FILE_COMMANDS,
+    ) => {
+      fileCommands.current = commands;
+      const next = commands ? available : NO_FILE_COMMANDS;
+      setFileCommandsAvailable((prev) =>
+        prev.save === next.save &&
+        prev.print === next.print &&
+        prev.close === next.close
+          ? prev
+          : next,
+      );
+    },
+    [],
+  );
 
   const registerButtons = useCallback(
     (newButtons: WorkbenchBarButtonConfig[]) => {
@@ -106,6 +143,9 @@ export function WorkbenchBarProvider({
       allButtonsDisabled,
       viewFileActions,
       setViewFileActions,
+      fileCommands,
+      fileCommandsAvailable,
+      setFileCommands,
       registerButtons,
       unregisterButtons,
       setAction,
@@ -117,6 +157,8 @@ export function WorkbenchBarProvider({
       actions,
       allButtonsDisabled,
       viewFileActions,
+      fileCommandsAvailable,
+      setFileCommands,
       registerButtons,
       unregisterButtons,
       setAction,

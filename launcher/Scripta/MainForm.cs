@@ -15,8 +15,11 @@ namespace Scripta.Launcher;
 /// and <c>{"type":"scripta.printer","requestId","action":"status"|"add"|"remove"}</c>, answered with
 /// <c>{"type":"scripta.printer.reply","requestId","installed",("error")}</c>, <c>{"type":"scripta.updates","requestId"}</c>,
 /// answered with <c>{"type":"scripta.updates.reply","requestId","integra","canOpenIntegra"}</c> (see <see cref="IntegraUpdates"/>),
-/// and <c>{"type":"scripta.openIntegra"}</c>;
-/// frontend/editor/src/core/services/hostWindow.ts sends them and must stay in step.
+/// <c>{"type":"scripta.openIntegra"}</c>, and <c>{"type":"scripta.exit"}</c> (the file menu's Exit: closes the window,
+/// which stops the engine); frontend/editor/src/core/services/hostWindow.ts sends them and must stay in step.
+/// The page may read the clipboard (the file menu's New, From clipboard) without WebView2 asking first. A Ctrl shortcut
+/// that reaches the window rather than the page is sent on as <c>{"type":"scripta.key","key","code","shift"}</c>
+/// (see <see cref="ProcessCmdKey"/>), which hostKeys.ts in the same folder replays.
 /// </summary>
 internal sealed class MainForm : Form
 {
@@ -151,9 +154,22 @@ internal sealed class MainForm : Form
     {
         core.Settings.AreDevToolsEnabled = false;
         core.Settings.IsStatusBarEnabled = false;
-        core.Settings.IsZoomControlEnabled = true;
+        // Ctrl+wheel and a touchpad pinch zoom the PDF, which the page handles, not the whole window; a window zoom
+        // left from before is put back to normal.
+        core.Settings.IsZoomControlEnabled = false;
+        core.Settings.IsPinchZoomEnabled = false;
+        _web.ZoomFactor = 1.0;
+        // Scripta is an app, not a browser: no saving or printing the page, finding in it, reloading, zooming it from
+        // the keyboard or new windows. WebView2 ran those even when the page had handled the key. Text editing keys
+        // (cut, copy, paste, undo, redo, select all) and movement keys are kept, and the page still gets every key.
+        core.Settings.AreBrowserAcceleratorKeysEnabled = false;
 
         core.NavigationCompleted += (_, _) => _loading.Visible = false;
+        core.PermissionRequested += (_, e) =>
+        {
+            if (e.PermissionKind == CoreWebView2PermissionKind.ClipboardRead && IsEngineAddress(e.Uri))
+                e.State = CoreWebView2PermissionState.Allow;
+        };
         core.NavigationStarting += (_, e) =>
         {
             if (IsEngineAddress(e.Uri) || e.Uri.StartsWith("about:", StringComparison.Ordinal)) return;
@@ -200,6 +216,10 @@ internal sealed class MainForm : Form
                 case "scripta.openIntegra":
                     IntegraUpdates.Open();
                     break;
+                case "scripta.exit":
+                    // After this message's handler returns, so WebView2 isn't torn down inside its own callback.
+                    BeginInvoke(new Action(Close));
+                    break;
                 case "scripta.notify" when StringField(root, "title") is { } title:
                     var inUse = ActiveForm == this && WindowState != FormWindowState.Minimized;
                     if (!inUse)
@@ -240,6 +260,63 @@ internal sealed class MainForm : Form
         });
         _web.CoreWebView2?.PostWebMessageAsJson(reply);
     }
+
+    /// <summary>
+    /// A dialog the page opens (Open, Save as, Print) disables this window. When it closes, Windows focuses the window
+    /// while it is still disabled, so the focus can't pass on to the page, and no key reached Scripta until a click.
+    /// Focus is passed on once the window is enabled again, and whenever the window itself takes it.
+    /// </summary>
+    protected override void WndProc(ref Message m)
+    {
+        base.WndProc(ref m);
+        const int WM_SETFOCUS = 0x0007, WM_ENABLE = 0x000A;
+        if (m.Msg == WM_SETFOCUS || (m.Msg == WM_ENABLE && m.WParam != IntPtr.Zero))
+            BeginInvoke(new Action(FocusPage));
+    }
+
+    private void FocusPage()
+    {
+        if (!Enabled || _loading.Visible || _web.CoreWebView2 is null || _web.ContainsFocus) return;
+        if (ActiveForm == this) _web.Focus();
+    }
+
+    /// <summary>
+    /// Keys come here only while Windows has left keyboard focus on the window itself rather than the page, where
+    /// Scripta's shortcuts would otherwise do nothing. A Ctrl shortcut is sent on to the page as if pressed there, and
+    /// focus goes back to the page for the next key.
+    /// </summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        if ((keyData & Keys.Control) != 0 && (keyData & Keys.Alt) == 0 && !_loading.Visible
+            && _web.CoreWebView2 is { } core && PageKey(keyData & Keys.KeyCode) is var (key, code))
+        {
+            var shift = (keyData & Keys.Shift) != 0;
+            core.PostWebMessageAsJson(JsonSerializer.Serialize(new
+            {
+                type = "scripta.key",
+                key = shift && key.Length == 1 && char.IsLetter(key[0]) ? key.ToUpperInvariant() : shift && key == "=" ? "+" : key,
+                code,
+                shift,
+            }));
+            FocusPage();
+            return true;
+        }
+        return base.ProcessCmdKey(ref msg, keyData);
+    }
+
+    /// <summary>The page's names (KeyboardEvent key and code) for a key Scripta's shortcuts use; null for others.</summary>
+    private static (string Key, string Code)? PageKey(Keys key) => key switch
+    {
+        >= Keys.A and <= Keys.Z => (((char)('a' + (key - Keys.A))).ToString(), $"Key{(char)('A' + (key - Keys.A))}"),
+        >= Keys.D0 and <= Keys.D9 => (((char)('0' + (key - Keys.D0))).ToString(), $"Digit{key - Keys.D0}"),
+        Keys.Oemplus => ("=", "Equal"),
+        Keys.OemMinus => ("-", "Minus"),
+        Keys.Add => ("+", "NumpadAdd"),
+        Keys.Subtract => ("-", "NumpadSubtract"),
+        Keys.NumPad0 => ("0", "Numpad0"),
+        Keys.Tab => ("Tab", "Tab"),
+        _ => null,
+    };
 
     private static string? StringField(JsonElement root, string name) =>
         root.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString() : null;

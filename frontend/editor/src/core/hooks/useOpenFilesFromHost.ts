@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useFileHandler } from "@app/hooks/useFileHandler";
-import { useFileSelection } from "@app/contexts/FileContext";
-import { useNavigationActions } from "@app/contexts/NavigationContext";
-import { useToolWorkflowActions } from "@app/contexts/ToolWorkflowContext";
-import { useViewer } from "@app/contexts/ViewerContext";
+import { useLocation, useNavigate } from "react-router-dom";
 import { alert } from "@app/components/toast";
 import { webViewHost } from "@app/services/webViewHost";
-import { requestConvertPreset } from "@app/services/convertPreset";
+import { isOpenFilesMode, useOpenFiles, type OpenFilesMode } from "@app/hooks/useOpenFiles";
+import { stripBasePath } from "@app/constants/app";
+import { DOCS_PATH } from "@app/routes/docsRoute";
+import { EDITOR_BASENAME } from "@app/routes/editorBasename";
 
 /**
  * What the program hosting this page asks of it: a PDF double-clicked in Windows, a right-click action on files in
@@ -23,22 +22,11 @@ export interface HostFile {
   url: string;
 }
 
-const MODES = ["open", "combine", "convert", "compress", "ocr"] as const;
-export type OpenFilesMode = (typeof MODES)[number];
-
 export interface OpenFilesRequest {
   type: "scripta.openFiles";
   mode: OpenFilesMode;
   files: HostFile[];
 }
-
-/** The tool each right-click action opens on its files; "open" shows them in the viewer instead. */
-const TOOL_FOR_MODE = {
-  combine: "merge",
-  convert: "convert",
-  compress: "compress",
-  ocr: "ocr",
-} as const satisfies Record<Exclude<OpenFilesMode, "open">, string>;
 
 export function isScanRequest(data: unknown): boolean {
   if (typeof data !== "object" || data === null) return false;
@@ -51,7 +39,7 @@ export function isOpenFilesRequest(data: unknown): data is OpenFilesRequest {
   const request = data as Partial<OpenFilesRequest>;
   return (
     request.type === "scripta.openFiles" &&
-    MODES.includes(request.mode as OpenFilesMode) &&
+    isOpenFilesMode(request.mode) &&
     Array.isArray(request.files) &&
     request.files.every((file) => typeof file?.name === "string" && typeof file?.url === "string")
   );
@@ -73,11 +61,19 @@ async function download(file: HostFile): Promise<File> {
 export function useOpenFilesFromHost(): { scanRequested: boolean; closeScan: () => void } {
   const [scanRequested, setScanRequested] = useState(false);
   const { t } = useTranslation();
-  const { addFiles } = useFileHandler();
-  const { setSelectedFiles } = useFileSelection();
-  const { actions: navActions } = useNavigationActions();
-  const { handleToolSelect } = useToolWorkflowActions();
-  const { setActiveFileId } = useViewer();
+  const openFiles = useOpenFiles();
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+
+  // Settings and the documentation have no workbench to show the files in.
+  const showEditor = () => {
+    const path = stripBasePath(pathnameRef.current);
+    if (path.startsWith("/settings") || path.startsWith(DOCS_PATH)) navigate(EDITOR_BASENAME);
+  };
+  const showEditorRef = useRef(showEditor);
+  showEditorRef.current = showEditor;
 
   const openRef = useRef<(request: OpenFilesRequest) => Promise<void>>(async () => {});
   openRef.current = async (request) => {
@@ -95,18 +91,8 @@ export function useOpenFilesFromHost(): { scanRequested: boolean; closeScan: () 
         durationMs: 5000,
       });
     }
-    if (files.length === 0) return;
-
-    const added = await addFiles(files, { selectFiles: false });
-    const ids = added.map((file) => file.fileId);
-    setSelectedFiles(ids);
-    if (request.mode === "open" || (request.mode === "combine" && ids.length < 2)) {
-      setActiveFileId(ids[0]);
-      navActions.setWorkbench("viewer");
-      return;
-    }
-    handleToolSelect(TOOL_FOR_MODE[request.mode]);
-    if (request.mode === "convert") requestConvertPreset({ toExtension: "pdf" });
+    showEditorRef.current();
+    await openFiles(files, request.mode);
   };
 
   useEffect(() => {
@@ -114,7 +100,10 @@ export function useOpenFilesFromHost(): { scanRequested: boolean; closeScan: () 
     if (!host) return;
     const onMessage = (event: MessageEvent<unknown>) => {
       if (isOpenFilesRequest(event.data)) void openRef.current(event.data);
-      else if (isScanRequest(event.data)) setScanRequested(true);
+      else if (isScanRequest(event.data)) {
+        showEditorRef.current();
+        setScanRequested(true);
+      }
     };
     host.addEventListener("message", onMessage);
     // Sent after the listener is attached, so a file the host queued during startup isn't lost.

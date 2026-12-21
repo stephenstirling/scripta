@@ -19,7 +19,8 @@ let lastPrinterRequest = 0;
  * Contract with launcher/Scripta/MainForm.cs, which must stay in step: `{ type: "scripta.theme", dark }`,
  * `{ type: "scripta.notify", title, body }`, `{ type: "scripta.printer", requestId, action }` answered by
  * `{ type: "scripta.printer.reply", requestId, installed, error? }`, `{ type: "scripta.updates", requestId }` answered by
- * `{ type: "scripta.updates.reply", requestId, integra, canOpenIntegra }`, and `{ type: "scripta.openIntegra" }`.
+ * `{ type: "scripta.updates.reply", requestId, integra, canOpenIntegra }`, `{ type: "scripta.openIntegra" }`, and
+ * `{ type: "scripta.exit" }`, which closes the window.
  */
 export function tellHostTheme(dark: boolean): void {
   webViewHost()?.postMessage({ type: "scripta.theme", dark });
@@ -111,4 +112,14 @@ export function askHostUpdateSource(timeoutMs = 2000): Promise<HostUpdateSource>
 /** Starts Integra, which shows and installs Scripta's updates. */
 export function openIntegra(): void {
   webViewHost()?.postMessage({ type: "scripta.openIntegra" });
+}
+
+/** Whether the page is in Scripta's own window, which can close itself; a browser tab can't. */
+export function canExitApp(): boolean {
+  return webViewHost() !== undefined;
+}
+
+/** Closes Scripta's window and stops the engine. The caller asks about unsaved work first. */
+export function exitApp(): void {
+  webViewHost()?.postMessage({ type: "scripta.exit" });
 }

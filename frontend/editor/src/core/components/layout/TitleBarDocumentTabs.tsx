@@ -69,8 +69,9 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
       const next = stepTab(open, current, shortcut === "next" ? 1 : -1);
       if (next) latest.current.show(next);
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    // Captured, so a field that stops key events (a form field) can't swallow them.
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
   }, []);
 
   if (fileStubs.length === 0) return null;

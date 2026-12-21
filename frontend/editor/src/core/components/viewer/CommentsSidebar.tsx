@@ -719,6 +719,7 @@ function ReplyComposer({ value, onChange, onSubmit }: ReplyComposerProps) {
       <TextInput
         placeholder={t("viewer.comments.addReplyPlaceholder", "Add reply...")}
         size="sm"
+        spellCheck
         value={value}
         onKeyDown={(e) => {
           if (e.key === "Enter" && canSubmit) {
