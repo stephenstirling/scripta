@@ -1767,102 +1767,6 @@ label = "Aktifkan Tautan Berbagi"
 description = "Izinkan pengguna membuat sesi penandatanganan dokumen multi-peserta. Memerlukan penyimpanan file di server diaktifkan."
 title = "Aktifkan Penandatanganan Grup"
 
-[admin.settings.telegram]
-description = "Konfigurasikan konektivitas bot Telegram, kontrol akses, dan perilaku umpan balik."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Batasi pengguna atau channel mana yang dapat berinteraksi dengan bot."
-title = "Kontrol Akses"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Masukkan ID channel Telegram yang diizinkan berinteraksi dengan bot."
-label = "ID Channel yang Diizinkan"
-placeholder = "Tambahkan ID channel lalu tekan Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Masukkan ID pengguna Telegram yang diizinkan berinteraksi dengan bot."
-label = "ID Pengguna yang Diizinkan"
-placeholder = "Tambahkan ID pengguna lalu tekan Enter"
-
-[admin.settings.telegram.botToken]
-description = "Token API yang diberikan oleh BotFather untuk bot Telegram Anda."
-label = "Token Bot"
-
-[admin.settings.telegram.botUsername]
-description = "Nama pengguna publik bot Telegram Anda."
-label = "Nama Pengguna Bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Tambahkan ID obrolan ke folder file masuk untuk memisahkan unggahan per obrolan."
-label = "Gunakan Akhiran Folder Kustom"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Saat diaktifkan, hanya ID channel yang terdaftar yang dapat menggunakan bot."
-label = "Izinkan ID Channel Tertentu"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Saat diaktifkan, hanya ID pengguna yang terdaftar yang dapat menggunakan bot."
-label = "Izinkan ID Pengguna Tertentu"
-
-[admin.settings.telegram.enabled]
-description = "Izinkan pengguna berinteraksi dengan Scripta melalui bot Telegram yang Anda konfigurasi."
-label = "Aktifkan Bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Pilih kapan bot harus mengirim umpan balik ke pengguna dan channel."
-title = "Pesan Umpan Balik"
-
-[admin.settings.telegram.feedback.channel]
-title = "Aturan Umpan Balik Channel"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Tampilkan pesan kesalahan terperinci untuk channel."
-label = "Tampilkan pesan kesalahan (Channel)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Kirim pesan kesalahan pemrosesan ke channel."
-label = "Tampilkan kesalahan pemrosesan (Channel)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Sembunyikan respons tidak ada dokumen yang valid untuk unggahan channel."
-label = "Tampilkan \"Tidak ada dokumen yang valid\" (Channel)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kendalikan apakah bot mengirim pesan umpan balik sama sekali."
-label = "Aktifkan Umpan Balik"
-
-[admin.settings.telegram.feedback.user]
-title = "Aturan Umpan Balik Pengguna"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Tampilkan pesan kesalahan terperinci untuk pengguna."
-label = "Tampilkan pesan kesalahan (Pengguna)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Kirim pesan kesalahan pemrosesan ke pengguna."
-label = "Tampilkan kesalahan pemrosesan (Pengguna)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Sembunyikan respons tidak ada dokumen yang valid untuk unggahan pengguna."
-label = "Tampilkan \"Tidak ada dokumen yang valid\" (Pengguna)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Folder di bawah direktori pipeline tempat file Telegram masuk disimpan."
-label = "Folder Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval antara pemeriksaan pembaruan Telegram baru."
-label = "Interval Polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kendalikan interval polling dan batas waktu pemrosesan untuk unggahan Telegram."
-title = "Pemrosesan"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Waktu maksimum menunggu pekerjaan pemrosesan sebelum melaporkan kesalahan."
-label = "Batas Waktu Pemrosesan (detik)"
-
 [admin.settings.unsavedChanges]
 cancel = "Lanjutkan Mengedit"
 discard = "Buang Perubahan"
@@ -8302,7 +8206,6 @@ update = "Perbarui kata sandi"
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "Masuk & keamanan"
-telegram = "Telegram"
 title = "Keamanan & masuk"
 
 [settings.server]

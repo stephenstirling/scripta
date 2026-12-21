@@ -1767,102 +1767,6 @@ label = "تمكين روابط المشاركة"
 description = "السماح للمستخدمين بإنشاء جلسات توقيع بمشاركة عدة أطراف. يتطلب تمكين تخزين ملفات الخادم."
 title = "تفعيل توقيع المجموعة"
 
-[admin.settings.telegram]
-description = "اضبط اتصال روبوت Telegram، ضوابط الوصول، وسلوك التغذية الراجعة."
-title = "روبوت Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "تقييد المستخدمين أو القنوات التي يمكنها التفاعل مع الروبوت."
-title = "التحكم بالوصول"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "أدخل معرّفات قنوات Telegram المسموح لها بالتفاعل مع الروبوت."
-label = "معرّفات القنوات المسموح بها"
-placeholder = "أضف معرّف قناة واضغط إدخال"
-
-[admin.settings.telegram.allowUserIDs]
-description = "أدخل معرّفات مستخدم Telegram المسموح لها بالتفاعل مع الروبوت."
-label = "معرّفات المستخدم المسموح بها"
-placeholder = "أضف معرّف مستخدم واضغط إدخال"
-
-[admin.settings.telegram.botToken]
-description = "رمز API المُقدَّم من BotFather لروبوت Telegram."
-label = "رمز الروبوت"
-
-[admin.settings.telegram.botUsername]
-description = "الاسم العام لروبوت Telegram."
-label = "اسم مستخدم الروبوت"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "إلحاق معرّف الدردشة بمجلدات الملفات الواردة لعزل الرفع لكل دردشة."
-label = "استخدام لاحقة مجلد مخصصة"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "عند التمكين، يمكن فقط لمعرفات القنوات المدرجة استخدام الروبوت."
-label = "السماح بمعرفات قنوات محددة"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "عند التمكين، يمكن فقط لمعرفات المستخدم المدرجة استخدام الروبوت."
-label = "السماح بمعرفات مستخدم محددة"
-
-[admin.settings.telegram.enabled]
-description = "السماح للمستخدمين بالتفاعل مع Scripta عبر روبوت Telegram المُكوَّن لديك."
-label = "تمكين روبوت Telegram"
-
-[admin.settings.telegram.feedback]
-description = "اختر متى يجب أن يرسل الروبوت رسائل تغذية راجعة للمستخدمين والقنوات."
-title = "رسائل التغذية الراجعة"
-
-[admin.settings.telegram.feedback.channel]
-title = "قواعد تغذية القنوات"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "إظهار رسائل خطأ مفصّلة للقنوات."
-label = "إظهار رسائل الخطأ (القناة)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "إرسال رسائل أخطاء المعالجة إلى القنوات."
-label = "إظهار أخطاء المعالجة (القناة)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "إخفاء رد عدم وجود مستند صالح لرفع القنوات."
-label = "إظهار \"لا يوجد مستند صالح\" (القناة)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "التحكم فيما إذا كان الروبوت يرسل رسائل تغذية راجعة من عدمه."
-label = "تمكين التغذية الراجعة"
-
-[admin.settings.telegram.feedback.user]
-title = "قواعد تغذية المستخدم"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "إظهار رسائل خطأ مفصّلة للمستخدمين."
-label = "إظهار رسائل الخطأ (المستخدم)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "إرسال رسائل أخطاء المعالجة إلى المستخدمين."
-label = "إظهار أخطاء المعالجة (المستخدم)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "إخفاء رد عدم وجود مستند صالح لرفع المستخدمين."
-label = "إظهار \"لا يوجد مستند صالح\" (المستخدم)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "مجلد تحت دليل خط المعالجة حيث تُخزَّن ملفات Telegram الواردة."
-label = "مجلد الوارد"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "الفاصل بين التحقق من تحديثات Telegram الجديدة."
-label = "فاصل الاستطلاع (مللي ثانية)"
-
-[admin.settings.telegram.processing]
-description = "التحكم بفواصل الاستطلاع ومهلات المعالجة لعمليات الرفع عبر Telegram."
-title = "المعالجة"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "المدة القصوى لانتظار مهمة معالجة قبل الإبلاغ عن خطأ."
-label = "مهلة المعالجة (ثوانٍ)"
-
 [admin.settings.unsavedChanges]
 cancel = "متابعة التحرير"
 discard = "تجاهل التغييرات"
@@ -8302,7 +8206,6 @@ update = "تحديث كلمة المرور"
 [settings.securityAuth]
 connections = "تسجيل الدخول الأحادي"
 security = "تسجيل الدخول والأمان"
-telegram = "Telegram"
 title = "الأمان وتسجيل الدخول"
 
 [settings.server]

@@ -1767,102 +1767,6 @@ label = "Megosztási linkek engedélyezése"
 description = "Engedélyezi több résztvevős dokumentum-aláírási munkamenetek létrehozását. A szerveres fájltárolás engedélyezése szükséges."
 title = "Csoportos aláírás engedélyezése"
 
-[admin.settings.telegram]
-description = "A Telegram bot csatlakozásának, hozzáférésének és visszajelzési viselkedésének konfigurálása."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Korlátozza, mely felhasználók vagy csatornák léphetnek kapcsolatba a bottal."
-title = "Hozzáférés-szabályozás"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Adja meg a Telegram csatornaazonosítókat, amelyek használhatják a botot."
-label = "Engedélyezett csatornaazonosítók"
-placeholder = "Adjon hozzá csatornaazonosítót és nyomja meg az entert"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Adja meg a Telegram felhasználóazonosítókat, akik használhatják a botot."
-label = "Engedélyezett felhasználóazonosítók"
-placeholder = "Adjon hozzá azonosítót és nyomja meg az entert"
-
-[admin.settings.telegram.botToken]
-description = "A BotFather által biztosított API token a Telegram bothoz."
-label = "Bot token"
-
-[admin.settings.telegram.botUsername]
-description = "A Telegram bot nyilvános felhasználóneve."
-label = "Bot felhasználónév"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "A csevegés azonosítójának hozzáfűzése a bejövő fájlmappákhoz, hogy csevegésenként elkülönüljenek a feltöltések."
-label = "Egyedi mappautótag használata"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Bekapcsolva csak a listában szereplő csatornaazonosítók használhatják a botot."
-label = "Csak megadott csatornaazonosítók engedélyezése"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Bekapcsolva csak a listában szereplő felhasználóazonosítók használhatják a botot."
-label = "Csak megadott felhasználóazonosítók engedélyezése"
-
-[admin.settings.telegram.enabled]
-description = "Lehetővé teszi a felhasználóknak a Scripta használatát a beállított Telegram botján keresztül."
-label = "Telegram bot engedélyezése"
-
-[admin.settings.telegram.feedback]
-description = "Válassza ki, mikor küldjön a bot visszajelzést a felhasználóknak és csatornáknak."
-title = "Visszajelzések"
-
-[admin.settings.telegram.feedback.channel]
-title = "Csatorna visszajelzési szabályok"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Részletes hibaüzenetek megjelenítése csatornák számára."
-label = "Hibaüzenetek megjelenítése (csatorna)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Feldolgozási hibaüzenetek küldése csatornáknak."
-label = "Feldolgozási hibák megjelenítése (csatorna)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "A „nincs érvényes dokumentum” válasz elnyomása csatorna feltöltéseknél."
-label = "„Nincs érvényes dokumentum” megjelenítése (csatorna)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Szabályozza, küld-e a bot egyáltalán visszajelzéseket."
-label = "Visszajelzések engedélyezése"
-
-[admin.settings.telegram.feedback.user]
-title = "Felhasználói visszajelzési szabályok"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Részletes hibaüzenetek megjelenítése felhasználók számára."
-label = "Hibaüzenetek megjelenítése (felhasználó)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Feldolgozási hibaüzenetek küldése felhasználóknak."
-label = "Feldolgozási hibák megjelenítése (felhasználó)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "A „nincs érvényes dokumentum” válasz elnyomása felhasználói feltöltéseknél."
-label = "„Nincs érvényes dokumentum” megjelenítése (felhasználó)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "A pipeline könyvtár alatti mappa, ahová a beérkező Telegram fájlok kerülnek."
-label = "Bejövő mappa"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Az új Telegram frissítések ellenőrzései közti időköz."
-label = "Lekérdezési időköz (ms)"
-
-[admin.settings.telegram.processing]
-description = "A lekérdezési időközök és időkorlátok szabályozása a Telegram feltöltésekhez."
-title = "Feldolgozás"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximális várakozási idő egy feldolgozási feladatra hiba jelentése előtt."
-label = "Feldolgozási időkorlát (másodperc)"
-
 [admin.settings.unsavedChanges]
 cancel = "Szerkesztés folytatása"
 discard = "Módosítások elvetése"
@@ -8302,7 +8206,6 @@ update = "Jelszó frissítése"
 [settings.securityAuth]
 connections = "Egyszeri bejelentkezés"
 security = "Bejelentkezés és biztonság"
-telegram = "Telegram"
 title = "Biztonság és bejelentkezés"
 
 [settings.server]

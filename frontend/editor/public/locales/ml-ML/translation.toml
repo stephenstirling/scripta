@@ -1767,102 +1767,6 @@ label = "ഷെയർ ലിങ്കുകൾ പ്രവർത്തനക്
 description = "ബഹു-പങ്കാളി ഡോക്യുമെന്റ് ഒപ്പിടൽ സെഷനുകൾ സൃഷ്ടിക്കാൻ ഉപയോക്താക്കൾക്ക് അനുവാദം നൽകുക. ഇതിന് സെർവർ ഫയൽ സംഭരണം പ്രവർത്തനക്ഷമമാക്കണം."
 title = "ഗ്രൂപ്പ് സൈനിംഗ് പ്രവർത്തനക്ഷമമാക്കുക"
 
-[admin.settings.telegram]
-description = "Telegram ബോട്ടിന്റെ കണക്റ്റിവിറ്റി, ആക്സസ് നിയന്ത്രണങ്ങൾ, ഫീഡ്ബാക്ക് പെരുമാറ്റം എന്നിവ കോൺഫിഗർ ചെയ്യുക."
-title = "Telegram ബോട്ട്"
-
-[admin.settings.telegram.accessControl]
-description = "ഏത് ഉപയോക്താക്കളോ ചാനലുകളോ ബോട്ടുമായി ഇടപഴകാമെന്ന് നിയന്ത്രിക്കുക."
-title = "പ്രവേശന നിയന്ത്രണം"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "ബോട്ടുമായി ഇടപഴകാൻ അനുവദിച്ച Telegram Channel IDകൾ നൽകുക."
-label = "അനുവദിച്ച Channel IDകൾ"
-placeholder = "Channel ID ചേർക്കുക, Enter അമർത്തുക"
-
-[admin.settings.telegram.allowUserIDs]
-description = "ബോട്ടുമായി ഇടപഴകാൻ അനുവദിച്ച Telegram User IDകൾ നൽകുക."
-label = "അനുവദിച്ച User IDകൾ"
-placeholder = "User ID ചേർക്കുക, Enter അമർത്തുക"
-
-[admin.settings.telegram.botToken]
-description = "നിങ്ങളുടെ Telegram ബോട്ടിനായി BotFather നൽകുന്ന API ടോക്കൺ."
-label = "ബോട്ട് ടോക്കൺ"
-
-[admin.settings.telegram.botUsername]
-description = "നിങ്ങളുടെ Telegram ബോട്ടിന്റെ പൊതു യൂസർനെയിം."
-label = "ബോട്ട് യൂസർനെയിം"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "ഓരോ ചാറ്റിനുമുള്ള അപ്‌ലോഡുകൾ വേർതിരിക്കാൻ, വരുന്ന ഫയൽ ഫോൾഡറുകൾക്ക് ചാറ്റ് ID ചേർക്കുക."
-label = "ഇഷ്ടാനുസൃത ഫോൾഡർ സഫിക്സ് ഉപയോഗിക്കുക"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "ഇത് പ്രവർത്തനക്ഷമമാക്കിയാൽ, പട്ടികപ്പെടുത്തിയ Channel IDകൾക്ക് മാത്രം ബോട്ട് ഉപയോഗിക്കാം."
-label = "നിർദ്ദിഷ്ട Channel IDകൾ അനുവദിക്കുക"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "ഇത് പ്രവർത്തനക്ഷമമാക്കിയാൽ, പട്ടികപ്പെടുത്തിയ User IDകൾക്ക് മാത്രം ബോട്ട് ഉപയോഗിക്കാം."
-label = "നിർദ്ദിഷ്ട User IDകൾ അനുവദിക്കുക"
-
-[admin.settings.telegram.enabled]
-description = "കോൺഫിഗർ ചെയ്ത Telegram ബോട്ടിലൂടെ ഉപയോക്താക്കൾക്ക് Scripta ഉപയോഗിക്കാൻ അനുവദിക്കുക."
-label = "Telegram ബോട്ട് പ്രവർത്തനക്ഷമമാക്കുക"
-
-[admin.settings.telegram.feedback]
-description = "ബോട്ട് ഉപയോക്താക്കൾക്കും ചാനലുകൾക്കും എപ്പോൾ ഫീഡ്ബാക്ക് അയയ്‌ക്കണമെന്ന് തിരഞ്ഞെടുക്കുക."
-title = "ഫീഡ്ബാക്ക് സന്ദേശങ്ങൾ"
-
-[admin.settings.telegram.feedback.channel]
-title = "ചാനൽ ഫീഡ്ബാക്ക് ചട്ടങ്ങൾ"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "ചാനലുകൾക്ക് വിശദമായ പിശക് സന്ദേശങ്ങൾ കാണിക്കുക."
-label = "പിശക് സന്ദേശങ്ങൾ കാണിക്കുക (ചാനൽ)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "പ്രോസസ്സിംഗ് പിശക് സന്ദേശങ്ങൾ ചാനലുകൾക്ക് അയയ്ക്കുക."
-label = "പ്രോസസ്സിംഗ് പിശകുകൾ കാണിക്കുക (ചാനൽ)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "ചാനൽ അപ്‌ലോഡുകളിൽ \"No valid document\" പ്രതികരണം പ്രദർശിപ്പിക്കാതിരിക്കുക."
-label = "\"No valid document\" കാണിക്കുക (ചാനൽ)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "ബോട്ട് ഫീഡ്ബാക്ക് സന്ദേശങ്ങൾ അയയ്ക്കണമോ എന്നത് നിയന്ത്രിക്കുക."
-label = "ഫീഡ്ബാക്ക് പ്രവർത്തനക്ഷമമാക്കുക"
-
-[admin.settings.telegram.feedback.user]
-title = "ഉപയോക്തൃ ഫീഡ്ബാക്ക് ചട്ടങ്ങൾ"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "ഉപയോക്താക്കൾക്ക് വിശദമായ പിശക് സന്ദേശങ്ങൾ കാണിക്കുക."
-label = "പിശക് സന്ദേശങ്ങൾ കാണിക്കുക (ഉപയോക്താവ്)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "പ്രോസസ്സിംഗ് പിശക് സന്ദേശങ്ങൾ ഉപയോക്താക്കൾക്ക് അയയ്ക്കുക."
-label = "പ്രോസസ്സിംഗ് പിശകുകൾ കാണിക്കുക (ഉപയോക്താവ്)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "ഉപയോക്തൃ അപ്‌ലോഡുകളിൽ \"No valid document\" പ്രതികരണം പ്രദർശിപ്പിക്കാതിരിക്കുക."
-label = "\"No valid document\" കാണിക്കുക (ഉപയോക്താവ്)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "പൈപ്പ്‌ലൈനിൻറെ ഡയറക്ടറിയിൽ Telegram ഫയലുകൾ സംഭരിക്കുന്ന ഫോൾഡർ."
-label = "ഇൻബോക്സ് ഫോൾഡർ"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "പുതിയ Telegram അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുന്നതിനിടയിലെ ഇടവേള."
-label = "പോളിംഗ് ഇൻറർവാൽ (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram അപ്‌ലോഡുകൾക്കുള്ള പോളിംഗ് ഇൻറർവാലുകളും പ്രോസസ്സിംഗ് ടൈംഔട്ടുകളും നിയന്ത്രിക്കുക."
-title = "പ്രോസസ്സിംഗ്"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "പിശക് റിപ്പോർട്ട് ചെയ്യുന്നതിന് മുമ്പ് പ്രോസസ്സിംഗ് ജോബിനായി കാത്തിരിക്കുന്ന പരമാവധി സമയം."
-label = "പ്രോസസ്സിംഗ് ടൈംഔട്ട് (സെക്കൻഡ്‌)"
-
 [admin.settings.unsavedChanges]
 cancel = "എഡിറ്റിംഗ് തുടരുക"
 discard = "മാറ്റങ്ങൾ തള്ളുക"
@@ -8302,7 +8206,6 @@ update = "പാസ്‌വേഡ് അപ്‌ഡേറ്റ് ചെയ�
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "Sign-in & സുരക്ഷ"
-telegram = "Telegram"
 title = "സുരക്ഷ & sign-in"
 
 [settings.server]

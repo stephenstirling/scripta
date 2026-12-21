@@ -1767,102 +1767,6 @@ label = "Koppelingen voor delen inschakelen"
 description = "Gebruikers toestaan ondertekeningssessies met meerdere deelnemers te maken. Vereist dat serverbestandsopslag is ingeschakeld."
 title = "Groepsondertekening inschakelen"
 
-[admin.settings.telegram]
-description = "Configureer Telegram-botconnectiviteit, toegangsbeheer en feedbackgedrag."
-title = "Telegram-bot"
-
-[admin.settings.telegram.accessControl]
-description = "Beperk welke gebruikers of kanalen met de bot kunnen communiceren."
-title = "Toegangsbeheer"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Voer Telegram-kanaal-ID's in die met de bot mogen communiceren."
-label = "Toegestane kanaal-ID's"
-placeholder = "Voeg kanaal-ID toe en druk op enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Voer Telegram-gebruikers-ID's in die met de bot mogen communiceren."
-label = "Toegestane gebruikers-ID's"
-placeholder = "Voeg gebruikers-ID toe en druk op enter"
-
-[admin.settings.telegram.botToken]
-description = "API token geleverd door BotFather voor je Telegram-bot."
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "De openbare gebruikersnaam van je Telegram-bot."
-label = "Bot-gebruikersnaam"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Voeg de chat-ID toe aan mappen voor binnenkomende bestanden om uploads per chat te isoleren."
-label = "Aangepast mapsuffix gebruiken"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Wanneer ingeschakeld, kunnen alleen vermelde kanaal-ID's de bot gebruiken."
-label = "Specifieke kanaal-ID's toestaan"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Wanneer ingeschakeld, kunnen alleen vermelde gebruikers-ID's de bot gebruiken."
-label = "Specifieke gebruikers-ID's toestaan"
-
-[admin.settings.telegram.enabled]
-description = "Sta gebruikers toe om via je geconfigureerde Telegram-bot met Scripta te communiceren."
-label = "Telegram-bot inschakelen"
-
-[admin.settings.telegram.feedback]
-description = "Kies wanneer de bot feedback naar gebruikers en kanalen moet sturen."
-title = "Feedbackberichten"
-
-[admin.settings.telegram.feedback.channel]
-title = "Feedbackregels voor kanalen"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Gedetailleerde foutmeldingen voor kanalen tonen."
-label = "Foutmeldingen tonen (kanaal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Verwerkingsfouten naar kanalen sturen."
-label = "Verwerkingsfouten tonen (kanaal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Onderdruk het antwoord voor geen geldig document bij kanaaluploads."
-label = "\"Geen geldig document\" tonen (kanaal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Bepaal of de bot überhaupt feedbackberichten stuurt."
-label = "Feedback inschakelen"
-
-[admin.settings.telegram.feedback.user]
-title = "Feedbackregels voor gebruikers"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Gedetailleerde foutmeldingen voor gebruikers tonen."
-label = "Foutmeldingen tonen (gebruiker)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Verwerkingsfouten naar gebruikers sturen."
-label = "Verwerkingsfouten tonen (gebruiker)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Onderdruk het antwoord voor geen geldig document bij gebruikersuploads."
-label = "\"Geen geldig document\" tonen (gebruiker)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Map onder de pipeline-map waar binnenkomende Telegram-bestanden worden opgeslagen."
-label = "Inboxmap"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval tussen controles op nieuwe Telegram-updates."
-label = "Pollinginterval (ms)"
-
-[admin.settings.telegram.processing]
-description = "Beheer pollingintervallen en verwerkingstime-outs voor Telegram-uploads."
-title = "Verwerking"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximale tijd om op een verwerkingstaak te wachten voordat een fout wordt gemeld."
-label = "Verwerkingstime-out (seconden)"
-
 [admin.settings.unsavedChanges]
 cancel = "Verder bewerken"
 discard = "Wijzigingen verwerpen"
@@ -8302,7 +8206,6 @@ update = "Wachtwoord bijwerken"
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "Aanmelden & beveiliging"
-telegram = "Telegram"
 title = "Beveiliging & aanmelden"
 
 [settings.server]

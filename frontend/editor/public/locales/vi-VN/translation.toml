@@ -1767,102 +1767,6 @@ label = "Bật Liên kết Chia sẻ"
 description = "Cho phép người dùng tạo phiên ký tài liệu nhiều người tham gia. Cần bật lưu trữ tệp trên máy chủ."
 title = "Bật ký nhóm"
 
-[admin.settings.telegram]
-description = "Cấu hình kết nối bot Telegram, kiểm soát truy cập và hành vi phản hồi."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Hạn chế người dùng hoặc kênh được phép tương tác với bot."
-title = "Kiểm soát truy cập"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Nhập các Telegram Channel ID được phép tương tác với bot."
-label = "Channel ID được phép"
-placeholder = "Thêm channel ID và nhấn Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Nhập các Telegram User ID được phép tương tác với bot."
-label = "User ID được phép"
-placeholder = "Thêm user ID và nhấn Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token do BotFather cung cấp cho bot Telegram của bạn."
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "Tên người dùng công khai của bot Telegram của bạn."
-label = "Tên người dùng Bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Thêm chat ID vào thư mục tệp đến để tách biệt tải lên theo từng cuộc trò chuyện."
-label = "Dùng hậu tố thư mục tùy chỉnh"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Khi bật, chỉ các Channel ID trong danh sách mới được dùng bot."
-label = "Chỉ cho phép Channel ID cụ thể"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Khi bật, chỉ các User ID trong danh sách mới được dùng bot."
-label = "Chỉ cho phép User ID cụ thể"
-
-[admin.settings.telegram.enabled]
-description = "Cho phép người dùng tương tác với Scripta qua bot Telegram đã cấu hình của bạn."
-label = "Bật Bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Chọn thời điểm bot nên gửi phản hồi cho người dùng và kênh."
-title = "Tin nhắn phản hồi"
-
-[admin.settings.telegram.feedback.channel]
-title = "Quy tắc phản hồi kênh"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Hiển thị thông báo lỗi chi tiết cho kênh."
-label = "Hiển thị thông báo lỗi (Kênh)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Gửi tin nhắn lỗi xử lý tới các kênh."
-label = "Hiển thị lỗi xử lý (Kênh)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Ẩn phản hồi không có tài liệu hợp lệ đối với tải lên từ kênh."
-label = "Hiển thị \"Không có tài liệu hợp lệ\" (Kênh)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kiểm soát việc bot có gửi tin nhắn phản hồi hay không."
-label = "Bật phản hồi"
-
-[admin.settings.telegram.feedback.user]
-title = "Quy tắc phản hồi người dùng"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Hiển thị thông báo lỗi chi tiết cho người dùng."
-label = "Hiển thị thông báo lỗi (Người dùng)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Gửi tin nhắn lỗi xử lý tới người dùng."
-label = "Hiển thị lỗi xử lý (Người dùng)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Ẩn phản hồi không có tài liệu hợp lệ đối với tải lên của người dùng."
-label = "Hiển thị \"Không có tài liệu hợp lệ\" (Người dùng)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Thư mục dưới thư mục pipeline nơi lưu trữ tệp Telegram đến."
-label = "Thư mục Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Khoảng thời gian giữa các lần kiểm tra bản cập nhật Telegram mới."
-label = "Khoảng thăm dò (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kiểm soát khoảng thăm dò và thời gian chờ xử lý cho tải lên từ Telegram."
-title = "Xử lý"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Thời gian tối đa chờ một tác vụ xử lý trước khi báo lỗi."
-label = "Thời gian chờ xử lý (giây)"
-
 [admin.settings.unsavedChanges]
 cancel = "Tiếp tục chỉnh sửa"
 discard = "Bỏ thay đổi"
@@ -8302,7 +8206,6 @@ update = "Cập nhật mật khẩu"
 [settings.securityAuth]
 connections = "Đăng nhập một lần"
 security = "Đăng nhập & bảo mật"
-telegram = "Telegram"
 title = "Bảo mật & đăng nhập"
 
 [settings.server]

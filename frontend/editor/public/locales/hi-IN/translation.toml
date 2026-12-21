@@ -1767,102 +1767,6 @@ label = "शेयर लिंक सक्षम करें"
 description = "उपयोगकर्ताओं को बहु-प्रतिभागी दस्तावेज़ हस्ताक्षर सत्र बनाने की अनुमति दें। इसके लिए सर्वर फ़ाइल भंडारण सक्षम होना आवश्यक है।"
 title = "समूह हस्ताक्षर सक्षम करें"
 
-[admin.settings.telegram]
-description = "Telegram बॉट कनेक्टिविटी, एक्सेस नियंत्रण और फ़ीडबैक व्यवहार कॉन्फ़िगर करें।"
-title = "Telegram बॉट"
-
-[admin.settings.telegram.accessControl]
-description = "कौन-से उपयोगकर्ता या चैनल बॉट के साथ इंटरेक्ट कर सकते हैं, इसे सीमित करें।"
-title = "प्रवेश नियंत्रण"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "बॉट से इंटरेक्ट करने के लिए अनुमत Telegram चैनल IDs दर्ज करें।"
-label = "अनुमत चैनल IDs"
-placeholder = "चैनल ID जोड़ें और एंटर दबाएँ"
-
-[admin.settings.telegram.allowUserIDs]
-description = "बॉट से इंटरेक्ट करने के लिए अनुमत Telegram उपयोगकर्ता IDs दर्ज करें।"
-label = "अनुमत उपयोगकर्ता IDs"
-placeholder = "उपयोगकर्ता ID जोड़ें और एंटर दबाएँ"
-
-[admin.settings.telegram.botToken]
-description = "आपके Telegram बॉट के लिए BotFather द्वारा प्रदत्त API टोकन।"
-label = "बॉट टोकन"
-
-[admin.settings.telegram.botUsername]
-description = "आपके Telegram बॉट का सार्वजनिक उपयोगकर्ता नाम।"
-label = "बॉट उपयोगकर्ता नाम"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "प्रत्येक चैट के अपलोड अलग रखने हेतु आने वाली फ़ाइल फ़ोल्डरों में चैट ID जोड़ें।"
-label = "कस्टम फ़ोल्डर प्रत्यय उपयोग करें"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "सक्रिय होने पर, केवल सूचीबद्ध चैनल IDs बॉट का उपयोग कर सकते हैं।"
-label = "विशिष्ट चैनल IDs को अनुमति दें"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "सक्रिय होने पर, केवल सूचीबद्ध उपयोगकर्ता IDs बॉट का उपयोग कर सकते हैं।"
-label = "विशिष्ट उपयोगकर्ता IDs को अनुमति दें"
-
-[admin.settings.telegram.enabled]
-description = "उपयोगकर्ताओं को आपके कॉन्फ़िगर किए गए Telegram बॉट के माध्यम से Scripta के साथ इंटरेक्ट करने दें।"
-label = "Telegram बॉट सक्षम करें"
-
-[admin.settings.telegram.feedback]
-description = "बॉट उपयोगकर्ताओं और चैनलों को फ़ीडबैक कब भेजे, यह चुनें।"
-title = "फ़ीडबैक संदेश"
-
-[admin.settings.telegram.feedback.channel]
-title = "चैनल फ़ीडबैक नियम"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "चैनलों के लिए विस्तृत त्रुटि संदेश दिखाएँ।"
-label = "त्रुटि संदेश दिखाएँ (चैनल)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "प्रोसेसिंग त्रुटि संदेश चैनलों को भेजें।"
-label = "प्रोसेसिंग त्रुटियाँ दिखाएँ (चैनल)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "चैनल अपलोड के लिए 'no valid document' प्रतिक्रिया को दबाएँ।"
-label = "\"No valid document\" दिखाएँ (चैनल)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "नियंत्रित करें कि बॉट कोई फ़ीडबैक संदेश भेजे या नहीं।"
-label = "फ़ीडबैक सक्षम करें"
-
-[admin.settings.telegram.feedback.user]
-title = "उपयोगकर्ता फ़ीडबैक नियम"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "उपयोगकर्ताओं के लिए विस्तृत त्रुटि संदेश दिखाएँ।"
-label = "त्रुटि संदेश दिखाएँ (उपयोगकर्ता)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "प्रोसेसिंग त्रुटि संदेश उपयोगकर्ताओं को भेजें।"
-label = "प्रोसेसिंग त्रुटियाँ दिखाएँ (उपयोगकर्ता)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "उपयोगकर्ता अपलोड के लिए 'no valid document' प्रतिक्रिया को दबाएँ।"
-label = "\"No valid document\" दिखाएँ (उपयोगकर्ता)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "पाइपलाइन डायरेक्टरी के अंतर्गत वह फ़ोल्डर जहाँ आने वाली Telegram फ़ाइलें संग्रहीत होती हैं।"
-label = "इनबॉक्स फ़ोल्डर"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "नए Telegram अपडेट की जाँच के बीच का अंतराल।"
-label = "पोलिंग अंतराल (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram अपलोड के लिए पोलिंग अंतराल और प्रोसेसिंग टाइमआउट नियंत्रित करें।"
-title = "प्रसंस्करण"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "त्रुटि रिपोर्ट करने से पहले प्रोसेसिंग जॉब के लिए प्रतीक्षा का अधिकतम समय।"
-label = "प्रोसेसिंग टाइमआउट (सेकंड)"
-
 [admin.settings.unsavedChanges]
 cancel = "संपादन जारी रखें"
 discard = "परिवर्तन त्यागें"
@@ -8302,7 +8206,6 @@ update = "पासवर्ड अपडेट करें"
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "साइन-इन और सुरक्षा"
-telegram = "Telegram"
 title = "सुरक्षा और साइन-इन"
 
 [settings.server]

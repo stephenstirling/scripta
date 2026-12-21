@@ -1767,102 +1767,6 @@ label = "Omogoči povezave za skupno rabo"
 description = "Dovoli uporabnikom ustvariti seje podpisovanja dokumentov z več udeleženci. Zahteva omogočeno shranjevanje datotek na strežniku."
 title = "Omogoči skupinsko podpisovanje"
 
-[admin.settings.telegram]
-description = "Konfigurirajte povezljivost Telegram bota, nadzor dostopa in vedenje povratnih sporočil."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Omejite, kateri uporabniki ali kanali lahko komunicirajo z botom."
-title = "Nadzor dostopa"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Vnesite Telegram ID-je kanalov, ki smejo komunicirati z botom."
-label = "Dovoljeni ID-ji kanalov"
-placeholder = "Dodajte ID kanala in pritisnite Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Vnesite Telegram ID-je uporabnikov, ki smejo komunicirati z botom."
-label = "Dovoljeni ID-ji uporabnikov"
-placeholder = "Dodajte ID uporabnika in pritisnite Enter"
-
-[admin.settings.telegram.botToken]
-description = "API žeton, ki ga zagotovi BotFather za vaš Telegram bot."
-label = "Žeton bota"
-
-[admin.settings.telegram.botUsername]
-description = "Javno uporabniško ime vašega Telegram bota."
-label = "Uporabniško ime bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Mapam z dohodnimi datotekami pripni ID klepeta za izolacijo nalaganj po klepetih."
-label = "Uporabi pripono mape po meri"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Ko je omogočeno, lahko bot uporabljajo samo navedeni ID-ji kanalov."
-label = "Dovoli določene ID-je kanalov"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Ko je omogočeno, lahko bot uporabljajo samo navedeni ID-ji uporabnikov."
-label = "Dovoli določene ID-je uporabnikov"
-
-[admin.settings.telegram.enabled]
-description = "Dovoli uporabnikom interakcijo s Scripta prek konfiguriranega Telegram bota."
-label = "Omogoči Telegram bota"
-
-[admin.settings.telegram.feedback]
-description = "Izberite, kdaj naj bot pošilja povratne informacije uporabnikom in kanalom."
-title = "Povratna sporočila"
-
-[admin.settings.telegram.feedback.channel]
-title = "Pravila povratnih sporočil za kanale"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Prikaži podrobna sporočila o napakah za kanale."
-label = "Prikaži sporočila o napakah (kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Pošiljaj sporočila o napakah obdelave kanalom."
-label = "Prikaži napake pri obdelavi (kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Zatre odgovor \"Ni veljavnega dokumenta\" za nalaganja v kanalu."
-label = "Prikaži \"Ni veljavnega dokumenta\" (kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Nadzira, ali bot sploh pošilja povratna sporočila."
-label = "Omogoči povratna sporočila"
-
-[admin.settings.telegram.feedback.user]
-title = "Pravila povratnih sporočil za uporabnike"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Prikaži podrobna sporočila o napakah za uporabnike."
-label = "Prikaži sporočila o napakah (uporabnik)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Pošiljaj sporočila o napakah obdelave uporabnikom."
-label = "Prikaži napake pri obdelavi (uporabnik)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Zatre odgovor \"Ni veljavnega dokumenta\" za uporabniška nalaganja."
-label = "Prikaži \"Ni veljavnega dokumenta\" (uporabnik)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Mapa pod imenikom pipeline, kjer so shranjene dohodne Telegram datoteke."
-label = "Mapa Prejeto"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval med preverjanjem novih posodobitev Telegrama."
-label = "Interval preverjanja (ms)"
-
-[admin.settings.telegram.processing]
-description = "Nadzirajte intervale preverjanja in časovne omejitve obdelave za nalaganja prek Telegrama."
-title = "Obdelava"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Najdaljši čas čakanja na opravilo obdelave, preden se prijavi napaka."
-label = "Časovna omejitev obdelave (sekunde)"
-
 [admin.settings.unsavedChanges]
 cancel = "Nadaljujte z urejanjem"
 discard = "Zavrzite spremembe"
@@ -8302,7 +8206,6 @@ update = "Posodobi geslo"
 [settings.securityAuth]
 connections = "Enotna prijava"
 security = "Prijava in varnost"
-telegram = "Telegram"
 title = "Varnost in prijava"
 
 [settings.server]

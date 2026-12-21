@@ -1767,102 +1767,6 @@ label = "Cumasaigh naisc chomhroinnte"
 description = "Ceadaigh d'úsáideoirí seisiúin sínithe doiciméid il-rannpháirtithe a chruthú. Ní mór stóráil chomhad freastalaí a bheith cumasaithe."
 title = "Cumasaigh Síniú Grúpa"
 
-[admin.settings.telegram]
-description = "Cumraigh nascacht bot Telegram, rialuithe rochtana, agus iompar aiseolais."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Srian cé na húsáideoirí nó cainéil is féidir leo idirghníomhú leis an mbot."
-title = "Rialú Rochtana"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Iontráil IDanna cainéil Telegram a bhfuil cead acu idirghníomhú leis an mbot."
-label = "IDanna Cainéil Ceadaithe"
-placeholder = "Cuir ID cainéil leis agus brúigh Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Iontráil IDanna úsáideora Telegram a bhfuil cead acu idirghníomhú leis an mbot."
-label = "IDanna Úsáideora Ceadaithe"
-placeholder = "Cuir ID úsáideora leis agus brúigh Enter"
-
-[admin.settings.telegram.botToken]
-description = "Tócan API a sholáthraíonn BotFather do do bhota Telegram."
-label = "Tócan an bhota"
-
-[admin.settings.telegram.botUsername]
-description = "Ainm úsáideora poiblí do bhota Telegram."
-label = "Ainm úsáideora an bhota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Cuir an chat ID leis na fillteáin comhaid isteach chun uaslódálacha a leithlisiú de réir comhrá."
-label = "Úsáid iarmhír fhillteáin shaincheaptha"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Nuair a chumasaítear é, ní féidir ach leis na IDanna cainéil liostaithe an bot a úsáid."
-label = "Ceadaigh IDanna Cainéil Sonracha"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Nuair a chumasaítear é, ní féidir ach leis na IDanna úsáideora liostaithe an bot a úsáid."
-label = "Ceadaigh IDanna Úsáideora Sonracha"
-
-[admin.settings.telegram.enabled]
-description = "Ceadaigh d’úsáideoirí idirghníomhú le Scripta tríd do bot Telegram cumraithe."
-label = "Cumasaigh Bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Roghnaigh cathain ba chóir don bot aiseolas a sheoladh chuig úsáideoirí agus cainéil."
-title = "Teachtaireachtaí Aiseolais"
-
-[admin.settings.telegram.feedback.channel]
-title = "Rialacha Aiseolais Cainéil"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Taispeáin teachtaireachtaí earráide mionsonraithe do chainéil."
-label = "Taispeáin teachtaireachtaí earráide (Cainéal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Seol teachtaireachtaí earráide próiseála chuig cainéil."
-label = "Taispeáin earráidí próiseála (Cainéal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Cuir faoi chois an freagra \"Gan cáipéis bhailí\" do uaslódálacha cainéil."
-label = "Taispeáin \"Gan cáipéis bhailí\" (Cainéal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Rialaigh an seolann an bot teachtaireachtaí aiseolais ar chor ar bith."
-label = "Cumasaigh Aiseolas"
-
-[admin.settings.telegram.feedback.user]
-title = "Rialacha Aiseolais Úsáideora"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Taispeáin teachtaireachtaí earráide mionsonraithe d’úsáideoirí."
-label = "Taispeáin teachtaireachtaí earráide (Úsáideoir)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Seol teachtaireachtaí earráide próiseála chuig úsáideoirí."
-label = "Taispeáin earráidí próiseála (Úsáideoir)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Cuir faoi chois an freagra \"Gan cáipéis bhailí\" d’uaslódálacha úsáideoirí."
-label = "Taispeáin \"Gan cáipéis bhailí\" (Úsáideoir)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Fillteán faoin eolaire pipeline ina stóráiltear comhaid Telegram isteach."
-label = "Fillteán Isteach"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "An t-eatramh idir sheiceálacha le haghaidh nuashonruithe nua Telegram."
-label = "Eatramh Seiceála (ms)"
-
-[admin.settings.telegram.processing]
-description = "Rialaigh eatraimh sheiceála agus teorainneacha ama próiseála d’uaslódálacha Telegram."
-title = "Próiseáil"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Uasmhéid ama le fanacht le tasc próiseála sula dtuairiscítear earráid."
-label = "Teorainn Ama Próiseála (soicind)"
-
 [admin.settings.unsavedChanges]
 cancel = "Lean ar eagarthóireacht"
 discard = "Cuir athruithe i leataobh"
@@ -8302,7 +8206,6 @@ update = "Nuashonraigh an focal faire"
 [settings.securityAuth]
 connections = "Síniú isteach aonair"
 security = "Síniú isteach & slándáil"
-telegram = "Telegram"
 title = "Slándáil & síniú isteach"
 
 [settings.server]

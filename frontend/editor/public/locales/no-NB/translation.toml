@@ -1767,102 +1767,6 @@ label = "Aktiver delingslenker"
 description = "Tillat brukere å opprette signeringsøkter med flere deltakere. Krever at fillagring på serveren er aktivert."
 title = "Aktiver gruppesignering"
 
-[admin.settings.telegram]
-description = "Konfigurer Telegram-bottilkobling, tilgangskontroll og tilbakemeldingsatferd."
-title = "Telegram-bot"
-
-[admin.settings.telegram.accessControl]
-description = "Begrens hvilke brukere eller kanaler som kan samhandle med boten."
-title = "Tilgangskontroll"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Angi Telegram-kanal-ID-er som kan samhandle med boten."
-label = "Tillatte kanal-ID-er"
-placeholder = "Legg til kanal-ID og trykk enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Angi Telegram-bruker-ID-er som kan samhandle med boten."
-label = "Tillatte bruker-ID-er"
-placeholder = "Legg til bruker-ID og trykk enter"
-
-[admin.settings.telegram.botToken]
-description = "API-token levert av BotFather for Telegram-boten din."
-label = "Bot-token"
-
-[admin.settings.telegram.botUsername]
-description = "Det offentlige brukernavnet til Telegram-boten."
-label = "Bot-brukernavn"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Legg til chat-ID i mapper for innkommende filer for å isolere opplastinger per chat."
-label = "Bruk egendefinert mappesuffiks"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Når aktivert, kan kun listede kanal-ID-er bruke boten."
-label = "Tillat spesifikke kanal-ID-er"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Når aktivert, kan kun listede bruker-ID-er bruke boten."
-label = "Tillat spesifikke bruker-ID-er"
-
-[admin.settings.telegram.enabled]
-description = "La brukere samhandle med Scripta via din konfigurerte Telegram-bot."
-label = "Aktiver Telegram-bot"
-
-[admin.settings.telegram.feedback]
-description = "Velg når boten skal sende tilbakemeldinger til brukere og kanaler."
-title = "Tilbakemeldinger"
-
-[admin.settings.telegram.feedback.channel]
-title = "Regler for kanaltilbakemelding"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Vis detaljerte feilmeldinger for kanaler."
-label = "Vis feilmeldinger (kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Send behandlingsfeilmeldinger til kanaler."
-label = "Vis behandlingsfeil (kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Undertrykk svaret «ingen gyldig dokument» for kanalopplastinger."
-label = "Vis «Ingen gyldig dokument» (kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Styr om boten skal sende tilbakemeldingsmeldinger i det hele tatt."
-label = "Aktiver tilbakemeldinger"
-
-[admin.settings.telegram.feedback.user]
-title = "Regler for brukertilbakemelding"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Vis detaljerte feilmeldinger for brukere."
-label = "Vis feilmeldinger (bruker)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Send behandlingsfeilmeldinger til brukere."
-label = "Vis behandlingsfeil (bruker)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Undertrykk svaret «ingen gyldig dokument» for brukeropplastinger."
-label = "Vis «Ingen gyldig dokument» (bruker)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Mappe under pipeline-katalogen der innkommende Telegram-filer lagres."
-label = "Innboksmappe"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervall mellom sjekker av nye Telegram-oppdateringer."
-label = "Pollingintervall (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kontroller pollingintervaller og tidsavbrudd for behandling av Telegram-opplastinger."
-title = "Behandling"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maksimal tid å vente på en behandlingsjobb før en feil rapporteres."
-label = "Behandlingstidsavbrudd (sekunder)"
-
 [admin.settings.unsavedChanges]
 cancel = "Fortsett redigering"
 discard = "Forkast endringer"
@@ -8302,7 +8206,6 @@ update = "Oppdater passord"
 [settings.securityAuth]
 connections = "Enkel pålogging"
 security = "Innlogging og sikkerhet"
-telegram = "Telegram"
 title = "Sikkerhet og innlogging"
 
 [settings.server]

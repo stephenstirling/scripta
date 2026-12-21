@@ -1767,102 +1767,6 @@ label = "Povoliť zdieľacie odkazy"
 description = "Umožniť používateľom vytvárať podpisové relácie s viacerými účastníkmi. Vyžaduje povolené serverové úložisko súborov."
 title = "Povoliť skupinové podpisovanie"
 
-[admin.settings.telegram]
-description = "Nakonfigurujte pripojenie Telegram bota, riadenie prístupu a správanie spätnej väzby."
-title = "Telegram Bot"
-
-[admin.settings.telegram.accessControl]
-description = "Obmedzte, ktorí používatelia alebo kanály môžu komunikovať s botom."
-title = "Riadenie prístupu"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Zadajte Telegram ID kanálov, ktoré môžu komunikovať s botom."
-label = "Povolené ID kanálov"
-placeholder = "Pridajte ID kanála a stlačte Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Zadajte Telegram ID používateľov, ktorí môžu komunikovať s botom."
-label = "Povolené ID používateľov"
-placeholder = "Pridajte ID používateľa a stlačte Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token poskytnutý BotFather pre váš Telegram bot."
-label = "Token bota"
-
-[admin.settings.telegram.botUsername]
-description = "Verejné používateľské meno vášho Telegram bota."
-label = "Používateľské meno bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Pripojiť ID chatu k priečinkom s prichádzajúcimi súbormi na izolovanie nahrávaní podľa chatu."
-label = "Použiť vlastnú príponu priečinka"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Ak je zapnuté, bot môžu používať len uvedené ID kanálov."
-label = "Povoliť konkrétne ID kanálov"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Ak je zapnuté, bot môžu používať len uvedené používateľské ID."
-label = "Povoliť konkrétne ID používateľov"
-
-[admin.settings.telegram.enabled]
-description = "Umožniť používateľom pracovať so Scripta cez váš nakonfigurovaný Telegram bot."
-label = "Povoliť Telegram bota"
-
-[admin.settings.telegram.feedback]
-description = "Vyberte, kedy má bot posielať spätnú väzbu používateľom a kanálom."
-title = "Správy spätnej väzby"
-
-[admin.settings.telegram.feedback.channel]
-title = "Pravidlá spätnej väzby pre kanály"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Zobraziť podrobné chybové správy pre kanály."
-label = "Zobraziť chybové správy (Kanál)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Posielať správy o chybách spracovania do kanálov."
-label = "Zobraziť chyby spracovania (Kanál)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Potlačiť odpoveď „Žiadny platný dokument“ pri nahrávaní do kanálov."
-label = "Zobraziť „Žiadny platný dokument“ (Kanál)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Určuje, či bot vôbec posiela správy spätnej väzby."
-label = "Povoliť spätnú väzbu"
-
-[admin.settings.telegram.feedback.user]
-title = "Pravidlá spätnej väzby pre používateľov"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Zobraziť podrobné chybové správy pre používateľov."
-label = "Zobraziť chybové správy (Používateľ)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Posielať správy o chybách spracovania používateľom."
-label = "Zobraziť chyby spracovania (Používateľ)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Potlačiť odpoveď „Žiadny platný dokument“ pri nahrávaní od používateľov."
-label = "Zobraziť „Žiadny platný dokument“ (Používateľ)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Priečinok v adresári pipeline, kde sa ukladajú prichádzajúce súbory z Telegramu."
-label = "Priečinok Doručená pošta"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval medzi kontrolami nových aktualizácií z Telegramu."
-label = "Interval dotazovania (ms)"
-
-[admin.settings.telegram.processing]
-description = "Nastavte intervaly dotazovania a časové limity spracovania pre nahrávky z Telegramu."
-title = "Spracovanie"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximálny čas čakania na spracovanie úlohy pred nahlásením chyby."
-label = "Časový limit spracovania (sekundy)"
-
 [admin.settings.unsavedChanges]
 cancel = "Pokračovať v úpravách"
 discard = "Zahodiť zmeny"
@@ -8302,7 +8206,6 @@ update = "Aktualizovať heslo"
 [settings.securityAuth]
 connections = "Jednotné prihlásenie"
 security = "Prihlásenie a zabezpečenie"
-telegram = "Telegram"
 title = "Zabezpečenie a prihlásenie"
 
 [settings.server]

@@ -1767,102 +1767,6 @@ label = "Paylaşma Linklərini Aktiv et"
 description = "İstifadəçilərə çox iştirakçılı sənəd imzalama sessiyaları yaratmağa icazə verin. Server fayl saxlaması aktiv olmalıdır."
 title = "Qrup imzalamanı aktivləşdir"
 
-[admin.settings.telegram]
-description = "Telegram bot bağlantısını, giriş nəzarətlərini və geribildirim davranışını konfiqurasiya edin."
-title = "Telegram botu"
-
-[admin.settings.telegram.accessControl]
-description = "Bot ilə hansı istifadəçi və ya kanalların qarşılıqlı əlaqədə ola biləcəyini məhdudlaşdırın."
-title = "Girişə nəzarət"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Bot ilə qarşılıqlı əlaqəyə icazə verilən Telegram kanal ID-lərini daxil edin."
-label = "İcazə verilmiş kanal ID-ləri"
-placeholder = "Kanal ID əlavə edin və enter basın"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Bot ilə qarşılıqlı əlaqəyə icazə verilən Telegram istifadəçi ID-lərini daxil edin."
-label = "İcazə verilmiş istifadəçi ID-ləri"
-placeholder = "İstifadəçi ID əlavə edin və enter basın"
-
-[admin.settings.telegram.botToken]
-description = "Telegram botunuz üçün BotFather tərəfindən verilmiş API tokeni."
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "Telegram botunuzun ictimai istifadəçi adı."
-label = "Bot istifadəçi adı"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Yükləmələri hər söhbət üçün təcrid etmək üçün gələn fayl qovluqlarına söhbət ID-sini əlavə et."
-label = "Fərdi qovluq sonluğu istifadə et"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Aktiv edildikdə, yalnız siyahıdakı kanal ID-ləri botdan istifadə edə bilər."
-label = "Xüsusi kanal ID-lərinə icazə ver"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Aktiv edildikdə, yalnız siyahıdakı istifadəçi ID-ləri botdan istifadə edə bilər."
-label = "Xüsusi istifadəçi ID-lərinə icazə ver"
-
-[admin.settings.telegram.enabled]
-description = "İstifadəçilərin Scripta ilə konfiqurasiya etdiyiniz Telegram botu vasitəsilə qarşılıqlı əlaqə qurmasına icazə verin."
-label = "Telegram botunu aktiv et"
-
-[admin.settings.telegram.feedback]
-description = "Botun istifadəçilərə və kanallara nə vaxt geribildirim göndərməli olduğunu seçin."
-title = "Geribildirim mesajları"
-
-[admin.settings.telegram.feedback.channel]
-title = "Kanal geribildirim qaydaları"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Kanallar üçün ətraflı xəta mesajlarını göstərin."
-label = "Xəta mesajlarını göstərin (Kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Emal xətası mesajlarını kanallara göndərin."
-label = "Emal xətalarını göstərin (Kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Kanal yükləmələri üçün 'keçərli sənəd yoxdur' cavabını susdurun."
-label = "\"No valid document\" göstərin (Kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Botun ümumiyyətlə geribildirim mesajları göndərib-göndərməməsinə nəzarət edin."
-label = "Geribildirimi aktiv et"
-
-[admin.settings.telegram.feedback.user]
-title = "İstifadəçi geribildirim qaydaları"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "İstifadəçilər üçün ətraflı xəta mesajlarını göstərin."
-label = "Xəta mesajlarını göstərin (İstifadəçi)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Emal xətası mesajlarını istifadəçilərə göndərin."
-label = "Emal xətalarını göstərin (İstifadəçi)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "İstifadəçi yükləmələri üçün 'keçərli sənəd yoxdur' cavabını susdurun."
-label = "\"No valid document\" göstərin (İstifadəçi)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Gələn Telegram fayllarının saxlanıldığı pipeline qovluğu altındakı qovluq."
-label = "Gələnlər qovluğu"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Yeni Telegram yeniləmələrini yoxlama arasındakı interval."
-label = "Sorğu intervalı (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram yükləmələri üçün sorğu intervallarını və emal vaxtı limitlərini idarə edin."
-title = "Emal"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Xətanı bildirməzdən əvvəl emal işini gözləmək üçün maksimum vaxt."
-label = "Emal vaxt limiti (saniyə)"
-
 [admin.settings.unsavedChanges]
 cancel = "Redaktəyə davam et"
 discard = "Dəyişiklikləri ləğv et"
@@ -8302,7 +8206,6 @@ update = "Parolu yenilə"
 [settings.securityAuth]
 connections = "Tək giriş"
 security = "Giriş və təhlükəsizlik"
-telegram = "Telegram"
 title = "Təhlükəsizlik və giriş"
 
 [settings.server]

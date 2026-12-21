@@ -1767,102 +1767,6 @@ label = "Активиране на връзки за споделяне"
 description = "Позволява създаване на сесии за подписване с множество участници. Изисква активирано сървърно съхранение на файлове."
 title = "Активиране на групово подписване"
 
-[admin.settings.telegram]
-description = "Конфигурирайте свързването на Telegram бота, контрола на достъпа и поведението на обратната връзка."
-title = "Telegram бот"
-
-[admin.settings.telegram.accessControl]
-description = "Ограничете кои потребители или канали могат да взаимодействат с бота."
-title = "Контрол на достъпа"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Въведете Telegram ID на канали, на които е позволено да взаимодействат с бота."
-label = "Разрешени ID на канали"
-placeholder = "Добавете ID на канал и натиснете Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Въведете Telegram потребителски ID, които могат да взаимодействат с бота."
-label = "Разрешени потребителски ID"
-placeholder = "Добавете потребителско ID и натиснете Enter"
-
-[admin.settings.telegram.botToken]
-description = "API токен, предоставен от BotFather за вашия Telegram бот."
-label = "Токен на бота"
-
-[admin.settings.telegram.botUsername]
-description = "Публичното потребителско име на вашия Telegram бот."
-label = "Потребителско име на бота"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Добавяне на ID на чата към папките за входящи файлове, за да се изолират качванията по чат."
-label = "Използване на персонализиран суфикс за папка"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Когато е активно, само изброените ID на канали могат да използват бота."
-label = "Разрешаване на конкретни ID на канали"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Когато е активно, само изброените потребителски ID могат да използват бота."
-label = "Разрешаване на конкретни потребителски ID"
-
-[admin.settings.telegram.enabled]
-description = "Позволете на потребителите да работят със Scripta чрез конфигурирания от вас Telegram бот."
-label = "Активиране на Telegram бот"
-
-[admin.settings.telegram.feedback]
-description = "Изберете кога ботът да изпраща обратна връзка към потребители и канали."
-title = "Съобщения за обратна връзка"
-
-[admin.settings.telegram.feedback.channel]
-title = "Правила за обратна връзка (канали)"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Показване на подробни съобщения за грешки за канали."
-label = "Показване на съобщения за грешки (Канал)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Изпращане на съобщения за грешки при обработка към канали."
-label = "Показване на грешки при обработка (Канал)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Потискане на отговора „няма валиден документ“ за качвания в канали."
-label = "Показване на \"Няма валиден документ\" (Канал)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Контрол дали ботът изобщо изпраща съобщения за обратна връзка."
-label = "Активиране на обратна връзка"
-
-[admin.settings.telegram.feedback.user]
-title = "Правила за обратна връзка (потребители)"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Показване на подробни съобщения за грешки за потребители."
-label = "Показване на съобщения за грешки (Потребител)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Изпращане на съобщения за грешки при обработка към потребители."
-label = "Показване на грешки при обработка (Потребител)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Потискане на отговора „няма валиден документ“ за потребителски качвания."
-label = "Показване на \"Няма валиден документ\" (Потребител)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Папка под директорията pipeline, където се съхраняват входящите Telegram файлове."
-label = "Папка „Входящи“"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Интервал между проверките за нови Telegram обновявания."
-label = "Интервал на проверка (ms)"
-
-[admin.settings.telegram.processing]
-description = "Контролирайте интервалите на проверка и таймаутите за обработка при Telegram качвания."
-title = "Обработка"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Максимално време за изчакване на задача за обработка преди да се съобщи грешка."
-label = "Таймаут за обработка (секунди)"
-
 [admin.settings.unsavedChanges]
 cancel = "Продължи редактирането"
 discard = "Отхвърли промените"
@@ -8302,7 +8206,6 @@ update = "Актуализиране на паролата"
 [settings.securityAuth]
 connections = "Еднократно вписване"
 security = "Вход и сигурност"
-telegram = "Telegram"
 title = "Сигурност и вход"
 
 [settings.server]

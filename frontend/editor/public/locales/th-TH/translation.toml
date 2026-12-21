@@ -1767,102 +1767,6 @@ label = "เปิดใช้งานลิงก์แชร์"
 description = "อนุญาตให้ผู้ใช้สร้างเซสชันการลงนามเอกสารหลายผู้เข้าร่วม จำเป็นต้องเปิดใช้งานการจัดเก็บไฟล์บนเซิร์ฟเวอร์"
 title = "เปิดใช้งานการลงนามแบบกลุ่ม"
 
-[admin.settings.telegram]
-description = "กำหนดค่าการเชื่อมต่อบอต Telegram การควบคุมการเข้าถึง และพฤติกรรมข้อความตอบกลับ"
-title = "Telegram Bot"
-
-[admin.settings.telegram.accessControl]
-description = "จำกัดผู้ใช้หรือช่องทางที่จะโต้ตอบกับบอตได้"
-title = "การควบคุมการเข้าถึง"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "ใส่ Telegram Channel ID ที่อนุญาตให้โต้ตอบกับบอต"
-label = "Channel ID ที่อนุญาต"
-placeholder = "เพิ่ม Channel ID แล้วกด Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "ใส่ Telegram User ID ที่อนุญาตให้โต้ตอบกับบอต"
-label = "User ID ที่อนุญาต"
-placeholder = "เพิ่ม User ID แล้วกด Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token ที่ให้โดย BotFather สำหรับ Telegram bot ของคุณ"
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "ชื่อผู้ใช้สาธารณะของ Telegram bot ของคุณ"
-label = "ชื่อผู้ใช้บอต"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "เพิ่ม chat ID ต่อท้ายโฟลเดอร์ไฟล์ที่เข้ามาเพื่อแยกการอัปโหลดตามแต่ละแชต"
-label = "ใช้คำต่อท้ายโฟลเดอร์แบบกำหนดเอง"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "เมื่อเปิดใช้งาน จะมีเพียง Channel ID ที่ระบุเท่านั้นที่ใช้บอตได้"
-label = "อนุญาตเฉพาะ Channel ID ที่กำหนด"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "เมื่อเปิดใช้งาน จะมีเพียง User ID ที่ระบุเท่านั้นที่ใช้บอตได้"
-label = "อนุญาตเฉพาะ User ID ที่กำหนด"
-
-[admin.settings.telegram.enabled]
-description = "อนุญาตให้ผู้ใช้โต้ตอบกับ Scripta ผ่าน Telegram bot ที่คุณกำหนดค่าไว้"
-label = "เปิดใช้งาน Telegram Bot"
-
-[admin.settings.telegram.feedback]
-description = "เลือกเวลาที่บอตจะส่งข้อความตอบกลับไปยังผู้ใช้และช่องทาง"
-title = "ข้อความตอบกลับ"
-
-[admin.settings.telegram.feedback.channel]
-title = "กฎการตอบกลับสำหรับ Channel"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "แสดงข้อความข้อผิดพลาดแบบละเอียดสำหรับช่องทาง"
-label = "แสดงข้อความข้อผิดพลาด (Channel)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "ส่งข้อความข้อผิดพลาดการประมวลผลไปยังช่องทาง"
-label = "แสดงข้อผิดพลาดการประมวลผล (Channel)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "ระงับการตอบกลับ \"ไม่มีเอกสารที่ถูกต้อง\" สำหรับการอัปโหลดจากช่องทาง"
-label = "แสดง \"ไม่มีเอกสารที่ถูกต้อง\" (Channel)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "ควบคุมว่าบอตจะส่งข้อความตอบกลับหรือไม่"
-label = "เปิดใช้งานข้อความตอบกลับ"
-
-[admin.settings.telegram.feedback.user]
-title = "กฎการตอบกลับสำหรับผู้ใช้"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "แสดงข้อความข้อผิดพลาดแบบละเอียดสำหรับผู้ใช้"
-label = "แสดงข้อความข้อผิดพลาด (ผู้ใช้)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "ส่งข้อความข้อผิดพลาดการประมวลผลให้ผู้ใช้"
-label = "แสดงข้อผิดพลาดการประมวลผล (ผู้ใช้)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "ระงับการตอบกลับ \"ไม่มีเอกสารที่ถูกต้อง\" สำหรับการอัปโหลดของผู้ใช้"
-label = "แสดง \"ไม่มีเอกสารที่ถูกต้อง\" (ผู้ใช้)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "โฟลเดอร์ภายใต้ไดเรกทอรี pipeline ที่ใช้เก็บไฟล์ Telegram ที่เข้ามา"
-label = "โฟลเดอร์ขาเข้า"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "ช่วงเวลาระหว่างการตรวจสอบอัปเดตใหม่ของ Telegram"
-label = "ช่วงเวลา Polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "ควบคุมช่วงเวลา polling และเวลา timeout สำหรับการอัปโหลดผ่าน Telegram"
-title = "การประมวลผล"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "เวลาสูงสุดที่รอการประมวลผลก่อนรายงานข้อผิดพลาด"
-label = "เวลา Timeout การประมวลผล (วินาที)"
-
 [admin.settings.unsavedChanges]
 cancel = "แก้ไขต่อ"
 discard = "ละทิ้งการเปลี่ยนแปลง"
@@ -8302,7 +8206,6 @@ update = "อัปเดตรหัสผ่าน"
 [settings.securityAuth]
 connections = "การลงชื่อเข้าใช้ครั้งเดียว"
 security = "การลงชื่อเข้าใช้และความปลอดภัย"
-telegram = "Telegram"
 title = "ความปลอดภัยและการลงชื่อเข้าใช้"
 
 [settings.server]

@@ -1767,102 +1767,6 @@ label = "Gaitu partekatzeko estekak"
 description = "Baimendu erabiltzaileei parte-hartzaile anitzeko dokumentu-sinatze saioak sortzea. Zerbitzariaren fitxategi-biltegiratzea gaituta egotea behar da."
 title = "Gaitu taldeko sinadura"
 
-[admin.settings.telegram]
-description = "Konfiguratu Telegram bot-aren konektibitatea, atzipen-kontrolak eta atzeraelikadura-portaera."
-title = "Telegram bot-a"
-
-[admin.settings.telegram.accessControl]
-description = "Mugatu zein erabiltzaile edo kanalek elkarreragin dezaketen botarekin."
-title = "Atzipen-kontrola"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Sartu botarekin elkarreragin dezaketen Telegram kanal IDak."
-label = "Baimendutako kanal IDak"
-placeholder = "Gehitu kanal IDa eta sakatu Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Sartu botarekin elkarreragin dezaketen Telegram erabiltzaile IDak."
-label = "Baimendutako erabiltzaile IDak"
-placeholder = "Gehitu erabiltzaile IDa eta sakatu Enter"
-
-[admin.settings.telegram.botToken]
-description = "BotFather-ek emandako API tokena zure Telegram bot-arentzat."
-label = "Bot tokena"
-
-[admin.settings.telegram.botUsername]
-description = "Zure Telegram bot-aren erabiltzaile-izen publikoa."
-label = "Bot-aren erabiltzaile-izena"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Erantsi txataren IDa sarrerako fitxategi-karpetetan, karga bakoitza txataren arabera isolatzeko."
-label = "Erabili karpeta-atzizki pertsonalizatua"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Gaituta dagoenean, zerrendatutako kanal IDek bakarrik erabil dezakete bota."
-label = "Baimendu kanal ID zehatzak"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Gaituta dagoenean, zerrendatutako erabiltzaile IDek bakarrik erabil dezakete bota."
-label = "Baimendu erabiltzaile ID zehatzak"
-
-[admin.settings.telegram.enabled]
-description = "Baimendu erabiltzaileek Scripta PDFekin elkarreragitea konfiguratutako Telegram bot-aren bidez."
-label = "Gaitu Telegram bot-a"
-
-[admin.settings.telegram.feedback]
-description = "Aukeratu botak noiz bidali behar duen atzeraelikadura erabiltzaileei eta kanalei."
-title = "Atzeraelikadura-mezuak"
-
-[admin.settings.telegram.feedback.channel]
-title = "Kanaleko atzeraelikadura arauak"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Erakutsi errore-mezu zehatzak kanaletarako."
-label = "Erakutsi errore-mezuak (kanala)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Bidali prozesatze-erroreen mezuak kanalei."
-label = "Erakutsi prozesatze-erroreak (kanala)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Ezkutatu dokumentu baliodunik ez erantzuna kanal igoeretan."
-label = "Erakutsi \"Dokumentu baliodunik ez\" (kanala)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kontrolatu botak atzeraelikadura-mezuak bidaliko dituen edo ez."
-label = "Gaitu atzeraelikadura"
-
-[admin.settings.telegram.feedback.user]
-title = "Erabiltzaileentzako atzeraelikadura arauak"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Erakutsi errore-mezu zehatzak erabiltzaileentzat."
-label = "Erakutsi errore-mezuak (erabiltzailea)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Bidali prozesatze-erroreen mezuak erabiltzaileei."
-label = "Erakutsi prozesatze-erroreak (erabiltzailea)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Ezkutatu 'dokumentu baliodunik ez' erantzuna erabiltzaileen igoeretan."
-label = "Erakutsi \"Dokumentu baliodunik ez\" (erabiltzailea)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Pipeline direktorioaren azpiko karpeta, bertan gordetzen dira Telegrametik datozen fitxategiak."
-label = "Sarrerako karpeta"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Telegram eguneratze berriak egiaztatzeko tarteen arteko denbora."
-label = "Kontsulta-tartea (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kontrolatu kontsulta-tarteak eta prozesatzearen denbora-mugak Telegram bidezko igoeretan."
-title = "Prozesatzea"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Akatsa jakinarazi aurretik prozesatze-lan baten zain egoteko gehieneko denbora."
-label = "Prozesatzearen denbora-muga (segundoak)"
-
 [admin.settings.unsavedChanges]
 cancel = "Editatzen jarraitu"
 discard = "Aldaketak baztertu"
@@ -8302,7 +8206,6 @@ update = "Eguneratu pasahitza"
 [settings.securityAuth]
 connections = "Saio-hasiera bakarra"
 security = "Saio-hasiera eta segurtasuna"
-telegram = "Telegram"
 title = "Segurtasuna eta saio-hasiera"
 
 [settings.server]

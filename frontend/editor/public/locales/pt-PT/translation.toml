@@ -1767,102 +1767,6 @@ label = "Ativar ligações de partilha"
 description = "Permitir que os utilizadores criem sessões de assinatura com vários participantes. Requer o armazenamento de ficheiros no servidor ativado."
 title = "Ativar assinatura de grupo"
 
-[admin.settings.telegram]
-description = "Configurar a conectividade do bot Telegram, controlos de acesso e comportamento de feedback."
-title = "Bot do Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Restringir que utilizadores ou canais podem interagir com o bot."
-title = "Controlo de acesso"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Introduza os IDs de canal do Telegram autorizados a interagir com o bot."
-label = "IDs de canal permitidos"
-placeholder = "Adicione o ID do canal e prima Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Introduza os IDs de utilizador do Telegram autorizados a interagir com o bot."
-label = "IDs de utilizador permitidos"
-placeholder = "Adicione o ID do utilizador e prima Enter"
-
-[admin.settings.telegram.botToken]
-description = "Token de API fornecido pelo BotFather para o seu bot Telegram."
-label = "Token do bot"
-
-[admin.settings.telegram.botUsername]
-description = "O nome de utilizador público do seu bot Telegram."
-label = "Nome de utilizador do bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Anexar o ID do chat às pastas de ficheiros recebidos para isolar carregamentos por chat."
-label = "Usar sufixo de pasta personalizado"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Quando ativado, apenas os IDs de canal listados podem usar o bot."
-label = "Permitir IDs de canal específicos"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Quando ativado, apenas os IDs de utilizador listados podem usar o bot."
-label = "Permitir IDs de utilizador específicos"
-
-[admin.settings.telegram.enabled]
-description = "Permitir que os utilizadores interajam com o Scripta através do seu bot Telegram configurado."
-label = "Ativar bot do Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Escolha quando o bot deve enviar feedback para utilizadores e canais."
-title = "Mensagens de feedback"
-
-[admin.settings.telegram.feedback.channel]
-title = "Regras de feedback para canais"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Mostrar mensagens de erro detalhadas para canais."
-label = "Mostrar mensagens de erro (Canal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Enviar mensagens de erro de processamento para canais."
-label = "Mostrar erros de processamento (Canal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Suprimir a resposta de nenhum documento válido para carregamentos em canais."
-label = "Mostrar \"Nenhum documento válido\" (Canal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Controlar se o bot envia mensagens de feedback."
-label = "Ativar feedback"
-
-[admin.settings.telegram.feedback.user]
-title = "Regras de feedback para utilizadores"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Mostrar mensagens de erro detalhadas para utilizadores."
-label = "Mostrar mensagens de erro (Utilizador)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Enviar mensagens de erro de processamento para utilizadores."
-label = "Mostrar erros de processamento (Utilizador)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Suprimir a resposta de nenhum documento válido para carregamentos de utilizadores."
-label = "Mostrar \"Nenhum documento válido\" (Utilizador)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Pasta no diretório da pipeline onde são guardados os ficheiros recebidos do Telegram."
-label = "Pasta de entrada"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervalo entre verificações de novas atualizações do Telegram."
-label = "Intervalo de polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "Controlar intervalos de polling e tempos limite de processamento para carregamentos do Telegram."
-title = "Processamento"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Tempo máximo de espera por um trabalho de processamento antes de reportar um erro."
-label = "Tempo limite de processamento (segundos)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continuar a editar"
 discard = "Descartar alterações"
@@ -8302,7 +8206,6 @@ update = "Atualizar palavra-passe"
 [settings.securityAuth]
 connections = "Início de sessão único"
 security = "Início de sessão e segurança"
-telegram = "Telegram"
 title = "Segurança e início de sessão"
 
 [settings.server]

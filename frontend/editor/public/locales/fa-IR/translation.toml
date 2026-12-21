@@ -1767,102 +1767,6 @@ label = "فعال‌سازی لینک‌های اشتراک"
 description = "به کاربران اجازه دهید نشست‌های امضای چندشرکت‌کننده بسازند. نیازمند فعال بودن ذخیره‌سازی فایل روی سرور است."
 title = "فعال‌سازی امضای گروهی"
 
-[admin.settings.telegram]
-description = "پیکربندی اتصال ربات تلگرام، کنترل‌های دسترسی و رفتار بازخورد."
-title = "ربات تلگرام"
-
-[admin.settings.telegram.accessControl]
-description = "محدود کنید کدام کاربران یا کانال‌ها می‌توانند با ربات تعامل داشته باشند."
-title = "کنترل دسترسی"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "شناسه‌های کانال تلگرام مجاز برای تعامل با ربات را وارد کنید."
-label = "شناسه‌های کانال مجاز"
-placeholder = "شناسه کانال را اضافه کرده و اینتر بزنید"
-
-[admin.settings.telegram.allowUserIDs]
-description = "شناسه‌های کاربری تلگرام مجاز برای تعامل با ربات را وارد کنید."
-label = "شناسه‌های کاربری مجاز"
-placeholder = "شناسه کاربری را اضافه کرده و اینتر بزنید"
-
-[admin.settings.telegram.botToken]
-description = "توکن API ارائه‌شده توسط BotFather برای ربات تلگرام شما."
-label = "توکن ربات"
-
-[admin.settings.telegram.botUsername]
-description = "نام کاربری عمومی ربات تلگرام شما."
-label = "نام کاربری ربات"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "شناسه چت را به پوشه‌های فایل ورودی اضافه کنید تا آپلودها به ازای هر چت جدا شوند."
-label = "استفاده از پسوند پوشه سفارشی"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "در صورت فعال‌سازی، فقط شناسه‌های کانال فهرست‌شده می‌توانند از ربات استفاده کنند."
-label = "اجازه به شناسه‌های کانال خاص"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "در صورت فعال‌سازی، فقط شناسه‌های کاربری فهرست‌شده می‌توانند از ربات استفاده کنند."
-label = "اجازه به شناسه‌های کاربری خاص"
-
-[admin.settings.telegram.enabled]
-description = "اجازه دهید کاربران از طریق ربات تلگرام پیکربندی‌شده شما با Scripta تعامل داشته باشند."
-label = "فعالسازی ربات تلگرام"
-
-[admin.settings.telegram.feedback]
-description = "انتخاب کنید ربات چه زمانی باید به کاربران و کانال‌ها بازخورد بدهد."
-title = "پیام‌های بازخورد"
-
-[admin.settings.telegram.feedback.channel]
-title = "قوانین بازخورد کانال"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "نمایش پیام‌های خطای تفصیلی برای کانال‌ها."
-label = "نمایش پیام‌های خطا (کانال)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "ارسال پیام‌های خطای پردازش به کانال‌ها."
-label = "نمایش خطاهای پردازش (کانال)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "پاسخ «سند معتبر نیست» را برای آپلودهای کانال سرکوب کنید."
-label = "نمایش «سند معتبر نیست» (کانال)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "کنترل اینکه آیا ربات اصلاً پیام بازخورد ارسال کند یا نه."
-label = "فعالسازی بازخورد"
-
-[admin.settings.telegram.feedback.user]
-title = "قوانین بازخورد کاربر"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "نمایش پیام‌های خطای تفصیلی برای کاربران."
-label = "نمایش پیام‌های خطا (کاربر)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "ارسال پیام‌های خطای پردازش برای کاربران."
-label = "نمایش خطاهای پردازش (کاربر)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "پاسخ «سند معتبر نیست» را برای آپلودهای کاربر سرکوب کنید."
-label = "نمایش «سند معتبر نیست» (کاربر)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "پوشه‌ای در زیر دایرکتوری pipeline که فایل‌های ورودی تلگرام در آن ذخیره می‌شوند."
-label = "پوشه صندوق ورودی"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "بازه بین بررسی به‌روزرسانی‌های جدید تلگرام."
-label = "بازه پایش (ms)"
-
-[admin.settings.telegram.processing]
-description = "کنترل بازه پایش و مهلت‌های پردازش برای آپلودهای تلگرام."
-title = "پردازش"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "حداکثر زمان انتظار برای یک کار پردازش پیش از گزارش خطا."
-label = "مهلت پردازش (ثانیه)"
-
 [admin.settings.unsavedChanges]
 cancel = "ادامه ویرایش"
 discard = "نادیده گرفتن تغییرات"
@@ -8302,7 +8206,6 @@ update = "به‌روزرسانی رمز عبور"
 [settings.securityAuth]
 connections = "ورود یکپارچه"
 security = "ورود و امنیت"
-telegram = "Telegram"
 title = "امنیت و ورود"
 
 [settings.server]

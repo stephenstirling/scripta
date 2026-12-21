@@ -1767,102 +1767,6 @@ label = "Povolit odkazy ke sdílení"
 description = "Umožnit uživatelům vytvářet relace podepisování s více účastníky. Vyžaduje povolené ukládání souborů na serveru."
 title = "Povolit skupinové podepisování"
 
-[admin.settings.telegram]
-description = "Nastavte připojení Telegram bota, řízení přístupu a způsob zpětné vazby."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Omezte, kteří uživatelé nebo kanály mohou s botem komunikovat."
-title = "Řízení přístupu"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Zadejte ID kanálů Telegramu, které mohou s botem komunikovat."
-label = "Povolená ID kanálů"
-placeholder = "Přidejte ID kanálu a stiskněte Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Zadejte ID uživatelů Telegramu, kteří mohou s botem komunikovat."
-label = "Povolená ID uživatelů"
-placeholder = "Přidejte ID uživatele a stiskněte Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token poskytnutý BotFatherem pro vašeho Telegram bota."
-label = "Token bota"
-
-[admin.settings.telegram.botUsername]
-description = "Veřejné uživatelské jméno vašeho Telegram bota."
-label = "Uživatelské jméno bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Připojit ID chatu k příchozím složkám souborů pro oddělení nahrávání podle chatu."
-label = "Použít vlastní příponu složky"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Pokud je zapnuto, bota mohou používat pouze uvedená ID kanálů."
-label = "Povolit konkrétní ID kanálů"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Pokud je zapnuto, bota mohou používat pouze uvedená ID uživatelů."
-label = "Povolit konkrétní ID uživatelů"
-
-[admin.settings.telegram.enabled]
-description = "Umožněte uživatelům pracovat se Scripta prostřednictvím vámi nastaveného Telegram bota."
-label = "Povolit Telegram bota"
-
-[admin.settings.telegram.feedback]
-description = "Zvolte, kdy má bot posílat zpětnou vazbu uživatelům a kanálům."
-title = "Zprávy zpětné vazby"
-
-[admin.settings.telegram.feedback.channel]
-title = "Pravidla zpětné vazby pro kanály"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Zobrazit podrobná chybová hlášení pro kanály."
-label = "Zobrazit chybová hlášení (Kanál)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Posílat do kanálů chybové zprávy o zpracování."
-label = "Zobrazit chyby zpracování (Kanál)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Potlačit odpověď no valid document pro nahrávání do kanálů."
-label = "Zobrazit \"No valid document\" (Kanál)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Určuje, zda bot vůbec posílá zprávy se zpětnou vazbou."
-label = "Povolit zpětnou vazbu"
-
-[admin.settings.telegram.feedback.user]
-title = "Pravidla zpětné vazby pro uživatele"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Zobrazit podrobná chybová hlášení pro uživatele."
-label = "Zobrazit chybová hlášení (Uživatel)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Posílat chybové zprávy o zpracování uživatelům."
-label = "Zobrazit chyby zpracování (Uživatel)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Potlačit odpověď no valid document pro nahrávání od uživatelů."
-label = "Zobrazit \"No valid document\" (Uživatel)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Složka v adresáři pipeline, kam se ukládají příchozí soubory z Telegramu."
-label = "Složka doručených"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval mezi kontrolami nových Telegram aktualizací."
-label = "Interval dotazování (ms)"
-
-[admin.settings.telegram.processing]
-description = "Nastavte intervaly dotazování a limity zpracování pro nahrávání z Telegramu."
-title = "Zpracování"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximální doba čekání na úlohu zpracování před ohlášením chyby."
-label = "Časový limit zpracování (sekundy)"
-
 [admin.settings.unsavedChanges]
 cancel = "Pokračovat v úpravách"
 discard = "Zahodit změny"
@@ -8302,7 +8206,6 @@ update = "Aktualizovat heslo"
 [settings.securityAuth]
 connections = "Jednotné přihlášení"
 security = "Přihlášení a zabezpečení"
-telegram = "Telegram"
 title = "Zabezpečení a přihlášení"
 
 [settings.server]

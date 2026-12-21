@@ -1767,102 +1767,6 @@ label = "Omogući poveznice za dijeljenje"
 description = "Omogućite korisnicima stvaranje sesija potpisivanja s više sudionika. Zahtijeva omogućenu poslužiteljsku pohranu datoteka."
 title = "Omogući grupno potpisivanje"
 
-[admin.settings.telegram]
-description = "Konfigurirajte povezivanje Telegram bota, kontrole pristupa i ponašanje povratnih poruka."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Ograničite koje osobe ili kanali mogu komunicirati s botom."
-title = "Kontrola pristupa"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Unesite Telegram ID-jeve kanala koji smiju komunicirati s botom."
-label = "Dopušteni ID-jevi kanala"
-placeholder = "Dodajte ID kanala i pritisnite Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Unesite Telegram korisničke ID-jeve koji smiju komunicirati s botom."
-label = "Dopušteni korisnički ID-jevi"
-placeholder = "Dodajte korisnički ID i pritisnite Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token koji je dao BotFather za vaš Telegram bot."
-label = "Token bota"
-
-[admin.settings.telegram.botUsername]
-description = "Javno korisničko ime vašeg Telegram bota."
-label = "Korisničko ime bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Dodaj ID chata u dolazne mape datoteka kako bi se odvojile po chatu."
-label = "Koristi prilagođeni sufiks mape"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Kad je omogućeno, samo navedeni ID-jevi kanala mogu koristiti bota."
-label = "Dopusti određene ID-jeve kanala"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Kad je omogućeno, samo navedeni korisnički ID-jevi mogu koristiti bota."
-label = "Dopusti određene korisničke ID-jeve"
-
-[admin.settings.telegram.enabled]
-description = "Dopustite korisnicima interakciju sa Scripta-om putem konfiguriranog Telegram bota."
-label = "Omogući Telegram bot"
-
-[admin.settings.telegram.feedback]
-description = "Odaberite kada bot treba slati povratne poruke korisnicima i kanalima."
-title = "Povratne poruke"
-
-[admin.settings.telegram.feedback.channel]
-title = "Pravila povratnih poruka (kanali)"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Prikaži detaljne poruke o pogreškama za kanale."
-label = "Prikaži poruke o pogreškama (kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Šalji poruke o pogreškama obrade kanalima."
-label = "Prikaži pogreške obrade (kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Potisni odgovor 'Nema valjanog dokumenta' za otpremanja u kanal."
-label = "Prikaži \"Nema valjanog dokumenta\" (kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kontrolira hoće li bot uopće slati povratne poruke."
-label = "Omogući povratne poruke"
-
-[admin.settings.telegram.feedback.user]
-title = "Pravila povratnih poruka (korisnici)"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Prikaži detaljne poruke o pogreškama za korisnike."
-label = "Prikaži poruke o pogreškama (korisnik)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Šalji poruke o pogreškama obrade korisnicima."
-label = "Prikaži pogreške obrade (korisnik)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Potisni odgovor 'Nema valjanog dokumenta' za korisnička otpremanja."
-label = "Prikaži \"Nema valjanog dokumenta\" (korisnik)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Mapa unutar direktorija pipeline u koju se spremaju dolazne Telegram datoteke."
-label = "Ulazna mapa"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval između provjera novih Telegram ažuriranja."
-label = "Interval dohvaćanja (ms)"
-
-[admin.settings.telegram.processing]
-description = "Upravljajte intervalima dohvaćanja i vremenskim ograničenjima obrade za Telegram otpremanja."
-title = "Obrada"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maksimalno vrijeme čekanja na zadatak obrade prije prijave pogreške."
-label = "Vremensko ograničenje obrade (sekunde)"
-
 [admin.settings.unsavedChanges]
 cancel = "Nastavi uređivati"
 discard = "Odbaci promjene"
@@ -8302,7 +8206,6 @@ update = "Ažuriraj lozinku"
 [settings.securityAuth]
 connections = "Jedinstvena prijava"
 security = "Prijava i sigurnost"
-telegram = "Telegram"
 title = "Sigurnost i prijava"
 
 [settings.server]

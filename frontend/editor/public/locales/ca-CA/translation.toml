@@ -1767,102 +1767,6 @@ label = "Habilita els enllaços de compartició"
 description = "Permet als usuaris crear sessions de signatura de documents amb múltiples participants. Requereix tenir habilitat l'emmagatzematge de fitxers al servidor."
 title = "Activa la signatura de grup"
 
-[admin.settings.telegram]
-description = "Configura la connectivitat del bot de Telegram, els controls d'accés i el comportament dels missatges de retroacció."
-title = "Bot de Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Restringeix quins usuaris o canals poden interactuar amb el bot."
-title = "Control d'accés"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Introdueix els ID de canal de Telegram que poden interactuar amb el bot."
-label = "ID de canal permesos"
-placeholder = "Afegeix un ID de canal i prem Retorn"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Introdueix els ID d'usuari de Telegram que poden interactuar amb el bot."
-label = "ID d'usuari permesos"
-placeholder = "Afegeix un ID d'usuari i prem Retorn"
-
-[admin.settings.telegram.botToken]
-description = "Token d'API proporcionat per BotFather per al bot de Telegram."
-label = "Token del bot"
-
-[admin.settings.telegram.botUsername]
-description = "El nom d'usuari públic del bot de Telegram."
-label = "Nom d'usuari del bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Afegeix l'ID del xat a les carpetes de fitxers entrants per aïllar les pujades per xat."
-label = "Usa un sufix personalitzat de carpeta"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Quan està habilitat, només els ID de canal llistats poden utilitzar el bot."
-label = "Permet ID de canal específics"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Quan està habilitat, només els ID d'usuari llistats poden utilitzar el bot."
-label = "Permet ID d'usuari específics"
-
-[admin.settings.telegram.enabled]
-description = "Permet als usuaris interactuar amb Scripta a través del bot de Telegram configurat."
-label = "Habilita el bot de Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Tria quan el bot ha d'enviar retroacció als usuaris i canals."
-title = "Missatges de retroacció"
-
-[admin.settings.telegram.feedback.channel]
-title = "Regles de retroacció del canal"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Mostra missatges d'error detallats per als canals."
-label = "Mostra missatges d'error (canal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Envia missatges d'error de processament als canals."
-label = "Mostra errors de processament (canal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Suprimeix la resposta de «no hi ha cap document vàlid» per a pujades al canal."
-label = "Mostra «No hi ha cap document vàlid» (canal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Controla si el bot envia missatges de retroacció."
-label = "Habilita la retroacció"
-
-[admin.settings.telegram.feedback.user]
-title = "Regles de retroacció de l'usuari"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Mostra missatges d'error detallats per als usuaris."
-label = "Mostra missatges d'error (usuari)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Envia missatges d'error de processament als usuaris."
-label = "Mostra errors de processament (usuari)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Suprimeix la resposta de «no hi ha cap document vàlid» per a pujades d'usuari."
-label = "Mostra «No hi ha cap document vàlid» (usuari)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Carpeta dins del directori de pipeline on s'emmagatzemen els fitxers entrants de Telegram."
-label = "Carpeta d'entrada"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval entre comprovacions de noves actualitzacions de Telegram."
-label = "Interval de consulta (ms)"
-
-[admin.settings.telegram.processing]
-description = "Controla els intervals de consulta i els temps d'espera del processament per a pujades de Telegram."
-title = "Processament"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Temps màxim d'espera d'una tasca de processament abans d'informar d'un error."
-label = "Temps d'espera del processament (segons)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continua editant"
 discard = "Descarta els canvis"
@@ -8302,7 +8206,6 @@ update = "Actualitza la contrasenya"
 [settings.securityAuth]
 connections = "Inici de sessió únic"
 security = "Inici de sessió i seguretat"
-telegram = "Telegram"
 title = "Seguretat i inici de sessió"
 
 [settings.server]

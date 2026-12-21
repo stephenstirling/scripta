@@ -133,30 +133,6 @@ mail:
   sslTrust: "" # optional trusted host override, e.g. "smtp.example.com" or "*"; defaults to "*" (trust all) when empty
   sslCheckServerIdentity: false # enable hostname verification when using SSL/TLS
 
-telegram:
-  enabled: false # set to 'true' to enable Telegram bot integration
-  botToken: "" # Telegram bot token obtained from BotFather
-  botUsername: "" # Telegram bot username (without @)
-  pipelineInboxFolder: telegram # Name of the pipeline inbox folder for Telegram uploads
-  customFolderSuffix: true # set to 'true' to allow users to specify custom target folders via UserID
-  enableAllowUserIDs: true # set to 'true' to restrict access to specific Telegram user IDs. NOTE: only takes effect when allowUserIDs is non-empty; with an empty list every user is still allowed even when this is 'true'
-  allowUserIDs: [] # List of allowed Telegram user IDs (e.g. [123456789, 987654321]). Leave empty to allow all users (the enableAllowUserIDs toggle has no effect until this list is populated).
-  enableAllowChannelIDs: true # set to 'true' to restrict access to specific Telegram channel IDs. NOTE: only takes effect when allowChannelIDs is non-empty; with an empty list every channel is still allowed even when this is 'true'
-  allowChannelIDs: [] # List of allowed Telegram channel IDs (e.g. [-1001234567890, -1009876543210]). Leave empty to allow all channels (the enableAllowChannelIDs toggle has no effect until this list is populated).
-  processingTimeoutSeconds: 180 # Maximum time in seconds to wait for processing a Telegram request
-  pollingIntervalMillis: 2000 # Interval in milliseconds between polling for new messages
-  feedback:
-    channel:
-      noValidDocument: true # set to 'false' to hide/suppress feedback messages in channels (to avoid spam)
-      errorProcessing: true # set to 'false' to hide/suppress feedback messages in channels (to avoid spam)
-      errorMessage: true # set to 'false' to hide/suppress error messages in channels (to avoid spam)
-      processing: true # set to 'false' to hide/suppress processing messages in channels (to avoid spam)
-    user:
-      noValidDocument: true # set to 'false' to hide/suppress feedback messages to users (to avoid spam)
-      errorProcessing: true # set to 'false' to hide/suppress feedback messages to users (to avoid spam)
-      errorMessage: true # set to 'false' to hide/suppress error messages to users (to avoid spam)
-      processing: true # set to 'false' to hide/suppress processing messages to users (to avoid spam)
-
 legal:
   termsAndConditions: "" # URL to the terms and conditions of your application (e.g. https://example.com/terms). Empty string to disable or filename to load from local file in static folder
   privacyPolicy: "" # URL to the privacy policy of your application (e.g. https://example.com/privacy). Empty string to disable or filename to load from local file in static folder
@@ -221,9 +197,6 @@ system:
   customPaths:
     pipeline:
       pipelineDir: "" # Defaults to /pipeline
-      watchedFoldersDir: "" # Defaults to /pipeline/watchedFolders
-      watchedFoldersDirs: [] # List of watched folder directories. Defaults to watchedFoldersDir or /pipeline/watchedFolders.
-      finishedFoldersDir: "" # Defaults to /pipeline/finishedFolders
     operations:
       weasyprint: "" # Defaults to /opt/venv/bin/weasyprint
       unoconvert: "" # Defaults to /opt/venv/bin/unoconvert
@@ -301,14 +274,6 @@ storage:
   encryption:
     enabled: false # set to 'true' to encrypt stored files at rest
     auditReads: true # audit every decrypt of an encrypted file (denied decrypts and key lifecycle events are always audited). NOTE: audit events require an Enterprise licence; encryption itself works on Pro.
-autoPipeline:
-  outputFolder: "" # Output folder for processed pipeline files (leave empty for default)
-  fileReadiness:
-    enabled: true # Set to 'false' to skip all readiness checks and process files immediately (legacy behaviour)
-    settleTimeMillis: 5000 # How long (ms) a file must be unmodified before it is considered fully written and stable. Default: 5000 (5 seconds)
-    sizeCheckDelayMillis: 500 # Pause (ms) between two file-size reads used to detect active writes (Linux/macOS mid-copy detection). Default: 500
-    allowedExtensions: [] # Optional extension allow-list (case-insensitive, without the leading dot). Empty list = accept all extensions. Example: ["pdf", "tiff"]
-
 ui:
   appNameNavbar: "" # custom app/brand name. NOTE: no longer shown in the navbar (the navbar renders the logo). It IS used as the browser tab title and as the TOTP/2FA issuer label in authenticator apps. Empty falls back to "Scripta"
   languages: [] # If empty, all languages are enabled. To restrict to specific languages, use a whitelist like ["de_DE", "pl_PL", "sv_SE"]. Empty list or not restricting any languages will enable all available languages.

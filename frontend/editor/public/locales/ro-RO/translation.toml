@@ -1767,102 +1767,6 @@ label = "Activați linkurile de partajare"
 description = "Permite utilizatorilor să creeze sesiuni de semnare a documentelor cu mai mulți participanți. Necesită activarea stocării fișierelor pe server."
 title = "Activează semnarea în grup"
 
-[admin.settings.telegram]
-description = "Configurați conectivitatea botului Telegram, controalele de acces și comportamentul mesajelor de feedback."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Restrângeți ce utilizatori sau canale pot interacționa cu botul."
-title = "Control acces"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Introduceți ID-urile de canal Telegram permise să interacționeze cu botul."
-label = "ID-uri de canal permise"
-placeholder = "Adăugați un ID canal și apăsați Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Introduceți ID-urile de utilizator Telegram permise să interacționeze cu botul."
-label = "ID-uri de utilizator permise"
-placeholder = "Adăugați un ID utilizator și apăsați Enter"
-
-[admin.settings.telegram.botToken]
-description = "Token API furnizat de BotFather pentru botul dvs. Telegram."
-label = "Token bot"
-
-[admin.settings.telegram.botUsername]
-description = "Numele de utilizator public al botului Telegram."
-label = "Nume de utilizator bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Adaugă ID-ul conversației la folderele fișierelor primite pentru a izola încărcările per chat."
-label = "Folosește sufix personalizat pentru folder"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Când este activat, doar ID-urile de canal listate pot folosi botul."
-label = "Permite ID-uri specifice de canal"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Când este activat, doar ID-urile de utilizator listate pot folosi botul."
-label = "Permite ID-uri specifice de utilizator"
-
-[admin.settings.telegram.enabled]
-description = "Permite utilizatorilor să interacționeze cu Scripta prin botul Telegram configurat."
-label = "Activează botul Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Alegeți când botul ar trebui să trimită feedback utilizatorilor și canalelor."
-title = "Mesaje de feedback"
-
-[admin.settings.telegram.feedback.channel]
-title = "Reguli de feedback pentru canale"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Afișează mesaje de eroare detaliate pentru canale."
-label = "Afișează mesajele de eroare (Canal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Trimite mesaje de eroare de procesare către canale."
-label = "Afișează erorile de procesare (Canal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Suprimă răspunsul „no valid document” pentru încărcările în canale."
-label = "Afișează „No valid document” (Canal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Controlați dacă botul trimite sau nu mesaje de feedback."
-label = "Activează feedback-ul"
-
-[admin.settings.telegram.feedback.user]
-title = "Reguli de feedback pentru utilizatori"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Afișează mesaje de eroare detaliate pentru utilizatori."
-label = "Afișează mesajele de eroare (Utilizator)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Trimite mesaje de eroare de procesare către utilizatori."
-label = "Afișează erorile de procesare (Utilizator)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Suprimă răspunsul „no valid document” pentru încărcările utilizatorilor."
-label = "Afișează „No valid document” (Utilizator)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Folder în directorul pipeline unde sunt stocate fișierele primite din Telegram."
-label = "Folder Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervalul dintre verificările pentru noi actualizări Telegram."
-label = "Interval de interogare (ms)"
-
-[admin.settings.telegram.processing]
-description = "Controlați intervalele de interogare și timpii de expirare ai procesării pentru încărcările din Telegram."
-title = "Procesare"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Timpul maxim de așteptare pentru o sarcină de procesare înainte de raportarea unei erori."
-label = "Timeout procesare (secunde)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continuă editarea"
 discard = "Renunță la modificări"
@@ -8302,7 +8206,6 @@ update = "Actualizați parola"
 [settings.securityAuth]
 connections = "Autentificare unică"
 security = "Autentificare și securitate"
-telegram = "Telegram"
 title = "Securitate și autentificare"
 
 [settings.server]

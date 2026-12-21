@@ -1767,102 +1767,6 @@ label = "Ενεργοποίηση συνδέσμων κοινής χρήσης"
 description = "Να επιτρέπεται στους χρήστες να δημιουργούν συνεδρίες υπογραφής εγγράφων με πολλούς συμμετέχοντες. Απαιτεί ενεργοποιημένη την αποθήκευση αρχείων στον διακομιστή."
 title = "Ενεργοποίηση ομαδικής υπογραφής"
 
-[admin.settings.telegram]
-description = "Ρυθμίστε τη συνδεσιμότητα του bot Telegram, τους ελέγχους πρόσβασης και τα μηνύματα ανατροφοδότησης."
-title = "Bot του Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Περιορίστε ποιοι χρήστες ή κανάλια μπορούν να αλληλεπιδρούν με το bot."
-title = "Έλεγχος πρόσβασης"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Εισαγάγετε Telegram channel ID που επιτρέπεται να αλληλεπιδρούν με το bot."
-label = "Επιτρεπόμενα Channel ID"
-placeholder = "Προσθέστε channel ID και πατήστε Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Εισαγάγετε Telegram user ID που επιτρέπεται να αλληλεπιδρούν με το bot."
-label = "Επιτρεπόμενα User ID"
-placeholder = "Προσθέστε user ID και πατήστε Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token που παρέχεται από το BotFather για το bot σας στο Telegram."
-label = "Διακριτικό bot"
-
-[admin.settings.telegram.botUsername]
-description = "Το δημόσιο όνομα χρήστη του bot σας στο Telegram."
-label = "Όνομα χρήστη bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Προσθέστε το chat ID στους φακέλους εισερχόμενων για να απομονώνονται οι μεταφορτώσεις ανά συνομιλία."
-label = "Χρήση προσαρμοσμένου επιθέματος φακέλου"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Όταν είναι ενεργό, μόνο τα αναφερόμενα Channel ID μπορούν να χρησιμοποιούν το bot."
-label = "Να επιτρέπονται συγκεκριμένα Channel ID"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Όταν είναι ενεργό, μόνο τα αναφερόμενα User ID μπορούν να χρησιμοποιούν το bot."
-label = "Να επιτρέπονται συγκεκριμένα User ID"
-
-[admin.settings.telegram.enabled]
-description = "Επιτρέψτε στους χρήστες να αλληλεπιδρούν με το Scripta μέσω του ρυθμισμένου bot Telegram."
-label = "Ενεργοποίηση bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Επιλέξτε πότε το bot θα στέλνει ανατροφοδότηση σε χρήστες και κανάλια."
-title = "Μηνύματα ανατροφοδότησης"
-
-[admin.settings.telegram.feedback.channel]
-title = "Κανόνες ανατροφοδότησης καναλιού"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Εμφάνιση αναλυτικών μηνυμάτων σφάλματος για τα κανάλια."
-label = "Εμφάνιση μηνυμάτων σφάλματος (Κανάλι)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Αποστολή μηνυμάτων σφαλμάτων επεξεργασίας στα κανάλια."
-label = "Εμφάνιση σφαλμάτων επεξεργασίας (Κανάλι)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Καταστολή της απάντησης no valid document για μεταφορτώσεις καναλιού."
-label = "Εμφάνιση \"No valid document\" (Κανάλι)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Ρυθμίστε αν το bot θα στέλνει καθόλου μηνύματα ανατροφοδότησης."
-label = "Ενεργοποίηση ανατροφοδότησης"
-
-[admin.settings.telegram.feedback.user]
-title = "Κανόνες ανατροφοδότησης χρήστη"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Εμφάνιση αναλυτικών μηνυμάτων σφάλματος για τους χρήστες."
-label = "Εμφάνιση μηνυμάτων σφάλματος (Χρήστης)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Αποστολή μηνυμάτων σφαλμάτων επεξεργασίας στους χρήστες."
-label = "Εμφάνιση σφαλμάτων επεξεργασίας (Χρήστης)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Καταστολή της απάντησης no valid document για μεταφορτώσεις χρηστών."
-label = "Εμφάνιση \"No valid document\" (Χρήστης)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Φάκελος κάτω από τον κατάλογο pipeline όπου αποθηκεύονται τα εισερχόμενα αρχεία Telegram."
-label = "Φάκελος εισερχομένων"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Διάστημα μεταξύ ελέγχων για νέες ενημερώσεις του Telegram."
-label = "Διάστημα polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "Ρυθμίστε τα διαστήματα polling και τα χρονικά όρια επεξεργασίας για μεταφορτώσεις από Telegram."
-title = "Επεξεργασία"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Μέγιστος χρόνος αναμονής επεξεργασίας πριν αναφερθεί σφάλμα."
-label = "Χρονικό όριο επεξεργασίας (δευτ.)"
-
 [admin.settings.unsavedChanges]
 cancel = "Συνέχεια επεξεργασίας"
 discard = "Απόρριψη αλλαγών"
@@ -8302,7 +8206,6 @@ update = "Ενημέρωση κωδικού"
 [settings.securityAuth]
 connections = "Ενιαία σύνδεση"
 security = "Σύνδεση & ασφάλεια"
-telegram = "Telegram"
 title = "Ασφάλεια & σύνδεση"
 
 [settings.server]

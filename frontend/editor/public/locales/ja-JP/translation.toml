@@ -1767,102 +1767,6 @@ label = "共有リンクを有効化"
 description = "複数参加者のドキュメント署名セッションの作成を許可します。サーバーファイルストレージの有効化が必要です。"
 title = "グループ署名を有効化"
 
-[admin.settings.telegram]
-description = "Telegram ボットの接続、アクセス制御、フィードバック動作を構成します。"
-title = "Telegram ボット"
-
-[admin.settings.telegram.accessControl]
-description = "ボットとやり取りできるユーザーやチャンネルを制限します。"
-title = "アクセス制御"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "ボットとのやり取りを許可する Telegram のチャンネル ID を入力します。"
-label = "許可するチャンネル ID"
-placeholder = "チャンネル ID を追加して Enter を押す"
-
-[admin.settings.telegram.allowUserIDs]
-description = "ボットとのやり取りを許可する Telegram のユーザー ID を入力します。"
-label = "許可するユーザー ID"
-placeholder = "ユーザー ID を追加して Enter を押す"
-
-[admin.settings.telegram.botToken]
-description = "Telegram ボット用の BotFather から提供される API トークン。"
-label = "ボットトークン"
-
-[admin.settings.telegram.botUsername]
-description = "Telegram ボットの公開ユーザー名。"
-label = "ボットのユーザー名"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "チャット ID を受信フォルダー名に追加し、チャットごとのアップロードを分離します。"
-label = "カスタムフォルダーサフィックスを使用"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "有効にすると、一覧のチャンネル ID のみがボットを使用できます。"
-label = "特定のチャンネル ID を許可"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "有効にすると、一覧のユーザー ID のみがボットを使用できます。"
-label = "特定のユーザー ID を許可"
-
-[admin.settings.telegram.enabled]
-description = "設定済みの Telegram ボットを通じてユーザーが Scripta とやり取りできるようにします。"
-label = "Telegram ボットを有効化"
-
-[admin.settings.telegram.feedback]
-description = "ボットがユーザーやチャンネルにフィードバックを送信するタイミングを選択します。"
-title = "フィードバックメッセージ"
-
-[admin.settings.telegram.feedback.channel]
-title = "チャンネルのフィードバックルール"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "チャンネル向けの詳細なエラーメッセージを表示します。"
-label = "エラーメッセージを表示（チャンネル）"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "処理エラーメッセージをチャンネルに送信します。"
-label = "処理エラーを表示（チャンネル）"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "チャンネルへのアップロードで「有効なドキュメントがありません」の応答を抑制します。"
-label = "「有効なドキュメントがありません」を表示（チャンネル）"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "ボットがフィードバックメッセージを送信するかどうかを制御します。"
-label = "フィードバックを有効化"
-
-[admin.settings.telegram.feedback.user]
-title = "ユーザーのフィードバックルール"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "ユーザー向けの詳細なエラーメッセージを表示します。"
-label = "エラーメッセージを表示（ユーザー）"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "処理エラーメッセージをユーザーに送信します。"
-label = "処理エラーを表示（ユーザー）"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "ユーザーのアップロードで「有効なドキュメントがありません」の応答を抑制します。"
-label = "「有効なドキュメントがありません」を表示（ユーザー）"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "受信した Telegram ファイルを保存する、パイプラインディレクトリ配下のフォルダー。"
-label = "受信フォルダー"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "新しい Telegram 更新を確認する間隔。"
-label = "ポーリング間隔（ms）"
-
-[admin.settings.telegram.processing]
-description = "Telegram アップロードのポーリング間隔と処理タイムアウトを制御します。"
-title = "処理"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "エラーを報告する前に処理ジョブを待機する最大時間。"
-label = "処理タイムアウト（秒）"
-
 [admin.settings.unsavedChanges]
 cancel = "編集を続ける"
 discard = "変更を破棄"
@@ -8302,7 +8206,6 @@ update = "パスワードを更新"
 [settings.securityAuth]
 connections = "シングルサインオン"
 security = "サインインとセキュリティ"
-telegram = "Telegram"
 title = "セキュリティとサインイン"
 
 [settings.server]

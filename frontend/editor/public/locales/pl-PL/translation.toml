@@ -1767,102 +1767,6 @@ label = "Włącz linki udostępniania"
 description = "Zezwalaj użytkownikom na tworzenie wieloosobowych sesji podpisywania dokumentów. Wymaga włączonego przechowywania plików na serwerze."
 title = "Włącz podpisywanie grupowe"
 
-[admin.settings.telegram]
-description = "Skonfiguruj łączność bota Telegram, kontrolę dostępu i zachowanie komunikatów zwrotnych."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Ogranicz, którzy użytkownicy lub kanały mogą wchodzić w interakcję z botem."
-title = "Kontrola dostępu"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Wprowadź ID kanałów Telegram dozwolonych do interakcji z botem."
-label = "Dozwolone ID kanałów"
-placeholder = "Dodaj ID kanału i naciśnij Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Wprowadź ID użytkowników Telegram, którzy mogą używać bota."
-label = "Dozwolone ID użytkowników"
-placeholder = "Dodaj ID użytkownika i naciśnij Enter"
-
-[admin.settings.telegram.botToken]
-description = "Token API dostarczony przez BotFather dla twojego bota Telegram."
-label = "Token bota"
-
-[admin.settings.telegram.botUsername]
-description = "Publiczna nazwa użytkownika twojego bota Telegram."
-label = "Nazwa użytkownika bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Dołącz ID czatu do folderów plików przychodzących, aby izolować przesyłania na czat."
-label = "Użyj niestandardowego sufiksu folderu"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Po włączeniu tylko wymienione ID kanałów mogą używać bota."
-label = "Zezwalaj na określone ID kanałów"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Po włączeniu tylko wymienione ID użytkowników mogą używać bota."
-label = "Zezwalaj na określone ID użytkowników"
-
-[admin.settings.telegram.enabled]
-description = "Pozwól użytkownikom korzystać ze Scripta przez skonfigurowanego bota Telegram."
-label = "Włącz bota Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Wybierz, kiedy bot powinien wysyłać informacje zwrotne do użytkowników i kanałów."
-title = "Komunikaty zwrotne"
-
-[admin.settings.telegram.feedback.channel]
-title = "Zasady komunikatów dla kanałów"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Pokazuj szczegółowe komunikaty o błędach dla kanałów."
-label = "Pokaż komunikaty o błędach (Kanał)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Wysyłaj komunikaty o błędach przetwarzania do kanałów."
-label = "Pokaż błędy przetwarzania (Kanał)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Wyłącz odpowiedź „brak prawidłowego dokumentu” dla przesłań kanałowych."
-label = "Pokaż „Brak prawidłowego dokumentu” (Kanał)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kontroluj, czy bot w ogóle wysyła komunikaty zwrotne."
-label = "Włącz komunikaty zwrotne"
-
-[admin.settings.telegram.feedback.user]
-title = "Zasady komunikatów dla użytkowników"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Pokazuj szczegółowe komunikaty o błędach dla użytkowników."
-label = "Pokaż komunikaty o błędach (Użytkownik)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Wysyłaj komunikaty o błędach przetwarzania do użytkowników."
-label = "Pokaż błędy przetwarzania (Użytkownik)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Wyłącz odpowiedź „brak prawidłowego dokumentu” dla przesłań od użytkowników."
-label = "Pokaż „Brak prawidłowego dokumentu” (Użytkownik)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Folder w katalogu pipeline, w którym przechowywane są przychodzące pliki z Telegram."
-label = "Folder skrzynki odbiorczej"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Odstęp między sprawdzeniami nowych aktualizacji Telegram."
-label = "Interwał odpytywania (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kontroluj interwały odpytywania i limity czasu przetwarzania dla przesyłań z Telegram."
-title = "Przetwarzanie"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maksymalny czas oczekiwania na zadanie przetwarzania przed zgłoszeniem błędu."
-label = "Limit przetwarzania (sekundy)"
-
 [admin.settings.unsavedChanges]
 cancel = "Kontynuuj edycję"
 discard = "Odrzuć zmiany"
@@ -8302,7 +8206,6 @@ update = "Zaktualizuj hasło"
 [settings.securityAuth]
 connections = "Jednokrotne logowanie"
 security = "Logowanie i bezpieczeństwo"
-telegram = "Telegram"
 title = "Bezpieczeństwo i logowanie"
 
 [settings.server]

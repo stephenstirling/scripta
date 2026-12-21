@@ -1767,102 +1767,6 @@ label = "Paylaşım Bağlantılarını Etkinleştir"
 description = "Kullanıcıların çok katılımcılı belge imzalama oturumları oluşturmasına izin verin. Sunucu dosya depolamasının etkin olmasını gerektirir."
 title = "Grup imzalamayı etkinleştir"
 
-[admin.settings.telegram]
-description = "Telegram bot bağlantısını, erişim kontrollerini ve geri bildirim davranışını yapılandırın."
-title = "Telegram Botu"
-
-[admin.settings.telegram.accessControl]
-description = "Botla hangi kullanıcı veya kanalların etkileşime girebileceğini kısıtlayın."
-title = "Erişim Kontrolü"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Botla etkileşime izin verilen Telegram kanal kimliklerini girin."
-label = "İzin Verilen Kanal Kimlikleri"
-placeholder = "Kanal kimliği ekleyin ve enter'a basın"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Botla etkileşime izin verilen Telegram kullanıcı kimliklerini girin."
-label = "İzin Verilen Kullanıcı Kimlikleri"
-placeholder = "Kullanıcı kimliği ekleyin ve enter'a basın"
-
-[admin.settings.telegram.botToken]
-description = "Telegram botunuz için BotFather tarafından sağlanan API token'ı."
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "Telegram botunuzun herkese açık kullanıcı adı."
-label = "Bot Kullanıcı Adı"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Gelen dosya klasörlerine sohbet kimliğini ekleyerek yüklemeleri sohbet başına ayırın."
-label = "Özel Klasör Soneki Kullan"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Etkinleştirildiğinde yalnızca listelenen kanal kimlikleri botu kullanabilir."
-label = "Belirli Kanal Kimliklerine İzin Ver"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Etkinleştirildiğinde yalnızca listelenen kullanıcı kimlikleri botu kullanabilir."
-label = "Belirli Kullanıcı Kimliklerine İzin Ver"
-
-[admin.settings.telegram.enabled]
-description = "Kullanıcıların yapılandırdığınız Telegram botu üzerinden Scripta ile etkileşim kurmasına izin verin."
-label = "Telegram Botunu Etkinleştir"
-
-[admin.settings.telegram.feedback]
-description = "Botun kullanıcılara ve kanallara ne zaman geri bildirim göndereceğini seçin."
-title = "Geri Bildirim Mesajları"
-
-[admin.settings.telegram.feedback.channel]
-title = "Kanal Geri Bildirim Kuralları"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Kanallar için ayrıntılı hata mesajlarını gösterin."
-label = "Hata mesajlarını göster (Kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Kanallara işleme hata mesajları gönderin."
-label = "İşleme hatalarını göster (Kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Kanal yüklemeleri için 'geçerli belge yok' yanıtını bastırın."
-label = "\"Geçerli belge yok\" mesajını göster (Kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Botun geri bildirim mesajları gönderip göndermeyeceğini kontrol edin."
-label = "Geri Bildirimi Etkinleştir"
-
-[admin.settings.telegram.feedback.user]
-title = "Kullanıcı Geri Bildirim Kuralları"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Kullanıcılar için ayrıntılı hata mesajlarını gösterin."
-label = "Hata mesajlarını göster (Kullanıcı)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Kullanıcılara işleme hata mesajları gönderin."
-label = "İşleme hatalarını göster (Kullanıcı)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Kullanıcı yüklemeleri için 'geçerli belge yok' yanıtını bastırın."
-label = "\"Geçerli belge yok\" mesajını göster (Kullanıcı)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Gelen Telegram dosyalarının saklandığı, pipeline dizini altındaki klasör."
-label = "Gelen Kutusu Klasörü"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Yeni Telegram güncellemelerini kontrol etme aralığı."
-label = "Yoklama Aralığı (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram yüklemeleri için yoklama aralıklarını ve işleme zaman aşımlarını kontrol edin."
-title = "İşleme"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Hata bildirmeden önce bir işin işlenmesi için beklenecek azami süre."
-label = "İşleme Zaman Aşımı (saniye)"
-
 [admin.settings.unsavedChanges]
 cancel = "Düzenlemeye Devam Et"
 discard = "Değişikliklerden Vazgeç"
@@ -8302,7 +8206,6 @@ update = "Şifreyi güncelle"
 [settings.securityAuth]
 connections = "Tek oturum açma"
 security = "Oturum açma ve güvenlik"
-telegram = "Telegram"
 title = "Güvenlik ve oturum açma"
 
 [settings.server]

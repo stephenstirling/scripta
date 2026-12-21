@@ -1767,102 +1767,6 @@ label = "Aktivera delningslänkar"
 description = "Tillåt användare att skapa signeringssessioner med flera deltagare. Kräver att fillagring på servern är aktiverad."
 title = "Aktivera gruppsignering"
 
-[admin.settings.telegram]
-description = "Konfigurera anslutning till Telegram-bot, åtkomstkontroller och feedbackbeteende."
-title = "Telegram-bot"
-
-[admin.settings.telegram.accessControl]
-description = "Begränsa vilka användare eller kanaler som kan interagera med boten."
-title = "Åtkomstkontroll"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Ange Telegram-kanal-ID:n som får interagera med boten."
-label = "Tillåtna kanal-ID:n"
-placeholder = "Lägg till kanal-ID och tryck Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Ange Telegram-användar-ID:n som får interagera med boten."
-label = "Tillåtna användar-ID:n"
-placeholder = "Lägg till användar-ID och tryck Enter"
-
-[admin.settings.telegram.botToken]
-description = "API-token från BotFather för din Telegram-bot."
-label = "Bot-token"
-
-[admin.settings.telegram.botUsername]
-description = "Det offentliga användarnamnet för din Telegram-bot."
-label = "Botens användarnamn"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Lägg till chatt-ID som suffix i mappar för inkommande filer för att isolera uppladdningar per chatt."
-label = "Använd anpassat mappsuffix"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "När aktiverat kan endast listade kanal-ID:n använda boten."
-label = "Tillåt specifika kanal-ID:n"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "När aktiverat kan endast listade användar-ID:n använda boten."
-label = "Tillåt specifika användar-ID:n"
-
-[admin.settings.telegram.enabled]
-description = "Låt användare interagera med Scripta via din konfigurerade Telegram-bot."
-label = "Aktivera Telegram-bot"
-
-[admin.settings.telegram.feedback]
-description = "Välj när boten ska skicka feedback till användare och kanaler."
-title = "Feedbackmeddelanden"
-
-[admin.settings.telegram.feedback.channel]
-title = "Feedbackregler för kanaler"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Visa detaljerade felmeddelanden för kanaler."
-label = "Visa felmeddelanden (Kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Skicka bearbetningsfelmeddelanden till kanaler."
-label = "Visa bearbetningsfel (Kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Undertryck svaret \"inget giltigt dokument\" för kanaluppladdningar."
-label = "Visa \"Inget giltigt dokument\" (Kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Styr om boten överhuvudtaget skickar feedbackmeddelanden."
-label = "Aktivera feedback"
-
-[admin.settings.telegram.feedback.user]
-title = "Feedbackregler för användare"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Visa detaljerade felmeddelanden för användare."
-label = "Visa felmeddelanden (Användare)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Skicka bearbetningsfelmeddelanden till användare."
-label = "Visa bearbetningsfel (Användare)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Undertryck svaret \"inget giltigt dokument\" för användaruppladdningar."
-label = "Visa \"Inget giltigt dokument\" (Användare)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Mapp under pipeline-katalogen där inkommande Telegram-filer lagras."
-label = "Inkorgsmapp"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervall mellan kontroller av nya Telegram-uppdateringar."
-label = "Pollingintervall (ms)"
-
-[admin.settings.telegram.processing]
-description = "Styr pollingintervall och tidsgränser för bearbetning av Telegram-uppladdningar."
-title = "Bearbetning"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximal väntetid för ett bearbetningsjobb innan fel rapporteras."
-label = "Tidsgräns för bearbetning (sekunder)"
-
 [admin.settings.unsavedChanges]
 cancel = "Fortsätt redigera"
 discard = "Förkasta ändringar"
@@ -8302,7 +8206,6 @@ update = "Uppdatera lösenord"
 [settings.securityAuth]
 connections = "Single Sign-On"
 security = "Inloggning och säkerhet"
-telegram = "Telegram"
 title = "Säkerhet och inloggning"
 
 [settings.server]

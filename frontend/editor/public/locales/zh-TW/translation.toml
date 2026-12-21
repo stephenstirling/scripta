@@ -1767,102 +1767,6 @@ label = "啟用共用連結"
 description = "允許使用者建立多方參與的文件簽署工作階段。需先啟用伺服器檔案儲存。"
 title = "啟用群組簽署"
 
-[admin.settings.telegram]
-description = "設定 Telegram 機器人的連線、存取控制與回饋行為。"
-title = "Telegram 機器人"
-
-[admin.settings.telegram.accessControl]
-description = "限制哪些使用者或頻道可以與機器人互動。"
-title = "存取控制"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "輸入允許與機器人互動的 Telegram 頻道 ID。"
-label = "允許的頻道 ID"
-placeholder = "新增頻道 ID 並按 Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "輸入允許與機器人互動的 Telegram 使用者 ID。"
-label = "允許的使用者 ID"
-placeholder = "新增使用者 ID 並按 Enter"
-
-[admin.settings.telegram.botToken]
-description = "由 BotFather 提供的 Telegram 機器人 API token。"
-label = "機器人 Token"
-
-[admin.settings.telegram.botUsername]
-description = "您的 Telegram 機器人的公開使用者名稱。"
-label = "機器人使用者名稱"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "在傳入檔案資料夾後附加聊天 ID，以分隔各聊天的上傳。"
-label = "使用自訂資料夾後綴"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "啟用後，只有清單中的頻道 ID 可使用機器人。"
-label = "僅允許特定頻道 ID"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "啟用後，只有清單中的使用者 ID 可使用機器人。"
-label = "僅允許特定使用者 ID"
-
-[admin.settings.telegram.enabled]
-description = "允許使用者透過您設定的 Telegram 機器人操作 Scripta。"
-label = "啟用 Telegram 機器人"
-
-[admin.settings.telegram.feedback]
-description = "選擇機器人何時向使用者與頻道傳送回饋。"
-title = "回饋訊息"
-
-[admin.settings.telegram.feedback.channel]
-title = "頻道回饋規則"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "向頻道顯示詳細錯誤訊息。"
-label = "顯示錯誤訊息（頻道）"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "將處理錯誤訊息傳送至頻道。"
-label = "顯示處理錯誤（頻道）"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "對頻道上傳抑制「沒有有效文件」的回應。"
-label = "顯示「沒有有效文件」（頻道）"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "控制機器人是否要傳送回饋訊息。"
-label = "啟用回饋"
-
-[admin.settings.telegram.feedback.user]
-title = "使用者回饋規則"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "向使用者顯示詳細錯誤訊息。"
-label = "顯示錯誤訊息（使用者）"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "將處理錯誤訊息傳送給使用者。"
-label = "顯示處理錯誤（使用者）"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "對使用者上傳抑制「沒有有效文件」的回應。"
-label = "顯示「沒有有效文件」（使用者）"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "pipeline 目錄下儲存來自 Telegram 之傳入檔案的資料夾。"
-label = "收件匣資料夾"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "檢查新的 Telegram 更新之間的間隔。"
-label = "輪詢間隔（毫秒）"
-
-[admin.settings.telegram.processing]
-description = "控制 Telegram 上傳的輪詢間隔與處理逾時。"
-title = "處理"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "等待處理工作的最長時間，超過即回報錯誤。"
-label = "處理逾時（秒）"
-
 [admin.settings.unsavedChanges]
 cancel = "繼續編輯"
 discard = "捨棄變更"
@@ -8302,7 +8206,6 @@ update = "更新密碼"
 [settings.securityAuth]
 connections = "單一登入"
 security = "登入與安全性"
-telegram = "Telegram"
 title = "安全性與登入"
 
 [settings.server]

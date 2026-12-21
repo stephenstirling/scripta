@@ -1767,102 +1767,6 @@ label = "མཉམ་སྤྱོད་འབྲེལ་ཐག་ལྕོག�
 description = "མཁོ་སྤྲོད་པས་མི་སྣ་མང་མཉམ་ཞུགས་ཀྱི་ཡིག་ཆ་མཛུབ་འགན་ལས་འཁུར་བཟོ་ཆོག དགོས་ནས་སར་བར་ཡིག་ཆ་ཉར་ཚགས་ལྕོགས་འགུལ་ཡོད་དགོས་རེད།"
 title = "ཚོགས་པའི་མིང་རྟགས་འགོད་པ་སྤྱོད་འགོ་འཛུགས"
 
-[admin.settings.telegram]
-description = "Telegram bot འབྲེལ་མཐུད་ དབང་བཀག་ དང་ལྟོས་ལན་སྤྱོད་ཚུལ་སྒྲིག་འགོད།"
-title = "Telegram Bot"
-
-[admin.settings.telegram.accessControl]
-description = "bot དང་འབྲེལ་བ་བྱེད་ཆོག་པའི་སྤྱོད་མཁན་དང་རྒྱུད་ལམ་གང་དག་ཚོད་འཛིན།"
-title = "དབང་བཀག"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "bot དང་འབྲེལ་བ་བྱེད་ཆོག་པའི Telegram རྒྱུད་ལམ ID འཇུག"
-label = "ཆོག་པའི་རྒྱུད་ལམ ID"
-placeholder = "རྒྱུད་ལམ ID ཁ་སྣོན་བྱས་ནས Enter མནན"
-
-[admin.settings.telegram.allowUserIDs]
-description = "bot དང་འབྲེལ་བ་བྱེད་ཆོག་པའི Telegram སྤྱོད་མཁན ID འཇུག"
-label = "ཆོག་པའི་སྤྱོད་མཁན ID"
-placeholder = "སྤྱོད་མཁན ID ཁ་སྣོན་བྱས་ནས Enter མནན"
-
-[admin.settings.telegram.botToken]
-description = "BotFather ཡིས་བྱིན་པའི API token ཡིན།"
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "Telegram bot ཡི་མིང་ཉིད་མི་སྤྱོད་གཙོ།"
-label = "Bot མིང་ཉིད"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "གླེང་མོལ ID ཡིག་སྣོད་འཇུག་ཡིག་ལ་ཟུར་མཐའ་ཁས་སྣོན་བྱས་ནས་གླེང་མོལ་རེ་རེའི་ཡར་འཇུག་ཁ་གཏན་བཟོ།"
-label = "ཡིག་སྣོད་ཟུར་མཐའ་སྲས་སྒྲིག་སྤྱོད"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "འགོ་སློངས་ན་ ཐོ་ཡིག་ནང་གི་ ID རྐྱང་བ་ཙམ་གྱིས bot སྤྱོད་ཆོག"
-label = "རྒྱུད་ལམ ID དམིགས་བསལ་ཆོག"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "འགོ་སློངས་ན་ ཐོ་ཡིག་དུ་འཇུག་པའི་སྤྱོད་མཁན ID རྐྱང་བ་ཙམ་གྱིས bot སྤྱོད་ཆོག"
-label = "སྤྱོད་མཁན ID དམིགས་བསལ་ཆོག"
-
-[admin.settings.telegram.enabled]
-description = "ཁྱེད་ཀྱིས་སྒྲིག་འགོད་བྱས་ Telegram bot བརྒྱུད་པར་སྤྱོད་མཁན་ཚོས Scripta དང་འབྲེལ་བ་བྱེད་ཆོག"
-label = "Telegram Bot འགོ་སློང"
-
-[admin.settings.telegram.feedback]
-description = "bot ཡིས་དུས་ག་དུས་སྤྱོད་མཁན་དང་རྒྱུད་ལམ་ལ་ལྟོས་ལན་གཏོང་དགོས་པ་འདེམས།"
-title = "ལྟོས་ལན་འཕྲིན་དོན"
-
-[admin.settings.telegram.feedback.channel]
-title = "རྒྱུད་ལམ་ལྟོས་ལན་སྒྲིག་ལམ"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "རྒྱུད་ལམ་ལ་ཞིབ་ཕྲ་ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ།"
-label = "ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ (རྒྱུད་ལམ)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "རྒྱུད་ལམ་ལ་ལས་སྒྲུབ་ནོར་འཁྲུལ་འཕྲིན་དོན་གཏོང་།"
-label = "ལས་སྒྲུབ་ནོར་འཁྲུལ་མངོན་པ (རྒྱུད་ལམ)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "རྒྱུད་ལམ་ཡར་འཇུག་སྐབས་ “ནུས་ལྡན་ཡིག་ཆ་མེད” ཟེར་བའི་ལྟོས་ལན་མངོན་པ་བཀག"
-label = "“ནུས་ལྡན་ཡིག་ཆ་མེད” མངོན་པ (རྒྱུད་ལམ)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "bot ཡིས་ལྟོས་ལན་འཕྲིན་དོན་གཏོང་མིན་ཚོད་འཛིན།"
-label = "ལྟོས་ལན་འགོ་སློང"
-
-[admin.settings.telegram.feedback.user]
-title = "སྤྱོད་མཁན་ལྟོས་ལན་སྒྲིག་ལམ"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "སྤྱོད་མཁན་ལ་ཞིབ་ཕྲ་ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ།"
-label = "ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ (སྤྱོད་མཁན)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "སྤྱོད་མཁན་ལ་ལས་སྒྲུབ་ནོར་འཁྲུལ་འཕྲིན་དོན་གཏོང་།"
-label = "ལས་སྒྲུབ་ནོར་འཁྲུལ་མངོན་པ (སྤྱོད་མཁན)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "སྤྱོད་མཁན་ཡར་འཇུག་སྐབས་ “ནུས་ལྡན་ཡིག་ཆ་མེད” ཟེར་བའི་ལྟོས་ལན་མངོན་པ་བཀག"
-label = "“ནུས་ལྡན་ཡིག་ཆ་མེད” མངོན་པ (སྤྱོད་མཁན)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "pipeline དཀར་ཆག་འོག་གི་ཡིག་སྣོད་དུ Telegram ཡིག་ཆ་འཇུག་བྱས་པ་ཉར་བ།"
-label = "ནང་ཡིག་སྣོད"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Telegram གསར་བརྗེ་ཞིབ་བཤེར་བར་མཚམས།"
-label = "འཚོལ་ཞིབ་བར་མཚམས (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram ཡར་འཇུག་གྱི་འཚོལ་ཞིབ་བར་མཚམས་དང་ལས་སྒྲུབ་དུས་ཚོད་ཐོན་པ་ཚོད་འཛིན།"
-title = "ལས་སྒྲུབ"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "ལས་སྒྲུབ་ལས་ཀ་ཞིབ་བཤེར་བསྒུག་དགོས་པའི་དུས་ཚོད་མང་མཐའ།"
-label = "ལས་སྒྲུབ་དུས་ཚོད་ཐོན་པ (སྐར་ཆ)"
-
 [admin.settings.unsavedChanges]
 cancel = "རྩོམ་སྒྲིག།"
 discard = "དཀའ་ངལ་གྱི་འགྱུར་བ།"
@@ -8302,7 +8206,6 @@ update = "གསང་གྲངས་གསར་བཅོས་བྱེད་�
 [settings.securityAuth]
 connections = "ཐེངས་གཅིག་ནང་འཛུལ"
 security = "ནང་འཛུལ & བདེ་འཇགས"
-telegram = "Telegram"
 title = "བདེ་འཇགས & ནང་འཛུལ"
 
 [settings.server]

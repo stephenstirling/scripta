@@ -36,7 +36,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.DatabindException;
 import tools.jackson.databind.ObjectMapper;
 
-/** Absent from the desktop bundle for the same reason as {@link PipelineDirectoryProcessor}. */
+/** Absent from the desktop bundle: that backend is unmetered, so a run there is off the books. */
 @PipelineApi
 @ConditionalOnProperty(name = "SCRIPTA_TAURI_MODE", havingValue = "false", matchIfMissing = true)
 @Slf4j

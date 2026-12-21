@@ -1767,102 +1767,6 @@ label = "Activer les liens de partage"
 description = "Autoriser les utilisateurs à créer des sessions de signature multi-participants. Nécessite l’activation du stockage de fichiers sur le serveur."
 title = "Activer la signature de groupe"
 
-[admin.settings.telegram]
-description = "Configurer la connectivité du bot Telegram, les contrôles d’accès et le comportement des retours."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Restreindre quels utilisateurs ou canaux peuvent interagir avec le bot."
-title = "Contrôle d’accès"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Saisissez les ID de canal Telegram autorisés à interagir avec le bot."
-label = "ID de canal autorisés"
-placeholder = "Ajoutez un ID de canal et appuyez sur Entrée"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Saisissez les ID utilisateur Telegram autorisés à interagir avec le bot."
-label = "ID utilisateur autorisés"
-placeholder = "Ajoutez un ID utilisateur et appuyez sur Entrée"
-
-[admin.settings.telegram.botToken]
-description = "Jeton API fourni par BotFather pour votre bot Telegram."
-label = "Jeton du bot"
-
-[admin.settings.telegram.botUsername]
-description = "Le nom d’utilisateur public de votre bot Telegram."
-label = "Nom d’utilisateur du bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Ajouter l’ID du chat aux dossiers des fichiers entrants pour isoler les téléversements par chat."
-label = "Utiliser un suffixe de dossier personnalisé"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Lorsque activé, seuls les ID de canal listés peuvent utiliser le bot."
-label = "Autoriser des ID de canal spécifiques"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Lorsque activé, seuls les ID utilisateur listés peuvent utiliser le bot."
-label = "Autoriser des ID utilisateur spécifiques"
-
-[admin.settings.telegram.enabled]
-description = "Permettre aux utilisateurs d’interagir avec Scripta via votre bot Telegram configuré."
-label = "Activer le bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Choisissez quand le bot doit envoyer des retours aux utilisateurs et aux canaux."
-title = "Messages de retour"
-
-[admin.settings.telegram.feedback.channel]
-title = "Règles de retour (canaux)"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Afficher des messages d’erreur détaillés pour les canaux."
-label = "Afficher les messages d’erreur (Canal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Envoyer les messages d’erreur de traitement aux canaux."
-label = "Afficher les erreurs de traitement (Canal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Supprimer la réponse « aucun document valide » pour les téléversements de canal."
-label = "Afficher « Aucun document valide » (Canal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Contrôler si le bot envoie des messages de retour ou non."
-label = "Activer les retours"
-
-[admin.settings.telegram.feedback.user]
-title = "Règles de retour (utilisateurs)"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Afficher des messages d’erreur détaillés pour les utilisateurs."
-label = "Afficher les messages d’erreur (Utilisateur)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Envoyer les messages d’erreur de traitement aux utilisateurs."
-label = "Afficher les erreurs de traitement (Utilisateur)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Supprimer la réponse « aucun document valide » pour les téléversements utilisateur."
-label = "Afficher « Aucun document valide » (Utilisateur)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Dossier sous le répertoire pipeline où sont stockés les fichiers Telegram entrants."
-label = "Dossier de réception"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervalle entre les vérifications des nouvelles mises à jour Telegram."
-label = "Intervalle d’interrogation (ms)"
-
-[admin.settings.telegram.processing]
-description = "Contrôler les intervalles d’interrogation et les délais de traitement pour les téléversements Telegram."
-title = "Traitement"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Temps d’attente maximal d’un job de traitement avant de signaler une erreur."
-label = "Délai de traitement (secondes)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continuer l’édition"
 discard = "Ignorer les modifications"
@@ -8302,7 +8206,6 @@ update = "Mettre à jour le mot de passe"
 [settings.securityAuth]
 connections = "Authentification unique"
 security = "Connexion et sécurité"
-telegram = "Telegram"
 title = "Sécurité et connexion"
 
 [settings.server]

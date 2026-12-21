@@ -1767,102 +1767,6 @@ label = "Увімкнути посилання для спільного дос�
 description = "Дозволити користувачам створювати сеанси підписання документів із кількома учасниками. Потрібно ввімкнути зберігання файлів на сервері."
 title = "Увімкнути групове підписання"
 
-[admin.settings.telegram]
-description = "Налаштуйте підключення бота Telegram, контроль доступу та поведінку зворотного зв’язку."
-title = "Бот Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Обмежте, які користувачі або канали можуть взаємодіяти з ботом."
-title = "Керування доступом"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Введіть ID каналів Telegram, які можуть взаємодіяти з ботом."
-label = "Дозволені ID каналів"
-placeholder = "Додайте ID каналу і натисніть Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Введіть ID користувачів Telegram, які можуть взаємодіяти з ботом."
-label = "Дозволені ID користувачів"
-placeholder = "Додайте ID користувача і натисніть Enter"
-
-[admin.settings.telegram.botToken]
-description = "API-токен від BotFather для вашого бота Telegram."
-label = "Токен бота"
-
-[admin.settings.telegram.botUsername]
-description = "Публічне ім’я користувача вашого бота Telegram."
-label = "Ім’я користувача бота"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Додавати ID чату до вхідних тек файлів, щоб ізолювати завантаження для кожного чату."
-label = "Використовувати власний суфікс теки"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Якщо ввімкнено, бот доступний лише для перелічених ID каналів."
-label = "Дозволити конкретні ID каналів"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Якщо ввімкнено, бот доступний лише для перелічених ID користувачів."
-label = "Дозволити конкретні ID користувачів"
-
-[admin.settings.telegram.enabled]
-description = "Дозволити користувачам взаємодіяти зі Scripta через налаштованого бота Telegram."
-label = "Увімкнути бота Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Виберіть, коли бот має надсилати відгуки користувачам і каналам."
-title = "Повідомлення зворотного зв’язку"
-
-[admin.settings.telegram.feedback.channel]
-title = "Правила для каналів"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Показувати докладні повідомлення про помилки для каналів."
-label = "Показувати повідомлення про помилки (Канал)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Надсилати повідомлення про помилки обробки до каналів."
-label = "Показувати помилки обробки (Канал)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Приховувати відповідь «Немає дійсного документа» для завантажень у каналах."
-label = "Показувати «Немає дійсного документа» (Канал)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Керувати тим, чи взагалі бот надсилає повідомлення зворотного зв’язку."
-label = "Увімкнути зворотний зв’язок"
-
-[admin.settings.telegram.feedback.user]
-title = "Правила для користувачів"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Показувати докладні повідомлення про помилки для користувачів."
-label = "Показувати повідомлення про помилки (Користувач)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Надсилати повідомлення про помилки обробки користувачам."
-label = "Показувати помилки обробки (Користувач)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Приховувати відповідь «Немає дійсного документа» для завантажень від користувачів."
-label = "Показувати «Немає дійсного документа» (Користувач)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Тека в каталозі pipeline, де зберігаються вхідні файли з Telegram."
-label = "Вхідна тека"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Інтервал між перевірками нових оновлень Telegram."
-label = "Інтервал опитування (мс)"
-
-[admin.settings.telegram.processing]
-description = "Керуйте інтервалами опитування та тайм-аутами обробки для завантажень Telegram."
-title = "Обробка"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Максимальний час очікування на завдання обробки перед повідомленням про помилку."
-label = "Тайм-аут обробки (секунди)"
-
 [admin.settings.unsavedChanges]
 cancel = "Продовжити редагування"
 discard = "Відхилити зміни"
@@ -8302,7 +8206,6 @@ update = "Оновити пароль"
 [settings.securityAuth]
 connections = "Єдиний вхід"
 security = "Вхід і безпека"
-telegram = "Telegram"
 title = "Безпека та вхід"
 
 [settings.server]

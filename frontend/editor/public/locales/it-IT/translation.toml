@@ -1767,102 +1767,6 @@ label = "Abilita link di condivisione"
 description = "Consenti agli utenti di creare sessioni di firma del documento con più partecipanti. Richiede che l'archiviazione file sul server sia abilitata."
 title = "Abilita firma di gruppo"
 
-[admin.settings.telegram]
-description = "Configura la connettività del bot Telegram, i controlli di accesso e il comportamento dei messaggi di feedback."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Limita quali utenti o canali possono interagire con il bot."
-title = "Controllo accessi"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Inserisci gli ID canale Telegram autorizzati a interagire con il bot."
-label = "ID canale consentiti"
-placeholder = "Aggiungi ID canale e premi invio"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Inserisci gli ID utente Telegram autorizzati a interagire con il bot."
-label = "ID utente consentiti"
-placeholder = "Aggiungi ID utente e premi invio"
-
-[admin.settings.telegram.botToken]
-description = "Token API fornito da BotFather per il tuo bot Telegram."
-label = "Token del bot"
-
-[admin.settings.telegram.botUsername]
-description = "Il nome utente pubblico del tuo bot Telegram."
-label = "Nome utente bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Aggiungi l'ID chat alle cartelle dei file in arrivo per isolare i caricamenti per chat."
-label = "Usa suffisso cartella personalizzato"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Se abilitato, solo gli ID canale elencati possono usare il bot."
-label = "Consenti ID canale specifici"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Se abilitato, solo gli ID utente elencati possono usare il bot."
-label = "Consenti ID utente specifici"
-
-[admin.settings.telegram.enabled]
-description = "Consenti agli utenti di interagire con Scripta tramite il tuo bot Telegram configurato."
-label = "Abilita bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Scegli quando il bot deve inviare feedback a utenti e canali."
-title = "Messaggi di feedback"
-
-[admin.settings.telegram.feedback.channel]
-title = "Regole di feedback per canali"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Mostra messaggi di errore dettagliati per i canali."
-label = "Mostra messaggi di errore (Canali)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Invia messaggi di errore di elaborazione ai canali."
-label = "Mostra errori di elaborazione (Canali)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Sopprimi la risposta \"nessun documento valido\" per i caricamenti nei canali."
-label = "Mostra \"Nessun documento valido\" (Canali)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Controlla se il bot invia messaggi di feedback."
-label = "Abilita feedback"
-
-[admin.settings.telegram.feedback.user]
-title = "Regole di feedback per utenti"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Mostra messaggi di errore dettagliati per gli utenti."
-label = "Mostra messaggi di errore (Utenti)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Invia messaggi di errore di elaborazione agli utenti."
-label = "Mostra errori di elaborazione (Utenti)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Sopprimi la risposta \"nessun documento valido\" per i caricamenti degli utenti."
-label = "Mostra \"Nessun documento valido\" (Utenti)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Cartella sotto la directory pipeline in cui vengono archiviati i file Telegram in arrivo."
-label = "Cartella Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervallo tra i controlli per nuovi aggiornamenti Telegram."
-label = "Intervallo di polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "Controlla intervalli di polling e timeout di elaborazione per i caricamenti Telegram."
-title = "Elaborazione"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Tempo massimo di attesa per un processo prima di segnalare un errore."
-label = "Timeout elaborazione (secondi)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continua a modificare"
 discard = "Scarta modifiche"
@@ -8302,7 +8206,6 @@ update = "Aggiorna password"
 [settings.securityAuth]
 connections = "Single Sign-On"
 security = "Accesso e sicurezza"
-telegram = "Telegram"
 title = "Sicurezza e accesso"
 
 [settings.server]
