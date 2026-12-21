@@ -6,7 +6,6 @@ import { useAllFiles, useFileActions } from "@app/contexts/FileContext";
 import { useViewer } from "@app/contexts/ViewerContext";
 import { useNavigationActions } from "@app/contexts/NavigationContext";
 import { useTitleBarStrip } from "@app/contexts/TitleBarStripContext";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { truncateCenter } from "@app/utils/textUtils";
 import { moveTab, stepTab, tabShortcut } from "@app/components/layout/documentTabs";
 import type { FileId } from "@app/types/file";
@@ -143,9 +142,9 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
               onClick={() => show(stub.id)}
             >
               <Icon name="file" size="0.875rem" />
-              <PrivateContent>
+              <>
                 <span>{truncateCenter(stub.name, 28)}</span>
-              </PrivateContent>
+              </>
               {stub.toolHistory?.some((op) => op.toolId === "ocr") && (
                 <span
                   className="title-bar-tab__status"

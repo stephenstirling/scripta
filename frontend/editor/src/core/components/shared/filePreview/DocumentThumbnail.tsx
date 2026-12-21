@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@app/ui/Icon";
 import { getFileTypeIcon } from "@app/components/shared/filePreview/getFileTypeIcon";
 import { ScriptaFileStub } from "@app/types/fileContext";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { detectFileExtension } from "@app/utils/fileUtils";
 
 export interface DocumentThumbnailProps {
@@ -50,7 +49,7 @@ const DocumentThumbnail: React.FC<DocumentThumbnailProps> = ({
   if (thumbnail && !isEncrypted) {
     return (
       <Box style={containerStyle} onClick={onClick}>
-        <PrivateContent>
+        <>
           <img
             src={thumbnail}
             alt={t("filePreview.previewOf", "Preview of {{name}}", {
@@ -73,7 +72,7 @@ const DocumentThumbnail: React.FC<DocumentThumbnailProps> = ({
             decoding="async"
             onError={onImageError}
           />
-        </PrivateContent>
+        </>
         {children}
       </Box>
     );
@@ -151,7 +150,7 @@ const DocumentThumbnail: React.FC<DocumentThumbnailProps> = ({
           gap: "0.75rem",
         }}
       >
-        <PrivateContent>{getFileTypeIcon(file, iconSize)}</PrivateContent>
+        <>{getFileTypeIcon(file, iconSize)}</>
         {ext && (
           <span
             style={{

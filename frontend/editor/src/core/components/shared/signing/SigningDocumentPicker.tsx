@@ -8,7 +8,6 @@ import { useFilesModalContext } from "@app/contexts/FilesModalContext";
 import { useFileHandler } from "@app/hooks/useFileHandler";
 import { useFileThumbnail } from "@app/hooks/useFileThumbnail";
 import DocumentThumbnail from "@app/components/shared/filePreview/DocumentThumbnail";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { createQuickKey, type ScriptaFileStub } from "@app/types/fileContext";
 import thumbnailStyles from "@app/components/fileEditor/FileEditorThumbnail.module.css";
 
@@ -80,7 +79,7 @@ export function SigningDocumentPicker({
       <div className="signing-document-picker__heading">
         <h2 id={headingId} title={selectedFile?.name}>
           {selectedFile ? (
-            <PrivateContent>{selectedFile.name}</PrivateContent>
+            <>{selectedFile.name}</>
           ) : (
             t("signWorkspace.document", "Document")
           )}
@@ -211,7 +210,7 @@ function SigningDocumentPreview({
       }
     >
       {floating && thumbnail && !isEncrypted ? (
-        <PrivateContent>
+        <>
           <img
             src={thumbnail}
             alt={`Preview of ${file.name}`}
@@ -224,7 +223,7 @@ function SigningDocumentPreview({
                 setPageRatio(image.naturalWidth / image.naturalHeight);
             }}
           />
-        </PrivateContent>
+        </>
       ) : (
         <DocumentThumbnail
           file={file}

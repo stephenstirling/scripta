@@ -3,7 +3,6 @@ import { createPluginRegistration, type PluginRegistry } from "@embedpdf/core";
 import type { InitialDocumentOptions } from "@embedpdf/plugin-document-manager";
 import { EmbedPDF, useDocumentState } from "@embedpdf/core/react";
 import { usePdfiumEngine } from "@embedpdf/engines/react";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { useAppConfig } from "@app/contexts/AppConfigContext";
 import { useSignaturePreviewHistory } from "@app/hooks/signing/useSignaturePreviewHistory";
 
@@ -1152,11 +1151,11 @@ export function LocalEmbedPDF({
           <Text c="dimmed" size="sm" style={{ textAlign: "center", maxWidth: "400px" }}>
             {t("viewer.onlyPdfSupported")}
           </Text>
-          <PrivateContent>
+          <>
             <Text c="dimmed" size="xs" style={{ fontFamily: "monospace" }}>
               {fileName}
             </Text>
-          </PrivateContent>
+          </>
         </Stack>
       </Center>
     );
@@ -1299,7 +1298,7 @@ export function LocalEmbedPDF({
 
   // Wrap your UI with the <EmbedPDF> provider
   return (
-    <PrivateContent>
+    <>
       <div
         aria-busy={pendingDocument !== null}
         style={{
@@ -1372,6 +1371,6 @@ export function LocalEmbedPDF({
           </DocumentReadyWrapper>
         </EmbedPDF>
       </div>
-    </PrivateContent>
+    </>
   );
 }

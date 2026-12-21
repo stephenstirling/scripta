@@ -6,7 +6,6 @@ import { useFilesModalContext } from "@app/contexts/FilesModalContext";
 import { useAllFiles } from "@app/contexts/FileContext";
 import { useFileManager } from "@app/hooks/useFileManager";
 import { ScriptaFile } from "@app/types/fileContext";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 
 export interface FileStatusIndicatorProps {
   selectedFiles?: ScriptaFile[];
@@ -164,11 +163,11 @@ const FileStatusIndicator = ({
     >
       ✓{" "}
       {selectedFiles.length === 1 ? (
-        <PrivateContent>
+        <span>
           {t("fileSelected", "{{filename}}", {
             filename: selectedFiles[0]?.name,
           })}
-        </PrivateContent>
+        </span>
       ) : (
         t("filesSelected", "{{count}} files", { count: selectedFiles.length })
       )}

@@ -4,7 +4,6 @@ import { Icon } from "@app/ui/Icon";
 import { ActionIcon } from "@app/ui/ActionIcon";
 import { Input } from "@app/ui/Input";
 import { Tooltip } from "@app/components/shared/Tooltip";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { truncateCenter } from "@app/utils/textUtils";
 import { ILLEGAL_FILE_NAME_CHARS, splitFileName } from "@app/utils/fileUtils";
 import styles from "@app/components/pageTracks/PageTracks.module.css";
@@ -73,7 +72,7 @@ export function TrackNameField({ name, onRename }: TrackNameFieldProps) {
     return (
       <>
         <span className={styles.trackName}>
-          <PrivateContent>{truncateCenter(name, 40)}</PrivateContent>
+          <>{truncateCenter(name, 40)}</>
         </span>
         <Tooltip position="bottom" content={renameLabel}>
           <ActionIcon

@@ -1,6 +1,5 @@
 import React from "react";
 import { ScriptaFileStub } from "@app/types/fileContext";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { truncateCenter } from "@app/utils/textUtils";
 
 interface FileEditorFileNameProps {
@@ -11,8 +10,6 @@ interface FileEditorFileNameProps {
 const FileEditorFileName = ({
   file,
   maxLength = 40,
-}: FileEditorFileNameProps) => (
-  <PrivateContent>{truncateCenter(file.name, maxLength)}</PrivateContent>
-);
+}: FileEditorFileNameProps) => <>{truncateCenter(file.name, maxLength)}</>;
 
 export default FileEditorFileName;
