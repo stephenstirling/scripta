@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MantineProvider } from "@mantine/core";
+import { MantineProvider, Modal, Tooltip, createTheme } from "@mantine/core";
 import { MoveToFolderDialog } from "@app/components/filesPage/MoveToFolderDialog";
 import { createFolderId, type FolderRecord } from "@app/types/folder";
 
@@ -17,6 +17,15 @@ const folder: FolderRecord = {
   updatedAt: 0,
 };
 
+// Mantine skips drawing transitions in test mode but still times them; with no duration no timer is left to fire
+// after the test environment is gone, which a slow CI runner otherwise hits.
+const theme = createTheme({
+  components: {
+    Modal: Modal.extend({ defaultProps: { transitionProps: { duration: 0 } } }),
+    Tooltip: Tooltip.extend({ defaultProps: { transitionProps: { duration: 0 } } }),
+  },
+});
+
 function show(
   options: {
     onConfirm?: (id: FolderRecord["id"] | null) => Promise<void>;
@@ -29,7 +38,7 @@ function show(
   const onConfirm = options.onConfirm ?? vi.fn().mockResolvedValue(undefined);
   const onClose = vi.fn();
   render(
-    <MantineProvider env="test">
+    <MantineProvider env="test" theme={theme}>
       <MoveToFolderDialog
         opened
         folders={[folder]}
