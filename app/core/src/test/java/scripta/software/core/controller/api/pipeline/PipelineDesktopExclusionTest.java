@@ -11,7 +11,6 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import scripta.software.common.configuration.RuntimePathConfig;
-import scripta.software.common.service.PostHogService;
 import scripta.software.common.service.ToolMetadataService;
 import scripta.software.common.util.FileReadinessChecker;
 import scripta.software.common.util.TempFileManager;
@@ -85,11 +84,6 @@ class PipelineDesktopExclusionTest {
         @Bean
         PipelineProcessor pipelineProcessor() {
             return mock(PipelineProcessor.class);
-        }
-
-        @Bean
-        PostHogService postHogService() {
-            return mock(PostHogService.class);
         }
 
         @Bean

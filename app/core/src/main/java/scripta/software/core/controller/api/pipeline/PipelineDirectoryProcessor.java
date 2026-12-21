@@ -15,10 +15,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.EnumSet;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
@@ -31,7 +29,6 @@ import org.springframework.stereotype.Service;
 import lombok.extern.slf4j.Slf4j;
 
 import scripta.software.common.configuration.RuntimePathConfig;
-import scripta.software.common.service.PostHogService;
 import scripta.software.common.service.ToolMetadataService;
 import scripta.software.common.util.FileReadinessChecker;
 import scripta.software.core.model.PipelineConfig;
@@ -54,7 +51,6 @@ public class PipelineDirectoryProcessor {
     private final ApiDocService apiDocService;
     private final ToolMetadataService toolMetadataService;
     private final PipelineProcessor processor;
-    private final PostHogService postHogService;
     private final FileReadinessChecker fileReadinessChecker;
     private final List<String> watchedFoldersDirs;
     private final String finishedFoldersDir;
@@ -68,14 +64,12 @@ public class PipelineDirectoryProcessor {
             ApiDocService apiDocService,
             ToolMetadataService toolMetadataService,
             PipelineProcessor processor,
-            PostHogService postHogService,
             FileReadinessChecker fileReadinessChecker,
             RuntimePathConfig runtimePathConfig) {
         this.objectMapper = objectMapper;
         this.apiDocService = apiDocService;
         this.toolMetadataService = toolMetadataService;
         this.processor = processor;
-        this.postHogService = postHogService;
         this.fileReadinessChecker = fileReadinessChecker;
         this.watchedFoldersDirs = runtimePathConfig.getPipelineWatchedFoldersPaths();
         this.finishedFoldersDir = runtimePathConfig.getPipelineFinishedFoldersPath();
@@ -212,13 +206,6 @@ public class PipelineDirectoryProcessor {
                 log.debug("No files detected for {} ", dir);
                 return;
             }
-
-            List<String> operationNames =
-                    config.getOperations().stream().map(PipelineOperation::getOperation).toList();
-            Map<String, Object> properties = new HashMap<>();
-            properties.put("operations", operationNames);
-            properties.put("fileCount", files.length);
-            postHogService.captureEvent("pipeline_directory_event", properties);
 
             List<File> filesToProcess = prepareFilesForProcessing(files, processingDir);
             try (PipelineResult result =

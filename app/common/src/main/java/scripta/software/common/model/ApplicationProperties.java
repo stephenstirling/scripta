@@ -64,7 +64,6 @@ public class ApplicationProperties {
     private Storage storage = new Storage();
     private Ui ui = new Ui();
     private Endpoints endpoints = new Endpoints();
-    private Metrics metrics = new Metrics();
     private ToolRecommendations toolRecommendations = new ToolRecommendations();
     private AutomaticallyGenerated automaticallyGenerated = new AutomaticallyGenerated();
 
@@ -1332,9 +1331,6 @@ public class ApplicationProperties {
         private boolean customHTMLFiles;
         private String tessdataDir;
         private boolean enableAlphaFunctionality;
-        private Boolean enableAnalytics;
-        private Boolean enablePosthog;
-        private Boolean enableScarf;
         private Boolean enableDesktopInstallSlide = true;
         private boolean enableEasterEggs = true;
         private Datasource datasource;
@@ -1375,20 +1371,6 @@ public class ApplicationProperties {
             private int validity = 365; // Certificate validity in days
             private boolean regenerateOnStartup =
                     false; // Generate a new certificate on each startup
-        }
-
-        public boolean isAnalyticsEnabled() {
-            return this.enableAnalytics != null && this.enableAnalytics;
-        }
-
-        public boolean isPosthogEnabled() {
-            // Treat null as enabled when analytics is enabled
-            return this.isAnalyticsEnabled() && (this.enablePosthog == null || this.enablePosthog);
-        }
-
-        public boolean isScarfEnabled() {
-            // Treat null as enabled when analytics is enabled
-            return this.isAnalyticsEnabled() && (this.enableScarf == null || this.enableScarf);
         }
     }
 
@@ -1639,11 +1621,6 @@ public class ApplicationProperties {
     public static class Endpoints {
         private List<String> toRemove;
         private List<String> groupsToRemove;
-    }
-
-    @Data
-    public static class Metrics {
-        private boolean enabled = true;
     }
 
     @Data

@@ -23,14 +23,12 @@ import lombok.extern.slf4j.Slf4j;
 import scripta.software.common.annotations.AutoJobPostMapping;
 import scripta.software.common.annotations.api.PipelineApi;
 import scripta.software.common.enumeration.ResourceWeight;
-import scripta.software.common.service.PostHogService;
 import scripta.software.common.util.GeneralUtils;
 import scripta.software.common.util.TempFile;
 import scripta.software.common.util.TempFileManager;
 import scripta.software.common.util.WebResponseUtils;
 import scripta.software.core.config.swagger.MultiFileResponse;
 import scripta.software.core.model.PipelineConfig;
-import scripta.software.core.model.PipelineOperation;
 import scripta.software.core.model.PipelineResult;
 import scripta.software.core.model.api.HandleDataRequest;
 
@@ -48,8 +46,6 @@ public class PipelineController {
     private final PipelineProcessor processor;
 
     private final ObjectMapper objectMapper;
-
-    private final PostHogService postHogService;
 
     private final TempFileManager tempFileManager;
 
@@ -72,15 +68,6 @@ public class PipelineController {
         }
         PipelineConfig config = objectMapper.readValue(jsonString, PipelineConfig.class);
         log.info("Received POST request to /handleData with {} files", files.length);
-
-        List<String> operationNames =
-                config.getOperations().stream().map(PipelineOperation::getOperation).toList();
-
-        Map<String, Object> properties = new HashMap<>();
-        properties.put("operations", operationNames);
-        properties.put("fileCount", files.length);
-
-        postHogService.captureEvent("pipeline_api_event", properties);
 
         try {
             List<Resource> inputFiles = processor.generateInputFiles(files);

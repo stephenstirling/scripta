@@ -330,10 +330,6 @@ public class ConfigController {
                             && (showAdmin == null || showAdmin.getShowUpdateOnlyAdmins());
             configData.put("shouldShowUpdate", shouldShowUpdate);
             configData.put(
-                    "enableAnalytics", applicationProperties.getSystem().getEnableAnalytics());
-            configData.put("enablePosthog", applicationProperties.getSystem().getEnablePosthog());
-            configData.put("enableScarf", applicationProperties.getSystem().getEnableScarf());
-            configData.put(
                     "enableDesktopInstallSlide",
                     applicationProperties.getSystem().getEnableDesktopInstallSlide());
             configData.put(
