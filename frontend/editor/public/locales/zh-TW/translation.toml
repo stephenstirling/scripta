@@ -1895,12 +1895,6 @@ korean = "韓文"
 roman = "羅馬字母"
 thai = "泰文"
 
-[analytics]
-learnMore = "進一步了解我們的分析功能"
-paragraph1 = "Scripta 提供選擇加入的分析功能，協助我們改善產品。我們不會追蹤任何個人資訊或檔案內容。"
-paragraph2 = "請考慮啟用分析功能，以協助 Scripta 成長並讓我們更了解使用者需求。"
-title = "您想協助讓 Scripta 變得更好嗎？"
-
 [annotate]
 tags = "註解,醒目提示,繪製,標記,評論,筆記,審閱,紅線,意見回饋,標記工具,便利貼,形狀,箭頭,文字方塊,手繪"
 
@@ -3345,45 +3339,6 @@ web = "網頁"
 any = "任何"
 images = "影像"
 msgOutlook = "MSG（Outlook）"
-
-[cookieBanner.popUp]
-acceptAllBtn = "接受"
-acceptNecessaryBtn = "不，謝謝"
-showPreferencesBtn = "管理偏好設定"
-title = "我們如何使用 Cookies"
-
-[cookieBanner.popUp.description]
-1 = "我們使用 cookies 和其他技術，讓 Scripta 更好地為您服務，協助我們改進工具並持續打造您會喜愛的功能。"
-2 = "如果您仍不想，點選「不，謝謝」只會開啟必要的 Cookies 好讓網站功能保持運作"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "全部接受"
-acceptNecessaryBtn = "全部拒絕"
-closeIconLabel = "關閉視窗"
-savePreferencesBtn = "儲存設定"
-serviceCounterLabel = "服務 | 服務"
-subtitle = "Cookies 的用途"
-title = "喜好設定中心"
-
-[cookieBanner.preferencesModal.analytics]
-description = "這些 cookies 協助我們了解工具的使用方式，讓我們能專注打造社群最重視的功能。請放心，Scripta 無法也絕不會追蹤您處理的文件內容。"
-title = "分析 Cookies"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta 使用 Cookies 與其他相似技術去改善您的體驗和分析您如何使用我們的工具。這有助於我們改善效能、開發您注目的功能，和提供使用者協助。"
-2 = "Scripta 無法也絕不會追蹤或存取您使用的文件內容。"
-3 = "您的隱私和信任是我們的核心理念。"
-
-[cookieBanner.preferencesModal.necessary]
-description = "這些 cookies 對網站正常運作至關重要。它們啟用核心功能，例如設定您的隱私偏好、登入以及填寫表單，因此無法關閉。"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "必要的 Cookies"
-2 = "永遠開啟"
-
-[cookieBanner.services]
-posthog = "PostHog 分析"
-scarf = "Scarf 像素"
 
 [createPortfolio]
 coverTitle = "封面頁標題"
@@ -5011,7 +4966,6 @@ accessibility = "無障礙性聲明"
 cookie = "Cookie 政策"
 impressum = "法律資訊"
 privacy = "隱私權政策"
-showCookieBanner = "Cookie 偏好設定"
 terms = "使用條款"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "請在快速鍵中包含 Ctrl、Alt 或其他修飾鍵。"
 description = "條款、隱私權政策與您的 Cookie 偏好設定。"
 label = "法律"
 title = "法律"
-
-[settings.legal.cookiePreferences]
-description = "檢視或變更 Cookie 同意選項。"
-manage = "管理"
 
 [settings.legal.documents]
 description = "此服務的政策與法律資訊。"

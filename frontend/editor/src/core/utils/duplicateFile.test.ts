@@ -42,7 +42,6 @@ type AddFilesOptions = {
   selectFiles?: boolean;
   skipWorkspaceDispatch?: boolean;
   autoUnzip?: boolean;
-  skipUploadTracking?: boolean;
 };
 const addFiles = vi.fn<
   (files: File[], options: AddFilesOptions) => Promise<ScriptaFile[]>
@@ -117,7 +116,6 @@ describe("duplicateStoredFile", () => {
       selectFiles: false,
       skipWorkspaceDispatch: true,
       autoUnzip: false,
-      skipUploadTracking: true,
     });
   });
 

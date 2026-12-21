@@ -1895,12 +1895,6 @@ korean = "Koreanisch"
 roman = "Römisch"
 thai = "Thailändisch"
 
-[analytics]
-learnMore = "Mehr über unsere Analytics erfahren"
-paragraph1 = "Scripta verfügt über Opt-in-Analytics, die uns helfen, das Produkt zu verbessern. Wir verfolgen keine personenbezogenen Daten oder Dateiinhalte."
-paragraph2 = "Bitte erwägen Sie die Analytics zu aktivieren, um Scripta beim Wachsen zu helfen und um unsere User besser zu verstehen."
-title = "Möchten Sie helfen, Scripta besser zu machen?"
-
 [annotate]
 tags = "annotieren,hervorheben,zeichnen,Markup,Kommentar,Notizen,prüfen,Redline,Feedback,Markup-Tools,Haftnotizen,Formen,Pfeile,Textfeld,Freihand"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Beliebig"
 images = "Bilder"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "OK"
-acceptNecessaryBtn = "Nein, danke"
-showPreferencesBtn = "Einstellungen verwalten"
-title = "Wie wir Cookies verwenden"
-
-[cookieBanner.popUp.description]
-1 = "Wir verwenden Cookies und andere Technologien, damit Scripta für Sie besser funktioniert – sie helfen uns, unsere Tools zu verbessern und weiterhin Funktionen zu entwickeln, die Sie lieben werden."
-2 = "Wenn Sie dies nicht möchten, klicken Sie auf „Nein, Danke“. Dadurch werden nur die unbedingt erforderlichen Cookies aktiviert, die für einen reibungslosen Ablauf erforderlich sind."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Akzeptiere alle"
-acceptNecessaryBtn = "Alle ablehnen"
-closeIconLabel = "Anzeige schließen"
-savePreferencesBtn = "Einstellungen speichern"
-serviceCounterLabel = "Service | Dienstleistungen"
-subtitle = "Cookie-Nutzung"
-title = "Einwilligungszentrum"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Diese Cookies helfen uns zu verstehen, wie unsere Tools verwendet werden, damit wir uns auf die Funktionen konzentrieren können, die unsere Community am meisten schätzt. Seien Sie versichert: Scripta kann und wird niemals den Inhalt der Dokumente verfolgen, mit denen Sie arbeiten."
-title = "Analyse"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta verwendet Cookies und ähnliche Technologien, um Ihr Erlebnis zu verbessern und den Einsatz unserer Tools zu verstehen. Dies hilft uns, die Leistung zu verbessern, die für Sie wichtigen Funktionen zu entwickeln und unseren Nutzern kontinuierlichen Support zu bieten."
-2 = "Scripta kann – und wird niemals – den Inhalt der von Ihnen verwendeten Dokumente verfolgen oder darauf zugreifen."
-3 = "Ihre Privatsphäre und Ihr Vertrauen stehen bei uns im Mittelpunkt."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Diese Cookies sind für die ordnungsgemäße Funktion der Website erforderlich. Sie ermöglichen Kernfunktionen wie das Festlegen Ihrer Datenschutzeinstellungen, das Einloggen und das Ausfüllen von Formularen – deshalb können sie nicht deaktiviert werden."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Streng notwendige Cookies"
-2 = "Immer aktiviert"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Titel der Deckseite"
@@ -5011,7 +4966,6 @@ accessibility = "Barrierefreiheit"
 cookie = "Cookie-Richtlinie"
 impressum = "Impressum"
 privacy = "Datenschutz"
-showCookieBanner = "Cookie-Einstellungen"
 terms = "AGB"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Fügen Sie Strg, Alt oder einen anderen Modifikator in Ihr Kürzel ei
 description = "Nutzungsbedingungen, Datenschutzrichtlinie und Ihre Cookie-Einstellungen."
 label = "Rechtliches"
 title = "Rechtliches"
-
-[settings.legal.cookiePreferences]
-description = "Überprüfen oder ändern Sie Ihre Cookie-Einwilligungen."
-manage = "Verwalten"
 
 [settings.legal.documents]
 description = "Richtlinien und rechtliche Informationen für diesen Dienst."

@@ -8,7 +8,6 @@ export type OnboardingStepId =
   | "tool-layout"
   | "tour-overview"
   | "server-license"
-  | "analytics-choice"
   | "mfa-setup";
 
 export type OnboardingStepType = "modal-slide" | "tool-prompt";
@@ -20,8 +19,6 @@ export interface OnboardingRuntimeState {
   tourType: string;
   isDesktopApp: boolean;
   desktopSlideEnabled: boolean;
-  analyticsNotConfigured: boolean;
-  analyticsEnabled: boolean;
   licenseNotice: {
     totalUsers: number | null;
     freeTierLimit: number;
@@ -52,7 +49,6 @@ export interface OnboardingStep {
     | "admin-overview"
     | "server-license"
     | "tour-overview"
-    | "analytics-choice"
     | "mfa-setup";
   allowDismiss?: boolean;
 }
@@ -62,8 +58,6 @@ export const DEFAULT_RUNTIME_STATE: OnboardingRuntimeState = {
   tourRequested: false,
   tourType: "whatsnew",
   isDesktopApp: false,
-  analyticsNotConfigured: false,
-  analyticsEnabled: false,
   licenseNotice: {
     totalUsers: null,
     freeTierLimit: 5,

@@ -1,9 +1,5 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
-import {
-  mockAppApis,
-  seedCookieConsent,
-  skipOnboarding,
-} from "@app/tests/helpers/api-stubs";
+import { mockAppApis, skipOnboarding } from "@app/tests/helpers/api-stubs";
 
 /**
  * The LoginAgreementModal (AppLayout) shows a blocking Accept/Decline disclaimer after login
@@ -33,7 +29,6 @@ async function stubDisclaimer(page: Page, opts: DisclaimerStub = {}) {
 }
 
 async function setUpLoggedIn(page: Page, disclaimer: DisclaimerStub = {}) {
-  await seedCookieConsent(page);
   await skipOnboarding(page);
   await page.addInitScript(() => {
     localStorage.setItem(
@@ -113,7 +108,6 @@ test.describe("Login agreement modal", () => {
   });
 
   test("shows in anonymous (no-login) mode when allowed", async ({ page }) => {
-    await seedCookieConsent(page);
     await skipOnboarding(page);
     await mockAppApis(page, { enableLogin: false });
     await stubDisclaimer(page, { showInAnonymousMode: true });
@@ -125,7 +119,6 @@ test.describe("Login agreement modal", () => {
   });
 
   test("does not show in anonymous mode when suppressed", async ({ page }) => {
-    await seedCookieConsent(page);
     await skipOnboarding(page);
     await mockAppApis(page, { enableLogin: false });
     await stubDisclaimer(page, { showInAnonymousMode: false });

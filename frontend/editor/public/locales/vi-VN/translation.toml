@@ -1895,12 +1895,6 @@ korean = "Tiếng Hàn"
 roman = "Chữ La Mã"
 thai = "Tiếng Thái"
 
-[analytics]
-learnMore = "Tìm hiểu thêm về phân tích của chúng tôi"
-paragraph1 = "Scripta có phân tích opt-in để giúp chúng tôi cải thiện sản phẩm. Chúng tôi không theo dõi bất kỳ thông tin cá nhân hoặc nội dung tệp nào."
-paragraph2 = "Vui lòng cân nhắc bật phân tích để giúp Scripta phát triển và cho phép chúng tôi hiểu người dùng tốt hơn."
-title = "Bạn có muốn giúp Scripta tốt hơn không?"
-
 [annotate]
 tags = "chú thích,tô sáng,vẽ,đánh dấu,bình luận,ghi chú,đánh giá,redline,phản hồi,công cụ đánh dấu,ghi chú dán,hình dạng,mũi tên,hộp văn bản,vẽ tay"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Bất kỳ"
 images = "Hình ảnh"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Đồng ý"
-acceptNecessaryBtn = "Không, cảm ơn"
-showPreferencesBtn = "Quản lý tùy chọn"
-title = "Cách chúng tôi sử dụng Cookie"
-
-[cookieBanner.popUp.description]
-1 = "Chúng tôi dùng cookies và các công nghệ khác để Scripta hoạt động tốt hơn cho bạn - giúp chúng tôi cải thiện công cụ và tiếp tục xây dựng các tính năng bạn sẽ thích."
-2 = "Nếu bạn không muốn, nhấp 'Không, cảm ơn' sẽ chỉ bật các cookies thiết yếu cần thiết để mọi thứ chạy trơn tru."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Chấp nhận tất cả"
-acceptNecessaryBtn = "Từ chối tất cả"
-closeIconLabel = "Đóng hộp thoại"
-savePreferencesBtn = "Lưu tùy chọn"
-serviceCounterLabel = "Dịch vụ|Các dịch vụ"
-subtitle = "Cách sử dụng cookie"
-title = "Trung tâm tùy chọn đồng ý"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Những cookies này giúp chúng tôi hiểu cách các công cụ được sử dụng, để có thể tập trung xây dựng những tính năng mà cộng đồng coi trọng nhất. Hãy yên tâm - Scripta không thể và sẽ không bao giờ theo dõi nội dung tài liệu bạn làm việc."
-title = "Phân tích"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta sử dụng cookie và các công nghệ tương tự để nâng cao trải nghiệm của bạn và hiểu cách các công cụ được sử dụng. Điều này giúp chúng tôi cải thiện hiệu năng, phát triển các tính năng bạn quan tâm và hỗ trợ người dùng lâu dài."
-2 = "Scripta không thể - và sẽ không bao giờ - theo dõi hoặc truy cập nội dung tài liệu bạn sử dụng."
-3 = "Quyền riêng tư và sự tin tưởng của bạn là cốt lõi trong những gì chúng tôi làm."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Những cookies này rất cần thiết để website hoạt động đúng. Chúng bật các tính năng cốt lõi như đặt tùy chọn quyền riêng tư, đăng nhập và điền biểu mẫu - vì vậy chúng không thể bị tắt."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookie tuyệt đối cần thiết"
-2 = "Luôn bật"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Tiêu đề trang bìa"
@@ -5011,7 +4966,6 @@ accessibility = "Khả năng truy cập"
 cookie = "Chính sách Cookie"
 impressum = "Impressum"
 privacy = "Chính sách quyền riêng tư"
-showCookieBanner = "Tùy chọn Cookie"
 terms = "Điều khoản và điều kiện"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Bao gồm Ctrl, Alt, hoặc phím bổ trợ khác trong phím tắt 
 description = "Điều khoản, chính sách quyền riêng tư và tùy chọn cookie của bạn."
 label = "Pháp lý"
 title = "Pháp lý"
-
-[settings.legal.cookiePreferences]
-description = "Xem lại hoặc thay đổi lựa chọn đồng ý cookie của bạn."
-manage = "Quản lý"
 
 [settings.legal.documents]
 description = "Chính sách và thông tin pháp lý cho dịch vụ này."

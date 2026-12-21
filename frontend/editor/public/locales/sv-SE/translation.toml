@@ -1895,12 +1895,6 @@ korean = "Koreanska"
 roman = "Romerska"
 thai = "Thailändska"
 
-[analytics]
-learnMore = "Läs mer om vår analys"
-paragraph1 = "Scripta har opt-in-analys för att hjälpa oss förbättra produkten. Vi spårar ingen personlig information eller filinnehåll."
-paragraph2 = "Var god aktivera analyser för att hjälpa Scripta att växa och tillåta oss att förstå våra användare bättre."
-title = "Vill du hjälpa till att göra Scripta bättre?"
-
 [annotate]
 tags = "annotera,markera,rita,uppmärkning,kommentar,anteckningar,granska,rödmarkering,feedback,uppmärkningsverktyg,klisterlappar,former,pilar,textruta,frihand"
 
@@ -3345,45 +3339,6 @@ web = "Webb"
 any = "Valfri"
 images = "Bilder"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Okej"
-acceptNecessaryBtn = "Nej tack"
-showPreferencesBtn = "Hantera inställningar"
-title = "Hur vi använder cookies"
-
-[cookieBanner.popUp.description]
-1 = "Vi använder cookies och andra tekniker för att få Scripta att fungera bättre för dig – hjälpa oss att förbättra våra verktyg och fortsätta bygga funktioner du kommer att uppskatta."
-2 = "Om du hellre avstår aktiverar ett klick på 'Nej tack' endast de nödvändiga cookies som behövs för att allt ska fungera smidigt."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Acceptera alla"
-acceptNecessaryBtn = "Avvisa alla"
-closeIconLabel = "Stäng modal"
-savePreferencesBtn = "Spara inställningar"
-serviceCounterLabel = "Tjänst|Tjänster"
-subtitle = "Användning av cookies"
-title = "Center för samtyckesinställningar"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Dessa cookies hjälper oss att förstå hur våra verktyg används, så att vi kan fokusera på att bygga de funktioner som vår community värdesätter mest. Var trygg – Scripta kan inte och kommer aldrig att spåra innehållet i dokumenten du arbetar med."
-title = "Analys"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta använder cookies och liknande teknik för att förbättra din upplevelse och förstå hur våra verktyg används. Detta hjälper oss att förbättra prestanda, utveckla de funktioner du bryr dig om och ge löpande stöd till våra användare."
-2 = "Scripta kan inte – och kommer aldrig att – spåra eller komma åt innehållet i dokumenten du använder."
-3 = "Din integritet och ditt förtroende är kärnan i det vi gör."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Dessa cookies är nödvändiga för att webbplatsen ska fungera korrekt. De möjliggör kärnfunktioner som att ställa in dina integritetsinställningar, logga in och fylla i formulär – därför kan de inte stängas av."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Absolut nödvändiga cookies"
-2 = "Alltid aktiverade"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Titel på försättssida"
@@ -5011,7 +4966,6 @@ accessibility = "Gängeshållbarhet"
 cookie = "Cockiropfer"
 impressum = "Riksdagens utskott för teknikfrihet"
 privacy = "Dataprotektionspolicy"
-showCookieBanner = "Cookie-inställningar"
 terms = "Villkor och betingelser"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Inkludera Ctrl, Alt eller en annan modifierare i ditt kortkommando."
 description = "Villkor, integritetspolicy och dina cookieinställningar."
 label = "Juridiskt"
 title = "Juridiskt"
-
-[settings.legal.cookiePreferences]
-description = "Granska eller ändra dina val för cookie-samtycke."
-manage = "Hantera"
 
 [settings.legal.documents]
 description = "Policyer och juridisk information för denna tjänst."

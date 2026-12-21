@@ -1895,12 +1895,6 @@ korean = "Korean"
 roman = "Roman"
 thai = "Thai"
 
-[analytics]
-learnMore = "Learn more about our analytics"
-paragraph1 = "Scripta has opt-in analytics to help us improve the product. We do not track any personal information or file contents."
-paragraph2 = "Please consider enabling analytics to help Scripta grow and to allow us to understand our users better."
-title = "Do you want to help make Scripta better?"
-
 [annotate]
 tags = "annotate,highlight,draw,markup,comment,notes,review,redline,feedback,markup tools,sticky notes,shapes,arrows,text box,freehand"
 
@@ -3327,45 +3321,6 @@ web = "Web"
 any = "Any"
 images = "Images"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Okay"
-acceptNecessaryBtn = "No Thanks"
-showPreferencesBtn = "Manage preferences"
-title = "How we use Cookies"
-
-[cookieBanner.popUp.description]
-1 = "We use cookies and other technologies to make Scripta work better for you-helping us improve our tools and keep building features you'll love."
-2 = "If you'd rather not, clicking 'No Thanks' will only enable the essential cookies needed to keep things running smoothly."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Accept all"
-acceptNecessaryBtn = "Reject all"
-closeIconLabel = "Close modal"
-savePreferencesBtn = "Save preferences"
-serviceCounterLabel = "Service|Services"
-subtitle = "Cookie Usage"
-title = "Consent Preferences Centre"
-
-[cookieBanner.preferencesModal.analytics]
-description = "These cookies help us understand how our tools are being used, so we can focus on building the features our community values most. Rest assured-Scripta cannot and will never track the content of the documents you work with."
-title = "Analytics"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta uses cookies and similar technologies to enhance your experience and understand how our tools are used. This helps us improve performance, develop the features you care about, and provide ongoing support to our users."
-2 = "Scripta cannot-and will never-track or access the content of the documents you use."
-3 = "Your privacy and trust are at the core of what we do."
-
-[cookieBanner.preferencesModal.necessary]
-description = "These cookies are essential for the website to function properly. They enable core features like setting your privacy preferences, logging in, and filling out forms-which is why they can't be turned off."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strictly Necessary Cookies"
-2 = "Always Enabled"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Cover page title"
@@ -4944,7 +4899,6 @@ accessibility = "Accessibility"
 cookie = "Cookie Policy"
 impressum = "Impressum"
 privacy = "Privacy Policy"
-showCookieBanner = "Cookie Preferences"
 terms = "Terms and Conditions"
 
 [licenses]
@@ -8104,10 +8058,6 @@ windows = "Include Ctrl, Alt, or another modifier in your shortcut."
 description = "Terms, privacy policy and your cookie preferences."
 label = "Legal"
 title = "Legal"
-
-[settings.legal.cookiePreferences]
-description = "Review or change your cookie consent choices."
-manage = "Manage"
 
 [settings.legal.documents]
 description = "Policies and legal information for this service."

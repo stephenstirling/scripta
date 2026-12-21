@@ -1895,12 +1895,6 @@ korean = "Coreano"
 roman = "Romano"
 thai = "Tailandês"
 
-[analytics]
-learnMore = "Saiba mais sobre nossas análises"
-paragraph1 = "O Scripta tem análises opcionais para nos ajudar a melhorar o produto. Não rastreamos nenhuma informação pessoal nem conteúdo de arquivos."
-paragraph2 = "Por favor considere habilitar a coleta de dados para ajudar Scripta a crescer e nos ajudar a entender melhor nossos usuários."
-title = "Você quer ajudar a tornar o Scripta melhor?"
-
 [annotate]
 tags = "anotar,destacar,desenhar,marcação,comentário,notas,revisão,redline,feedback,ferramentas de marcação,notas adesivas,formas,setas,caixa de texto,mão livre"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Qualquer"
 images = "Imagens"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Aceito"
-acceptNecessaryBtn = "Não, Obrigado"
-showPreferencesBtn = "Gerenciar Preferências"
-title = "Como nós utilizamos Cookies:"
-
-[cookieBanner.popUp.description]
-1 = "Usamos cookies e outras tecnologias para fazer o Scripta funcionar melhor para você, ajudando-nos a melhorar nossas ferramentas e continuar criando recursos que você vai adorar."
-2 = "Se preferir não permitir, clicar em 'Não, obrigado' ativará apenas os cookies essenciais necessários para manter tudo funcionando corretamente."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Aceitar tudo"
-acceptNecessaryBtn = "Rejeitar tudo"
-closeIconLabel = "Fechar janela"
-savePreferencesBtn = "Salvar preferências"
-serviceCounterLabel = "Serviço|Serviços"
-subtitle = "Uso de Cookies"
-title = "Central de Preferências de Consentimento"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Esses cookies nos ajudam a entender como nossas ferramentas estão sendo usadas, para que possamos focar em criar os recursos que nossa comunidade mais valoriza. Fique tranquilo: o Scripta não pode e nunca irá rastrear o conteúdo dos documentos com os quais você trabalha."
-title = "Cookies Analíticos"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta utiliza cookies e tecnologias semelhantes para aprimorar sua experiência e entender como nossas ferramentas são utilizadas. Isso nos ajuda a melhorar o desempenho, desenvolver os recursos de seu interesse e fornecer suporte contínuo aos nossos usuários."
-2 = "O Scripta não pode, e nunca irá, rastrear ou acessar o conteúdo dos documentos que você usa."
-3 = "Sua privacidade e confiança são prioridades para nós."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Esses cookies são essenciais para que o site funcione corretamente. Eles habilitam recursos principais, como definir suas preferências de privacidade, fazer login e preencher formulários, por isso não podem ser desativados."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookies Estritamente Necessários"
-2 = "Sempre Ativado"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Título da página de capa"
@@ -5011,7 +4966,6 @@ accessibility = "Acessibilidade"
 cookie = "Política de Cookies"
 impressum = "Informações legais"
 privacy = "Política de Privacidade"
-showCookieBanner = "Preferências de Cookies"
 terms = "Termos e Condições"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Inclua Ctrl, Alt ou outro modificador no seu atalho."
 description = "Termos, política de privacidade e suas preferências de cookies."
 label = "Jurídico"
 title = "Jurídico"
-
-[settings.legal.cookiePreferences]
-description = "Revise ou altere suas escolhas de consentimento de cookies."
-manage = "Gerenciar"
 
 [settings.legal.documents]
 description = "Políticas e informações legais para este serviço."

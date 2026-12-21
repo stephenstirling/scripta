@@ -1895,12 +1895,6 @@ korean = "Koreansk"
 roman = "Romersk"
 thai = "Thai"
 
-[analytics]
-learnMore = "Læs mere om vores analytics"
-paragraph1 = "Scripta har opt-in analytics for at hjælpe os med at forbedre produktet. Vi sporer ingen personlige oplysninger eller filindhold."
-paragraph2 = "Bevægelsesmæssigt aktiver du analytics for at hjælpe Scripta med at vokse og til atstå os bedre at forstå vores brugere."
-title = "Vil du hjælpe med at gøre Scripta bedre?"
-
 [annotate]
 tags = "annoter,fremhæv,tegn,markup,kommentar,noter,gennemgang,redline,feedback,markup-værktøjer,sticky notes,former,pile,tekstfelt,frihånd"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Enhver"
 images = "Billeder"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Okay"
-acceptNecessaryBtn = "Nej tak"
-showPreferencesBtn = "Administrer præferencer"
-title = "Sådan bruger vi cookies"
-
-[cookieBanner.popUp.description]
-1 = "Vi bruger cookies og andre teknologier til at få Scripta til at fungere bedre for dig - og hjælpe os med at forbedre vores værktøjer og blive ved med at bygge funktioner, du vil elske."
-2 = "Hvis du hellere vil lade være, aktiverer et klik på 'Nej tak' kun de nødvendige cookies, der skal til for at holde tingene kørende problemfrit."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Acceptér alle"
-acceptNecessaryBtn = "Afvis alle"
-closeIconLabel = "Luk modal"
-savePreferencesBtn = "Gem præferencer"
-serviceCounterLabel = "Tjeneste|Tjenester"
-subtitle = "Brug af cookies"
-title = "Center for samtykkepræferencer"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Disse cookies hjælper os med at forstå, hvordan vores værktøjer bruges, så vi kan fokusere på at bygge de funktioner, vores community værdsætter mest. Du kan være tryg - Scripta kan og vil aldrig spore indholdet af de dokumenter, du arbejder med."
-title = "Analyser"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta bruger cookies og lignende teknologier til at forbedre din oplevelse og forstå, hvordan vores værktøjer bruges. Det hjælper os med at forbedre ydeevnen, udvikle de funktioner, du går op i, og yde løbende support til vores brugere."
-2 = "Scripta kan ikke - og vil aldrig - spore eller få adgang til indholdet af de dokumenter, du bruger."
-3 = "Din privatlivsbeskyttelse og tillid er kernen i alt, hvad vi gør."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Disse cookies er nødvendige for, at webstedet fungerer korrekt. De aktiverer kernefunktioner som at angive dine privatlivspræferencer, logge ind og udfylde formularer - og derfor kan de ikke slås fra."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strengt nødvendige cookies"
-2 = "Altid aktiveret"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Titel på forside"
@@ -5011,7 +4966,6 @@ accessibility = "Adgangsnævnteglen"
 cookie = "Cokiebelejring"
 impressum = "Angivelse af ansvar"
 privacy = "Fortrolighedspolitik"
-showCookieBanner = "Cookieindstillinger"
 terms = "Vilkår og betingelser"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Medtag Ctrl, Alt eller en anden modifikatortast i din genvej."
 description = "Vilkår, privatlivspolitik og dine cookiepræferencer."
 label = "Juridisk"
 title = "Juridisk"
-
-[settings.legal.cookiePreferences]
-description = "Gennemgå eller ændr dine valg for cookie-samtykke."
-manage = "Administrer"
 
 [settings.legal.documents]
 description = "Politikker og juridiske oplysninger for denne tjeneste."

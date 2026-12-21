@@ -1895,12 +1895,6 @@ korean = "Kórejské"
 roman = "Latinka"
 thai = "Thajské"
 
-[analytics]
-learnMore = "Zistite viac o našej analytike"
-paragraph1 = "Scripta má voliteľnú analytiku, ktorá nám pomáha zlepšovať produkt. Nesledujeme žiadne osobné informácie ani obsah súborov."
-paragraph2 = "Zvážte, prosím, povolenie analytiky, aby mohol Scripta rásť a aby sme lepšie porozumeli našim používateľom."
-title = "Chcete pomôcť zlepšiť Scripta?"
-
 [annotate]
 tags = "anotovať,zvýrazniť,kresliť,označenie,komentár,poznámky,revízia,redline,spätná väzba,nástroje označovania,lepiace poznámky,tvary,šípky,textové pole,voľnou rukou"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Ľubovoľné"
 images = "Obrázky"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "OK"
-acceptNecessaryBtn = "Nie, ďakujem"
-showPreferencesBtn = "Spravovať nastavenia"
-title = "Ako používame súbory cookie"
-
-[cookieBanner.popUp.description]
-1 = "Používame cookies a ďalšie technológie, aby Scripta fungoval pre vás lepšie - pomáha nám to zlepšovať naše nástroje a ďalej budovať funkcie, ktoré si obľúbite."
-2 = "Ak nechcete, kliknutím na „No Thanks“ povolíte iba nevyhnutné cookies potrebné na hladké fungovanie."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Prijať všetko"
-acceptNecessaryBtn = "Odmietnuť všetko"
-closeIconLabel = "Zavrieť okno"
-savePreferencesBtn = "Uložiť nastavenia"
-serviceCounterLabel = "Služba|Služby"
-subtitle = "Používanie súborov cookie"
-title = "Centrum nastavení súhlasu"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Tieto cookies nám pomáhajú pochopiť, ako sa naše nástroje používajú, aby sme sa mohli sústrediť na tvorbu funkcií, ktoré si naša komunita cení najviac. Buďte si istí - Scripta nemôže a nikdy nebude sledovať obsah dokumentov, s ktorými pracujete."
-title = "Analytika"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta používa súbory cookie a podobné technológie na zlepšenie vašej skúsenosti a pochopenie toho, ako sa naše nástroje používajú. Pomáha nám to zlepšovať výkon, vyvíjať funkcie, na ktorých vám záleží, a poskytovať priebežnú podporu používateľom."
-2 = "Scripta nemôže - a nikdy nebude - sledovať ani pristupovať k obsahu dokumentov, ktoré používate."
-3 = "Vaše súkromie a dôvera sú základom toho, čo robíme."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Tieto cookies sú nevyhnutné na správne fungovanie webovej stránky. Umožňujú základné funkcie, ako nastavenie vašich preferencií súkromia, prihlásenie a vypĺňanie formulárov - preto ich nemožno vypnúť."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Nevyhnutne potrebné súbory cookie"
-2 = "Vždy povolené"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Názov titulnej strany"
@@ -5011,7 +4966,6 @@ accessibility = "Prístupnosť"
 cookie = "Zásady používania súborov cookie"
 impressum = "Impressum"
 privacy = "Zásady ochrany osobných údajov"
-showCookieBanner = "Predvoľby súborov cookie"
 terms = "Podmienkami používania"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Do skratky zahrňte Ctrl, Alt alebo iný modifikátor."
 description = "Podmienky, zásady ochrany osobných údajov a vaše preferencie súborov cookie."
 label = "Právne"
 title = "Právne"
-
-[settings.legal.cookiePreferences]
-description = "Skontrolujte alebo zmeňte svoje voľby súhlasu s cookies."
-manage = "Spravovať"
 
 [settings.legal.documents]
 description = "Politiky a právne informácie pre túto službu."

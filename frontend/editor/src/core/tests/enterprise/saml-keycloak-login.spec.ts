@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-import { ensureCookieConsent } from "@app/tests/helpers/login";
 import { bypassOnboarding } from "@app/tests/helpers/api-stubs";
 
 /**
@@ -18,7 +17,6 @@ import { bypassOnboarding } from "@app/tests/helpers/api-stubs";
 test.describe("Enterprise SAML (Keycloak) — full SSO flow", () => {
   test.beforeEach(async ({ page }) => {
     await bypassOnboarding(page);
-    await ensureCookieConsent(page);
   });
 
   test("SAML redirect, identity in settings, real split tool run", async ({

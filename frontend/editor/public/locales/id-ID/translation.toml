@@ -1895,12 +1895,6 @@ korean = "Korea"
 roman = "Romawi"
 thai = "Thai"
 
-[analytics]
-learnMore = "Pelajari lebih lanjut tentang analytics kami"
-paragraph1 = "Scripta memiliki analytics opt-in untuk membantu kami meningkatkan produk. Kami tidak melacak informasi pribadi atau isi file apa pun."
-paragraph2 = "Silakan pertimbangkan untuk mengaktifkan analitik agar Scripta dapat berkembang dan untuk memungkinkan kami memahami pengguna kami dengan lebih baik."
-title = "Apakah Anda ingin membantu membuat Scripta lebih baik?"
-
 [annotate]
 tags = "anotasi,sorot,gambar,markup,komentar,catatan,tinjau,redline,umpan balik,alat markup,catatan tempel,bentuk,panah,kotak teks,freehand"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Apa pun"
 images = "Gambar"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Oke"
-acceptNecessaryBtn = "Tidak, terima kasih"
-showPreferencesBtn = "Kelola preferensi"
-title = "Bagaimana kami menggunakan Cookie"
-
-[cookieBanner.popUp.description]
-1 = "Kami menggunakan cookies dan teknologi lain agar Scripta bekerja lebih baik untuk Anda-membantu kami meningkatkan alat kami dan terus membangun fitur yang akan Anda sukai."
-2 = "Jika Anda memilih tidak, mengeklik 'No Thanks' hanya akan mengaktifkan cookies penting yang diperlukan agar semuanya berjalan lancar."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Terima semua"
-acceptNecessaryBtn = "Tolak semua"
-closeIconLabel = "Tutup modal"
-savePreferencesBtn = "Simpan preferensi"
-serviceCounterLabel = "Layanan|Layanan"
-subtitle = "Penggunaan Cookie"
-title = "Pusat Preferensi Persetujuan"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Cookies ini membantu kami memahami bagaimana alat kami digunakan, sehingga kami dapat fokus membangun fitur yang paling dihargai komunitas kami. Tenang saja-Scripta tidak dapat dan tidak akan pernah melacak isi dokumen yang Anda kerjakan."
-title = "Analitik"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda dan memahami bagaimana alat kami digunakan. Ini membantu kami meningkatkan kinerja, mengembangkan fitur yang Anda pedulikan, dan memberikan dukungan berkelanjutan kepada pengguna kami."
-2 = "Scripta tidak dapat-dan tidak akan pernah-melacak atau mengakses isi dokumen yang Anda gunakan."
-3 = "Privasi dan kepercayaan Anda adalah inti dari apa yang kami lakukan."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Cookies ini penting agar website berfungsi dengan benar. Cookies ini mengaktifkan fitur inti seperti mengatur preferensi privasi, login, dan mengisi formulir-itulah sebabnya tidak dapat dinonaktifkan."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookie yang Sangat Diperlukan"
-2 = "Selalu Diaktifkan"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Judul halaman sampul"
@@ -5011,7 +4966,6 @@ accessibility = "Aksesibilitas"
 cookie = "Kebijakan Kuki"
 impressum = "Impresum"
 privacy = "Kebijakan Privasi"
-showCookieBanner = "Preferensi Cookie"
 terms = "Syarat dan Ketentuan"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Sertakan Ctrl, Alt, atau modifier lainnya dalam pintasan Anda."
 description = "Ketentuan, kebijakan privasi, dan preferensi cookie Anda."
 label = "Hukum"
 title = "Hukum"
-
-[settings.legal.cookiePreferences]
-description = "Tinjau atau ubah pilihan persetujuan cookie Anda."
-manage = "Kelola"
 
 [settings.legal.documents]
 description = "Kebijakan dan informasi hukum untuk layanan ini."

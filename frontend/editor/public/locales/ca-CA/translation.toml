@@ -1895,12 +1895,6 @@ korean = "Coreà"
 roman = "Romà"
 thai = "Tailandès"
 
-[analytics]
-learnMore = "Més informació sobre les nostres analítiques"
-paragraph1 = "Scripta té analítiques opcionals per ajudar-nos a millorar el producte. No fem seguiment de cap informació personal ni del contingut dels fitxers."
-paragraph2 = "Si us plau, considera habilitar les analítiques per ajudar Scripta a créixer i permetre'ns entendre millor els nostres usuaris."
-title = "Vols ajudar a fer que Scripta sigui millor?"
-
 [annotate]
 tags = "anotar,ressaltar,dibuixar,marcatge,comentari,notes,revisió,redline,feedback,eines de marcatge,notes adhesives,formes,fletxes,quadre de text,mà alçada"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Qualsevol"
 images = "Imatges"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "D'acord"
-acceptNecessaryBtn = "No, gràcies"
-showPreferencesBtn = "Gestiona les preferències"
-title = "Com fem servir les galetes"
-
-[cookieBanner.popUp.description]
-1 = "Utilitzem cookies i altres tecnologies per fer que Scripta funcioni millor per a tu, ajudant-nos a millorar les nostres eines i a continuar creant funcions que t'agradaran."
-2 = "Si prefereixes que no, en fer clic a 'No Thanks' només s'activaran les cookies essencials necessàries perquè tot funcioni correctament."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Accepta-ho tot"
-acceptNecessaryBtn = "Rebutja-ho tot"
-closeIconLabel = "Tanca el modal"
-savePreferencesBtn = "Desa les preferències"
-serviceCounterLabel = "Servei|Serveis"
-subtitle = "Ús de galetes"
-title = "Centre de preferències de consentiment"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Aquestes cookies ens ajuden a entendre com s'utilitzen les nostres eines, de manera que ens podem centrar a crear les funcions que més valora la nostra comunitat. Tingues la seguretat que Scripta no pot ni podrà mai fer seguiment del contingut dels documents amb què treballes."
-title = "Analítica"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta utilitza galetes i tecnologies similars per millorar la vostra experiència i entendre com s'utilitzen les nostres eines. Això ens ajuda a millorar el rendiment, desenvolupar les funcionalitats que més us importen i oferir suport continu als nostres usuaris."
-2 = "Scripta no pot, ni podrà mai, fer seguiment ni accedir al contingut dels documents que utilitzes."
-3 = "La vostra privadesa i confiança són al cor del que fem."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Aquestes cookies són essencials perquè el lloc web funcioni correctament. Permeten funcions bàsiques com establir les preferències de privadesa, iniciar sessió i emplenar formularis, motiu pel qual no es poden desactivar."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Galetes estrictament necessàries"
-2 = "Sempre habilitades"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Títol de la pàgina de portada"
@@ -5011,7 +4966,6 @@ accessibility = "Accessibilitat"
 cookie = "Política de galetes"
 impressum = "Avís Legal"
 privacy = "Política de Privacitat"
-showCookieBanner = "Preferències de galetes"
 terms = "Termes i condicions"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Inclou Ctrl, Alt o un altre modificador a la drecera."
 description = "Condicions, política de privadesa i preferències de cookies."
 label = "Legal"
 title = "Legal"
-
-[settings.legal.cookiePreferences]
-description = "Revisa o canvia les teves opcions de consentiment de cookies."
-manage = "Gestiona"
 
 [settings.legal.documents]
 description = "Polítiques i informació legal d'aquest servei."

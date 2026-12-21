@@ -1895,12 +1895,6 @@ korean = "الكورية"
 roman = "الرومانية"
 thai = "التايلاندية"
 
-[analytics]
-learnMore = "تعرّف على المزيد حول تحليلاتنا"
-paragraph1 = "يحتوي Scripta على تحليلات اختيارية لمساعدتنا في تحسين المنتج. لا نتتبع أي معلومات شخصية أو محتويات ملفات."
-paragraph2 = "يرجى مراعاة تفعيل الإحصائيات لمساعدتنا على نمو Scripta وتوفير فهم أفضل لمستخدمينا."
-title = "هل تريد المساعدة في جعل Scripta أفضل؟"
-
 [annotate]
 tags = "تعليق توضيحي,تمييز,رسم,ترميز,تعليق,ملاحظات,مراجعة,خط أحمر,ملاحظات,أدوات ترميز,ملاحظات لاصقة,أشكال,أسهم,مربع نص,رسم حر"
 
@@ -3345,45 +3339,6 @@ web = "ويب"
 any = "أي"
 images = "صور"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "حسنًا"
-acceptNecessaryBtn = "لا شكرًا"
-showPreferencesBtn = "إدارة التفضيلات"
-title = "كيف نستخدم ملفات تعريف الارتباط"
-
-[cookieBanner.popUp.description]
-1 = "نستخدم ملفات تعريف الارتباط وتقنيات أخرى لجعل Scripta يعمل بشكل أفضل لك - مما يساعدنا على تحسين أدواتنا ومواصلة بناء ميزات ستعجبك."
-2 = "إذا كنت تفضّل عدم ذلك، فإن النقر على 'لا شكرًا' سيُمكّن فقط ملفات تعريف الارتباط الأساسية اللازمة للحفاظ على عمل الأمور بسلاسة."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "قبول الكل"
-acceptNecessaryBtn = "رفض الكل"
-closeIconLabel = "إغلاق النافذة"
-savePreferencesBtn = "حفظ التفضيلات"
-serviceCounterLabel = "خدمة|خدمات"
-subtitle = "استخدام ملفات تعريف الارتباط"
-title = "مركز تفضيلات الموافقة"
-
-[cookieBanner.preferencesModal.analytics]
-description = "تساعدنا ملفات تعريف الارتباط هذه على فهم كيفية استخدام أدواتنا، حتى نركز على بناء الميزات التي يقدّرها مجتمعنا أكثر. اطمئن - لا يستطيع Scripta ولن يتتبع أبدًا محتوى المستندات التي تعمل عليها."
-title = "التحليلات"
-
-[cookieBanner.preferencesModal.description]
-1 = "يستخدم Scripta ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربتك وفهم كيفية استخدام أدواتنا. يساعدنا ذلك على تحسين الأداء وتطوير الميزات التي تهمك وتقديم دعم مستمر لمستخدمينا."
-2 = "لا يستطيع Scripta - ولن يفعل أبدًا - تتبع أو الوصول إلى محتوى المستندات التي تستخدمها."
-3 = "خصوصيتك وثقتك في صميم ما نقوم به."
-
-[cookieBanner.preferencesModal.necessary]
-description = "ملفات تعريف الارتباط هذه ضرورية لكي يعمل الموقع بشكل صحيح. فهي تمكّن الميزات الأساسية مثل ضبط تفضيلات الخصوصية، وتسجيل الدخول، وملء النماذج - ولهذا لا يمكن إيقافها."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "ملفات تعريف الارتباط الضرورية للغاية"
-2 = "مفعّلة دائمًا"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "عنوان صفحة الغلاف"
@@ -5011,7 +4966,6 @@ accessibility = "إمكانية الوصول"
 cookie = "سياسة ملفات تعريف الارتباط"
 impressum = "بيان الهوية"
 privacy = "سياسة الخصوصية"
-showCookieBanner = "تفضيلات ملفات الارتباط"
 terms = "شروط الاستخدام"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "ضمّن Ctrl أو Alt أو معدِّلاً آخر في اختصار
 description = "الشروط، وسياسة الخصوصية، وتفضيلات ملفات تعريف الارتباط الخاصة بك."
 label = "قانوني"
 title = "قانوني"
-
-[settings.legal.cookiePreferences]
-description = "راجع أو غيّر اختيارات موافقتك على ملفات تعريف الارتباط."
-manage = "إدارة"
 
 [settings.legal.documents]
 description = "السياسات والمعلومات القانونية لهذه الخدمة."

@@ -14,7 +14,6 @@ vi.mock("@app/utils/urlRouting", () => ({
   toolRoute: h.toolRoute,
   editorHomeRoute: h.editorHomeRoute,
 }));
-vi.mock("@app/utils/scarfTracking", () => ({ firePixel: vi.fn() }));
 vi.mock("@app/contexts/AppConfigContext", () => ({
   useAppConfig: () => ({ config: { premiumEnabled: true } }),
 }));

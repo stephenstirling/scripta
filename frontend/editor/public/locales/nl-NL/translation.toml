@@ -1895,12 +1895,6 @@ korean = "Koreaans"
 roman = "Romeins"
 thai = "Thais"
 
-[analytics]
-learnMore = "Meer informatie over onze analytics"
-paragraph1 = "Scripta heeft opt-in analytics om ons te helpen het product te verbeteren. We volgen geen persoonlijke informatie of bestandsinhoud."
-paragraph2 = "Overweeg analyses in te schakelen om Scripta te helpen groeien en ons onze gebruikers beter te laten begrijpen."
-title = "Wilt u Scripta beter maken?"
-
 [annotate]
 tags = "annoteren,markeren,tekenen,markup,opmerking,notities,beoordelen,redline,feedback,markup-tools,plaknotities,vormen,pijlen,tekstvak,uit de vrije hand"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Willekeurig"
 images = "Afbeeldingen"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Oké"
-acceptNecessaryBtn = "Nee, bedankt"
-showPreferencesBtn = "Voorkeuren beheren"
-title = "Hoe we cookies gebruiken"
-
-[cookieBanner.popUp.description]
-1 = "We gebruiken cookies en andere technologieën om Scripta beter voor je te laten werken - zodat we onze tools kunnen verbeteren en functies kunnen blijven bouwen waar je blij van wordt."
-2 = "Als je dat liever niet wilt, schakelt klikken op 'Nee bedankt' alleen de essentiële cookies in die nodig zijn om alles soepel te laten werken."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Alles accepteren"
-acceptNecessaryBtn = "Alles weigeren"
-closeIconLabel = "Dialoogvenster sluiten"
-savePreferencesBtn = "Voorkeuren opslaan"
-serviceCounterLabel = "Dienst|Diensten"
-subtitle = "Cookiegebruik"
-title = "Centrum voor toestemmingsvoorkeuren"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Deze cookies helpen ons te begrijpen hoe onze tools worden gebruikt, zodat we ons kunnen richten op het bouwen van functies die onze community het meest waardeert. Wees gerust: Scripta kan en zal nooit de inhoud volgen van de documenten waarmee je werkt."
-title = "Analyse"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta gebruikt cookies en vergelijkbare technologieën om uw ervaring te verbeteren en te begrijpen hoe onze tools worden gebruikt. Dit helpt ons de prestaties te verbeteren, de functies te ontwikkelen die jij belangrijk vindt en doorlopende ondersteuning te bieden."
-2 = "Scripta kan en zal nooit de inhoud van de documenten die je gebruikt volgen of openen."
-3 = "Uw privacy en vertrouwen staan centraal in wat we doen."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Deze cookies zijn essentieel om de website goed te laten functioneren. Ze maken kernfuncties mogelijk zoals het instellen van je privacyvoorkeuren, inloggen en formulieren invullen - daarom kunnen ze niet worden uitgeschakeld."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strikt noodzakelijke cookies"
-2 = "Altijd ingeschakeld"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Titel van voorpagina"
@@ -5011,7 +4966,6 @@ accessibility = "Toegankelijkheid"
 cookie = "Cookiesbeleid"
 impressum = "Imprint"
 privacy = "Privacybeleid"
-showCookieBanner = "Cookievoorkeuren"
 terms = "Voorwaarden van gebruik"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Neem Ctrl, Alt of een andere modificatietoets op in de sneltoets."
 description = "Voorwaarden, privacybeleid en je cookievoorkeuren."
 label = "Juridisch"
 title = "Juridisch"
-
-[settings.legal.cookiePreferences]
-description = "Bekijk of wijzig je keuzes voor cookie-toestemming."
-manage = "Beheren"
 
 [settings.legal.documents]
 description = "Beleid en juridische informatie voor deze service."

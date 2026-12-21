@@ -1895,12 +1895,6 @@ korean = "เกาหลี"
 roman = "โรมัน"
 thai = "ไทย"
 
-[analytics]
-learnMore = "เรียนรู้เพิ่มเติมเกี่ยวกับ analytics ของเรา"
-paragraph1 = "Scripta มี analytics แบบ opt-in เพื่อช่วยให้เราปรับปรุงผลิตภัณฑ์ เราไม่ติดตามข้อมูลส่วนบุคคลหรือเนื้อหาไฟล์ใด ๆ"
-paragraph2 = "โปรดพิจารณาการเปิดใช้งานการวิเคราะห์เพื่อช่วยให้ Scripta เจริญเติบโตและทำให้เราเข้าใจผู้ใช้งานมากขึ้น"
-title = "คุณต้องการช่วยทำให้ Scripta ดีขึ้นหรือไม่?"
-
 [annotate]
 tags = "คำอธิบายประกอบ,ไฮไลต์,วาด,มาร์กอัป,ความคิดเห็น,บันทึก,ตรวจทาน,redline,feedback,เครื่องมือมาร์กอัป,โน้ตติด,รูปร่าง,ลูกศร,กล่องข้อความ,วาดอิสระ"
 
@@ -3345,45 +3339,6 @@ web = "เว็บ"
 any = "ใดก็ได้"
 images = "รูปภาพ"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "ตกลง"
-acceptNecessaryBtn = "ไม่เป็นไร"
-showPreferencesBtn = "จัดการการตั้งค่า"
-title = "เราใช้คุกกี้อย่างไร"
-
-[cookieBanner.popUp.description]
-1 = "เราใช้ cookies และเทคโนโลยีอื่น ๆ เพื่อให้ Scripta ทำงานได้ดีขึ้นสำหรับคุณ—ช่วยให้เราปรับปรุงเครื่องมือและสร้างฟีเจอร์ที่คุณจะชื่นชอบต่อไป"
-2 = "หากคุณไม่ต้องการ การคลิก 'No Thanks' จะเปิดใช้เฉพาะ cookies ที่จำเป็นเพื่อให้ระบบทำงานได้อย่างราบรื่น"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "ยอมรับทั้งหมด"
-acceptNecessaryBtn = "ปฏิเสธทั้งหมด"
-closeIconLabel = "ปิดหน้าต่าง"
-savePreferencesBtn = "บันทึกการตั้งค่า"
-serviceCounterLabel = "บริการ|บริการ"
-subtitle = "การใช้คุกกี้"
-title = "ศูนย์การตั้งค่าความยินยอม"
-
-[cookieBanner.preferencesModal.analytics]
-description = "cookies เหล่านี้ช่วยให้เราเข้าใจว่าเครื่องมือของเราถูกใช้งานอย่างไร เพื่อให้เรามุ่งเน้นการสร้างฟีเจอร์ที่ชุมชนของเราให้คุณค่ามากที่สุด โปรดมั่นใจว่า Scripta ไม่สามารถและจะไม่มีวันติดตามเนื้อหาของเอกสารที่คุณทำงานด้วย"
-title = "การวิเคราะห์"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta ใช้คุกกี้และเทคโนโลยีที่คล้ายกันเพื่อยกระดับประสบการณ์ของคุณและเข้าใจการใช้งานเครื่องมือของเรา ซึ่งช่วยให้เราปรับปรุงประสิทธิภาพ พัฒนาฟีเจอร์ที่คุณให้ความสำคัญ และสนับสนุนผู้ใช้อย่างต่อเนื่อง"
-2 = "Scripta ไม่สามารถและจะไม่มีวันติดตามหรือเข้าถึงเนื้อหาของเอกสารที่คุณใช้"
-3 = "ความเป็นส่วนตัวและความไว้วางใจของคุณคือหัวใจสำคัญของงานที่เราทำ"
-
-[cookieBanner.preferencesModal.necessary]
-description = "cookies เหล่านี้จำเป็นต่อการทำงานของเว็บไซต์อย่างถูกต้อง ช่วยเปิดใช้ฟีเจอร์หลัก เช่น การตั้งค่าความเป็นส่วนตัว การเข้าสู่ระบบ และการกรอกแบบฟอร์ม—จึงไม่สามารถปิดได้"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "คุกกี้ที่จำเป็นอย่างเคร่งครัด"
-2 = "เปิดใช้งานเสมอ"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "ชื่อหน้าปก"
@@ -5011,7 +4966,6 @@ accessibility = "ความเข้าถึง"
 cookie = "นโยบายคุกกี้"
 impressum = "ปฏิญญา"
 privacy = "นโยบายความเป็นส่วนตัว"
-showCookieBanner = "การตั้งค่าคุกกี้"
 terms = "ข้อกำหนดการใช้งาน"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "ให้มี Ctrl, Alt หรือปุ่มดัดแปล�
 description = "ข้อกำหนด นโยบายความเป็นส่วนตัว และการตั้งค่าคุกกี้ของคุณ"
 label = "กฎหมาย"
 title = "กฎหมาย"
-
-[settings.legal.cookiePreferences]
-description = "ตรวจสอบหรือเปลี่ยนตัวเลือกการยินยอม cookie ของคุณ"
-manage = "จัดการ"
 
 [settings.legal.documents]
 description = "Policies และข้อมูลทางกฎหมายสำหรับบริการนี้"

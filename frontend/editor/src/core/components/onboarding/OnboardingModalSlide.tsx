@@ -34,7 +34,6 @@ const HERO_ICON: Record<string, IconName> = {
   rocket: "rocket",
   shield: "shield-check",
   lock: "lock",
-  analytics: "chart-column",
 };
 
 export default function OnboardingModalSlide({

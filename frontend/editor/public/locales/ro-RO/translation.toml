@@ -1895,12 +1895,6 @@ korean = "Coreeană"
 roman = "Latin"
 thai = "Thailandeză"
 
-[analytics]
-learnMore = "Aflați mai multe despre analytics"
-paragraph1 = "Scripta are analytics opțional pentru a ne ajuta să îmbunătățim produsul. Nu urmărim informații personale sau conținutul fișierelor."
-paragraph2 = "Vă rugăm să luați în considerare activarea analizelor pentru a ajuta Scripta să crească și pentru a ne permite să ne înțelegem mai bine utilizatorii."
-title = "Doriți să ajutați la îmbunătățirea Scripta?"
-
 [annotate]
 tags = "adnotează,evidențiază,desenează,marcaj,comentariu,notițe,revizuire,redline,feedback,instrumente marcaj,notițe lipicioase,forme,săgeți,casetă text,mână liberă"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Oricare"
 images = "Imagini"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "OK"
-acceptNecessaryBtn = "Nu, mulțumesc"
-showPreferencesBtn = "Gestionați preferințele"
-title = "Cum folosim cookie-urile"
-
-[cookieBanner.popUp.description]
-1 = "Folosim cookie-uri și alte tehnologii pentru ca Scripta să funcționeze mai bine pentru dvs. - ajutându-ne să ne îmbunătățim instrumentele și să continuăm să construim funcții care vă vor plăcea."
-2 = "Dacă preferați să nu, făcând clic pe „Nu, mulțumesc” vor fi activate doar cookie-urile esențiale necesare pentru funcționarea fără probleme."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Acceptă toate"
-acceptNecessaryBtn = "Respinge toate"
-closeIconLabel = "Închide fereastra"
-savePreferencesBtn = "Salvează preferințele"
-serviceCounterLabel = "Serviciu|Servicii"
-subtitle = "Utilizarea cookie-urilor"
-title = "Centrul preferințelor de consimțământ"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Aceste cookie-uri ne ajută să înțelegem cum sunt folosite instrumentele noastre, pentru a ne concentra pe construirea funcțiilor pe care comunitatea noastră le apreciază cel mai mult. Fiți sigur - Scripta nu poate și nu va urmări niciodată conținutul documentelor cu care lucrați."
-title = "Analiză"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta folosește cookie-uri și tehnologii similare pentru a vă îmbunătăți experiența și a înțelege cum sunt folosite instrumentele noastre. Aceasta ne ajută să îmbunătățim performanța, să dezvoltăm funcțiile care vă interesează și să oferim suport constant utilizatorilor noștri."
-2 = "Scripta nu poate - și nu va putea niciodată - să urmărească sau să acceseze conținutul documentelor pe care le folosiți."
-3 = "Confidențialitatea și încrederea dvs. sunt în centrul a tot ceea ce facem."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Aceste cookie-uri sunt esențiale pentru funcționarea corectă a site-ului. Ele activează funcții de bază precum setarea preferințelor de confidențialitate, autentificarea și completarea formularelor - de aceea nu pot fi dezactivate."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookie-uri strict necesare"
-2 = "Întotdeauna activat"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Titlul paginii de copertă"
@@ -5011,7 +4966,6 @@ accessibility = "Accesibilitate"
 cookie = "Politica privind cookie-urile"
 impressum = "Impressum"
 privacy = "Politica de confidențialitate"
-showCookieBanner = "Preferințe cookie"
 terms = "Termeni și condiții"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Includeți Ctrl, Alt sau un alt modificator în scurtătură."
 description = "Termeni, politică de confidențialitate și preferințele dvs. privind cookie-urile."
 label = "Legal"
 title = "Legal"
-
-[settings.legal.cookiePreferences]
-description = "Revizuiește sau schimbă opțiunile de consimțământ pentru cookie-uri."
-manage = "Gestionează"
 
 [settings.legal.documents]
 description = "Politici și informații legale pentru acest serviciu."

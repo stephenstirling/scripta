@@ -1895,12 +1895,6 @@ korean = "韓国語"
 roman = "ローマ字"
 thai = "タイ語"
 
-[analytics]
-learnMore = "分析について詳しく見る"
-paragraph1 = "Scripta には、製品改善に役立てるためのオプトイン分析があります。個人情報やファイル内容は追跡しません。"
-paragraph2 = "Scripta-PDFの成長を支援しユーザーをより深く理解できるように分析を有効にすることを検討してください。"
-title = "Scripta の改善にご協力いただけますか？"
-
 [annotate]
 tags = "注釈,ハイライト,描画,マークアップ,コメント,メモ,レビュー,赤入れ,フィードバック,マークアップツール,付箋,図形,矢印,テキストボックス,フリーハンド"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "任意"
 images = "画像"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Ok"
-acceptNecessaryBtn = "いいえ"
-showPreferencesBtn = "設定の管理"
-title = "クッキーの使用方法"
-
-[cookieBanner.popUp.description]
-1 = "Scripta をより便利に使えるようにするため、Cookie やその他の技術を使用しています。ツールの改善と、皆さまに気に入っていただける機能の開発に役立ちます。"
-2 = "希望しない場合は、「いいえ、結構です」をクリックすると、正常な動作に必要な必須 Cookie のみが有効になります。"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "すべて受け入れる"
-acceptNecessaryBtn = "すべて拒否する"
-closeIconLabel = "モーダルを閉じる"
-savePreferencesBtn = "環境設定の保存"
-serviceCounterLabel = "サービス"
-subtitle = "Cookieの使用"
-title = "同意管理センター"
-
-[cookieBanner.preferencesModal.analytics]
-description = "これらの Cookie はツールの利用状況を理解するのに役立ち、コミュニティが最も重視する機能の開発に集中できます。ご安心ください。Scripta は、作業するドキュメントの内容を追跡できず、今後も決して追跡しません。"
-title = "分析"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta PDFはお客様の体験の向上、ツールの利用状況を把握するためにCookieなどのテクノロジーを使用しています。これによりパフォーマンスの向上、お客様が求める機能の開発、そしてユーザーへの継続的なサポートの提供が可能になります。"
-2 = "Scripta は、使用するドキュメントの内容を追跡またはアクセスできず、今後も決して行いません。"
-3 = "お客様のプライバシーと信頼は当社の活動の中核です。"
-
-[cookieBanner.preferencesModal.necessary]
-description = "これらの Cookie は Web サイトが正しく機能するために不可欠です。プライバシー設定、ログイン、フォーム入力などのコア機能を有効にするため、オフにすることはできません。"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "厳密に必要なCookie"
-2 = "常に有効"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "表紙ページのタイトル"
@@ -5011,7 +4966,6 @@ accessibility = "アクセシビリティ"
 cookie = "Cookieポリシー"
 impressum = "著作権利者情報"
 privacy = "プライバシーポリシー"
-showCookieBanner = "クッキーの設定"
 terms = "利用規約"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "ショートカットにCtrl、Altなどの修飾キーを含めて�
 description = "利用規約、プライバシーポリシー、Cookie 設定。"
 label = "法的情報"
 title = "法的情報"
-
-[settings.legal.cookiePreferences]
-description = "Cookie 同意の選択を確認または変更します。"
-manage = "管理"
 
 [settings.legal.documents]
 description = "このサービスのポリシーと法的情報です。"

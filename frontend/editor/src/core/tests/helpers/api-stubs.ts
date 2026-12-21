@@ -120,8 +120,6 @@ export interface MockAppApiOptions {
   enableLogin?: boolean;
   /** Override `isAdmin` in app-config. Default `false`. */
   isAdmin?: boolean;
-  /** Null leaves the server analytics choice unconfigured. */
-  enableAnalytics?: boolean | null;
   /** Override the logged-in user returned by `/auth/me`. */
   user?: {
     id?: number;
@@ -155,7 +153,6 @@ export async function mockAppApis(
   const {
     enableLogin = false,
     isAdmin = false,
-    enableAnalytics = false,
     user = {
       id: 1,
       username: "testuser",
@@ -179,7 +176,6 @@ export async function mockAppApis(
       json: {
         enableLogin,
         isAdmin,
-        enableAnalytics,
         languages,
         defaultLocale,
       },
@@ -349,7 +345,7 @@ export async function skipOnboarding(page: Page): Promise<void> {
 /**
  * Stronger variant of {@link skipOnboarding}: also sets the session
  * `onboarding::bypass-all` flag honoured by `useBypassOnboarding`. This
- * suppresses the analytics opt-in modal, MFA setup prompt, and any other
+ * suppresses the MFA setup prompt and any other
  * onboarding step the orchestrator may try to render. Use this in specs
  * where SSO callbacks land on a page that would otherwise show overlays
  * intercepting clicks.
@@ -364,28 +360,6 @@ export async function bypassOnboarding(page: Page): Promise<void> {
       /* sessionStorage may be unavailable in some contexts — ignore */
     }
   });
-}
-
-/**
- * Seed the cookie-consent cookie so the banner (#cc-main) never renders.
- * The banner overlays the viewport and intercepts clicks on firefox/webkit.
- */
-export async function seedCookieConsent(page: Page): Promise<void> {
-  await page.context().addCookies([
-    {
-      name: "cc_cookie",
-      value: JSON.stringify({
-        categories: ["necessary"],
-        revision: 0,
-        data: null,
-        rfc_cookie: false,
-        consentTimestamp: new Date().toISOString(),
-        consentId: "playwright-test",
-      }),
-      domain: "localhost",
-      path: "/",
-    },
-  ]);
 }
 
 /**

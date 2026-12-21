@@ -249,7 +249,7 @@ export const SETTINGS_SEARCH_INDEX: SettingsSearchEntry[] = [
     anchor: "adminPrivacy",
     labelKey: "settings.configuration.privacy",
     labelFallback: "Privacy",
-    keywords: ["privacy", "analytics", "tracking", "robots", "metrics"],
+    keywords: ["privacy", "robots"],
   },
   {
     section: "adminLegal",

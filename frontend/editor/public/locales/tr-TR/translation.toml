@@ -1895,12 +1895,6 @@ korean = "Korece"
 roman = "Latin"
 thai = "Tayca"
 
-[analytics]
-learnMore = "Analytics hakkında daha fazla bilgi edinin"
-paragraph1 = "Scripta, ürünü geliştirmemize yardımcı olmak için isteğe bağlı analytics kullanır. Hiçbir kişisel bilgiyi veya dosya içeriğini izlemeyiz."
-paragraph2 = "Scripta’in büyümesine destek olmak ve kullanıcılarımızı daha iyi anlayabilmemiz için analizleri etkinleştirmeyi düşünebilirsiniz."
-title = "Scripta'yi daha iyi hale getirmeye yardımcı olmak ister misiniz?"
-
 [annotate]
 tags = "açıklama ekle,vurgula,çiz,işaretle,yorum,notlar,inceleme,redline,geri bildirim,işaretleme araçları,yapışkan notlar,şekiller,oklar,metin kutusu,serbest çizim"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Herhangi biri"
 images = "Görseller"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "Tamam"
-acceptNecessaryBtn = "Hayır Teşekkürler"
-showPreferencesBtn = "Tercihleri Yönet"
-title = "Çerezleri Nasıl Kullanıyoruz"
-
-[cookieBanner.popUp.description]
-1 = "Scripta'nin sizin için daha iyi çalışmasını sağlamak, araçlarımızı geliştirmemize yardımcı olmak ve seveceğiniz özellikler geliştirmeyi sürdürmek için çerezler ve diğer teknolojileri kullanıyoruz."
-2 = "Tercih etmezseniz, 'Hayır Teşekkürler'e tıklamak yalnızca işlerin sorunsuz çalışması için gereken temel çerezleri etkinleştirir."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Tümünü Kabul Et"
-acceptNecessaryBtn = "Tümünü Reddet"
-closeIconLabel = "Kapat"
-savePreferencesBtn = "Tercihleri Kaydet"
-serviceCounterLabel = "Hizmet|Hizmetler"
-subtitle = "Çerez Kullanımı"
-title = "Onay Tercih Merkezi"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Bu çerezler araçlarımızın nasıl kullanıldığını anlamamıza yardımcı olur; böylece topluluğumuzun en çok değer verdiği özellikleri geliştirmeye odaklanabiliriz. İçiniz rahat olsun; Scripta üzerinde çalıştığınız belgelerin içeriğini izleyemez ve asla izlemeyecektir."
-title = "Analitik"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta, deneyiminizi geliştirmek ve araçlarımızın nasıl kullanıldığını anlamak için çerezler ve benzeri teknolojiler kullanır. Bu, performansı iyileştirmemize, önemsediğiniz özellikleri geliştirmemize ve kullanıcılarımıza sürekli destek sağlamamıza yardımcı olur."
-2 = "Scripta, kullandığınız belgelerin içeriğini izleyemez veya erişemez ve bunu asla yapmayacaktır."
-3 = "Gizliliğiniz ve güveniniz bizim için en önemli şeydir."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Bu çerezler web sitesinin düzgün çalışması için gereklidir. Gizlilik tercihlerinizi ayarlama, oturum açma ve formları doldurma gibi temel özellikleri etkinleştirir; bu yüzden kapatılamazlar."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Kesinlikle Gerekli Çerezler"
-2 = "Her Zaman Etkin"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Kapak sayfası başlığı"
@@ -5011,7 +4966,6 @@ accessibility = "Erişilebilirlik"
 cookie = "Çerez Politikası"
 impressum = "Hakkımızda"
 privacy = "Gizlilik Politikası"
-showCookieBanner = "Çerez Tercihleri"
 terms = "Şartlar ve koşullar"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Kısayolunuza Ctrl, Alt veya başka bir değiştirici ekleyin."
 description = "Şartlar, gizlilik politikası ve cookie tercihleriniz."
 label = "Yasal"
 title = "Yasal"
-
-[settings.legal.cookiePreferences]
-description = "Cookie onayı seçimlerinizi gözden geçirin veya değiştirin."
-manage = "Yönet"
 
 [settings.legal.documents]
 description = "Bu hizmet için ilkeler ve yasal bilgiler."

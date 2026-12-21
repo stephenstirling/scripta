@@ -37,7 +37,6 @@ const FREE_LICENSE_INFO: LicenseInfo = {
 };
 
 const BASE_NO_LOGIN_CONFIG: AppConfig = {
-  enableAnalytics: true,
   appVersion: "3.4.5",
   serverCertificateEnabled: false,
   enableAlphaFunctionality: false,

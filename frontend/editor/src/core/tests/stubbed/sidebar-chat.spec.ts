@@ -11,7 +11,6 @@ async function openEditorWithAi(page: Page): Promise<Locator> {
       json: {
         enableLogin: false,
         isAdmin: false,
-        enableAnalytics: false,
         languages: ["en_US"],
         defaultLocale: "en-US",
         aiEngineEnabled: true,

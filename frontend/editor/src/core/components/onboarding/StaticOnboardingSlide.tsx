@@ -22,7 +22,7 @@ interface StaticOnboardingSlideProps {
 
 /**
  * Renders a single onboarding slide outside the normal step flow — the
- * "interrupt" modals (analytics consent, first-login, MFA, external license
+ * "interrupt" modals (first-login, MFA, external license
  * notice). Each of these was previously an inline early-return in Onboarding
  * that duplicated the same createSlide + OnboardingModalSlide boilerplate.
  *

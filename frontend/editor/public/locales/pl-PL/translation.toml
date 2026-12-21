@@ -1895,12 +1895,6 @@ korean = "Koreański"
 roman = "Rzymski"
 thai = "Tajski"
 
-[analytics]
-learnMore = "Dowiedz się więcej o naszej analityce"
-paragraph1 = "Scripta ma opcjonalną analitykę, która pomaga nam ulepszać produkt. Nie śledzimy żadnych informacji osobowych ani zawartości plików."
-paragraph2 = "Rozważ włączenie funkcji analitycznych, które pomogą w rozwoju Scripta i pozwolą nam lepiej zrozumieć naszych użytkowników."
-title = "Czy chcesz pomóc ulepszać Scripta?"
-
 [annotate]
 tags = "adnotacje,podświetl,rysuj,znaczniki,komentarz,notatki,recenzja,korekta,opinia,narzędzia znaczników,karteczki,skształty,strzałki,pole tekstowe,odręcznie"
 
@@ -3345,45 +3339,6 @@ web = "Sieć Web"
 any = "Dowolny"
 images = "Obrazy"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "OK"
-acceptNecessaryBtn = "Nie, dziękuję"
-showPreferencesBtn = "Zarządzaj preferencjami"
-title = "Jak używamy plików cookie"
-
-[cookieBanner.popUp.description]
-1 = "Używamy cookies i innych technologii, aby Scripta działał dla Ciebie lepiej — pomagają nam ulepszać narzędzia i nadal tworzyć funkcje, które polubisz."
-2 = "Jeśli wolisz nie, kliknięcie „Nie, dziękuję” włączy tylko niezbędne cookies potrzebne do sprawnego działania."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Akceptuj wszystkie"
-acceptNecessaryBtn = "Odrzuć wszystkie"
-closeIconLabel = "Zamknij okno"
-savePreferencesBtn = "Zapisz preferencje"
-serviceCounterLabel = "Usługa|Usługi"
-subtitle = "Użycie plików cookie"
-title = "Centrum preferencji zgód"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Te cookies pomagają nam zrozumieć, jak używane są nasze narzędzia, abyśmy mogli skupić się na tworzeniu funkcji najbardziej cenionych przez naszą społeczność. Zapewniamy — Scripta nie może i nigdy nie będzie śledzić treści dokumentów, z którymi pracujesz."
-title = "Analityka"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta używa plików cookie i podobnych technologii, aby poprawić Twoje wrażenia i zrozumieć, jak używane są nasze narzędzia. Pomaga nam to poprawiać wydajność, rozwijać funkcje, na których zależy naszej społeczności, i zapewniać bieżące wsparcie użytkownikom."
-2 = "Scripta nie może — i nigdy nie będzie — śledzić ani uzyskiwać dostępu do treści używanych przez Ciebie dokumentów."
-3 = "Twoja prywatność i zaufanie są w centrum tego, co robimy."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Te cookies są niezbędne do prawidłowego działania witryny. Włączają podstawowe funkcje, takie jak ustawianie preferencji prywatności, logowanie i wypełnianie formularzy — dlatego nie można ich wyłączyć."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Ściśle niezbędne pliki cookie"
-2 = "Zawsze włączone"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Tytuł strony okładki"
@@ -5011,7 +4966,6 @@ accessibility = "Dostępność"
 cookie = "Polityka plików cookie"
 impressum = "Impresja"
 privacy = "Polityka Prywatności"
-showCookieBanner = "Preferencje plików cookie"
 terms = "Zasady i Postanowienia"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Dodaj Ctrl, Alt lub inny modyfikator do skrótu."
 description = "Warunki, polityka prywatności i Twoje preferencje dotyczące plików cookie."
 label = "Prawne"
 title = "Prawne"
-
-[settings.legal.cookiePreferences]
-description = "Przejrzyj lub zmień swoje zgody dotyczące plików cookie."
-manage = "Zarządzaj"
 
 [settings.legal.documents]
 description = "Zasady i informacje prawne dotyczące tej usługi."

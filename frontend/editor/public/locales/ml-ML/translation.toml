@@ -1895,12 +1895,6 @@ korean = "കൊറിയൻ"
 roman = "റോമൻ"
 thai = "തായ്"
 
-[analytics]
-learnMore = "ഞങ്ങളുടെ analytics-നെക്കുറിച്ച് കൂടുതൽ അറിയുക"
-paragraph1 = "ഉൽപ്പന്നം മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതിന് Scripta-ൽ opt-in analytics ഉണ്ട്. ഞങ്ങൾ വ്യക്തിഗത വിവരങ്ങളോ ഫയൽ ഉള്ളടക്കങ്ങളോ track ചെയ്യുന്നില്ല."
-paragraph2 = "സ്റ്റെർലിംഗ്-PDF വളരാനും ഞങ്ങളുടെ ഉപയോക്താക്കളെ നന്നായി മനസ്സിലാക്കാനും അനലിറ്റിക്സ് പ്രവർത്തനക്ഷമമാക്കുന്നത് പരിഗണിക്കുക."
-title = "Scripta മെച്ചപ്പെടുത്താൻ സഹായിക്കണോ?"
-
 [annotate]
 tags = "അനോട്ടേറ്റ്,ഹൈലൈറ്റ്,വരയ്‌ക്കുക,മാർക്കപ്പ്,കമന്റ്,കുറിപ്പുകൾ,റിവ്യൂ,റെഡ്‌ലൈൻ,ഫീഡ്‌ബാക്ക്,മാർക്കപ്പ് ടൂളുകൾ,സ്റ്റിക്കി നോട്ടുകൾ,ആകൃതികൾ,അമ്പുകൾ,ടെക്സ്റ്റ് ബോക്സ്,ഫ്രീഹാൻഡ്"
 
@@ -3345,45 +3339,6 @@ web = "വെബ്"
 any = "ഏതും"
 images = "ചിത്രങ്ങൾ"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "ശരി"
-acceptNecessaryBtn = "വേണ്ട നന്ദി"
-showPreferencesBtn = "മുൻഗണനകൾ കൈകാര്യം ചെയ്യുക"
-title = "ഞങ്ങൾ കുക്കികൾ എങ്ങനെ ഉപയോഗിക്കുന്നു"
-
-[cookieBanner.popUp.description]
-1 = "Scripta നിങ്ങൾക്കായി കൂടുതൽ നന്നായി പ്രവർത്തിക്കാൻ ഞങ്ങൾ cookies-ഉം മറ്റു technologies-ഉം ഉപയോഗിക്കുന്നു-ഞങ്ങളുടെ tools മെച്ചപ്പെടുത്താനും നിങ്ങൾക്ക് ഇഷ്ടപ്പെടുന്ന features നിർമ്മിച്ചുകൊണ്ടിരിക്കാനും ഇത് സഹായിക്കുന്നു."
-2 = "നിങ്ങൾക്ക് വേണ്ടെങ്കിൽ, 'No Thanks' click ചെയ്താൽ കാര്യങ്ങൾ സുഗമമായി പ്രവർത്തിക്കാൻ ആവശ്യമായ essential cookies മാത്രം enable ചെയ്യും."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "എല്ലാം സ്വീകരിക്കുക"
-acceptNecessaryBtn = "എല്ലാം നിരസിക്കുക"
-closeIconLabel = "മോഡൽ അടയ്ക്കുക"
-savePreferencesBtn = "മുൻഗണനകൾ സംരക്ഷിക്കുക"
-serviceCounterLabel = "സേവനം|സേവനങ്ങൾ"
-subtitle = "കുക്കി ഉപയോഗം"
-title = "സമ്മത മുൻഗണനാ കേന്ദ്രം"
-
-[cookieBanner.preferencesModal.analytics]
-description = "ഞങ്ങളുടെ tools എങ്ങനെ ഉപയോഗിക്കപ്പെടുന്നു എന്ന് മനസ്സിലാക്കാൻ ഈ cookies സഹായിക്കുന്നു, അതുവഴി community ഏറ്റവും വിലമതിക്കുന്ന features നിർമ്മിക്കുന്നതിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കാം. ആശങ്ക വേണ്ട-Scripta നിങ്ങൾ പ്രവർത്തിക്കുന്ന documents-ന്റെ content track ചെയ്യാനോ ഒരിക്കലും access ചെയ്യാനോ കഴിയില്ല."
-title = "അനലിറ്റിക്സ്"
-
-[cookieBanner.preferencesModal.description]
-1 = "നിങ്ങളുടെ അനുഭവം മെച്ചപ്പെടുത്തുന്നതിനും ഞങ്ങളുടെ ടൂളുകൾ എങ്ങനെ ഉപയോഗിക്കുന്നുവെന്ന് മനസ്സിലാക്കുന്നതിനും സ്റ്റെർലിംഗ് PDF കുക്കികളും സമാന സാങ്കേതികവിദ്യകളും ഉപയോഗിക്കുന്നു. പ്രകടനം മെച്ചപ്പെടുത്താനും നിങ്ങൾ വിലമതിക്കുന്ന ഫീച്ചറുകൾ വികസിപ്പിക്കാനും ഞങ്ങളുടെ ഉപയോക്താക്കൾക്ക് തുടർന്നും പിന്തുണ നൽകാനും ഇത് ഞങ്ങളെ സഹായിക്കുന്നു."
-2 = "Scripta നിങ്ങൾ ഉപയോഗിക്കുന്ന documents-ന്റെ content track ചെയ്യുകയോ access ചെയ്യുകയോ ചെയ്യാൻ കഴിയില്ല-ഒരിക്കലും ചെയ്യുകയുമില്ല."
-3 = "നിങ്ങളുടെ സ്വകാര്യതയും വിശ്വാസവുമാണ് ഞങ്ങൾ ചെയ്യുന്നതിന്റെ കാതൽ."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Website ശരിയായി പ്രവർത്തിക്കാൻ ഈ cookies അത്യാവശ്യമാണ്. Privacy preferences സജ്ജമാക്കൽ, login, forms പൂരിപ്പിക്കൽ പോലുള്ള core features ഇവ enable ചെയ്യുന്നു-അതുകൊണ്ടാണ് ഇവ off ചെയ്യാനാകാത്തത്."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "കർശനമായി ആവശ്യമായ കുക്കികൾ"
-2 = "എപ്പോഴും പ്രവർത്തനക്ഷമം"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "കവർ പേജ് തലക്കെട്ട്"
@@ -5011,7 +4966,6 @@ accessibility = "ലഭ്യത"
 cookie = "കുക്കി നയം"
 impressum = "ഇംപ്രെസ്സം"
 privacy = "സ്വകാര്യതാ നയം"
-showCookieBanner = "കുക്കി മുൻഗണനകൾ"
 terms = "നിബന്ധനകളും വ്യവസ്ഥകളും"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "നിങ്ങളുടെ ഷോർട്ട്‌കട്ടി�
 description = "Terms, privacy policy, നിങ്ങളുടെ cookie preferences."
 label = "നിയമപരമായത്"
 title = "നിയമപരമായത്"
-
-[settings.legal.cookiePreferences]
-description = "നിങ്ങളുടെ cookie consent തിരഞ്ഞെടുപ്പുകൾ പരിശോധിക്കുക അല്ലെങ്കിൽ മാറ്റുക."
-manage = "മാനേജ് ചെയ്യുക"
 
 [settings.legal.documents]
 description = "ഈ സേവനത്തിനായുള്ള നയങ്ങളും നിയമ വിവരങ്ങളും."

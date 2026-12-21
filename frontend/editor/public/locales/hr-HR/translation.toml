@@ -1895,12 +1895,6 @@ korean = "Korejski"
 roman = "Rimski"
 thai = "Tajlandski"
 
-[analytics]
-learnMore = "Saznajte više o našoj analitici"
-paragraph1 = "Scripta ima opt-in analitiku koja nam pomaže poboljšati proizvod. Ne pratimo nikakve osobne podatke ni sadržaj datoteka."
-paragraph2 = "Razmotrite omogućivanje analitičkih podataka kako biste stvorili Scripta veće i da bismo bolje razumeli naših korisnika."
-title = "Želite li pomoći da Scripta bude bolji?"
-
 [annotate]
 tags = "komentiraj,istakni,crtaj,označavanje,komentar,bilješke,pregled,redline,povratne informacije,alati za označavanje,ljepljive bilješke,oblici,strelice,tekstni okvir,slobodno crtanje"
 
@@ -3345,45 +3339,6 @@ web = "Web"
 any = "Bilo koji"
 images = "Slike"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "U redu"
-acceptNecessaryBtn = "Ne, hvala"
-showPreferencesBtn = "Upravljajte preferencijama"
-title = "Kako koristimo kolačiće"
-
-[cookieBanner.popUp.description]
-1 = "Koristimo kolačiće i druge tehnologije kako bi Scripta bolje radio za vas - pomažu nam poboljšati alate i nastaviti graditi značajke koje ćete voljeti."
-2 = "Ako to radije ne želite, klik na „Ne hvala” omogućit će samo nužne kolačiće potrebne da sve radi glatko."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Prihvati sve"
-acceptNecessaryBtn = "Odbij sve"
-closeIconLabel = "Zatvori prozor"
-savePreferencesBtn = "Spremi postavke"
-serviceCounterLabel = "Usluga|Usluge"
-subtitle = "Upotreba kolačića"
-title = "Centar preferencija privole"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Ovi kolačići pomažu nam razumjeti kako se naši alati koriste, kako bismo se mogli usredotočiti na izradu značajki koje naša zajednica najviše cijeni. Budite sigurni - Scripta ne može i nikada neće pratiti sadržaj dokumenata s kojima radite."
-title = "Analitika"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta koristi kolačiće i slične tehnologije za poboljšanje vašeg iskustva i razumijevanje kako se naši alati koriste. To nam pomaže poboljšati performanse, razviti značajke do kojih vam je stalo i pružati stalnu podršku našim korisnicima."
-2 = "Scripta ne može - i nikada neće - pratiti niti pristupiti sadržaju dokumenata koje koristite."
-3 = "Vaša privatnost i povjerenje u središtu su svega što radimo."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Ovi kolačići nužni su za pravilno funkcioniranje web-mjesta. Omogućuju osnovne značajke poput postavljanja vaših postavki privatnosti, prijave i ispunjavanja obrazaca - zato ih nije moguće isključiti."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strogo nužni kolačići"
-2 = "Uvijek omogućeno"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
 
 [createPortfolio]
 coverTitle = "Naslov naslovne stranice"
@@ -5011,7 +4966,6 @@ accessibility = "Dostupnost"
 cookie = "Politika kolačića"
 impressum = "Vedro ishoda"
 privacy = "Politika privatnosti"
-showCookieBanner = "Postavke kolačića"
 terms = "Uspe sodržine"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "Uključite Ctrl, Alt ili neki drugi modifikator u svom prečacu."
 description = "Uvjeti, pravila privatnosti i vaše postavke kolačića."
 label = "Pravno"
 title = "Pravno"
-
-[settings.legal.cookiePreferences]
-description = "Pregledajte ili promijenite svoje odabire privole za kolačiće."
-manage = "Upravljaj"
 
 [settings.legal.documents]
 description = "Pravila i pravne informacije za ovu uslugu."

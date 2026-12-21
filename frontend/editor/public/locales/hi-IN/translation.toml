@@ -1895,12 +1895,6 @@ korean = "कोरियाई"
 roman = "रोमन"
 thai = "थाई"
 
-[analytics]
-learnMore = "हमारी analytics के बारे में और जानें"
-paragraph1 = "Scripta में product को बेहतर बनाने में हमारी मदद के लिए opt-in analytics है। हम कोई personal information या file contents track नहीं करते।"
-paragraph2 = "कृपया Scripta को बढ़ने में मदद करने और हमें अपने उपयोगकर्ताओं को बेहतर समझने के लिए विश्लेषण सक्षम करने पर विचार करें।"
-title = "क्या आप Scripta को बेहतर बनाने में मदद करना चाहते हैं?"
-
 [annotate]
 tags = "एनोटेट,हाइलाइट,ड्रॉ,मार्कअप,टिप्पणी,नोट्स,समीक्षा,रेडलाइन,फ़ीडबैक,मार्कअप टूल्स,स्टिकी नोट्स,आकृतियाँ,तीर,टेक्स्ट बॉक्स,फ्रीहैंड"
 
@@ -3345,45 +3339,6 @@ web = "वेब"
 any = "कोई भी"
 images = "छवियाँ"
 msgOutlook = "MSG (Outlook)"
-
-[cookieBanner.popUp]
-acceptAllBtn = "ठीक है"
-acceptNecessaryBtn = "नहीं, धन्यवाद"
-showPreferencesBtn = "प्राथमिकताएँ प्रबंधित करें"
-title = "हम कुकीज़ का उपयोग कैसे करते हैं"
-
-[cookieBanner.popUp.description]
-1 = "हम Scripta को आपके लिए बेहतर बनाने के लिए cookies और अन्य technologies का उपयोग करते हैं—इससे हमें अपने tools सुधारने और वे features बनाते रहने में मदद मिलती है जो आपको पसंद आएँगे।"
-2 = "यदि आप ऐसा नहीं चाहते, तो 'No Thanks' क्लिक करने पर केवल आवश्यक cookies सक्षम होंगी जो चीज़ों को सुचारू रूप से चलाए रखने के लिए जरूरी हैं।"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "सभी स्वीकार करें"
-acceptNecessaryBtn = "सभी अस्वीकार करें"
-closeIconLabel = "मोडल बंद करें"
-savePreferencesBtn = "प्राथमिकताएँ सहेजें"
-serviceCounterLabel = "सेवा|सेवाएँ"
-subtitle = "कुकी उपयोग"
-title = "सहमति प्राथमिकताएँ केंद्र"
-
-[cookieBanner.preferencesModal.analytics]
-description = "ये cookies हमें समझने में मदद करती हैं कि हमारे tools कैसे उपयोग किए जा रहे हैं, ताकि हम उन features पर ध्यान दे सकें जिन्हें हमारी community सबसे अधिक महत्व देती है। निश्चिंत रहें—Scripta आपके द्वारा काम किए जाने वाले documents की content track नहीं कर सकता और कभी नहीं करेगा।"
-title = "एनालिटिक्स"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta आपके अनुभव को बेहतर बनाने और यह समझने के लिए कि हमारे टूल कैसे उपयोग होते हैं, कुकीज़ और समान तकनीकों का उपयोग करता है। इससे हमें प्रदर्शन सुधारने, आपकी पसंद के फीचर्स विकसित करने और उपयोगकर्ताओं को निरंतर समर्थन देने में मदद मिलती है।"
-2 = "Scripta आपके उपयोग किए जाने वाले documents की content track या access नहीं कर सकता—और कभी नहीं करेगा।"
-3 = "आपकी गोपनीयता और भरोसा हमारे कार्य के मूल में है।"
-
-[cookieBanner.preferencesModal.necessary]
-description = "ये cookies website के ठीक से काम करने के लिए आवश्यक हैं। वे आपकी privacy preferences सेट करने, login करने और forms भरने जैसी core features सक्षम करती हैं—इसीलिए इन्हें बंद नहीं किया जा सकता।"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "कड़ाई से आवश्यक कुकीज़"
-2 = "हमेशा सक्षम"
-
-[cookieBanner.services]
-posthog = "PostHog एनालिटिक्स"
-scarf = "Scarf पिक्सेल"
 
 [createPortfolio]
 coverTitle = "कवर पेज शीर्षक"
@@ -5011,7 +4966,6 @@ accessibility = "सुलभता"
 cookie = "कुकी नीति"
 impressum = "इम्प्रेसम"
 privacy = "गोपनीयता नीति"
-showCookieBanner = "कुकी प्राथमिकताएँ"
 terms = "नियम और शर्तें"
 
 [licenses]
@@ -8228,10 +8182,6 @@ windows = "अपने शॉर्टकट में Ctrl, Alt, या को
 description = "Terms, privacy policy और आपकी cookie preferences।"
 label = "कानूनी"
 title = "कानूनी"
-
-[settings.legal.cookiePreferences]
-description = "अपनी cookie सहमति पसंदों की समीक्षा करें या बदलें।"
-manage = "प्रबंधित करें"
 
 [settings.legal.documents]
 description = "इस सेवा के लिए नीतियाँ और कानूनी जानकारी।"

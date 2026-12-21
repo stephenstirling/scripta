@@ -176,7 +176,6 @@ describe("AppConfigContext", () => {
       enableLogin: true,
       appNameNavbar: "Scripta",
       isAdmin: true,
-      enableAnalytics: true,
     };
 
     // First call returns initial config
