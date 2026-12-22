@@ -6,7 +6,6 @@ import PlanOverviewSlide from "@app/components/onboarding/slides/PlanOverviewSli
 import ServerLicenseSlide from "@app/components/onboarding/slides/ServerLicenseSlide";
 import FirstLoginSlide from "@app/components/onboarding/slides/FirstLoginSlide";
 import TourOverviewSlide from "@app/components/onboarding/slides/TourOverviewSlide";
-import AnalyticsChoiceSlide from "@app/components/onboarding/slides/AnalyticsChoiceSlide";
 import MFASetupSlide from "@app/components/onboarding/slides/MFASetupSlide";
 import { LicenseNotice } from "@app/types/types";
 import type {
@@ -27,7 +26,6 @@ export type SlideId =
   | "admin-overview"
   | "server-license"
   | "tour-overview"
-  | "analytics-choice"
   | "mfa-setup";
 
 export type HeroType =
@@ -36,8 +34,7 @@ export type HeroType =
   | "shield"
   | "diamond"
   | "logo"
-  | "lock"
-  | "analytics";
+  | "lock";
 
 export type ButtonAction =
   | "next"
@@ -52,9 +49,7 @@ export type ButtonAction =
   | "open-processor"
   | "see-plans"
   | "skip-to-license"
-  | "skip-tour"
-  | "enable-analytics"
-  | "disable-analytics";
+  | "skip-tour";
 
 export interface FlowState {
   selectedRole: "admin" | "user" | null;
@@ -73,8 +68,6 @@ export interface SlideFactoryParams {
   firstLoginUsername?: string;
   onPasswordChanged?: () => void;
   usingDefaultCredentials?: boolean;
-  analyticsError?: string | null;
-  analyticsLoading?: boolean;
   onMfaSetupComplete?: () => void;
 }
 
@@ -296,30 +289,6 @@ export const SLIDE_DEFINITIONS: Record<SlideId, SlideDefinition> = {
         variant: "primary",
         group: "right",
         action: "launch-tools",
-      },
-    ],
-  },
-  "analytics-choice": {
-    id: "analytics-choice",
-    createSlide: ({ analyticsError }) =>
-      AnalyticsChoiceSlide({ analyticsError }),
-    hero: { type: "analytics" },
-    buttons: [
-      {
-        key: "analytics-disable",
-        type: "button",
-        label: "no",
-        variant: "secondary",
-        group: "left",
-        action: "disable-analytics",
-      },
-      {
-        key: "analytics-enable",
-        type: "button",
-        label: "yes",
-        variant: "primary",
-        group: "right",
-        action: "enable-analytics",
       },
     ],
   },

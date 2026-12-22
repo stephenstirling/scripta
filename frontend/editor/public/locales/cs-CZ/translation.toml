@@ -1767,102 +1767,6 @@ label = "Povolit odkazy ke sdílení"
 description = "Umožnit uživatelům vytvářet relace podepisování s více účastníky. Vyžaduje povolené ukládání souborů na serveru."
 title = "Povolit skupinové podepisování"
 
-[admin.settings.telegram]
-description = "Nastavte připojení Telegram bota, řízení přístupu a způsob zpětné vazby."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Omezte, kteří uživatelé nebo kanály mohou s botem komunikovat."
-title = "Řízení přístupu"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Zadejte ID kanálů Telegramu, které mohou s botem komunikovat."
-label = "Povolená ID kanálů"
-placeholder = "Přidejte ID kanálu a stiskněte Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Zadejte ID uživatelů Telegramu, kteří mohou s botem komunikovat."
-label = "Povolená ID uživatelů"
-placeholder = "Přidejte ID uživatele a stiskněte Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token poskytnutý BotFatherem pro vašeho Telegram bota."
-label = "Token bota"
-
-[admin.settings.telegram.botUsername]
-description = "Veřejné uživatelské jméno vašeho Telegram bota."
-label = "Uživatelské jméno bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Připojit ID chatu k příchozím složkám souborů pro oddělení nahrávání podle chatu."
-label = "Použít vlastní příponu složky"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Pokud je zapnuto, bota mohou používat pouze uvedená ID kanálů."
-label = "Povolit konkrétní ID kanálů"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Pokud je zapnuto, bota mohou používat pouze uvedená ID uživatelů."
-label = "Povolit konkrétní ID uživatelů"
-
-[admin.settings.telegram.enabled]
-description = "Umožněte uživatelům pracovat se Scripta prostřednictvím vámi nastaveného Telegram bota."
-label = "Povolit Telegram bota"
-
-[admin.settings.telegram.feedback]
-description = "Zvolte, kdy má bot posílat zpětnou vazbu uživatelům a kanálům."
-title = "Zprávy zpětné vazby"
-
-[admin.settings.telegram.feedback.channel]
-title = "Pravidla zpětné vazby pro kanály"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Zobrazit podrobná chybová hlášení pro kanály."
-label = "Zobrazit chybová hlášení (Kanál)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Posílat do kanálů chybové zprávy o zpracování."
-label = "Zobrazit chyby zpracování (Kanál)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Potlačit odpověď no valid document pro nahrávání do kanálů."
-label = "Zobrazit \"No valid document\" (Kanál)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Určuje, zda bot vůbec posílá zprávy se zpětnou vazbou."
-label = "Povolit zpětnou vazbu"
-
-[admin.settings.telegram.feedback.user]
-title = "Pravidla zpětné vazby pro uživatele"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Zobrazit podrobná chybová hlášení pro uživatele."
-label = "Zobrazit chybová hlášení (Uživatel)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Posílat chybové zprávy o zpracování uživatelům."
-label = "Zobrazit chyby zpracování (Uživatel)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Potlačit odpověď no valid document pro nahrávání od uživatelů."
-label = "Zobrazit \"No valid document\" (Uživatel)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Složka v adresáři pipeline, kam se ukládají příchozí soubory z Telegramu."
-label = "Složka doručených"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval mezi kontrolami nových Telegram aktualizací."
-label = "Interval dotazování (ms)"
-
-[admin.settings.telegram.processing]
-description = "Nastavte intervaly dotazování a limity zpracování pro nahrávání z Telegramu."
-title = "Zpracování"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximální doba čekání na úlohu zpracování před ohlášením chyby."
-label = "Časový limit zpracování (sekundy)"
-
 [admin.settings.unsavedChanges]
 cancel = "Pokračovat v úpravách"
 discard = "Zahodit změny"
@@ -1894,12 +1798,6 @@ japanese = "Japonština"
 korean = "Korejština"
 roman = "Latinka"
 thai = "Thajština"
-
-[analytics]
-learnMore = "Zjistit více o naší analytice"
-paragraph1 = "Scripta má volitelnou analytiku, která nám pomáhá zlepšovat produkt. Nesledujeme žádné osobní údaje ani obsah souborů."
-paragraph2 = "Zvažte prosím povolení analytiky, abyste pomohli růstu Scripta a umožnili nám lépe porozumět našim uživatelům."
-title = "Chcete pomoci zlepšit Scripta?"
 
 [annotate]
 tags = "anotovat,zvýraznit,kreslit,značení,komentář,poznámky,kontrola,redline,zpětná vazba,nástroje značení,lepicí poznámky,tvary,šipky,textové pole,od ruky"
@@ -3346,45 +3244,6 @@ any = "Libovolný"
 images = "Obrázky"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "OK"
-acceptNecessaryBtn = "Ne, díky"
-showPreferencesBtn = "Spravovat předvolby"
-title = "Jak používáme soubory cookie"
-
-[cookieBanner.popUp.description]
-1 = "Používáme cookies a další technologie, aby pro vás Scripta fungoval lépe - pomáhají nám zlepšovat naše nástroje a dál vytvářet funkce, které si oblíbíte."
-2 = "Pokud nechcete, kliknutím na „Ne, děkuji“ povolíte pouze nezbytné cookies potřebné pro hladký chod."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Přijmout vše"
-acceptNecessaryBtn = "Odmítnout vše"
-closeIconLabel = "Zavřít okno"
-savePreferencesBtn = "Uložit předvolby"
-serviceCounterLabel = "Služba|Služby"
-subtitle = "Použití cookies"
-title = "Centrum správy souhlasu"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Tyto cookies nám pomáhají pochopit, jak se naše nástroje používají, abychom se mohli soustředit na vytváření funkcí, kterých si naše komunita nejvíce cení. Buďte si jisti - Scripta nemůže a nikdy nebude sledovat obsah dokumentů, se kterými pracujete."
-title = "Analytika"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta používá soubory cookie a podobné technologie ke zlepšení vašeho prostředí a pochopení, jak jsou naše nástroje používány. To nám pomáhá zlepšovat výkon, vyvíjet funkce, na kterých vám záleží, a poskytovat našim uživatelům průběžnou podporu."
-2 = "Scripta nemůže - a nikdy nebude - sledovat ani přistupovat k obsahu dokumentů, které používáte."
-3 = "Vaše soukromí a důvěra jsou středobodem toho, co děláme."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Tyto cookies jsou nezbytné pro správné fungování webu. Umožňují základní funkce, jako je nastavení vašich preferencí ochrany soukromí, přihlášení a vyplňování formulářů - proto je nelze vypnout."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Striktně nezbytné cookies"
-2 = "Vždy povoleno"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Název titulní stránky"
 coverTitlePlaceholder = "PDF portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Nepodařilo se přidat: {{names}}"
 fileUnavailable = "{{name}} již není dostupný."
 folderPath = "Cesta ke složce"
 fromComputer = "Z vašeho počítače"
-fromPhone = "Z vašeho telefonu"
 limit = "Vyberte až {{count}} souborů."
 selectedLimit = "Vybráno {{count}} z {{limit}}"
 selectVersion = "Vyberte verzi {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Odpojit"
 unmountFolderBody = "Odpojit „{{name}}“? Složka a její soubory zůstanou na vašem disku."
 unmountFolderTitle = "Odpojit ze Scripta?"
 upload = "Nahrát"
-uploadFromMobile = "Nahrát z mobilu"
 versionActions = "Akce verze"
 versionCollapse = "Sbalit prostřední verze"
 versionHistory = "Historie verzí"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,izolované,bez internetu,odpojené,zabezpečené,izol
 title = "Offline nastavení"
 
 [home.devApi]
-desc = "Odkaz na dokumentaci API"
 tags = "API,vývoj,dokumentace,vývojář,REST,integrace,endpoints,programové,automatizace,skriptování"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Odkaz na průvodce automatizovaným skenováním složek"
 tags = "automatizace,složka,skenování,sledovaná složka,hot folder,automatické zpracování,dávka,monitorovat složku,automaticky zpracovat,monitorování složky"
 title = "Autom. skenování složek"
 
@@ -5011,7 +4866,6 @@ accessibility = "Přístupnost"
 cookie = "Zásady používání cookies"
 impressum = "Tiráž"
 privacy = "Zásady ochrany osobních údajů"
-showCookieBanner = "Nastavení souborů cookie"
 terms = "Podmínky použití"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Seřadit soubory"
 title = "Přehled nastavení sloučení"
 
 [mobileScanner]
-addMore = "Přidat další"
-back = "Zpět"
-camera = "Fotoaparát"
-cameraAccessDenied = "Přístup ke kameře odepřen. Povolte prosím přístup ke kameře."
-cameraDescription = "Skenujte dokumenty fotoaparátem zařízení s automatickou detekcí okrajů"
-capture = "Pořídit snímek"
-chooseMethod = "Zvolte způsob nahrávání"
-chooseMethodDescription = "Vyberte, jak chcete skenovat a nahrávat dokumenty"
-clearAll = "Vymazat vše"
-closeTabHint = "Tuto kartu nyní můžete zavřít."
-dismiss = "Zavřít"
-edgeDetection = "Detekce okrajů"
-fileDescription = "Nahrajte existující fotografie nebo dokumenty ze zařízení"
-fileReadFailed = "Tento soubor se nepodařilo přečíst."
-fileUpload = "Nahrání souboru"
-flashlight = "Svítilna"
-httpsRequired = "Přístup ke kameře vyžaduje HTTPS nebo localhost. Použijte prosím HTTPS nebo přístup přes localhost."
-imageCount_one = "{{count}} obrázek"
-imageCount_other = "{{count}} obrázků"
-imagePosition = "Obrázek {{index}} z {{total}}"
-invalidFileType = "Vyberte prosím soubor obrázku."
-noSessionMessage = "Pro přístup na tuto stránku naskenujte platný QR kód."
-processing = "Zpracovává se..."
-remove = "Odebrat"
-retake = "Znovu vyfotit"
-scanAnother = "Naskenovat další"
-selectFilesPrompt = "Vyberte soubory k nahrání"
-selectImages = "Vybrat obrázky"
-sessionExpired = "Tato relace vypršela. Obnovte stránku a zkuste to znovu."
-sessionInvalid = "Chyba relace"
-sessionNotFound = "Relace nebyla nalezena. Obnovte stránku a zkuste to znovu."
-sessionValidationError = "Relaci se nepodařilo ověřit. Zkuste to prosím znovu."
-startingCamera = "Spouštění kamery…"
 title = "Mobilní skener"
-uploadFailed = "Nahrávání se nezdařilo. Zkuste to prosím znovu."
-uploading = "Nahrává se..."
-uploadSuccess = "Nahrávání úspěšné!"
-uploadSuccessMessage = "Vaše obrázky byly přeneseny."
-uploadWithCount = "Nahrát ({{total}})"
-validating = "Ověřuje se relace..."
 
 [mobileSign]
 clear = "Vymazat"
@@ -5146,17 +4961,6 @@ placeholder = "Vaše jméno"
 previewPlaceholder = "Náhled podpisu"
 
 [mobileUpload]
-description = "Naskenujte pro nahrání fotografií. Obrázky se automaticky převedou do PDF."
-descriptionNoConvert = "Naskenujte pro nahrání fotografií z mobilního zařízení."
-error = "Chyba připojení"
-expiryWarning = "Relace brzy vyprší"
-expiryWarningMessage = "Tento QR kód vyprší za {{seconds}} s. Nový kód bude vygenerován automaticky."
-filesReceived_one = "Přijat {{count}} soubor"
-filesReceived_other = "Přijato {{count}} souborů"
-instructions = "Naskenujte fotoaparátem telefonu. Obrázky se automaticky převedou do PDF."
-instructionsNoConvert = "Naskenujte fotoaparátem telefonu pro nahrání souborů."
-pollingError = "Chyba při kontrole souborů"
-sessionCreateError = "Nepodařilo se vytvořit relaci"
 title = "Nahrát z mobilu"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Podmínky, zásady ochrany osobních údajů a vaše nastavení c
 label = "Právní"
 title = "Právní"
 
-[settings.legal.cookiePreferences]
-description = "Zkontrolujte nebo změňte své volby souhlasu s cookies."
-manage = "Spravovat"
-
 [settings.legal.documents]
 description = "Zásady a právní informace pro tuto službu."
 title = "Právní dokumenty"
@@ -8352,7 +8152,6 @@ update = "Aktualizovat heslo"
 [settings.securityAuth]
 connections = "Jednotné přihlášení"
 security = "Přihlášení a zabezpečení"
-telegram = "Telegram"
 title = "Zabezpečení a přihlášení"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Nástroje"
 title = "Průzkum Scripta"
 
 [swagger]
-clickHere = "klikněte sem"
-fallback = "Pokud se neotevřelo automaticky,"
-opening = "Otevírání Swagger UI v nové kartě..."
 tags = "api,dokumentace,swagger,endpointy,vývoj"
 title = "API Dokumentace"
 

@@ -1767,102 +1767,6 @@ label = "Ενεργοποίηση συνδέσμων κοινής χρήσης"
 description = "Να επιτρέπεται στους χρήστες να δημιουργούν συνεδρίες υπογραφής εγγράφων με πολλούς συμμετέχοντες. Απαιτεί ενεργοποιημένη την αποθήκευση αρχείων στον διακομιστή."
 title = "Ενεργοποίηση ομαδικής υπογραφής"
 
-[admin.settings.telegram]
-description = "Ρυθμίστε τη συνδεσιμότητα του bot Telegram, τους ελέγχους πρόσβασης και τα μηνύματα ανατροφοδότησης."
-title = "Bot του Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Περιορίστε ποιοι χρήστες ή κανάλια μπορούν να αλληλεπιδρούν με το bot."
-title = "Έλεγχος πρόσβασης"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Εισαγάγετε Telegram channel ID που επιτρέπεται να αλληλεπιδρούν με το bot."
-label = "Επιτρεπόμενα Channel ID"
-placeholder = "Προσθέστε channel ID και πατήστε Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Εισαγάγετε Telegram user ID που επιτρέπεται να αλληλεπιδρούν με το bot."
-label = "Επιτρεπόμενα User ID"
-placeholder = "Προσθέστε user ID και πατήστε Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token που παρέχεται από το BotFather για το bot σας στο Telegram."
-label = "Διακριτικό bot"
-
-[admin.settings.telegram.botUsername]
-description = "Το δημόσιο όνομα χρήστη του bot σας στο Telegram."
-label = "Όνομα χρήστη bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Προσθέστε το chat ID στους φακέλους εισερχόμενων για να απομονώνονται οι μεταφορτώσεις ανά συνομιλία."
-label = "Χρήση προσαρμοσμένου επιθέματος φακέλου"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Όταν είναι ενεργό, μόνο τα αναφερόμενα Channel ID μπορούν να χρησιμοποιούν το bot."
-label = "Να επιτρέπονται συγκεκριμένα Channel ID"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Όταν είναι ενεργό, μόνο τα αναφερόμενα User ID μπορούν να χρησιμοποιούν το bot."
-label = "Να επιτρέπονται συγκεκριμένα User ID"
-
-[admin.settings.telegram.enabled]
-description = "Επιτρέψτε στους χρήστες να αλληλεπιδρούν με το Scripta μέσω του ρυθμισμένου bot Telegram."
-label = "Ενεργοποίηση bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Επιλέξτε πότε το bot θα στέλνει ανατροφοδότηση σε χρήστες και κανάλια."
-title = "Μηνύματα ανατροφοδότησης"
-
-[admin.settings.telegram.feedback.channel]
-title = "Κανόνες ανατροφοδότησης καναλιού"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Εμφάνιση αναλυτικών μηνυμάτων σφάλματος για τα κανάλια."
-label = "Εμφάνιση μηνυμάτων σφάλματος (Κανάλι)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Αποστολή μηνυμάτων σφαλμάτων επεξεργασίας στα κανάλια."
-label = "Εμφάνιση σφαλμάτων επεξεργασίας (Κανάλι)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Καταστολή της απάντησης no valid document για μεταφορτώσεις καναλιού."
-label = "Εμφάνιση \"No valid document\" (Κανάλι)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Ρυθμίστε αν το bot θα στέλνει καθόλου μηνύματα ανατροφοδότησης."
-label = "Ενεργοποίηση ανατροφοδότησης"
-
-[admin.settings.telegram.feedback.user]
-title = "Κανόνες ανατροφοδότησης χρήστη"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Εμφάνιση αναλυτικών μηνυμάτων σφάλματος για τους χρήστες."
-label = "Εμφάνιση μηνυμάτων σφάλματος (Χρήστης)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Αποστολή μηνυμάτων σφαλμάτων επεξεργασίας στους χρήστες."
-label = "Εμφάνιση σφαλμάτων επεξεργασίας (Χρήστης)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Καταστολή της απάντησης no valid document για μεταφορτώσεις χρηστών."
-label = "Εμφάνιση \"No valid document\" (Χρήστης)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Φάκελος κάτω από τον κατάλογο pipeline όπου αποθηκεύονται τα εισερχόμενα αρχεία Telegram."
-label = "Φάκελος εισερχομένων"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Διάστημα μεταξύ ελέγχων για νέες ενημερώσεις του Telegram."
-label = "Διάστημα polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "Ρυθμίστε τα διαστήματα polling και τα χρονικά όρια επεξεργασίας για μεταφορτώσεις από Telegram."
-title = "Επεξεργασία"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Μέγιστος χρόνος αναμονής επεξεργασίας πριν αναφερθεί σφάλμα."
-label = "Χρονικό όριο επεξεργασίας (δευτ.)"
-
 [admin.settings.unsavedChanges]
 cancel = "Συνέχεια επεξεργασίας"
 discard = "Απόρριψη αλλαγών"
@@ -1894,12 +1798,6 @@ japanese = "Ιαπωνικά"
 korean = "Κορεατικά"
 roman = "Λατινικά"
 thai = "Ταϊλανδικά"
-
-[analytics]
-learnMore = "Μάθετε περισσότερα για τα analytics μας"
-paragraph1 = "Το Scripta διαθέτει προαιρετικά analytics για να μας βοηθά να βελτιώνουμε το προϊόν. Δεν παρακολουθούμε προσωπικές πληροφορίες ή περιεχόμενο αρχείων."
-paragraph2 = "Παρακαλούμε σκεφτείτε να ενεργοποιήσετε τα analytics για να βοηθήσετε το Scripta να αναπτυχθεί και να μας επιτρέψετε να κατανοήσουμε καλύτερα τους χρήστες μας."
-title = "Θέλετε να βοηθήσετε να κάνουμε το Scripta καλύτερο;"
 
 [annotate]
 tags = "σχολιασμός,επισήμανση,σχεδίαση,markup,σχόλιο,σημειώσεις,ανασκόπηση,redline,ανατροφοδότηση,εργαλεία markup,sticky notes,σχήματα,βέλη,πλαίσιο κειμένου,ελεύθερο χέρι"
@@ -3346,45 +3244,6 @@ any = "Οποιοδήποτε"
 images = "Εικόνες"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Εντάξει"
-acceptNecessaryBtn = "Όχι ευχαριστώ"
-showPreferencesBtn = "Διαχείριση προτιμήσεων"
-title = "Πώς χρησιμοποιούμε τα cookies"
-
-[cookieBanner.popUp.description]
-1 = "Χρησιμοποιούμε cookies και άλλες τεχνολογίες για να λειτουργεί καλύτερα το Scripta για εσάς—βοηθώντας μας να βελτιώνουμε τα εργαλεία μας και να συνεχίσουμε να δημιουργούμε δυνατότητες που θα αγαπήσετε."
-2 = "Αν προτιμάτε να μην το κάνετε, κάνοντας κλικ στο 'No Thanks' θα ενεργοποιηθούν μόνο τα απαραίτητα cookies που χρειάζονται για να λειτουργούν όλα ομαλά."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Αποδοχή όλων"
-acceptNecessaryBtn = "Απόρριψη όλων"
-closeIconLabel = "Κλείσιμο παραθύρου"
-savePreferencesBtn = "Αποθήκευση προτιμήσεων"
-serviceCounterLabel = "Υπηρεσία|Υπηρεσίες"
-subtitle = "Χρήση cookies"
-title = "Κέντρο προτιμήσεων συναίνεσης"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Αυτά τα cookies μας βοηθούν να κατανοήσουμε πώς χρησιμοποιούνται τα εργαλεία μας, ώστε να εστιάζουμε στη δημιουργία των δυνατοτήτων που εκτιμά περισσότερο η κοινότητά μας. Να είστε βέβαιοι—το Scripta δεν μπορεί και δεν θα παρακολουθήσει ποτέ το περιεχόμενο των εγγράφων με τα οποία εργάζεστε."
-title = "Αναλύσεις"
-
-[cookieBanner.preferencesModal.description]
-1 = "Το Scripta χρησιμοποιεί cookies και παρόμοιες τεχνολογίες για να βελτιώσει την εμπειρία σας και να κατανοήσει πώς χρησιμοποιούνται τα εργαλεία μας. Αυτό μας βοηθά να βελτιώνουμε την απόδοση, να αναπτύσσουμε τις δυνατότητες που σας ενδιαφέρουν και να παρέχουμε συνεχή υποστήριξη στους χρήστες μας."
-2 = "Το Scripta δεν μπορεί—και δεν θα παρακολουθήσει ποτέ—ούτε να αποκτήσει πρόσβαση στο περιεχόμενο των εγγράφων που χρησιμοποιείτε."
-3 = "Η ιδιωτικότητά σας και η εμπιστοσύνη σας είναι στο επίκεντρο όσων κάνουμε."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Αυτά τα cookies είναι απαραίτητα για τη σωστή λειτουργία του ιστότοπου. Ενεργοποιούν βασικές δυνατότητες όπως η ρύθμιση των προτιμήσεων απορρήτου σας, η σύνδεση και η συμπλήρωση φορμών—γι' αυτό δεν μπορούν να απενεργοποιηθούν."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Απολύτως απαραίτητα cookies"
-2 = "Πάντα ενεργά"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Τίτλος εξωφύλλου"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Δεν ήταν δυνατή η προσθήκη: {{names}}"
 fileUnavailable = "Το {{name}} δεν είναι πλέον διαθέσιμο."
 folderPath = "Διαδρομή φακέλου"
 fromComputer = "Από τον υπολογιστή σας"
-fromPhone = "Από το τηλέφωνό σας"
 limit = "Επιλέξτε έως {{count}} αρχεία."
 selectedLimit = "Επιλέχθηκαν {{count}} από {{limit}}"
 selectVersion = "Επιλογή έκδοσης {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Αποπροσάρτηση"
 unmountFolderBody = "Αποπροσάρτηση του \"{{name}}\"; Ο φάκελος και τα αρχεία του παραμένουν στον δίσκο σας."
 unmountFolderTitle = "Αποπροσάρτηση από Scripta;"
 upload = "Μεταφόρτωση"
-uploadFromMobile = "Μεταφόρτωση από κινητό"
 versionActions = "Ενέργειες έκδοσης"
 versionCollapse = "Σύμπτυξη ενδιάμεσων εκδόσεων"
 versionHistory = "Ιστορικό εκδόσεων"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,απομονωμένο,χωρίς internet,αποσυ
 title = "Ρύθμιση Air-gapped"
 
 [home.devApi]
-desc = "Σύνδεσμος προς την τεκμηρίωση API"
 tags = "API,ανάπτυξη,τεκμηρίωση,developer,REST,ενσωμάτωση,endpoints,προγραμματιστικά,αυτοματοποίηση,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Σύνδεσμος προς τον οδηγό αυτοματοποιημένης σάρωσης φακέλων"
 tags = "αυτοματοποίηση,φάκελος,σάρωση,φάκελος παρακολούθησης,hot folder,αυτόματη επεξεργασία,μαζικό,παρακολούθηση φακέλου,αυτόματη επεξεργασία,παρακολούθηση φακέλου"
 title = "Αυτόματη σάρωση φακέλων"
 
@@ -5011,7 +4866,6 @@ accessibility = "Προσβασιμότητα"
 cookie = "Πολιτική cookies"
 impressum = "Ταυτότητα"
 privacy = "Πολιτική απορρήτου"
-showCookieBanner = "Προτιμήσεις cookie"
 terms = "Όροι και προϋποθέσεις"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Ταξινόμηση αρχείων"
 title = "Επισκόπηση ρυθμίσεων συγχώνευσης"
 
 [mobileScanner]
-addMore = "Προσθήκη περισσότερων"
-back = "Πίσω"
-camera = "Κάμερα"
-cameraAccessDenied = "Δεν επιτρέπεται πρόσβαση στην κάμερα. Ενεργοποιήστε την πρόσβαση."
-cameraDescription = "Σαρώστε έγγραφα με την κάμερα της συσκευής σας με αυτόματο εντοπισμό ακμών"
-capture = "Λήψη φωτογραφίας"
-chooseMethod = "Επιλέξτε μέθοδο μεταφόρτωσης"
-chooseMethodDescription = "Επιλέξτε πώς θέλετε να σαρώσετε και να μεταφορτώσετε έγγραφα"
-clearAll = "Εκκαθάριση όλων"
-closeTabHint = "Μπορείτε να κλείσετε αυτήν την καρτέλα τώρα."
-dismiss = "Απόρριψη"
-edgeDetection = "Εντοπισμός ακμών"
-fileDescription = "Μεταφορτώστε υπάρχουσες φωτογραφίες ή έγγραφα από τη συσκευή σας"
-fileReadFailed = "Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου."
-fileUpload = "Μεταφόρτωση αρχείων"
-flashlight = "Φακός"
-httpsRequired = "Η πρόσβαση στην κάμερα απαιτεί HTTPS ή localhost. Παρακαλούμε χρησιμοποιήστε HTTPS ή αποκτήστε πρόσβαση μέσω localhost."
-imageCount_one = "{{count}} εικόνα"
-imageCount_other = "{{count}} εικόνες"
-imagePosition = "Εικόνα {{index}} από {{total}}"
-invalidFileType = "Επιλέξτε ένα αρχείο εικόνας."
-noSessionMessage = "Σαρώστε έγκυρο κωδικό QR για πρόσβαση σε αυτή τη σελίδα."
-processing = "Γίνεται επεξεργασία..."
-remove = "Αφαίρεση"
-retake = "Επανάληψη λήψης"
-scanAnother = "Σάρωση άλλου"
-selectFilesPrompt = "Επιλέξτε αρχεία για μεταφόρτωση"
-selectImages = "Επιλογή εικόνων"
-sessionExpired = "Αυτή η συνεδρία έχει λήξει. Ανανεώστε και δοκιμάστε ξανά."
-sessionInvalid = "Σφάλμα συνεδρίας"
-sessionNotFound = "Η συνεδρία δεν βρέθηκε. Ανανεώστε και δοκιμάστε ξανά."
-sessionValidationError = "Αδυναμία επαλήθευσης συνεδρίας. Δοκιμάστε ξανά."
-startingCamera = "Εκκίνηση κάμερας…"
 title = "Σαρωτής κινητού"
-uploadFailed = "Η μεταφόρτωση απέτυχε. Δοκιμάστε ξανά."
-uploading = "Γίνεται μεταφόρτωση..."
-uploadSuccess = "Η μεταφόρτωση ολοκληρώθηκε!"
-uploadSuccessMessage = "Οι εικόνες σας μεταφέρθηκαν."
-uploadWithCount = "Μεταφόρτωση ({{total}})"
-validating = "Γίνεται επικύρωση συνεδρίας..."
 
 [mobileSign]
 clear = "Εκκαθάριση"
@@ -5146,17 +4961,6 @@ placeholder = "Το όνομά σας"
 previewPlaceholder = "Προεπισκόπηση υπογραφής"
 
 [mobileUpload]
-description = "Σαρώστε για μεταφόρτωση φωτογραφιών. Οι εικόνες μετατρέπονται αυτόματα σε PDF."
-descriptionNoConvert = "Σαρώστε για μεταφόρτωση φωτογραφιών από την κινητή συσκευή σας."
-error = "Σφάλμα σύνδεσης"
-expiryWarning = "Η συνεδρία λήγει σύντομα"
-expiryWarningMessage = "Αυτός ο κωδικός QR θα λήξει σε {{seconds}} δευτερόλεπτα. Ένας νέος κωδικός θα δημιουργηθεί αυτόματα."
-filesReceived_one = "{{count}} αρχείο ελήφθη"
-filesReceived_other = "{{count}} αρχεία ελήφθησαν"
-instructions = "Σαρώστε με την κάμερα του τηλεφώνου σας. Οι εικόνες μετατρέπονται αυτόματα σε PDF."
-instructionsNoConvert = "Σαρώστε με την κάμερα του τηλεφώνου σας για να μεταφορτώσετε αρχεία."
-pollingError = "Σφάλμα κατά τον έλεγχο για αρχεία"
-sessionCreateError = "Αποτυχία δημιουργίας συνεδρίας"
 title = "Μεταφόρτωση από κινητό"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Όροι, πολιτική απορρήτου και οι προ�
 label = "Νομικά"
 title = "Νομικά"
 
-[settings.legal.cookiePreferences]
-description = "Ελέγξτε ή αλλάξτε τις επιλογές συγκατάθεσης για cookies."
-manage = "Διαχείριση"
-
 [settings.legal.documents]
 description = "Πολιτικές και νομικές πληροφορίες για αυτήν την υπηρεσία."
 title = "Νομικά έγγραφα"
@@ -8352,7 +8152,6 @@ update = "Ενημέρωση κωδικού"
 [settings.securityAuth]
 connections = "Ενιαία σύνδεση"
 security = "Σύνδεση & ασφάλεια"
-telegram = "Telegram"
 title = "Ασφάλεια & σύνδεση"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Εργαλεία"
 title = "Έρευνα Scripta"
 
 [swagger]
-clickHere = "κάντε κλικ εδώ"
-fallback = "Αν δεν άνοιξε αυτόματα,"
-opening = "Άνοιγμα του Swagger UI σε νέα καρτέλα..."
 tags = "api,τεκμηρίωση,swagger,endpoints,ανάπτυξη"
 title = "Τεκμηρίωση API"
 

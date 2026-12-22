@@ -1767,102 +1767,6 @@ label = "Активиране на връзки за споделяне"
 description = "Позволява създаване на сесии за подписване с множество участници. Изисква активирано сървърно съхранение на файлове."
 title = "Активиране на групово подписване"
 
-[admin.settings.telegram]
-description = "Конфигурирайте свързването на Telegram бота, контрола на достъпа и поведението на обратната връзка."
-title = "Telegram бот"
-
-[admin.settings.telegram.accessControl]
-description = "Ограничете кои потребители или канали могат да взаимодействат с бота."
-title = "Контрол на достъпа"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Въведете Telegram ID на канали, на които е позволено да взаимодействат с бота."
-label = "Разрешени ID на канали"
-placeholder = "Добавете ID на канал и натиснете Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Въведете Telegram потребителски ID, които могат да взаимодействат с бота."
-label = "Разрешени потребителски ID"
-placeholder = "Добавете потребителско ID и натиснете Enter"
-
-[admin.settings.telegram.botToken]
-description = "API токен, предоставен от BotFather за вашия Telegram бот."
-label = "Токен на бота"
-
-[admin.settings.telegram.botUsername]
-description = "Публичното потребителско име на вашия Telegram бот."
-label = "Потребителско име на бота"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Добавяне на ID на чата към папките за входящи файлове, за да се изолират качванията по чат."
-label = "Използване на персонализиран суфикс за папка"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Когато е активно, само изброените ID на канали могат да използват бота."
-label = "Разрешаване на конкретни ID на канали"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Когато е активно, само изброените потребителски ID могат да използват бота."
-label = "Разрешаване на конкретни потребителски ID"
-
-[admin.settings.telegram.enabled]
-description = "Позволете на потребителите да работят със Scripta чрез конфигурирания от вас Telegram бот."
-label = "Активиране на Telegram бот"
-
-[admin.settings.telegram.feedback]
-description = "Изберете кога ботът да изпраща обратна връзка към потребители и канали."
-title = "Съобщения за обратна връзка"
-
-[admin.settings.telegram.feedback.channel]
-title = "Правила за обратна връзка (канали)"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Показване на подробни съобщения за грешки за канали."
-label = "Показване на съобщения за грешки (Канал)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Изпращане на съобщения за грешки при обработка към канали."
-label = "Показване на грешки при обработка (Канал)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Потискане на отговора „няма валиден документ“ за качвания в канали."
-label = "Показване на \"Няма валиден документ\" (Канал)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Контрол дали ботът изобщо изпраща съобщения за обратна връзка."
-label = "Активиране на обратна връзка"
-
-[admin.settings.telegram.feedback.user]
-title = "Правила за обратна връзка (потребители)"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Показване на подробни съобщения за грешки за потребители."
-label = "Показване на съобщения за грешки (Потребител)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Изпращане на съобщения за грешки при обработка към потребители."
-label = "Показване на грешки при обработка (Потребител)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Потискане на отговора „няма валиден документ“ за потребителски качвания."
-label = "Показване на \"Няма валиден документ\" (Потребител)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Папка под директорията pipeline, където се съхраняват входящите Telegram файлове."
-label = "Папка „Входящи“"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Интервал между проверките за нови Telegram обновявания."
-label = "Интервал на проверка (ms)"
-
-[admin.settings.telegram.processing]
-description = "Контролирайте интервалите на проверка и таймаутите за обработка при Telegram качвания."
-title = "Обработка"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Максимално време за изчакване на задача за обработка преди да се съобщи грешка."
-label = "Таймаут за обработка (секунди)"
-
 [admin.settings.unsavedChanges]
 cancel = "Продължи редактирането"
 discard = "Отхвърли промените"
@@ -1894,12 +1798,6 @@ japanese = "Японски"
 korean = "Корейски"
 roman = "Римски"
 thai = "Тайландски"
-
-[analytics]
-learnMore = "Научете повече за нашите анализи"
-paragraph1 = "Scripta има анализи с изрично съгласие, за да ни помогнат да подобрим продукта. Не проследяваме лична информация или съдържание на файлове."
-paragraph2 = "Моля, обмислете възможността за анализ, за ​​да помогнете на Scripta да расте и да ни позволи да разберем по-добре нашите потребители."
-title = "Искате ли да помогнете Scripta да стане по-добър?"
 
 [annotate]
 tags = "анотиране,маркиране,рисуване,разметка,коментар,бележки,преглед,червени корекции,обратна връзка,инструменти за разметка,лепящи бележки,фигури,стрелки,текстово поле,свободна ръка"
@@ -3346,45 +3244,6 @@ any = "Всеки"
 images = "Изображения"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Добре"
-acceptNecessaryBtn = "Не, благодаря"
-showPreferencesBtn = "Управление на предпочитанията"
-title = "Как използваме бисквитките"
-
-[cookieBanner.popUp.description]
-1 = "Използваме cookies и други технологии, за да направим Scripta по-добър за вас - помагат ни да подобряваме инструментите си и да продължим да изграждаме функции, които ще харесате."
-2 = "Ако предпочитате да не го правите, щракването върху „No Thanks“ ще активира само основните cookies, нужни за нормална работа."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Приеми всички"
-acceptNecessaryBtn = "Откажи всички"
-closeIconLabel = "Затвори прозореца"
-savePreferencesBtn = "Запази предпочитанията"
-serviceCounterLabel = "Услуга|Услуги"
-subtitle = "Използване на бисквитки"
-title = "Център за предпочитания за съгласие"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Тези cookies ни помагат да разберем как се използват нашите инструменти, за да можем да се фокусираме върху функциите, които нашата общност цени най-много. Бъдете спокойни - Scripta не може и никога няма да проследява съдържанието на документите, с които работите."
-title = "Анализи"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta използва бисквитки и подобни технологии, за да подобри вашето изживяване и да разбере как се използват нашите инструменти. Това ни помага да подобряваме производителността, да развиваме функциите, които ви интересуват, и да предоставяме постоянна поддръжка на потребителите."
-2 = "Scripta не може - и никога няма да - проследява или има достъп до съдържанието на документите, които използвате."
-3 = "Вашата поверителност и доверие са в основата на това, което правим."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Тези cookies са от съществено значение за правилната работа на уебсайта. Те активират основни функции като задаване на предпочитания за поверителност, вход и попълване на формуляри - затова не могат да бъдат изключени."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Строго необходими бисквитки"
-2 = "Винаги активни"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Заглавие на корицата"
 coverTitlePlaceholder = "PDF портфолио"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Не можа да се добави: {{names}}"
 fileUnavailable = "{{name}} вече не е наличен."
 folderPath = "Път до папка"
 fromComputer = "От вашия компютър"
-fromPhone = "От вашия телефон"
 limit = "Изберете до {{count}} файла."
 selectedLimit = "Избрани {{count}} от {{limit}}"
 selectVersion = "Изберете версия {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Демонтиране"
 unmountFolderBody = "Да се демонтира ли \"{{name}}\"? Папката и файловете ѝ остават на вашия диск."
 unmountFolderTitle = "Демонтиране от Scripta?"
 upload = "Качване"
-uploadFromMobile = "Качване от мобилно устройство"
 versionActions = "Действия за версии"
 versionCollapse = "Свий междинните версии"
 versionHistory = "История на версиите"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,изолиран,без интернет,изключ
 title = "Настройка за air‑gapped среда"
 
 [home.devApi]
-desc = "Връзка към API документация"
 tags = "API,разработка,документация,разработчик,REST,интеграция,endpoints,програмно,автоматизация,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Връзка към ръководство за автоматизирано сканиране на папки"
 tags = "автоматизация,папка,сканиране,наблюдавана папка,hot folder,автоматична обработка,пакетно,наблюдение на папка,автоматична обработка,мониторинг на папка"
 title = "Авто сканиране на папки"
 
@@ -5011,7 +4866,6 @@ accessibility = "Достъпност"
 cookie = "Политика за бисквитки"
 impressum = "Отпечатък"
 privacy = "Политика за поверителност"
-showCookieBanner = "Предпочитания за бисквитки"
 terms = "Правила и условия"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Сортиране на файлове"
 title = "Преглед на настройките за сливане"
 
 [mobileScanner]
-addMore = "Добавяне на още"
-back = "Назад"
-camera = "Камера"
-cameraAccessDenied = "Достъпът до камерата е отказан. Моля, разрешете достъп до камерата."
-cameraDescription = "Сканиране на документи с камерата на устройството с автоматично откриване на ръбове"
-capture = "Заснемане на снимка"
-chooseMethod = "Изберете метод за качване"
-chooseMethodDescription = "Изберете как искате да сканирате и качвате документи"
-clearAll = "Изчистване на всичко"
-closeTabHint = "Вече можете да затворите този раздел."
-dismiss = "Отхвърляне"
-edgeDetection = "Откриване на ръбове"
-fileDescription = "Качете съществуващи снимки или документи от устройството си"
-fileReadFailed = "Този файл не можа да бъде прочетен."
-fileUpload = "Качване на файл"
-flashlight = "Фенерче"
-httpsRequired = "Достъпът до камерата изисква HTTPS или localhost. Моля, използвайте HTTPS или достъп чрез localhost."
-imageCount_one = "{{count}} изображение"
-imageCount_other = "{{count}} изображения"
-imagePosition = "Изображение {{index}} от {{total}}"
-invalidFileType = "Моля, изберете файл с изображение."
-noSessionMessage = "Моля, сканирайте валиден QR код, за да получите достъп до тази страница."
-processing = "Обработка..."
-remove = "Премахване"
-retake = "Повтори снимката"
-scanAnother = "Сканиране на друг"
-selectFilesPrompt = "Изберете файлове за качване"
-selectImages = "Избор на изображения"
-sessionExpired = "Тази сесия е изтекла. Моля, обновете и опитайте отново."
-sessionInvalid = "Грешка в сесията"
-sessionNotFound = "Сесията не е намерена. Моля, обновете и опитайте отново."
-sessionValidationError = "Неуспешна проверка на сесията. Опитайте отново."
-startingCamera = "Стартиране на камерата…"
 title = "Мобилен скенер"
-uploadFailed = "Качването не бе успешно. Опитайте отново."
-uploading = "Качване..."
-uploadSuccess = "Качването е успешно!"
-uploadSuccessMessage = "Вашите изображения бяха прехвърлени."
-uploadWithCount = "Качване ({{total}})"
-validating = "Валидиране на сесията..."
 
 [mobileSign]
 clear = "Изчисти"
@@ -5146,17 +4961,6 @@ placeholder = "Вашето име"
 previewPlaceholder = "Преглед на подписа"
 
 [mobileUpload]
-description = "Сканирайте, за да качите снимки. Изображенията се конвертират автоматично в PDF."
-descriptionNoConvert = "Сканирайте, за да качвате снимки от мобилното си устройство."
-error = "Грешка при свързване"
-expiryWarning = "Сесията скоро изтича"
-expiryWarningMessage = "Този QR код ще изтече след {{seconds}} секунди. Нов код ще бъде генериран автоматично."
-filesReceived_one = "{{count}} получен файл"
-filesReceived_other = "{{count}} получени файла"
-instructions = "Сканирайте с камерата на телефона си. Изображенията се конвертират автоматично в PDF."
-instructionsNoConvert = "Сканирайте с камерата на телефона си, за да качите файлове."
-pollingError = "Грешка при проверка за файлове"
-sessionCreateError = "Неуспешно създаване на сесия"
 title = "Качване от мобилно устройство"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Условия, политика за поверителност 
 label = "Правни"
 title = "Правни"
 
-[settings.legal.cookiePreferences]
-description = "Прегледайте или променете изборите си за съгласие за бисквитки."
-manage = "Управление"
-
 [settings.legal.documents]
 description = "Политики и правна информация за тази услуга."
 title = "Правни документи"
@@ -8352,7 +8152,6 @@ update = "Актуализиране на паролата"
 [settings.securityAuth]
 connections = "Еднократно вписване"
 security = "Вход и сигурност"
-telegram = "Telegram"
 title = "Сигурност и вход"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Инструменти"
 title = "Scripta анкета"
 
 [swagger]
-clickHere = "щракнете тук"
-fallback = "Ако не се отвори автоматично,"
-opening = "Отваряне на Swagger UI в нов раздел..."
 tags = "api,документация,swagger,крайни точки,разработка"
 title = "API документация"
 

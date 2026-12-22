@@ -33,7 +33,6 @@ import HoverActionMenu, {
   HoverAction,
 } from "@app/components/shared/HoverActionMenu";
 import { downloadFileWithPolicy as downloadFile } from "@app/services/exportWithPolicy";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { CloseFilesConfirmModal } from "@app/components/shared/CloseFilesConfirmModal";
 import UploadToServerModal from "@app/components/shared/UploadToServerModal";
 import ShareFileModal from "@app/components/shared/ShareFileModal";
@@ -699,7 +698,7 @@ const FileEditorThumbnail = ({
       <div className={styles.fileText}>
         <p className={styles.fileName}>
           <span className={styles.fileNameText}>
-            <PrivateContent>{truncateCenter(file.name, 40)}</PrivateContent>
+            <>{truncateCenter(file.name, 40)}</>
           </span>
           <PolicyBadges policies={policies} className={styles.fileNameBadges} />
         </p>

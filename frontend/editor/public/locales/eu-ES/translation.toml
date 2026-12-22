@@ -1767,102 +1767,6 @@ label = "Gaitu partekatzeko estekak"
 description = "Baimendu erabiltzaileei parte-hartzaile anitzeko dokumentu-sinatze saioak sortzea. Zerbitzariaren fitxategi-biltegiratzea gaituta egotea behar da."
 title = "Gaitu taldeko sinadura"
 
-[admin.settings.telegram]
-description = "Konfiguratu Telegram bot-aren konektibitatea, atzipen-kontrolak eta atzeraelikadura-portaera."
-title = "Telegram bot-a"
-
-[admin.settings.telegram.accessControl]
-description = "Mugatu zein erabiltzaile edo kanalek elkarreragin dezaketen botarekin."
-title = "Atzipen-kontrola"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Sartu botarekin elkarreragin dezaketen Telegram kanal IDak."
-label = "Baimendutako kanal IDak"
-placeholder = "Gehitu kanal IDa eta sakatu Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Sartu botarekin elkarreragin dezaketen Telegram erabiltzaile IDak."
-label = "Baimendutako erabiltzaile IDak"
-placeholder = "Gehitu erabiltzaile IDa eta sakatu Enter"
-
-[admin.settings.telegram.botToken]
-description = "BotFather-ek emandako API tokena zure Telegram bot-arentzat."
-label = "Bot tokena"
-
-[admin.settings.telegram.botUsername]
-description = "Zure Telegram bot-aren erabiltzaile-izen publikoa."
-label = "Bot-aren erabiltzaile-izena"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Erantsi txataren IDa sarrerako fitxategi-karpetetan, karga bakoitza txataren arabera isolatzeko."
-label = "Erabili karpeta-atzizki pertsonalizatua"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Gaituta dagoenean, zerrendatutako kanal IDek bakarrik erabil dezakete bota."
-label = "Baimendu kanal ID zehatzak"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Gaituta dagoenean, zerrendatutako erabiltzaile IDek bakarrik erabil dezakete bota."
-label = "Baimendu erabiltzaile ID zehatzak"
-
-[admin.settings.telegram.enabled]
-description = "Baimendu erabiltzaileek Scripta PDFekin elkarreragitea konfiguratutako Telegram bot-aren bidez."
-label = "Gaitu Telegram bot-a"
-
-[admin.settings.telegram.feedback]
-description = "Aukeratu botak noiz bidali behar duen atzeraelikadura erabiltzaileei eta kanalei."
-title = "Atzeraelikadura-mezuak"
-
-[admin.settings.telegram.feedback.channel]
-title = "Kanaleko atzeraelikadura arauak"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Erakutsi errore-mezu zehatzak kanaletarako."
-label = "Erakutsi errore-mezuak (kanala)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Bidali prozesatze-erroreen mezuak kanalei."
-label = "Erakutsi prozesatze-erroreak (kanala)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Ezkutatu dokumentu baliodunik ez erantzuna kanal igoeretan."
-label = "Erakutsi \"Dokumentu baliodunik ez\" (kanala)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kontrolatu botak atzeraelikadura-mezuak bidaliko dituen edo ez."
-label = "Gaitu atzeraelikadura"
-
-[admin.settings.telegram.feedback.user]
-title = "Erabiltzaileentzako atzeraelikadura arauak"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Erakutsi errore-mezu zehatzak erabiltzaileentzat."
-label = "Erakutsi errore-mezuak (erabiltzailea)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Bidali prozesatze-erroreen mezuak erabiltzaileei."
-label = "Erakutsi prozesatze-erroreak (erabiltzailea)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Ezkutatu 'dokumentu baliodunik ez' erantzuna erabiltzaileen igoeretan."
-label = "Erakutsi \"Dokumentu baliodunik ez\" (erabiltzailea)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Pipeline direktorioaren azpiko karpeta, bertan gordetzen dira Telegrametik datozen fitxategiak."
-label = "Sarrerako karpeta"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Telegram eguneratze berriak egiaztatzeko tarteen arteko denbora."
-label = "Kontsulta-tartea (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kontrolatu kontsulta-tarteak eta prozesatzearen denbora-mugak Telegram bidezko igoeretan."
-title = "Prozesatzea"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Akatsa jakinarazi aurretik prozesatze-lan baten zain egoteko gehieneko denbora."
-label = "Prozesatzearen denbora-muga (segundoak)"
-
 [admin.settings.unsavedChanges]
 cancel = "Editatzen jarraitu"
 discard = "Aldaketak baztertu"
@@ -1894,12 +1798,6 @@ japanese = "Japoniera"
 korean = "Koreera"
 roman = "Erromatarra"
 thai = "Thailandiera"
-
-[analytics]
-learnMore = "Ikasi gehiago gure analitikari buruz"
-paragraph1 = "Scripta-ek aukerazko analitika du produktua hobetzen laguntzeko. Ez dugu informazio pertsonalik edo fitxategien edukirik jarraitzen."
-paragraph2 = "Mesedez, kontuan hartu analitikak gaitzea Scripta hazten laguntzeko eta gure erabiltzaileak hobeto ulertzeko."
-title = "Scripta hobetzen lagundu nahi duzu?"
 
 [annotate]
 tags = "oharrak gehitu,nabarmendu,marraztu,markatu,iruzkina,oharrak,berrikusi,redline,feedback,markatze-tresnak,ohar itsaskorrak,formak,geziak,testu-koadroa,esku hutsez"
@@ -3346,45 +3244,6 @@ any = "Edozein"
 images = "Irudiak"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Ados"
-acceptNecessaryBtn = "Ez, eskerrik asko"
-showPreferencesBtn = "Kudeatu hobespenak"
-title = "Cookieak nola erabiltzen ditugu"
-
-[cookieBanner.popUp.description]
-1 = "Cookieak eta beste teknologia batzuk erabiltzen ditugu Scripta zuretzat hobeto funtziona dezan, gure tresnak hobetzen eta gustatuko zaizkizun eginbideak eraikitzen jarraitzen lagunduz."
-2 = "Nahiago ez baduzu, 'Ez, eskerrik asko' sakatzeak gauzak ondo funtzionatzen mantentzeko beharrezko cookieak bakarrik gaituko ditu."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Onartu dena"
-acceptNecessaryBtn = "Ukatu dena"
-closeIconLabel = "Itxi modala"
-savePreferencesBtn = "Gorde hobespenak"
-serviceCounterLabel = "Zerbitzua|Zerbitzuak"
-subtitle = "Cookieen erabilera"
-title = "Baimen-hobespenen zentroa"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Cookie hauek gure tresnak nola erabiltzen diren ulertzen laguntzen digute, gure komunitateak gehien baloratzen dituen eginbideak eraikitzen zentratzeko. Lasai: Scripta-ek ezin du eta ez du inoiz jarraituko lantzen dituzun dokumentuen edukia."
-title = "Analitika"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta PDFk cookieak eta antzeko teknologiak erabiltzen ditu zure esperientzia hobetzeko eta gure tresnak nola erabiltzen diren ulertzeko. Honek errendimendua hobetzen eta axola zaizkizun ezaugarriak garatzen laguntzen digu, eta erabiltzaileei etengabeko laguntza ematen die."
-2 = "Scripta-ek ezin du, eta ez du inoiz, erabiltzen dituzun dokumentuen edukia jarraitu edo atzitu."
-3 = "Zure pribatutasuna eta konfiantza gure lanaren muinean daude."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Cookie hauek ezinbestekoak dira webguneak behar bezala funtzionatzeko. Oinarrizko eginbideak gaitzen dituzte, hala nola zure pribatutasun-hobespenak ezartzea, saioa hastea eta inprimakiak betetzea; horregatik ezin dira desaktibatu."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Behar-beharrezko cookieak"
-2 = "Beti gaituta"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Azaleko orriaren izenburua"
 coverTitlePlaceholder = "PDF portfolioa"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Ezin izan da gehitu: {{names}}"
 fileUnavailable = "{{name}} ez dago erabilgarri jada."
 folderPath = "Karpetaren bidea"
 fromComputer = "Zure ordenagailutik"
-fromPhone = "Zure telefonotik"
 limit = "Aukeratu gehienez {{count}} fitxategi."
 selectedLimit = "{{count}} / {{limit}} hautatuta"
 selectVersion = "Hautatu {{version}} bertsioa"
@@ -3979,7 +3837,6 @@ unmount = "Desmuntatu"
 unmountFolderBody = "Desmuntatu \"{{name}}\"? Karpeta eta bere fitxategiak zure diskoan geratuko dira."
 unmountFolderTitle = "Desmuntatu Scriptaetik?"
 upload = "Igo"
-uploadFromMobile = "Igo mugikorretik"
 versionActions = "Bertsio-ekintzak"
 versionCollapse = "Tolestu erdiko bertsioak"
 versionHistory = "Bertsio-historia"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,isolatua,internetik gabe,deskonektatua,segurua,sare-i
 title = "Sare isolatuko konfigurazioa"
 
 [home.devApi]
-desc = "Esteka API dokumentaziora"
 tags = "API,garapena,dokumentazioa,garatzailea,REST,integrazioa,endpoints,programatikoa,automatizazioa,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Esteka karpeta eskaneatze automatizatuaren gidara"
 tags = "automatizazioa,karpeta,eskaneatzea,watch folder,hot folder,prozesamendu automatikoa,batch,monitorizatu karpeta,auto prozesatu,karpeta-monitorizazioa"
 title = "Karpeta eskaneatze autom."
 
@@ -5011,7 +4866,6 @@ accessibility = "Irisgarritasuna"
 cookie = "Cookie politika"
 impressum = "Impressum"
 privacy = "Pribatutasun-politika"
-showCookieBanner = "Cookie-hobespenak"
 terms = "Baldintzak eta erabilera-baldintzak"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Ordenatu fitxategiak"
 title = "Bateratze ezarpenen ikuspegi orokorra"
 
 [mobileScanner]
-addMore = "Gehitu gehiago"
-back = "Atzera"
-camera = "Kamera"
-cameraAccessDenied = "Kamerarako sarbidea ukatu da. Gaitu kamerarako sarbidea."
-cameraDescription = "Eskaneatu dokumentuak zure gailuaren kamerarekin, ertz automatikoz detektatuta"
-capture = "Atera argazkia"
-chooseMethod = "Aukeratu kargaketa-metodoa"
-chooseMethodDescription = "Hautatu dokumentuak nola eskaneatu eta igo nahi dituzun"
-clearAll = "Garbitu dena"
-closeTabHint = "Fitxa hau itxi dezakezu orain."
-dismiss = "Baztertu"
-edgeDetection = "Ertz-detekzioa"
-fileDescription = "Igo dauden argazkiak edo dokumentuak zure gailutik"
-fileReadFailed = "Ezin izan da fitxategi hori irakurri."
-fileUpload = "Fitxategi-igoera"
-flashlight = "Lanpara"
-httpsRequired = "Kamerarako sarbideak HTTPS edo localhost behar du. Erabili HTTPS edo sartu localhost bidez."
-imageCount_one = "{{count}} irudi"
-imageCount_other = "{{count}} irudi"
-imagePosition = "{{index}} / {{total}} irudia"
-invalidFileType = "Aukeratu irudi-fitxategi bat."
-noSessionMessage = "Eskaneatu baliozko QR kode bat orri honetara sartzeko."
-processing = "Prozesatzen..."
-remove = "Kendu"
-retake = "Berriz atera"
-scanAnother = "Eskaneatu beste bat"
-selectFilesPrompt = "Hautatu igoko diren fitxategiak"
-selectImages = "Hautatu irudiak"
-sessionExpired = "Saio hau iraungi da. Freskatu eta saiatu berriro."
-sessionInvalid = "Saio-errorea"
-sessionNotFound = "Ez da saioa aurkitu. Freskatu eta saiatu berriro."
-sessionValidationError = "Ezin da saioa egiaztatu. Saiatu berriro."
-startingCamera = "Kamera abiarazten…"
 title = "Mugikorreko eskaneatzailea"
-uploadFailed = "Kargaketak huts egin du. Saiatu berriro."
-uploading = "Kargatzen..."
-uploadSuccess = "Kargaketa arrakastatsua!"
-uploadSuccessMessage = "Zure irudiak transferitu dira."
-uploadWithCount = "Kargatu ({{total}})"
-validating = "Saioa balioztatzen..."
 
 [mobileSign]
 clear = "Garbitu"
@@ -5146,17 +4961,6 @@ placeholder = "Zure izena"
 previewPlaceholder = "Sinaduraren aurrebista"
 
 [mobileUpload]
-description = "Eskaneatu argazkiak igotzeko. Irudiak automatikoki PDFra bihurtzen dira."
-descriptionNoConvert = "Eskaneatu argazkiak zure gailu mugikorretik igotzeko."
-error = "Konexio-errorea"
-expiryWarning = "Saioa laster iraungiko da"
-expiryWarningMessage = "QR kode hau {{seconds}} segundotan iraungiko da. Kode berria automatikoki sortuko da."
-filesReceived_one = "{{count}} fitxategi jaso da"
-filesReceived_other = "{{count}} fitxategi jaso dira"
-instructions = "Eskaneatu telefonoaren kamerarekin. Irudiak automatikoki PDFra bihurtzen dira."
-instructionsNoConvert = "Eskaneatu telefonoaren kamerarekin fitxategiak igotzeko."
-pollingError = "Errorea fitxategiak egiaztatzean"
-sessionCreateError = "Ezin izan da saioa sortu"
 title = "Kargatu mugikorretik"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Baldintzak, pribatutasun-politika eta zure cookie hobespenak."
 label = "Legezkoa"
 title = "Legezkoa"
 
-[settings.legal.cookiePreferences]
-description = "Berrikusi edo aldatu zure cookie-baimenaren aukerak."
-manage = "Kudeatu"
-
 [settings.legal.documents]
 description = "Zerbitzu honen politikak eta lege-informazioa."
 title = "Lege-dokumentuak"
@@ -8352,7 +8152,6 @@ update = "Eguneratu pasahitza"
 [settings.securityAuth]
 connections = "Saio-hasiera bakarra"
 security = "Saio-hasiera eta segurtasuna"
-telegram = "Telegram"
 title = "Segurtasuna eta saio-hasiera"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Tresnak"
 title = "Scripta inkesta"
 
 [swagger]
-clickHere = "egin klik hemen"
-fallback = "Automatikoki ireki ez bada,"
-opening = "Swagger UI fitxa berri batean irekitzen..."
 tags = "api,dokumentazioa,swagger,endpointak,garapena"
 title = "API Dokumentazioa"
 

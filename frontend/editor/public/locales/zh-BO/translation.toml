@@ -1767,102 +1767,6 @@ label = "启用共享链接"
 description = "允许用户创建多人参与的文档签署会话。需要启用服务器文件存储。"
 title = "启用群组签名"
 
-[admin.settings.telegram]
-description = "配置 Telegram 机器人连接、访问控制和反馈行为。"
-title = "Telegram 机器人"
-
-[admin.settings.telegram.accessControl]
-description = "限制哪些用户或频道可与机器人交互。"
-title = "访问控制"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "输入允许与机器人交互的 Telegram 频道 ID。"
-label = "允许的频道 ID"
-placeholder = "添加频道 ID 并按回车"
-
-[admin.settings.telegram.allowUserIDs]
-description = "输入允许与机器人交互的 Telegram 用户 ID。"
-label = "允许的用户 ID"
-placeholder = "添加用户 ID 并按回车"
-
-[admin.settings.telegram.botToken]
-description = "由 BotFather 提供的 Telegram 机器人 API 令牌。"
-label = "机器人令牌"
-
-[admin.settings.telegram.botUsername]
-description = "您的 Telegram 机器人的公共用户名。"
-label = "机器人用户名"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "将聊天 ID 附加到传入文件文件夹中，以按聊天隔离上传。"
-label = "使用自定义文件夹后缀"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "启用后，仅列出的频道 ID 可使用该机器人。"
-label = "仅允许特定频道 ID"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "启用后，仅列出的用户 ID 可使用该机器人。"
-label = "仅允许特定用户 ID"
-
-[admin.settings.telegram.enabled]
-description = "允许用户通过您配置的 Telegram 机器人与 Scripta 交互。"
-label = "启用 Telegram 机器人"
-
-[admin.settings.telegram.feedback]
-description = "选择机器人何时向用户和频道发送反馈。"
-title = "反馈消息"
-
-[admin.settings.telegram.feedback.channel]
-title = "频道反馈规则"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "为频道显示详细错误消息。"
-label = "显示错误消息（频道）"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "向频道发送处理错误消息。"
-label = "显示处理错误（频道）"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "对频道上传抑制“无有效文档”的响应。"
-label = "显示“无有效文档”（频道）"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "控制机器人是否发送反馈消息。"
-label = "启用反馈"
-
-[admin.settings.telegram.feedback.user]
-title = "用户反馈规则"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "为用户显示详细错误消息。"
-label = "显示错误消息（用户）"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "向用户发送处理错误消息。"
-label = "显示处理错误（用户）"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "对用户上传抑制“无有效文档”的响应。"
-label = "显示“无有效文档”（用户）"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "pipeline 目录下用于存放来自 Telegram 的传入文件的文件夹。"
-label = "收件文件夹"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "检查新的 Telegram 更新之间的间隔。"
-label = "轮询间隔（毫秒）"
-
-[admin.settings.telegram.processing]
-description = "控制 Telegram 上传的轮询间隔与处理超时。"
-title = "处理"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "在报告错误前等待处理作业的最长时间。"
-label = "处理超时（秒）"
-
 [admin.settings.unsavedChanges]
 cancel = "继续编辑"
 discard = "放弃更改"
@@ -1894,12 +1798,6 @@ japanese = "日语"
 korean = "韩语"
 roman = "罗马字母"
 thai = "泰语"
-
-[analytics]
-learnMore = "了解更多关于我们分析的信息"
-paragraph1 = "Scripta 提供可选择加入的分析功能，帮助我们改进产品。我们不会跟踪任何个人信息或文件内容。"
-paragraph2 = "Scripta འཕེལ་རྒྱས་དང་ང་ཚོའི་སྤྱོད་མཁན་ལེགས་པོར་རྟོགས་པར་རོགས་རམ་བྱེད་པའི་ཆེད་དུ་དཔྱད་ཞིབ་སྤྱོད་འགོ་འཛུགས་རོགས།"
-title = "您愿意帮助让 Scripta 变得更好吗？"
 
 [annotate]
 tags = "批注,高亮,绘制,标记,评论,注释,审阅,红线,反馈,标记工具,便签,形状,箭头,文本框,手绘"
@@ -3346,45 +3244,6 @@ any = "任意"
 images = "图像"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "好的"
-acceptNecessaryBtn = "不用了"
-showPreferencesBtn = "管理偏好"
-title = "我们如何使用 Cookies"
-
-[cookieBanner.popUp.description]
-1 = "我们使用 cookies 和其他技术，让 Scripta 更好地为您服务——帮助我们改进工具，并持续构建您会喜欢的功能。"
-2 = "如果您不愿意，点击“不了，谢谢”将只启用保持正常运行所需的必要 cookies。"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "全部接受"
-acceptNecessaryBtn = "全部拒绝"
-closeIconLabel = "关闭弹窗"
-savePreferencesBtn = "保存偏好"
-serviceCounterLabel = "服务|服务"
-subtitle = "Cookie 使用"
-title = "同意偏好中心"
-
-[cookieBanner.preferencesModal.analytics]
-description = "这些 cookies 帮助我们了解工具的使用方式，以便专注构建社区最重视的功能。请放心——Scripta 不能，也绝不会跟踪您处理的文档内容。"
-title = "分析"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta 使用 cookies 和类似技术来提升你的体验，并了解我们的工具如何被使用。这有助于我们改进性能、开发你关心的功能，并为用户提供持续支持。"
-2 = "Scripta 不能，也绝不会跟踪或访问您使用的文档内容。"
-3 = "你的隐私与信任是我们工作的核心。"
-
-[cookieBanner.preferencesModal.necessary]
-description = "这些 cookies 对网站正常运行至关重要。它们启用核心功能，例如设置隐私偏好、登录和填写表单——因此无法关闭。"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "严格必要的 Cookies"
-2 = "始终启用"
-
-[cookieBanner.services]
-posthog = "PostHog 分析"
-scarf = "Scarf 像素"
-
 [createPortfolio]
 coverTitle = "封面页标题"
 coverTitlePlaceholder = "PDF 作品集"
@@ -3784,7 +3643,6 @@ filesUnavailable = "无法添加：{{names}}"
 fileUnavailable = "{{name}} 不再可用。"
 folderPath = "文件夹路径"
 fromComputer = "来自您的计算机"
-fromPhone = "来自您的手机"
 limit = "最多选择 {{count}} 个文件。"
 selectedLimit = "已选择 {{count}} / {{limit}}"
 selectVersion = "选择版本 {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "卸载"
 unmountFolderBody = "卸载 \"{{name}}\"？该文件夹及其文件会保留在您的磁盘上。"
 unmountFolderTitle = "从 Scripta 卸载？"
 upload = "上传"
-uploadFromMobile = "从移动设备上传"
 versionActions = "版本操作"
 versionCollapse = "折叠中间版本"
 versionHistory = "版本历史"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,离线,隔离,无互联网,断开连接,安全,网络隔离,�
 title = "离线隔离部署"
 
 [home.devApi]
-desc = "链接到 API 文档"
 tags = "API,开发,文档,开发者,REST,集成,endpoints,程序化,自动化,脚本"
 title = "API"
 
 [home.devFolderScanning]
-desc = "链接到自动化文件夹扫描指南"
 tags = "自动化,文件夹,扫描,监视文件夹,热文件夹,自动处理,批量,监控文件夹,自动处理,文件夹监控"
 title = "自动化文件夹扫描"
 
@@ -5011,7 +4866,6 @@ accessibility = "བེད་སྤྱོད་ནུས་པ།"
 cookie = "Cookie སྲིད་བྱུས།"
 impressum = "པར་འདེབས་བདག་དབང་།"
 privacy = "གསང་དོན་སྲིད་བྱུས།"
-showCookieBanner = "Cookie 偏好设置"
 terms = "བེད་སྤྱོད་ཆ་རྐྱེན།"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "排序文件"
 title = "合并设置概览"
 
 [mobileScanner]
-addMore = "添加更多"
-back = "返回"
-camera = "相机"
-cameraAccessDenied = "相机访问被拒。请启用相机权限。"
-cameraDescription = "使用设备相机扫描文档，自动边缘检测"
-capture = "拍照"
-chooseMethod = "选择上传方式"
-chooseMethodDescription = "选择您希望如何扫描并上传文档"
-clearAll = "全部清除"
-closeTabHint = "现在可以关闭此标签页。"
-dismiss = "忽略"
-edgeDetection = "边缘检测"
-fileDescription = "从设备上传现有照片或文档"
-fileReadFailed = "无法读取该文件。"
-fileUpload = "文件上传"
-flashlight = "手电筒"
-httpsRequired = "相机访问需要 HTTPS 或 localhost。请使用 HTTPS 或通过 localhost 访问。"
-imageCount_one = "{{count}} 张图片"
-imageCount_other = "{{count}} 张图片"
-imagePosition = "图片 {{index}} / {{total}}"
-invalidFileType = "请选择图片文件。"
-noSessionMessage = "请扫描有效的 QR 码以访问此页面。"
-processing = "正在处理..."
-remove = "移除"
-retake = "重拍"
-scanAnother = "扫描另一张"
-selectFilesPrompt = "选择要上传的文件"
-selectImages = "选择图片"
-sessionExpired = "此会话已过期。请刷新后重试。"
-sessionInvalid = "会话错误"
-sessionNotFound = "未找到会话。请刷新后重试。"
-sessionValidationError = "无法验证会话。请重试。"
-startingCamera = "正在启动摄像头…"
 title = "手机扫描器"
-uploadFailed = "上传失败，请重试。"
-uploading = "正在上传..."
-uploadSuccess = "上传成功！"
-uploadSuccessMessage = "您的图像已传输。"
-uploadWithCount = "上传（{{total}}）"
-validating = "正在验证会话..."
 
 [mobileSign]
 clear = "清除"
@@ -5146,17 +4961,6 @@ placeholder = "您的姓名"
 previewPlaceholder = "签名预览"
 
 [mobileUpload]
-description = "扫码上传照片。图像将自动转换为 PDF。"
-descriptionNoConvert = "从移动设备扫码上传照片。"
-error = "连接错误"
-expiryWarning = "会话即将过期"
-expiryWarningMessage = "此 QR 码将在 {{seconds}} 秒后过期。将自动生成新代码。"
-filesReceived_one = "已收到 {{count}} 个文件"
-filesReceived_other = "已收到 {{count}} 个文件"
-instructions = "用手机相机扫描。图像会自动转换为 PDF。"
-instructionsNoConvert = "用手机相机扫描以上传文件。"
-pollingError = "检查文件时出错"
-sessionCreateError = "创建会话失败"
 title = "从手机上传"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "条款、隐私政策和你的 cookie 偏好设置。"
 label = "法律"
 title = "法律"
 
-[settings.legal.cookiePreferences]
-description = "查看或更改您的 cookie 同意选择。"
-manage = "管理"
-
 [settings.legal.documents]
 description = "此服务的政策和法律信息。"
 title = "法律文件"
@@ -8352,7 +8152,6 @@ update = "更新密码"
 [settings.securityAuth]
 connections = "单点登录"
 security = "登录与安全"
-telegram = "Telegram"
 title = "安全与登录"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "工具"
 title = "Scripta 调查"
 
 [swagger]
-clickHere = "点击此处"
-fallback = "如果没有自动打开，"
-opening = "正在新标签页中打开 Swagger UI..."
 tags = "api,文档,swagger,端点,开发"
 title = "API 文档"
 

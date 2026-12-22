@@ -249,10 +249,11 @@ class CertificateValidationServiceTest {
     }
 
     @Test
-    void testGetSigningTrustStore_NullWithoutPostConstruct() {
-        // @PostConstruct is not called in unit tests, so signingTrustAnchors is null
+    void testGetSigningTrustStore_BuiltOnFirstUse() throws Exception {
+        // Every trust source is off in this setup, so the store is built empty.
         KeyStore trustStore = validationService.getSigningTrustStore();
-        assertNull(trustStore);
+        assertNotNull(trustStore);
+        assertEquals(0, trustStore.size());
     }
 
     @Test
@@ -286,8 +287,8 @@ class CertificateValidationServiceTest {
         CertificateValidationService svc =
                 new CertificateValidationService(null, applicationProperties);
         assertNotNull(svc);
-        // @PostConstruct not invoked in unit tests, trust store remains null
-        assertNull(svc.getSigningTrustStore());
+        // Without a server certificate the store still builds, just without its anchor.
+        assertNotNull(svc.getSigningTrustStore());
     }
 
     @Test

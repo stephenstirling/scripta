@@ -293,7 +293,6 @@ function FileContextInner({
         skipAutoUnzip?: boolean;
         /** Persist to IDB without dispatching to workspace state. */
         skipWorkspaceDispatch?: boolean;
-        skipUploadTracking?: boolean;
         derivedFromTool?: boolean;
         /** Folder every added file is born into (see AddFileOptions). */
         folderId?: string;
@@ -367,7 +366,6 @@ function FileContextInner({
           fileName: string,
         ) => Promise<boolean>;
         allowDuplicates?: boolean;
-        skipUploadTracking?: boolean;
       },
     ): Promise<ScriptaFile[]> => {
       const scriptaFiles = await addFiles(

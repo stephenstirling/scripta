@@ -1767,102 +1767,6 @@ label = "เปิดใช้งานลิงก์แชร์"
 description = "อนุญาตให้ผู้ใช้สร้างเซสชันการลงนามเอกสารหลายผู้เข้าร่วม จำเป็นต้องเปิดใช้งานการจัดเก็บไฟล์บนเซิร์ฟเวอร์"
 title = "เปิดใช้งานการลงนามแบบกลุ่ม"
 
-[admin.settings.telegram]
-description = "กำหนดค่าการเชื่อมต่อบอต Telegram การควบคุมการเข้าถึง และพฤติกรรมข้อความตอบกลับ"
-title = "Telegram Bot"
-
-[admin.settings.telegram.accessControl]
-description = "จำกัดผู้ใช้หรือช่องทางที่จะโต้ตอบกับบอตได้"
-title = "การควบคุมการเข้าถึง"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "ใส่ Telegram Channel ID ที่อนุญาตให้โต้ตอบกับบอต"
-label = "Channel ID ที่อนุญาต"
-placeholder = "เพิ่ม Channel ID แล้วกด Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "ใส่ Telegram User ID ที่อนุญาตให้โต้ตอบกับบอต"
-label = "User ID ที่อนุญาต"
-placeholder = "เพิ่ม User ID แล้วกด Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token ที่ให้โดย BotFather สำหรับ Telegram bot ของคุณ"
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "ชื่อผู้ใช้สาธารณะของ Telegram bot ของคุณ"
-label = "ชื่อผู้ใช้บอต"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "เพิ่ม chat ID ต่อท้ายโฟลเดอร์ไฟล์ที่เข้ามาเพื่อแยกการอัปโหลดตามแต่ละแชต"
-label = "ใช้คำต่อท้ายโฟลเดอร์แบบกำหนดเอง"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "เมื่อเปิดใช้งาน จะมีเพียง Channel ID ที่ระบุเท่านั้นที่ใช้บอตได้"
-label = "อนุญาตเฉพาะ Channel ID ที่กำหนด"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "เมื่อเปิดใช้งาน จะมีเพียง User ID ที่ระบุเท่านั้นที่ใช้บอตได้"
-label = "อนุญาตเฉพาะ User ID ที่กำหนด"
-
-[admin.settings.telegram.enabled]
-description = "อนุญาตให้ผู้ใช้โต้ตอบกับ Scripta ผ่าน Telegram bot ที่คุณกำหนดค่าไว้"
-label = "เปิดใช้งาน Telegram Bot"
-
-[admin.settings.telegram.feedback]
-description = "เลือกเวลาที่บอตจะส่งข้อความตอบกลับไปยังผู้ใช้และช่องทาง"
-title = "ข้อความตอบกลับ"
-
-[admin.settings.telegram.feedback.channel]
-title = "กฎการตอบกลับสำหรับ Channel"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "แสดงข้อความข้อผิดพลาดแบบละเอียดสำหรับช่องทาง"
-label = "แสดงข้อความข้อผิดพลาด (Channel)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "ส่งข้อความข้อผิดพลาดการประมวลผลไปยังช่องทาง"
-label = "แสดงข้อผิดพลาดการประมวลผล (Channel)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "ระงับการตอบกลับ \"ไม่มีเอกสารที่ถูกต้อง\" สำหรับการอัปโหลดจากช่องทาง"
-label = "แสดง \"ไม่มีเอกสารที่ถูกต้อง\" (Channel)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "ควบคุมว่าบอตจะส่งข้อความตอบกลับหรือไม่"
-label = "เปิดใช้งานข้อความตอบกลับ"
-
-[admin.settings.telegram.feedback.user]
-title = "กฎการตอบกลับสำหรับผู้ใช้"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "แสดงข้อความข้อผิดพลาดแบบละเอียดสำหรับผู้ใช้"
-label = "แสดงข้อความข้อผิดพลาด (ผู้ใช้)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "ส่งข้อความข้อผิดพลาดการประมวลผลให้ผู้ใช้"
-label = "แสดงข้อผิดพลาดการประมวลผล (ผู้ใช้)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "ระงับการตอบกลับ \"ไม่มีเอกสารที่ถูกต้อง\" สำหรับการอัปโหลดของผู้ใช้"
-label = "แสดง \"ไม่มีเอกสารที่ถูกต้อง\" (ผู้ใช้)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "โฟลเดอร์ภายใต้ไดเรกทอรี pipeline ที่ใช้เก็บไฟล์ Telegram ที่เข้ามา"
-label = "โฟลเดอร์ขาเข้า"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "ช่วงเวลาระหว่างการตรวจสอบอัปเดตใหม่ของ Telegram"
-label = "ช่วงเวลา Polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "ควบคุมช่วงเวลา polling และเวลา timeout สำหรับการอัปโหลดผ่าน Telegram"
-title = "การประมวลผล"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "เวลาสูงสุดที่รอการประมวลผลก่อนรายงานข้อผิดพลาด"
-label = "เวลา Timeout การประมวลผล (วินาที)"
-
 [admin.settings.unsavedChanges]
 cancel = "แก้ไขต่อ"
 discard = "ละทิ้งการเปลี่ยนแปลง"
@@ -1894,12 +1798,6 @@ japanese = "ญี่ปุ่น"
 korean = "เกาหลี"
 roman = "โรมัน"
 thai = "ไทย"
-
-[analytics]
-learnMore = "เรียนรู้เพิ่มเติมเกี่ยวกับ analytics ของเรา"
-paragraph1 = "Scripta มี analytics แบบ opt-in เพื่อช่วยให้เราปรับปรุงผลิตภัณฑ์ เราไม่ติดตามข้อมูลส่วนบุคคลหรือเนื้อหาไฟล์ใด ๆ"
-paragraph2 = "โปรดพิจารณาการเปิดใช้งานการวิเคราะห์เพื่อช่วยให้ Scripta เจริญเติบโตและทำให้เราเข้าใจผู้ใช้งานมากขึ้น"
-title = "คุณต้องการช่วยทำให้ Scripta ดีขึ้นหรือไม่?"
 
 [annotate]
 tags = "คำอธิบายประกอบ,ไฮไลต์,วาด,มาร์กอัป,ความคิดเห็น,บันทึก,ตรวจทาน,redline,feedback,เครื่องมือมาร์กอัป,โน้ตติด,รูปร่าง,ลูกศร,กล่องข้อความ,วาดอิสระ"
@@ -3346,45 +3244,6 @@ any = "ใดก็ได้"
 images = "รูปภาพ"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "ตกลง"
-acceptNecessaryBtn = "ไม่เป็นไร"
-showPreferencesBtn = "จัดการการตั้งค่า"
-title = "เราใช้คุกกี้อย่างไร"
-
-[cookieBanner.popUp.description]
-1 = "เราใช้ cookies และเทคโนโลยีอื่น ๆ เพื่อให้ Scripta ทำงานได้ดีขึ้นสำหรับคุณ—ช่วยให้เราปรับปรุงเครื่องมือและสร้างฟีเจอร์ที่คุณจะชื่นชอบต่อไป"
-2 = "หากคุณไม่ต้องการ การคลิก 'No Thanks' จะเปิดใช้เฉพาะ cookies ที่จำเป็นเพื่อให้ระบบทำงานได้อย่างราบรื่น"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "ยอมรับทั้งหมด"
-acceptNecessaryBtn = "ปฏิเสธทั้งหมด"
-closeIconLabel = "ปิดหน้าต่าง"
-savePreferencesBtn = "บันทึกการตั้งค่า"
-serviceCounterLabel = "บริการ|บริการ"
-subtitle = "การใช้คุกกี้"
-title = "ศูนย์การตั้งค่าความยินยอม"
-
-[cookieBanner.preferencesModal.analytics]
-description = "cookies เหล่านี้ช่วยให้เราเข้าใจว่าเครื่องมือของเราถูกใช้งานอย่างไร เพื่อให้เรามุ่งเน้นการสร้างฟีเจอร์ที่ชุมชนของเราให้คุณค่ามากที่สุด โปรดมั่นใจว่า Scripta ไม่สามารถและจะไม่มีวันติดตามเนื้อหาของเอกสารที่คุณทำงานด้วย"
-title = "การวิเคราะห์"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta ใช้คุกกี้และเทคโนโลยีที่คล้ายกันเพื่อยกระดับประสบการณ์ของคุณและเข้าใจการใช้งานเครื่องมือของเรา ซึ่งช่วยให้เราปรับปรุงประสิทธิภาพ พัฒนาฟีเจอร์ที่คุณให้ความสำคัญ และสนับสนุนผู้ใช้อย่างต่อเนื่อง"
-2 = "Scripta ไม่สามารถและจะไม่มีวันติดตามหรือเข้าถึงเนื้อหาของเอกสารที่คุณใช้"
-3 = "ความเป็นส่วนตัวและความไว้วางใจของคุณคือหัวใจสำคัญของงานที่เราทำ"
-
-[cookieBanner.preferencesModal.necessary]
-description = "cookies เหล่านี้จำเป็นต่อการทำงานของเว็บไซต์อย่างถูกต้อง ช่วยเปิดใช้ฟีเจอร์หลัก เช่น การตั้งค่าความเป็นส่วนตัว การเข้าสู่ระบบ และการกรอกแบบฟอร์ม—จึงไม่สามารถปิดได้"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "คุกกี้ที่จำเป็นอย่างเคร่งครัด"
-2 = "เปิดใช้งานเสมอ"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "ชื่อหน้าปก"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "ไม่สามารถเพิ่มได้: {{names
 fileUnavailable = "{{name}} ไม่พร้อมใช้งานอีกต่อไป"
 folderPath = "เส้นทางโฟลเดอร์"
 fromComputer = "จากคอมพิวเตอร์ของคุณ"
-fromPhone = "จากโทรศัพท์ของคุณ"
 limit = "เลือกได้สูงสุด {{count}} ไฟล์"
 selectedLimit = "เลือกแล้ว {{count}} จาก {{limit}}"
 selectVersion = "เลือกเวอร์ชัน {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "ยกเลิกการเมานต์"
 unmountFolderBody = "ยกเลิกการเมานต์ \"{{name}}\" หรือไม่? โฟลเดอร์และไฟล์จะยังคงอยู่บนดิสก์ของคุณ"
 unmountFolderTitle = "ยกเลิกการเมานต์จาก Scripta หรือไม่?"
 upload = "อัปโหลด"
-uploadFromMobile = "อัปโหลดจากมือถือ"
 versionActions = "การดำเนินการเวอร์ชัน"
 versionCollapse = "ยุบเวอร์ชันตรงกลาง"
 versionHistory = "ประวัติเวอร์ชัน"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,แยกเดี่ยว,ไม่มีอิน�
 title = "การตั้งค่า Air-gapped"
 
 [home.devApi]
-desc = "ลิงก์ไปยังเอกสาร API"
 tags = "API,การพัฒนา,เอกสารประกอบ,developer,REST,การผสานรวม,endpoints,programmatic,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "ลิงก์ไปยังคู่มือการสแกนโฟลเดอร์อัตโนมัติ"
 tags = "automation,โฟลเดอร์,การสแกน,watch folder,hot folder,การประมวลผลอัตโนมัติ,batch,ตรวจสอบโฟลเดอร์,ประมวลผลอัตโนมัติ,การติดตามโฟลเดอร์"
 title = "สแกน โฟลเดอร์ อัตโนมัติ"
 
@@ -5011,7 +4866,6 @@ accessibility = "ความเข้าถึง"
 cookie = "นโยบายคุกกี้"
 impressum = "ปฏิญญา"
 privacy = "นโยบายความเป็นส่วนตัว"
-showCookieBanner = "การตั้งค่าคุกกี้"
 terms = "ข้อกำหนดการใช้งาน"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "จัดเรียงไฟล์"
 title = "ภาพรวมการตั้งค่าการรวม"
 
 [mobileScanner]
-addMore = "เพิ่มอีก"
-back = "ย้อนกลับ"
-camera = "กล้อง"
-cameraAccessDenied = "ถูกปฏิเสธการเข้าถึงกล้อง โปรดเปิดการเข้าถึงกล้อง"
-cameraDescription = "สแกนเอกสารด้วยกล้องอุปกรณ์ของคุณ พร้อมตรวจจับขอบอัตโนมัติ"
-capture = "ถ่ายภาพ"
-chooseMethod = "เลือกวิธีการอัปโหลด"
-chooseMethodDescription = "เลือกวิธีที่คุณต้องการสแกนและอัปโหลดเอกสาร"
-clearAll = "ล้างทั้งหมด"
-closeTabHint = "คุณสามารถปิดแท็บนี้ได้แล้ว"
-dismiss = "ปิด"
-edgeDetection = "การตรวจจับขอบ"
-fileDescription = "อัปโหลดรูปภาพหรือเอกสารที่มีอยู่จากอุปกรณ์ของคุณ"
-fileReadFailed = "ไม่สามารถอ่านไฟล์นั้นได้"
-fileUpload = "อัปโหลดไฟล์"
-flashlight = "ไฟฉาย"
-httpsRequired = "การเข้าถึงกล้องต้องใช้ HTTPS หรือ localhost โปรดใช้ HTTPS หรือเข้าผ่าน localhost"
-imageCount_one = "{{count}} รูปภาพ"
-imageCount_other = "{{count}} รูปภาพ"
-imagePosition = "รูปภาพ {{index}} จาก {{total}}"
-invalidFileType = "โปรดเลือกไฟล์รูปภาพ"
-noSessionMessage = "โปรดสแกนรหัส QR ที่ถูกต้องเพื่อเข้าถึงหน้านี้"
-processing = "กำลังประมวลผล..."
-remove = "ลบ"
-retake = "ถ่ายใหม่"
-scanAnother = "สแกนอีกไฟล์"
-selectFilesPrompt = "เลือกไฟล์เพื่ออัปโหลด"
-selectImages = "เลือกรูปภาพ"
-sessionExpired = "เซสชันนี้หมดอายุแล้ว โปรดรีเฟรชและลองอีกครั้ง"
-sessionInvalid = "ข้อผิดพลาดของเซสชัน"
-sessionNotFound = "ไม่พบเซสชัน โปรดรีเฟรชและลองอีกครั้ง"
-sessionValidationError = "ไม่สามารถยืนยันเซสชันได้ โปรดลองอีกครั้ง"
-startingCamera = "กำลังเริ่มกล้อง…"
 title = "สแกนเนอร์มือถือ"
-uploadFailed = "อัปโหลดไม่สำเร็จ โปรดลองอีกครั้ง"
-uploading = "กำลังอัปโหลด..."
-uploadSuccess = "อัปโหลดสำเร็จ!"
-uploadSuccessMessage = "ถ่ายโอนรูปภาพของคุณเรียบร้อยแล้ว"
-uploadWithCount = "อัปโหลด ({{total}})"
-validating = "กำลังตรวจสอบเซสชัน..."
 
 [mobileSign]
 clear = "ล้าง"
@@ -5146,17 +4961,6 @@ placeholder = "ชื่อของคุณ"
 previewPlaceholder = "ตัวอย่างลายเซ็น"
 
 [mobileUpload]
-description = "สแกนเพื่ออัปโหลดรูปภาพ รูปภาพจะแปลงเป็น PDF อัตโนมัติ"
-descriptionNoConvert = "สแกนเพื่ออัปโหลดรูปภาพจากอุปกรณ์มือถือของคุณ"
-error = "ข้อผิดพลาดในการเชื่อมต่อ"
-expiryWarning = "เซสชันใกล้หมดอายุ"
-expiryWarningMessage = "รหัส QR นี้จะหมดอายุใน {{seconds}} วินาที จะมีการสร้างโค้ดใหม่โดยอัตโนมัติ"
-filesReceived_one = "ได้รับไฟล์ {{count}} ไฟล์"
-filesReceived_other = "ได้รับไฟล์ {{count}} ไฟล์"
-instructions = "สแกนด้วยกล้องโทรศัพท์ของคุณ รูปภาพจะถูกแปลงเป็น PDF อัตโนมัติ"
-instructionsNoConvert = "สแกนด้วยกล้องโทรศัพท์ของคุณเพื่ออัปโหลดไฟล์"
-pollingError = "เกิดข้อผิดพลาดขณะตรวจสอบไฟล์"
-sessionCreateError = "ไม่สามารถสร้างเซสชันได้"
 title = "อัปโหลดจากมือถือ"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "ข้อกำหนด นโยบายความเป็�
 label = "กฎหมาย"
 title = "กฎหมาย"
 
-[settings.legal.cookiePreferences]
-description = "ตรวจสอบหรือเปลี่ยนตัวเลือกการยินยอม cookie ของคุณ"
-manage = "จัดการ"
-
 [settings.legal.documents]
 description = "Policies และข้อมูลทางกฎหมายสำหรับบริการนี้"
 title = "เอกสารทางกฎหมาย"
@@ -8352,7 +8152,6 @@ update = "อัปเดตรหัสผ่าน"
 [settings.securityAuth]
 connections = "การลงชื่อเข้าใช้ครั้งเดียว"
 security = "การลงชื่อเข้าใช้และความปลอดภัย"
-telegram = "Telegram"
 title = "ความปลอดภัยและการลงชื่อเข้าใช้"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "เครื่องมือ"
 title = "แบบสำรวจ Scripta"
 
 [swagger]
-clickHere = "คลิกที่นี่"
-fallback = "หากไม่ได้เปิดโดยอัตโนมัติ"
-opening = "กำลังเปิด Swagger UI ในแท็บใหม่..."
 tags = "api,documentation,swagger,endpoints,development"
 title = "เอกสาร API"
 

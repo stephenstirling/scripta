@@ -1767,102 +1767,6 @@ label = "Включить ссылки общего доступа"
 description = "Разрешить пользователям создавать сессии подписания документа с несколькими участниками. Требуется включить хранение файлов на сервере."
 title = "Включить групповое подписание"
 
-[admin.settings.telegram]
-description = "Настройте подключение бота Telegram, контроль доступа и поведение обратной связи."
-title = "Бот Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Ограничьте, какие пользователи или каналы могут взаимодействовать с ботом."
-title = "Контроль доступа"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Введите ID каналов Telegram, которым разрешено взаимодействовать с ботом."
-label = "Разрешённые ID каналов"
-placeholder = "Добавьте ID канала и нажмите Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Введите ID пользователей Telegram, которым разрешено взаимодействовать с ботом."
-label = "Разрешённые ID пользователей"
-placeholder = "Добавьте ID пользователя и нажмите Enter"
-
-[admin.settings.telegram.botToken]
-description = "API‑токен, выданный BotFather для вашего бота Telegram."
-label = "Токен бота"
-
-[admin.settings.telegram.botUsername]
-description = "Публичное имя пользователя вашего бота Telegram."
-label = "Имя пользователя бота"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Добавлять ID чата к папкам входящих файлов, чтобы изолировать загрузки по чатам."
-label = "Использовать настраиваемый суффикс папки"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Если включено, бот будет доступен только перечисленным ID каналов."
-label = "Разрешить указанные ID каналов"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Если включено, бот будет доступен только перечисленным ID пользователей."
-label = "Разрешить указанные ID пользователей"
-
-[admin.settings.telegram.enabled]
-description = "Разрешить пользователям взаимодействовать со Scripta через настроенного бота Telegram."
-label = "Включить бота Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Выберите, когда бот должен отправлять сообщения обратной связи пользователям и каналам."
-title = "Сообщения обратной связи"
-
-[admin.settings.telegram.feedback.channel]
-title = "Правила обратной связи для каналов"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Показывать подробные сообщения об ошибках для каналов."
-label = "Показывать сообщения об ошибках (канал)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Отправлять сообщения об ошибках обработки в каналы."
-label = "Показывать ошибки обработки (канал)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Подавлять ответ «Нет подходящего документа» для загрузок в канал."
-label = "Показывать «Нет подходящего документа» (канал)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Определяет, отправляет ли бот сообщения обратной связи вообще."
-label = "Включить обратную связь"
-
-[admin.settings.telegram.feedback.user]
-title = "Правила обратной связи для пользователей"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Показывать подробные сообщения об ошибках для пользователей."
-label = "Показывать сообщения об ошибках (пользователь)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Отправлять сообщения об ошибках обработки пользователям."
-label = "Показывать ошибки обработки (пользователь)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Подавлять ответ «Нет подходящего документа» для загрузок от пользователей."
-label = "Показывать «Нет подходящего документа» (пользователь)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Папка в каталоге конвейера, где хранятся входящие файлы Telegram."
-label = "Папка входящих"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Интервал между проверками новых обновлений Telegram."
-label = "Интервал опроса (мс)"
-
-[admin.settings.telegram.processing]
-description = "Настройте интервалы опроса и таймауты обработки для загрузок из Telegram."
-title = "Обработка"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Максимальное время ожидания выполнения задачи до сообщения об ошибке."
-label = "Таймаут обработки (секунды)"
-
 [admin.settings.unsavedChanges]
 cancel = "Продолжить редактирование"
 discard = "Отменить изменения"
@@ -1894,12 +1798,6 @@ japanese = "Японский"
 korean = "Корейский"
 roman = "Латиница"
 thai = "Тайский"
-
-[analytics]
-learnMore = "Подробнее о нашей аналитике"
-paragraph1 = "Scripta использует аналитику по согласию, чтобы помочь нам улучшать продукт. Мы не отслеживаем личную информацию или содержимое файлов."
-paragraph2 = "Пожалуйста, рассмотрите возможность включения аналитики, чтобы помочь развитию Scripta и позволить нам лучше понимать наших пользователей."
-title = "Хотите помочь сделать Scripta лучше?"
 
 [annotate]
 tags = "аннотировать,выделить,рисовать,разметка,комментарий,заметки,проверка,красные правки,обратная связь,инструменты разметки,стикеры,фигуры,стрелки,текстовое поле,от руки"
@@ -3346,45 +3244,6 @@ any = "Любой"
 images = "Изображения"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Хорошо"
-acceptNecessaryBtn = "Нет, спасибо"
-showPreferencesBtn = "Управление предпочтениями"
-title = "Как мы используем файлы cookie"
-
-[cookieBanner.popUp.description]
-1 = "Мы используем cookies и другие технологии, чтобы Scripta работал для вас лучше — помогая нам улучшать инструменты и продолжать создавать функции, которые вам понравятся."
-2 = "Если вы предпочитаете отказаться, нажатие «Нет, спасибо» включит только необходимые cookies, нужные для стабильной работы."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Принять все"
-acceptNecessaryBtn = "Отклонить все"
-closeIconLabel = "Закрыть модальное окно"
-savePreferencesBtn = "Сохранить предпочтения"
-serviceCounterLabel = "Сервис|Услуги"
-subtitle = "Использование файлов cookie"
-title = "Центр согласия предпочтений"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Эти cookies помогают нам понять, как используются наши инструменты, чтобы мы могли сосредоточиться на функциях, которые больше всего ценит наше сообщество. Будьте уверены — Scripta не может и никогда не будет отслеживать содержимое документов, с которыми вы работаете."
-title = "Аналитика"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta использует файлы cookie и аналогичные технологии, чтобы улучшить ваш опыт и понять, как используются наши инструменты. Это помогает нам повышать производительность, разрабатывать функции, которые вам интересны, и обеспечивать постоянную поддержку наших пользователей."
-2 = "Scripta не может и никогда не будет отслеживать или получать доступ к содержимому документов, которые вы используете."
-3 = "Ваша конфиденциальность и доверие лежат в основе того, что мы делаем."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Эти cookies необходимы для корректной работы сайта. Они включают основные функции, такие как настройка ваших предпочтений конфиденциальности, вход в систему и заполнение форм, поэтому их нельзя отключить."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Строго необходимые файлы cookie"
-2 = "Всегда включены"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Заголовок обложки"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Не удалось добавить: {{names}}"
 fileUnavailable = "{{name}} больше недоступен."
 folderPath = "Путь к папке"
 fromComputer = "С вашего компьютера"
-fromPhone = "С вашего телефона"
 limit = "Выберите до {{count}} файлов."
 selectedLimit = "Выбрано {{count}} из {{limit}}"
 selectVersion = "Выберите версию {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Отключить"
 unmountFolderBody = "Отключить \"{{name}}\"? Папка и ее файлы останутся на вашем диске."
 unmountFolderTitle = "Отключить от Scripta?"
 upload = "Загрузить"
-uploadFromMobile = "Загрузить с мобильного"
 versionActions = "Действия с версией"
 versionCollapse = "Свернуть промежуточные версии"
 versionHistory = "История версий"
@@ -4735,12 +4592,10 @@ tags = "изолированный,offline,изолированный,без и�
 title = "Изолированная установка"
 
 [home.devApi]
-desc = "Ссылка на документацию по API"
 tags = "API,разработка,документация,разработчик,REST,интеграция,endpoints,программный,автоматизация,скрипты"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Ссылка на руководство по автоматическому сканированию папок"
 tags = "автоматизация,папка,сканирование,отслеживаемая папка,hot folder,автоматическая обработка,пакет,мониторинг папки,автообработка,отслеживание папки"
 title = "Автосканирование папок"
 
@@ -5011,7 +4866,6 @@ accessibility = "Доступность"
 cookie = "Политика использования файлов cookie"
 impressum = "Выходные данные"
 privacy = "Политика конфиденциальности"
-showCookieBanner = "Настройки файлов cookie"
 terms = "Условия использования"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Сортировать файлы"
 title = "Обзор настроек объединения"
 
 [mobileScanner]
-addMore = "Добавить еще"
-back = "Назад"
-camera = "Камера"
-cameraAccessDenied = "Доступ к камере запрещён. Разрешите доступ к камере."
-cameraDescription = "Сканируйте документы с помощью камеры устройства с автоматическим определением границ"
-capture = "Сделать фото"
-chooseMethod = "Выберите способ загрузки"
-chooseMethodDescription = "Выберите, как вы хотите сканировать и загружать документы"
-clearAll = "Очистить все"
-closeTabHint = "Теперь можно закрыть эту вкладку."
-dismiss = "Закрыть"
-edgeDetection = "Обнаружение границ"
-fileDescription = "Загрузите имеющиеся фото или документы с устройства"
-fileReadFailed = "Не удалось прочитать этот файл."
-fileUpload = "Загрузка файла"
-flashlight = "Фонарик"
-httpsRequired = "Доступ к камере требует HTTPS или localhost. Используйте HTTPS или обращайтесь через localhost."
-imageCount_one = "{{count}} изображение"
-imageCount_other = "{{count}} изображений"
-imagePosition = "Изображение {{index}} из {{total}}"
-invalidFileType = "Выберите файл изображения."
-noSessionMessage = "Отсканируйте действительный QR‑код для доступа к этой странице."
-processing = "Обработка..."
-remove = "Удалить"
-retake = "Переснять"
-scanAnother = "Сканировать еще"
-selectFilesPrompt = "Выберите файлы для загрузки"
-selectImages = "Выбрать изображения"
-sessionExpired = "Сеанс истёк. Обновите страницу и попробуйте ещё раз."
-sessionInvalid = "Ошибка сеанса"
-sessionNotFound = "Сеанс не найден. Обновите страницу и попробуйте ещё раз."
-sessionValidationError = "Не удалось проверить сеанс. Попробуйте ещё раз."
-startingCamera = "Запуск камеры…"
 title = "Мобильный сканер"
-uploadFailed = "Не удалось загрузить. Повторите попытку."
-uploading = "Загрузка..."
-uploadSuccess = "Загрузка выполнена!"
-uploadSuccessMessage = "Ваши изображения переданы."
-uploadWithCount = "Загрузить ({{total}})"
-validating = "Проверка сеанса..."
 
 [mobileSign]
 clear = "Очистить"
@@ -5146,17 +4961,6 @@ placeholder = "Ваше имя"
 previewPlaceholder = "Предпросмотр подписи"
 
 [mobileUpload]
-description = "Сканируйте для загрузки фото. Изображения автоматически преобразуются в PDF."
-descriptionNoConvert = "Сканируйте, чтобы загрузить фото с мобильного устройства."
-error = "Ошибка соединения"
-expiryWarning = "Сеанс скоро истечёт"
-expiryWarningMessage = "Срок действия этого QR‑кода истечёт через {{seconds}} секунд. Новый код будет сгенерирован автоматически."
-filesReceived_one = "Получен {{count}} файл"
-filesReceived_other = "Получено {{count}} файлов"
-instructions = "Сканируйте камерой телефона. Изображения автоматически преобразуются в PDF."
-instructionsNoConvert = "Сканируйте камерой телефона, чтобы загрузить файлы."
-pollingError = "Ошибка при проверке файлов"
-sessionCreateError = "Не удалось создать сессию"
 title = "Загрузка с мобильного"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Условия, политика конфиденциальнос
 label = "Юридическая информация"
 title = "Юридическая информация"
 
-[settings.legal.cookiePreferences]
-description = "Просмотрите или измените свои настройки согласия на cookie."
-manage = "Управлять"
-
 [settings.legal.documents]
 description = "Политики и юридическая информация для этого сервиса."
 title = "Юридические документы"
@@ -8352,7 +8152,6 @@ update = "Обновить пароль"
 [settings.securityAuth]
 connections = "Единый вход"
 security = "Вход и безопасность"
-telegram = "Telegram"
 title = "Безопасность и вход"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Инструменты"
 title = "Опрос Scripta"
 
 [swagger]
-clickHere = "нажмите здесь"
-fallback = "Если он не открылся автоматически,"
-opening = "Открытие Swagger UI в новой вкладке..."
 tags = "api,документация,swagger,эндпоинты,разработка"
 title = "Документация API"
 

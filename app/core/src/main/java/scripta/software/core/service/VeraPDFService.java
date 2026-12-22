@@ -19,8 +19,6 @@ import org.verapdf.pdfa.flavours.PDFFlavours;
 import org.verapdf.pdfa.results.TestAssertion;
 import org.verapdf.pdfa.results.ValidationResult;
 
-import jakarta.annotation.PostConstruct;
-
 import lombok.extern.slf4j.Slf4j;
 
 import scripta.software.core.model.api.security.PDFVerificationResult;
@@ -179,18 +177,25 @@ public class VeraPDFService {
         return errorResult;
     }
 
-    @PostConstruct
-    public void initialize() {
+    // Starting the validator takes a noticeable slice of startup, so it waits for the first check.
+    private volatile boolean initialized;
+
+    public synchronized void initialize() {
+        if (initialized) {
+            return;
+        }
         try {
             VeraGreenfieldFoundryProvider.initialise();
             log.info("VeraPDF Greenfield initialized successfully");
         } catch (Exception e) {
             log.error("Failed to initialize VeraPDF", e);
         }
+        initialized = true;
     }
 
     public List<PDFVerificationResult> validatePDF(InputStream pdfStream)
             throws IOException, ValidationException, ModelParsingException, EncryptedPdfException {
+        initialize();
 
         byte[] pdfBytes = pdfStream.readAllBytes();
         List<PDFVerificationResult> results = new ArrayList<>();
@@ -329,6 +334,7 @@ public class VeraPDFService {
      */
     public PDFVerificationResult validateAgainst(byte[] pdfBytes, PDFAFlavour flavour)
             throws IOException, ValidationException, ModelParsingException, EncryptedPdfException {
+        initialize();
         try (PDFAParser parser =
                 Foundries.defaultInstance()
                         .createParser(new ByteArrayInputStream(pdfBytes), flavour)) {

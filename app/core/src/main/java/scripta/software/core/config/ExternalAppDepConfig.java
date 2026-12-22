@@ -78,13 +78,19 @@ public class ExternalAppDepConfig {
         // tmp.put("ffmpeg", List.of("FFmpeg"));
         tmp.put("magick", List.of("ImageMagick"));
         this.commandToGroupMapping = Collections.unmodifiableMap(tmp);
+        endpointConfiguration.beginDependencyChecks();
     }
 
     public boolean isDependenciesChecked() {
         return dependenciesChecked;
     }
 
+    /** Probing takes about half a second, so it runs beside startup rather than in front of it. */
     @PostConstruct
+    public void startDependencyChecks() {
+        Thread.ofVirtual().name("dependency-checks").start(this::checkDependencies);
+    }
+
     public void checkDependencies() {
         try {
             // core checks in parallel
@@ -105,6 +111,7 @@ public class ExternalAppDepConfig {
 
             dependenciesChecked = true;
         } finally {
+            endpointConfiguration.endDependencyChecks();
             endpointConfiguration.logDisabledEndpointsSummary();
             pool.shutdown();
         }

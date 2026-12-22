@@ -20,7 +20,6 @@ import { ScriptaFile } from "@app/types/fileContext";
 import { fileStorage } from "@app/services/fileStorage";
 import { zipFileService } from "@app/services/zipFileService";
 import { FileAnalyzer } from "@app/services/fileAnalyzer";
-import { trackPdfUploaded } from "@app/services/analytics";
 import {
   reportBulkAddProgress,
   clearBulkAddProgress,
@@ -280,7 +279,6 @@ interface AddFileOptions {
     fileName: string,
   ) => Promise<boolean>; // Optional callback to confirm extraction of large ZIP files
   allowDuplicates?: boolean;
-  skipUploadTracking?: boolean;
   /** When true, marks every added stub as derivedFromTool so the policy
    *  auto-run skips it — used for policy outputs imported via addFiles. */
   derivedFromTool?: boolean;
@@ -621,10 +619,6 @@ export async function addFiles(
     // addFiles only resolves once every file is durably stored.
     if (enablePersistence && persistPromises.length > 0) {
       await Promise.all(persistPromises);
-    }
-
-    if (!options.skipUploadTracking && scriptaFiles.length > 0) {
-      trackPdfUploaded(scriptaFiles);
     }
 
     return scriptaFiles;

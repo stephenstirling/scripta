@@ -33,7 +33,6 @@ for (const path of [
   "/oauth/consent",
   "/workflow/sign",
   "/workflow/sign/token/extra",
-  "/mobile-scanner/extra",
   "/mobile-sign/extra",
   "/account-link/callback/extra",
   "/link",
@@ -98,7 +97,6 @@ test("keeps a genuine share page free of startup prompts, then requires setup on
   await expect(
     page.getByRole("dialog", { name: "Onboarding", exact: true }),
   ).toBeHidden();
-  await expect(page.locator("#cc-main .cm")).toBeHidden();
   expect(accountRequests).toEqual([]);
 
   await page.goto("/share", { waitUntil: "domcontentloaded" });
@@ -108,38 +106,3 @@ test("keeps a genuine share page free of startup prompts, then requires setup on
       .getByRole("textbox", { name: "New Password", exact: true }),
   ).toBeVisible();
 });
-
-for (const path of ["/processor/policies", "/share", "/auth"]) {
-  test(`shows cookie consent on a cold ${path} entry and remembers the choice in Editor`, async ({
-    page,
-    context,
-  }) => {
-    await context.clearCookies();
-    await page.route("**/api/v1/config/app-config", (route) =>
-      route.fulfill({
-        json: {
-          enableLogin: true,
-          isAdmin: true,
-          enableAnalytics: true,
-          enablePosthog: false,
-          enableScarf: false,
-          languages: ["en-US"],
-          defaultLocale: "en-US",
-        },
-      }),
-    );
-    await page.goto(path, { waitUntil: "domcontentloaded" });
-    const banner = page.locator("#cc-main .cm");
-    await expect(banner).toBeVisible();
-    await banner
-      .getByRole("button", { name: "No Thanks", exact: true })
-      .click();
-    await expect(banner).toBeHidden();
-    await page.goto("/editor", { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => Boolean(window.CookieConsent));
-    await expect(banner).toBeHidden();
-    expect(
-      (await context.cookies()).some((cookie) => cookie.name === "cc_cookie"),
-    ).toBe(true);
-  });
-}

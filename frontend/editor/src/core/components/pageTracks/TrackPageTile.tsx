@@ -9,7 +9,6 @@ import HoverActionMenu, {
   HoverAction,
 } from "@app/components/shared/HoverActionMenu";
 import { useIsMobile } from "@app/hooks/useIsMobile";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { FileId } from "@app/types/file";
 import { TrackPage } from "@app/components/pageTracks/types";
 import {
@@ -234,12 +233,11 @@ function TrackPageTileImpl({
           {page.kind === "blank" ? (
             <BlankPagePreview page={page} placement="tile" />
           ) : thumbnail ? (
-            <PrivateContent>
+            <>
               <img
                 className={[
                   styles.thumb,
                   quarterTurn ? styles.thumbQuarterTurn : "",
-                  "ph-no-capture",
                 ]
                   .filter(Boolean)
                   .join(" ")}
@@ -249,7 +247,7 @@ function TrackPageTileImpl({
                 data-original-rotation={page.rotation}
                 style={{ transform: `rotate(${page.rotation}deg)` }}
               />
-            </PrivateContent>
+            </>
           ) : (
             <div className={styles.thumbPending} />
           )}

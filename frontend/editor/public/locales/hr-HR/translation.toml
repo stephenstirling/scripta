@@ -1767,102 +1767,6 @@ label = "Omogući poveznice za dijeljenje"
 description = "Omogućite korisnicima stvaranje sesija potpisivanja s više sudionika. Zahtijeva omogućenu poslužiteljsku pohranu datoteka."
 title = "Omogući grupno potpisivanje"
 
-[admin.settings.telegram]
-description = "Konfigurirajte povezivanje Telegram bota, kontrole pristupa i ponašanje povratnih poruka."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Ograničite koje osobe ili kanali mogu komunicirati s botom."
-title = "Kontrola pristupa"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Unesite Telegram ID-jeve kanala koji smiju komunicirati s botom."
-label = "Dopušteni ID-jevi kanala"
-placeholder = "Dodajte ID kanala i pritisnite Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Unesite Telegram korisničke ID-jeve koji smiju komunicirati s botom."
-label = "Dopušteni korisnički ID-jevi"
-placeholder = "Dodajte korisnički ID i pritisnite Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token koji je dao BotFather za vaš Telegram bot."
-label = "Token bota"
-
-[admin.settings.telegram.botUsername]
-description = "Javno korisničko ime vašeg Telegram bota."
-label = "Korisničko ime bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Dodaj ID chata u dolazne mape datoteka kako bi se odvojile po chatu."
-label = "Koristi prilagođeni sufiks mape"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Kad je omogućeno, samo navedeni ID-jevi kanala mogu koristiti bota."
-label = "Dopusti određene ID-jeve kanala"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Kad je omogućeno, samo navedeni korisnički ID-jevi mogu koristiti bota."
-label = "Dopusti određene korisničke ID-jeve"
-
-[admin.settings.telegram.enabled]
-description = "Dopustite korisnicima interakciju sa Scripta-om putem konfiguriranog Telegram bota."
-label = "Omogući Telegram bot"
-
-[admin.settings.telegram.feedback]
-description = "Odaberite kada bot treba slati povratne poruke korisnicima i kanalima."
-title = "Povratne poruke"
-
-[admin.settings.telegram.feedback.channel]
-title = "Pravila povratnih poruka (kanali)"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Prikaži detaljne poruke o pogreškama za kanale."
-label = "Prikaži poruke o pogreškama (kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Šalji poruke o pogreškama obrade kanalima."
-label = "Prikaži pogreške obrade (kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Potisni odgovor 'Nema valjanog dokumenta' za otpremanja u kanal."
-label = "Prikaži \"Nema valjanog dokumenta\" (kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kontrolira hoće li bot uopće slati povratne poruke."
-label = "Omogući povratne poruke"
-
-[admin.settings.telegram.feedback.user]
-title = "Pravila povratnih poruka (korisnici)"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Prikaži detaljne poruke o pogreškama za korisnike."
-label = "Prikaži poruke o pogreškama (korisnik)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Šalji poruke o pogreškama obrade korisnicima."
-label = "Prikaži pogreške obrade (korisnik)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Potisni odgovor 'Nema valjanog dokumenta' za korisnička otpremanja."
-label = "Prikaži \"Nema valjanog dokumenta\" (korisnik)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Mapa unutar direktorija pipeline u koju se spremaju dolazne Telegram datoteke."
-label = "Ulazna mapa"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval između provjera novih Telegram ažuriranja."
-label = "Interval dohvaćanja (ms)"
-
-[admin.settings.telegram.processing]
-description = "Upravljajte intervalima dohvaćanja i vremenskim ograničenjima obrade za Telegram otpremanja."
-title = "Obrada"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maksimalno vrijeme čekanja na zadatak obrade prije prijave pogreške."
-label = "Vremensko ograničenje obrade (sekunde)"
-
 [admin.settings.unsavedChanges]
 cancel = "Nastavi uređivati"
 discard = "Odbaci promjene"
@@ -1894,12 +1798,6 @@ japanese = "Japanski"
 korean = "Korejski"
 roman = "Rimski"
 thai = "Tajlandski"
-
-[analytics]
-learnMore = "Saznajte više o našoj analitici"
-paragraph1 = "Scripta ima opt-in analitiku koja nam pomaže poboljšati proizvod. Ne pratimo nikakve osobne podatke ni sadržaj datoteka."
-paragraph2 = "Razmotrite omogućivanje analitičkih podataka kako biste stvorili Scripta veće i da bismo bolje razumeli naših korisnika."
-title = "Želite li pomoći da Scripta bude bolji?"
 
 [annotate]
 tags = "komentiraj,istakni,crtaj,označavanje,komentar,bilješke,pregled,redline,povratne informacije,alati za označavanje,ljepljive bilješke,oblici,strelice,tekstni okvir,slobodno crtanje"
@@ -3346,45 +3244,6 @@ any = "Bilo koji"
 images = "Slike"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "U redu"
-acceptNecessaryBtn = "Ne, hvala"
-showPreferencesBtn = "Upravljajte preferencijama"
-title = "Kako koristimo kolačiće"
-
-[cookieBanner.popUp.description]
-1 = "Koristimo kolačiće i druge tehnologije kako bi Scripta bolje radio za vas - pomažu nam poboljšati alate i nastaviti graditi značajke koje ćete voljeti."
-2 = "Ako to radije ne želite, klik na „Ne hvala” omogućit će samo nužne kolačiće potrebne da sve radi glatko."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Prihvati sve"
-acceptNecessaryBtn = "Odbij sve"
-closeIconLabel = "Zatvori prozor"
-savePreferencesBtn = "Spremi postavke"
-serviceCounterLabel = "Usluga|Usluge"
-subtitle = "Upotreba kolačića"
-title = "Centar preferencija privole"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Ovi kolačići pomažu nam razumjeti kako se naši alati koriste, kako bismo se mogli usredotočiti na izradu značajki koje naša zajednica najviše cijeni. Budite sigurni - Scripta ne može i nikada neće pratiti sadržaj dokumenata s kojima radite."
-title = "Analitika"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta koristi kolačiće i slične tehnologije za poboljšanje vašeg iskustva i razumijevanje kako se naši alati koriste. To nam pomaže poboljšati performanse, razviti značajke do kojih vam je stalo i pružati stalnu podršku našim korisnicima."
-2 = "Scripta ne može - i nikada neće - pratiti niti pristupiti sadržaju dokumenata koje koristite."
-3 = "Vaša privatnost i povjerenje u središtu su svega što radimo."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Ovi kolačići nužni su za pravilno funkcioniranje web-mjesta. Omogućuju osnovne značajke poput postavljanja vaših postavki privatnosti, prijave i ispunjavanja obrazaca - zato ih nije moguće isključiti."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strogo nužni kolačići"
-2 = "Uvijek omogućeno"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Naslov naslovne stranice"
 coverTitlePlaceholder = "PDF portfelj"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Nije moguće dodati: {{names}}"
 fileUnavailable = "{{name}} više nije dostupna."
 folderPath = "Putanja mape"
 fromComputer = "S vašeg računala"
-fromPhone = "S vašeg telefona"
 limit = "Odaberite do {{count}} datoteka."
 selectedLimit = "Odabrano {{count}} od {{limit}}"
 selectVersion = "Odaberite verziju {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Odspoji"
 unmountFolderBody = "Odspojiti \"{{name}}\"? Mapa i njezine datoteke ostaju na vašem disku."
 unmountFolderTitle = "Odspojiti iz Scriptaa?"
 upload = "Prenesi"
-uploadFromMobile = "Prenesi s mobilnog uređaja"
 versionActions = "Radnje verzije"
 versionCollapse = "Sažmi srednje verzije"
 versionHistory = "Povijest verzija"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,izolirano,bez interneta,prekinuta veza,sigurno,mrežn
 title = "Air-gapped postavljanje"
 
 [home.devApi]
-desc = "Poveznica na API dokumentaciju"
 tags = "API,razvoj,dokumentacija,programer,REST,integracija,endpoints,programski,automatizacija,skriptiranje"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Poveznica na vodič za automatizirano skeniranje mapa"
 tags = "automatizacija,mapa,skeniranje,nadzirana mapa,hot folder,automatska obrada,skupno,nadziri mapu,automatska obrada,nadzor mape"
 title = "Auto skeniranje mapa"
 
@@ -5011,7 +4866,6 @@ accessibility = "Dostupnost"
 cookie = "Politika kolačića"
 impressum = "Vedro ishoda"
 privacy = "Politika privatnosti"
-showCookieBanner = "Postavke kolačića"
 terms = "Uspe sodržine"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Sortiraj datoteke"
 title = "Pregled postavki spajanja"
 
 [mobileScanner]
-addMore = "Dodaj još"
-back = "Natrag"
-camera = "Kamera"
-cameraAccessDenied = "Pristup kameri je odbijen. Omogućite pristup kameri."
-cameraDescription = "Skenirajte dokumente kamerom uređaja s automatskim otkrivanjem rubova"
-capture = "Snimi fotografiju"
-chooseMethod = "Odaberite način otpremanja"
-chooseMethodDescription = "Odaberite kako želite skenirati i otpremiti dokumente"
-clearAll = "Očisti sve"
-closeTabHint = "Sada možete zatvoriti ovu karticu."
-dismiss = "Odbaci"
-edgeDetection = "Otkrivanje rubova"
-fileDescription = "Otpremite postojeće fotografije ili dokumente s uređaja"
-fileReadFailed = "Nije moguće pročitati tu datoteku."
-fileUpload = "Otpremanje datoteka"
-flashlight = "Svjetiljka"
-httpsRequired = "Pristup kameri zahtijeva HTTPS ili localhost. Upotrijebite HTTPS ili pristupite putem localhosta."
-imageCount_one = "{{count}} slika"
-imageCount_other = "{{count}} slika"
-imagePosition = "Slika {{index}} od {{total}}"
-invalidFileType = "Odaberite slikovnu datoteku."
-noSessionMessage = "Skenirajte valjan QR kod za pristup ovoj stranici."
-processing = "Obrada..."
-remove = "Ukloni"
-retake = "Ponovo snimi"
-scanAnother = "Skeniraj još jednu"
-selectFilesPrompt = "Odaberite datoteke za otpremu"
-selectImages = "Odaberi slike"
-sessionExpired = "Ova sesija je istekla. Osvježite i pokušajte ponovno."
-sessionInvalid = "Pogreška sesije"
-sessionNotFound = "Sesija nije pronađena. Osvježite i pokušajte ponovno."
-sessionValidationError = "Nije moguće potvrditi sesiju. Pokušajte ponovno."
-startingCamera = "Pokretanje kamere…"
 title = "Mobilni skener"
-uploadFailed = "Otpremanje nije uspjelo. Pokušajte ponovno."
-uploading = "Otpremanje..."
-uploadSuccess = "Otpremanje uspješno!"
-uploadSuccessMessage = "Vaše slike su prenesene."
-uploadWithCount = "Prenesi ({{total}})"
-validating = "Provjera sesije..."
 
 [mobileSign]
 clear = "Očisti"
@@ -5146,17 +4961,6 @@ placeholder = "Vaše ime"
 previewPlaceholder = "Pretpregled potpisa"
 
 [mobileUpload]
-description = "Skenirajte za otpremu fotografija. Slike se automatski pretvaraju u PDF."
-descriptionNoConvert = "Skenirajte za otpremu fotografija s mobilnog uređaja."
-error = "Pogreška veze"
-expiryWarning = "Uskoro istječe sesija"
-expiryWarningMessage = "Ovaj QR kod istječe za {{seconds}} sekundi. Novi kod će se automatski generirati."
-filesReceived_one = "{{count}} datoteka primljena"
-filesReceived_other = "{{count}} datoteka primljeno"
-instructions = "Skenirajte kamerom telefona. Slike se automatski pretvaraju u PDF."
-instructionsNoConvert = "Skenirajte kamerom telefona za otpremu datoteka."
-pollingError = "Pogreška pri provjeri datoteka"
-sessionCreateError = "Neuspjelo stvaranje sesije"
 title = "Otpremanje s mobitela"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Uvjeti, pravila privatnosti i vaše postavke kolačića."
 label = "Pravno"
 title = "Pravno"
 
-[settings.legal.cookiePreferences]
-description = "Pregledajte ili promijenite svoje odabire privole za kolačiće."
-manage = "Upravljaj"
-
 [settings.legal.documents]
 description = "Pravila i pravne informacije za ovu uslugu."
 title = "Pravni dokumenti"
@@ -8352,7 +8152,6 @@ update = "Ažuriraj lozinku"
 [settings.securityAuth]
 connections = "Jedinstvena prijava"
 security = "Prijava i sigurnost"
-telegram = "Telegram"
 title = "Sigurnost i prijava"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Alati"
 title = "Scripta anketa"
 
 [swagger]
-clickHere = "kliknite ovdje"
-fallback = "Ako se nije automatski otvorilo,"
-opening = "Otvaranje Swagger UI u novoj kartici..."
 tags = "api,dokumentacija,swagger,endpoints,razvoj"
 title = "API dokumentacija"
 

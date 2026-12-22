@@ -5,7 +5,6 @@ import { Button } from "@app/ui/Button";
 import { ColorSwatchButton } from "@app/components/annotation/shared/ColorPicker";
 import PenSizeSelector from "@app/components/tools/sign/PenSizeSelector";
 import SignaturePad from "signature_pad";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { trimCanvas } from "@app/utils/canvasImage";
 
 interface DrawingCanvasProps {
@@ -201,7 +200,7 @@ export const DrawingCanvas: React.FC<DrawingCanvasProps> = ({
     <>
       <Paper withBorder p="md">
         <Stack gap="sm">
-          <PrivateContent>
+          <>
             <Text fw={500}>
               {t("sign.canvas.heading", "Draw your signature")}
             </Text>
@@ -218,7 +217,7 @@ export const DrawingCanvas: React.FC<DrawingCanvasProps> = ({
               }}
               onClick={disabled ? undefined : openModal}
             />
-          </PrivateContent>
+          </>
           <Text size="sm" c="dimmed" ta="center">
             {t("sign.canvas.clickToOpen", "Click to open the drawing canvas")}
           </Text>
@@ -262,7 +261,7 @@ export const DrawingCanvas: React.FC<DrawingCanvasProps> = ({
             </Stack>
           </Group>
 
-          <PrivateContent>
+          <>
             <canvas
               ref={(el) => {
                 modalCanvasRef.current = el;
@@ -280,7 +279,7 @@ export const DrawingCanvas: React.FC<DrawingCanvasProps> = ({
                 cursor: "crosshair",
               }}
             />
-          </PrivateContent>
+          </>
 
           <div style={{ display: "flex", justifyContent: "space-between" }}>
             <Button variant="tertiary" accent="danger" onClick={clear}>

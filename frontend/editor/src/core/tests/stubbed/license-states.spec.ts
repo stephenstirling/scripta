@@ -1,9 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
-import {
-  bypassOnboarding,
-  mockAppApis,
-  seedCookieConsent,
-} from "@app/tests/helpers/api-stubs";
+import { bypassOnboarding, mockAppApis } from "@app/tests/helpers/api-stubs";
 import { openSettings } from "@app/tests/helpers/ui-helpers";
 
 /**
@@ -18,7 +14,6 @@ async function setUpAdminPage(
   page: Page,
   licenseInfo: Record<string, unknown>,
 ) {
-  await seedCookieConsent(page);
   await bypassOnboarding(page);
   await page.addInitScript(() => {
     localStorage.setItem(

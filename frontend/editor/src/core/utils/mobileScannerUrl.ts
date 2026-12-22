@@ -1,6 +1,6 @@
 /**
  * Build the URL a phone opens (via a QR code) to reach one of the SPA's
- * public mobile routes (`/mobile-scanner`, `/mobile-sign`).
+ * public mobile route (`/mobile-sign`).
  *
  * These routes are public, top-level routes. They live under the app's base
  * path, which is the router's `basename`. If the generated URL omits the base
@@ -23,7 +23,7 @@ export function buildMobileRouteUrl(params: {
   sessionId: string;
   origin: string;
   basePath: string;
-  /** Route under the SPA base, without slashes: "mobile-scanner", "mobile-sign". */
+  /** Route under the SPA base, without slashes, such as "mobile-sign". */
   routePath: string;
 }): string {
   const { configuredUrl, sessionId, origin, basePath, routePath } = params;
@@ -46,14 +46,4 @@ export function buildMobileRouteUrl(params: {
   }
 
   return `${origin}${route}${query}`;
-}
-
-/** The `/mobile-scanner` QR URL. See {@link buildMobileRouteUrl}. */
-export function buildMobileScannerUrl(params: {
-  configuredUrl: string;
-  sessionId: string;
-  origin: string;
-  basePath: string;
-}): string {
-  return buildMobileRouteUrl({ ...params, routePath: "mobile-scanner" });
 }

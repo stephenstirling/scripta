@@ -1767,102 +1767,6 @@ label = "མཉམ་སྤྱོད་འབྲེལ་ཐག་ལྕོག�
 description = "མཁོ་སྤྲོད་པས་མི་སྣ་མང་མཉམ་ཞུགས་ཀྱི་ཡིག་ཆ་མཛུབ་འགན་ལས་འཁུར་བཟོ་ཆོག དགོས་ནས་སར་བར་ཡིག་ཆ་ཉར་ཚགས་ལྕོགས་འགུལ་ཡོད་དགོས་རེད།"
 title = "ཚོགས་པའི་མིང་རྟགས་འགོད་པ་སྤྱོད་འགོ་འཛུགས"
 
-[admin.settings.telegram]
-description = "Telegram bot འབྲེལ་མཐུད་ དབང་བཀག་ དང་ལྟོས་ལན་སྤྱོད་ཚུལ་སྒྲིག་འགོད།"
-title = "Telegram Bot"
-
-[admin.settings.telegram.accessControl]
-description = "bot དང་འབྲེལ་བ་བྱེད་ཆོག་པའི་སྤྱོད་མཁན་དང་རྒྱུད་ལམ་གང་དག་ཚོད་འཛིན།"
-title = "དབང་བཀག"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "bot དང་འབྲེལ་བ་བྱེད་ཆོག་པའི Telegram རྒྱུད་ལམ ID འཇུག"
-label = "ཆོག་པའི་རྒྱུད་ལམ ID"
-placeholder = "རྒྱུད་ལམ ID ཁ་སྣོན་བྱས་ནས Enter མནན"
-
-[admin.settings.telegram.allowUserIDs]
-description = "bot དང་འབྲེལ་བ་བྱེད་ཆོག་པའི Telegram སྤྱོད་མཁན ID འཇུག"
-label = "ཆོག་པའི་སྤྱོད་མཁན ID"
-placeholder = "སྤྱོད་མཁན ID ཁ་སྣོན་བྱས་ནས Enter མནན"
-
-[admin.settings.telegram.botToken]
-description = "BotFather ཡིས་བྱིན་པའི API token ཡིན།"
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "Telegram bot ཡི་མིང་ཉིད་མི་སྤྱོད་གཙོ།"
-label = "Bot མིང་ཉིད"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "གླེང་མོལ ID ཡིག་སྣོད་འཇུག་ཡིག་ལ་ཟུར་མཐའ་ཁས་སྣོན་བྱས་ནས་གླེང་མོལ་རེ་རེའི་ཡར་འཇུག་ཁ་གཏན་བཟོ།"
-label = "ཡིག་སྣོད་ཟུར་མཐའ་སྲས་སྒྲིག་སྤྱོད"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "འགོ་སློངས་ན་ ཐོ་ཡིག་ནང་གི་ ID རྐྱང་བ་ཙམ་གྱིས bot སྤྱོད་ཆོག"
-label = "རྒྱུད་ལམ ID དམིགས་བསལ་ཆོག"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "འགོ་སློངས་ན་ ཐོ་ཡིག་དུ་འཇུག་པའི་སྤྱོད་མཁན ID རྐྱང་བ་ཙམ་གྱིས bot སྤྱོད་ཆོག"
-label = "སྤྱོད་མཁན ID དམིགས་བསལ་ཆོག"
-
-[admin.settings.telegram.enabled]
-description = "ཁྱེད་ཀྱིས་སྒྲིག་འགོད་བྱས་ Telegram bot བརྒྱུད་པར་སྤྱོད་མཁན་ཚོས Scripta དང་འབྲེལ་བ་བྱེད་ཆོག"
-label = "Telegram Bot འགོ་སློང"
-
-[admin.settings.telegram.feedback]
-description = "bot ཡིས་དུས་ག་དུས་སྤྱོད་མཁན་དང་རྒྱུད་ལམ་ལ་ལྟོས་ལན་གཏོང་དགོས་པ་འདེམས།"
-title = "ལྟོས་ལན་འཕྲིན་དོན"
-
-[admin.settings.telegram.feedback.channel]
-title = "རྒྱུད་ལམ་ལྟོས་ལན་སྒྲིག་ལམ"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "རྒྱུད་ལམ་ལ་ཞིབ་ཕྲ་ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ།"
-label = "ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ (རྒྱུད་ལམ)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "རྒྱུད་ལམ་ལ་ལས་སྒྲུབ་ནོར་འཁྲུལ་འཕྲིན་དོན་གཏོང་།"
-label = "ལས་སྒྲུབ་ནོར་འཁྲུལ་མངོན་པ (རྒྱུད་ལམ)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "རྒྱུད་ལམ་ཡར་འཇུག་སྐབས་ “ནུས་ལྡན་ཡིག་ཆ་མེད” ཟེར་བའི་ལྟོས་ལན་མངོན་པ་བཀག"
-label = "“ནུས་ལྡན་ཡིག་ཆ་མེད” མངོན་པ (རྒྱུད་ལམ)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "bot ཡིས་ལྟོས་ལན་འཕྲིན་དོན་གཏོང་མིན་ཚོད་འཛིན།"
-label = "ལྟོས་ལན་འགོ་སློང"
-
-[admin.settings.telegram.feedback.user]
-title = "སྤྱོད་མཁན་ལྟོས་ལན་སྒྲིག་ལམ"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "སྤྱོད་མཁན་ལ་ཞིབ་ཕྲ་ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ།"
-label = "ནོར་འཁྲུལ་འཕྲིན་དོན་མངོན་པ (སྤྱོད་མཁན)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "སྤྱོད་མཁན་ལ་ལས་སྒྲུབ་ནོར་འཁྲུལ་འཕྲིན་དོན་གཏོང་།"
-label = "ལས་སྒྲུབ་ནོར་འཁྲུལ་མངོན་པ (སྤྱོད་མཁན)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "སྤྱོད་མཁན་ཡར་འཇུག་སྐབས་ “ནུས་ལྡན་ཡིག་ཆ་མེད” ཟེར་བའི་ལྟོས་ལན་མངོན་པ་བཀག"
-label = "“ནུས་ལྡན་ཡིག་ཆ་མེད” མངོན་པ (སྤྱོད་མཁན)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "pipeline དཀར་ཆག་འོག་གི་ཡིག་སྣོད་དུ Telegram ཡིག་ཆ་འཇུག་བྱས་པ་ཉར་བ།"
-label = "ནང་ཡིག་སྣོད"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Telegram གསར་བརྗེ་ཞིབ་བཤེར་བར་མཚམས།"
-label = "འཚོལ་ཞིབ་བར་མཚམས (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram ཡར་འཇུག་གྱི་འཚོལ་ཞིབ་བར་མཚམས་དང་ལས་སྒྲུབ་དུས་ཚོད་ཐོན་པ་ཚོད་འཛིན།"
-title = "ལས་སྒྲུབ"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "ལས་སྒྲུབ་ལས་ཀ་ཞིབ་བཤེར་བསྒུག་དགོས་པའི་དུས་ཚོད་མང་མཐའ།"
-label = "ལས་སྒྲུབ་དུས་ཚོད་ཐོན་པ (སྐར་ཆ)"
-
 [admin.settings.unsavedChanges]
 cancel = "རྩོམ་སྒྲིག།"
 discard = "དཀའ་ངལ་གྱི་འགྱུར་བ།"
@@ -1894,12 +1798,6 @@ japanese = "ཉི་ཧོང་ཡིག"
 korean = "ཁོ་རེ་ཡ་ཡིག"
 roman = "Roman"
 thai = "ཐའི་ཡིག"
-
-[analytics]
-learnMore = "ང་ཚོའི་དབྱེ་ཞིབ་སྐོར་ལ་མང་ཙམ་ཤེས་དགོས།"
-paragraph1 = "སི་ཊར་ལིང་PDFལ་ཐོན་རྫས་དེ་ཡར་རྒྱས་གཏོང་བར་ཕན་ཐོགས་པའི་དབྱེ་ཞིབ་འདེམས་སྒྲུག་བྱས་ཡོད། ང་ཚོས་སྒེར་གྱི་གནས་ཚུལ་དང་ཡིག་ཆའི་ནང་དོན་གང་རུང་ལ་རྗེས་འདེད་བྱེད་ཀྱི་མེད།"
-paragraph2 = "དབྱེ་ཞིབ་བྱེད་པར་སི་ཊར་ལིང་-པི་ཌི་ཨེཕ་འཕེལ་རྒྱས་འགྲོ་བར་ཕན་ཐོགས་ཡོད་པ་དང་། ང་ཚོའི་སྤྱོད་མཁན་ལ་གོ་བ་ཡག་པོ་ལེན་ཐུབ་པའི་ཆེད་དུ་བསམ་གཞིག་གནང་རོགས།"
-title = "ཁྱེད་རང་གིས་སི་ཊར་ལིང་PDFཡར་རྒྱས་གཏོང་བར་རོགས་པ་བྱེད་འདོད་དམ།"
 
 [annotate]
 tags = "མཆན་འགོད,མངོན་གསལ,འབྲི,རྟགས་འགོད,མཆན,ཟིན་ཐོ,ཞིབ་སྐྱོར,redline,ཚུར་ལན,རྟགས་འགོད་ལག་ཆ,sticky notes,དབྱིབས,མདའ,ཡིག་སྒྲོམ,freehand"
@@ -3346,45 +3244,6 @@ any = "གང་ཡང"
 images = "པར་རིས"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "ཆོག"
-acceptNecessaryBtn = "མེད། ཐུགས་རྗེ་ཆེ།"
-showPreferencesBtn = "འདོད་མོས་དོ་དམ་བྱེད་པ།"
-title = "ང་ཚོས་ཀུ་ཀིས་ཇི་ལྟར་སྤྱོད་སྟངས།"
-
-[cookieBanner.popUp.description]
-1 = "Scripta ཁྱེད་ལ་ལེགས་པར་འཁོར་སྤྱོད་ཡོང་ཕྱིར་ང་ཚོས cookies དང་ལག་རྩལ་གཞན་སྤྱོད། དེས་ང་ཚོའི་ལག་ཆ་ལེགས་བཅོས་དང་ཁྱེད་ཀྱིས་དགའ་བའི་ནུས་པ་མུ་མཐུད་བཟོ་བར་རོགས་བྱེད།"
-2 = "གལ་ཏེ་ཁྱེད་རང་གིས་མ་འདོད་ན། 'No the the the the the the the the the the the the the the the the the the the the secokies དེ་དག་ལ་སྟབས་བདེ་པོའི་ངང་ལས་ཀ་བྱེད་ཐུབ་པ་རེད།"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "ཚང་མར་དང་ལེན་བྱེད་པ།"
-acceptNecessaryBtn = "ཚང་མ་ཁས་མི་ལེན།"
-closeIconLabel = "དཔེ་རིས་ཉེ་པོ།"
-savePreferencesBtn = "དགའ་ཕྱོགས་སྲུང་སྐྱོབ་བྱེད་པ།"
-serviceCounterLabel = "ཞབས་ཞུ།|"
-subtitle = "ཀུ་ཀི་བེད་སྤྱོད།"
-title = "མོས་མཐུན་འདོད་མོས་ལྟེ་གནས།"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Cookies འདི་དག་གིས་ང་ཚོའི་ལག་ཆ་ཇི་ལྟར་སྤྱོད་ཀྱི་ཡོད་པ་ཤེས་རོགས་བྱེད་པས། ང་ཚོས་སྤྱི་ཚོགས་ཀྱིས་རིན་ཐང་ཆེན་པོར་བརྩི་བའི་ནུས་པ་བཟོ་བར་གཙོ་བོ་དམིགས་ཐུབ། སེམས་བདེ་བར་གནས། Scripta གིས་ཁྱེད་ཀྱིས་ལས་ཀ་བྱེད་པའི་ཡིག་ཆའི་ནང་དོན་རྗེས་འདེད་བྱེད་མི་ཐུབ་ལ་ནམ་ཡང་བྱེད་མི་སྲིད།"
-title = "དབྱེ་ཞིབ།"
-
-[cookieBanner.preferencesModal.description]
-1 = "ཁྱེད་ཀྱི་ཉམས་མྱོང་འཕེལ་རྒྱས་གཏོང་བ་དང་ང་ཚོའི་ལག་ཆ་ཇི་ལྟར་བེད་སྤྱོད་གཏོང་དགོས་མིན་ཤེས་པར་བྱེད་པར་PDFཡིས་ཀུ་ཀི་དང་འཕྲུལ་རིག་འདྲ་མཚུངས་བེད་སྤྱོད་བྱེད་ཀྱི་ཡོད། འདི་ལ་བརྟེན་ནས་ང་ཚོས་ལས་ཀའི་སྤུས་ཚད་ཡར་རྒྱས་གཏོང་བ་དང་། ཁྱེད་རང་གིས་བརྩི་བཀུར་བྱེད་པའི་ཁྱད་ཆོས་འཕེལ་རྒྱས་གཏོང་བ། ང་ཚོའི་སྤྱོད་མཁན་ལ་མུ་མཐུད་ནས་རྒྱབ་སྐྱོར་བྱེད་ཀྱི་ཡོད།"
-2 = "Scripta གིས་ཁྱེད་ཀྱིས་སྤྱོད་པའི་ཡིག་ཆའི་ནང་དོན་རྗེས་འདེད་དམ་འཛུལ་སྤྱོད་བྱེད་མི་ཐུབ་ལ་ནམ་ཡང་བྱེད་མི་སྲིད།"
-3 = "ཁྱེད་ཀྱི་སྒེར་གྱི་གནས་ཚུལ་དང་ཡིད་ཆེས་དེ་ང་ཚོས་བྱེད་པའི་ལས་ཀ་དེའི་ལྟེ་བ་ཡིན།"
-
-[cookieBanner.preferencesModal.necessary]
-description = "Cookies འདི་དག་དྲ་ཚིགས་ཡང་དག་པར་འཁོར་སྤྱོད་ཡོང་བར་ངེས་པར་མཁོ། དེ་དག་གིས་སྒེར་གནས་གདམ་ག་སྒྲིག་པ། ནང་འཛུལ། འགེངས་ཤོག་བំពេញ་པ་ལྟ་བུའི་གཙོ་བོའི་ནུས་པ་འགྲུབ་ཏུ་འཇུག་པས། དེ་དག་སྒོ་རྒྱག་མི་ཐུབ།"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "ནན་ཏན་གྱིས་དགོས་ངེས་ཀྱི་ཁུ་སི།"
-2 = "ག་དུས་ཡིན་ཡང་ནུས་པ།"
-
-[cookieBanner.services]
-posthog = "རྗེས་ཀྱི་ཧོག་དབྱེ་ཞིབ།"
-scarf = "སི་ཀར་ཕི་པིག་སེལ།"
-
 [createPortfolio]
 coverTitle = "ཁ་ཤོག་ཁ་བྱང"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "ཁ་སྣོན་མ་ཐུབ། {{names}}"
 fileUnavailable = "{{name}} ད་ལྟ་སྤྱོད་མི་ཐུབ།"
 folderPath = "ཡིག་ཁུག་འགྲོ་ལམ"
 fromComputer = "ཁྱེད་ཀྱི་གློག་ཀླད་ནས"
-fromPhone = "ཁྱེད་ཀྱི་ཁ་པར་ནས"
 limit = "ཡིག་ཆ {{count}} བར་འདེམས།"
 selectedLimit = "{{limit}} ནས {{count}} བདམས"
 selectVersion = "པར་གཞི {{version}} འདེམས"
@@ -3979,7 +3837,6 @@ unmount = "Unmount"
 unmountFolderBody = "\"{{name}}\" Unmount བྱེད་དམ། ཡིག་ཁུག་དང་དེའི་ཡིག་ཆ་རྣམས་ཁྱེད་ཀྱི་སྡུད་སྡེར་ཐོག་ལྷག་རྒྱུ་ཡིན།"
 unmountFolderTitle = "Scripta ནས Unmount བྱེད་དམ།"
 upload = "ཡར་འཇུག"
-uploadFromMobile = "སྒུལ་ཁུངས་ནས་ཡར་འཇུག"
 versionActions = "པར་གཞི་བྱ་བ"
 versionCollapse = "བར་གྱི་པར་གཞི་སྡུར་བྱེད"
 versionHistory = "པར་གཞིའི་ལོ་རྒྱུས"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,ལོགས་སུ་བཀར,དྲ་རྒྱ�
 title = "མཁའ་དབྱིངས་ཀྱི་ཆ་སྒྲིག་སྒྲིག་བཀོད།"
 
 [home.devApi]
-desc = "APIཡིག་ཆ་ལ་མཐུད་པ།"
 tags = "API,གསར་སྤེལ,ཡིག་ཆ,གསར་སྤེལ་པ,REST,མཉམ་སྒྲིལ,endpoints,programmatic,རང་འགུལ,script འབྲི་བ"
 title = "API"
 
 [home.devFolderScanning]
-desc = "རང་འགུལ་སྣོད་ཀྱི་པར་བཤེར་ལམ་སྟོན་ལ་འབྲེལ་མཐུད་བྱེད།"
 tags = "རང་འགུལ,folder,scanning,watch folder,hot folder,རང་འགུལ་སྒྲིག་གཅོད,batch,folder ལྟ་ཞིབ,རང་འགུལ་སྒྲིག་གཅོད,folder monitoring"
 title = "རང་འགུལ་ཅན་གྱི་སྣོད་བཅུད་པར་བཤུས།"
 
@@ -5011,7 +4866,6 @@ accessibility = "འཛུལ་ཐུབ་པ།"
 cookie = "ཀུ་ཀི་སྲིད་ཇུས།"
 impressum = "ཚད་གཞི།"
 privacy = "སྒེར་གྱི་སྲིད་ཇུས།"
-showCookieBanner = "ཀུ་ཀིའི་འདོད་པ།"
 terms = "ཆ་རྐྱེན་དང་ཆ་རྐྱེན།"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "ཡིག་ཆ་རིམ་སྒྲིག"
 title = "མཉམ་སྡེབ་སྒྲིག་སྟངས་སྤྱི་བསྡོམས།"
 
 [mobileScanner]
-addMore = "མང་ཙམ་ཁ་སྣོན"
-back = "ཕྱིར་ལོག"
-camera = "བརྙན་ཆས"
-cameraAccessDenied = "བརྙན་ཆས་དབང་ཆ་བཀག་ཟིན། དབང་ཆ་སྤྲོད་རོགས།"
-cameraDescription = "ཁྱེད་ཀྱི་ཐབས་འཕྲུལ་བརྙན་ཆས་སྤྱད་ནས་ཡིག་ཆ་ཞིབ་བཤེར། མཐའ་མཚམས་རང་འགུལ་འཚོལ་འཐེན་ཡོད།"
-capture = "པར་འཛིན"
-chooseMethod = "ཡར་འཇུག་ཐབས་ལམ་འདེམས"
-chooseMethodDescription = "གཞི་བཙུགས་དང་ཡར་འཇུག་བྱ་ཐབས་ལམ་གདམ་གསེས་བྱ།"
-clearAll = "ཚང་མ་གསལ་བཤེར"
-closeTabHint = "ད་ལྟ་ཁྱེད་ཀྱིས tab འདི་ཁ་བརྒྱབ་ཆོག"
-dismiss = "འདོར"
-edgeDetection = "མཐའ་མཚམས་འཚོལ་འཐེན"
-fileDescription = "ཐོག་མའི་པར་རིས་དང་ཡིག་ཆ་ཁྱེད་ཀྱི་ཐབས་འཕྲུལ་ནས་ཡར་འཇུག"
-fileReadFailed = "ཡིག་ཆ་དེ་ཀློག་མ་ཐུབ།"
-fileUpload = "ཡིག་ཆ་ཡར་འཇུག"
-flashlight = "འོད་གཏོར"
-httpsRequired = "བརྙན་ཆས་དབང་ཆ དགོས་ HTTPS ཡང་ན localhost ཡིན། HTTPS ཡང་ན localhost བཀོལ་རོགས།"
-imageCount_one = "པར་རིས {{count}}"
-imageCount_other = "པར་རིས {{count}}"
-imagePosition = "པར་རིས {{total}} ནས {{index}}"
-invalidFileType = "པར་རིས་ཡིག་ཆ་ཞིག་འདེམས་རོགས།"
-noSessionMessage = "ཤོག་ངོས་འདི་ལ་འཛུལ་ཐུབ་པར་ ནུས་ལྡན་ QR ཨང་ཡིག་བསྣུན་རོགས།"
-processing = "ལས་སྒྲུབ..."
-remove = "སུབ"
-retake = "ཡང་བསྐྱར་འཛིན"
-scanAnother = "གཞན་ཞིག scan བྱེད"
-selectFilesPrompt = "ཡར་འཇུག་བྱ་ཡིག་ཆ་འདེམས"
-selectImages = "པར་རིས་འདེམས"
-sessionExpired = "Session འདི་དུས་ཡོལ་བྱས་ཟིན། སྒུལ་སྟངས་བསྐྱར་བཟོས་ནས་ཚོད་ལྟ་བྱེད།"
-sessionInvalid = "Session ནོར་འཁྲུལ"
-sessionNotFound = "Session རྙེད་མ་སོ། སྒུལ་སྟངས་བསྐྱར་བཟོས་ནས་ཚོད་ལྟ་བྱེད།"
-sessionValidationError = "Session བདེན་བཤད་མ་ཐུབ། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།"
-startingCamera = "པར་ཆས་འགོ་སློང་བཞིན…"
 title = "ཁ་པར་བཤར་འབེབས་ཆས"
-uploadFailed = "ཡར་འཇུག་ཕམ། ཡང་བསྐྱར་ཚོད་ལྟ་བྱེད།"
-uploading = "ཡར་འཇུག..."
-uploadSuccess = "ཡར་འཇུག་ལེགས་འགྲུབ!"
-uploadSuccessMessage = "ཁྱེད་ཀྱི་པར་རིས་སྤོ་ལེན་བྱས་ཟིན།"
-uploadWithCount = "ཡར་སྐུར ({{total}})"
-validating = "Session བདེན་བཤད་བཤེར་བཞིན..."
 
 [mobileSign]
 clear = "གསལ་བཤེར"
@@ -5146,17 +4961,6 @@ placeholder = "ཁྱེད་ཀྱི་མིང"
 previewPlaceholder = "མིང་རྟགས་སྔོན་ལྟ"
 
 [mobileUpload]
-description = "བཤར་འབེབས་བསྣུན་ནས་པར་རིས་ཡར་འཇུག། པར་རིས་ PDF ལ་རང་འགུལ་བརྗེ་སྒྱུར།"
-descriptionNoConvert = "ཁ་པར་ཐབས་འཕྲུལ་ནས་པར་རིས་བསྣུན་ནས་ཡར་འཇུག།"
-error = "འབྲེལ་མཐུད་ནོར་འཁྲུལ"
-expiryWarning = "Session མགྱོགས་དུས་མཇུག"
-expiryWarningMessage = "QR ཨང་ཡིག་འདི་ {{seconds}} སྐར་ཆར་རྟགས་ལས་འདས་འགྲོ། ཨང་ཡིག་གསར་པ་རང་འགུལ་གྱིས་སྤེལ་བྱེད།"
-filesReceived_one = "ཡིག་ཆ {{count}} འབྱོར"
-filesReceived_other = "ཡིག་ཆ {{count}} འབྱོར"
-instructions = "ཁ་པར་བརྙན་ཆས་བསྣུན། པར་རིས་ PDF ལ་རང་འགུལ་བརྗེ་སྒྱུར།"
-instructionsNoConvert = "ཁ་པར་བརྙན་ཆས་བསྣུན་ནས་ཡིག་ཆ་ཡར་འཇུག།"
-pollingError = "ཡིག་ཆ་ཞིབ་བཤེར་སྐབས་ནོར་འཁྲུལ"
-sessionCreateError = "Session གསར་བཟོ་ཕམ།"
 title = "ཁ་པར་ནས་ཡར་འཇུག"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Terms, privacy policy དང་ཁྱེད་ཀྱི cookie pr
 label = "ཁྲིམས་མཐུན"
 title = "ཁྲིམས་མཐུན"
 
-[settings.legal.cookiePreferences]
-description = "ཁྱེད་ཀྱི cookie མོས་མཐུན་འདེམས་གཞི་བསྐྱར་ཞིབ་བམ་བསྒྱུར།"
-manage = "དོ་དམ"
-
 [settings.legal.documents]
 description = "ཞབས་ཞུ་འདིའི་སྲིད་བྱུས་དང་ཁྲིམས་མཐུན་ཆ་འཕྲིན།"
 title = "ཁྲིམས་མཐུན་ཡིག་ཆ"
@@ -8352,7 +8152,6 @@ update = "གསང་གྲངས་གསར་བཅོས་བྱེད་�
 [settings.securityAuth]
 connections = "ཐེངས་གཅིག་ནང་འཛུལ"
 security = "ནང་འཛུལ & བདེ་འཇགས"
-telegram = "Telegram"
 title = "བདེ་འཇགས & ནང་འཛུལ"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "ལག་ཆ"
 title = "Scripta བསམ་འཆར་ཞིབ་འཇུག"
 
 [swagger]
-clickHere = "འདིར་གནོན"
-fallback = "གལ་ཏེ་རང་འགུལ་ཁ་མ་ཕྱེ་ན།"
-opening = "Swagger UI འདི tab གསར་པར་ཁ་འབྱེད་བཞིན་པ..."
 tags = "api, ཡིག་ཆ། ཐང་ག། མཐའ་སྟོན། འཕེལ་རྒྱས།"
 title = "APIཡིག་ཆ།"
 

@@ -23,7 +23,6 @@ test.beforeEach(async ({ page, context }) => {
       json: {
         enableLogin: true,
         isAdmin: true,
-        enableAnalytics: false,
         languages: ["en-US"],
         defaultLocale: "en-US",
         accountLinkAvailable: true,

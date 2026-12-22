@@ -31,7 +31,6 @@ import org.bouncycastle.cert.X509CertificateHolder;
 import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter;
 import org.bouncycastle.cms.CMSSignedData;
 import org.bouncycastle.cms.SignerInformation;
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.tsp.TimeStampToken;
 import org.bouncycastle.util.Store;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,12 +38,11 @@ import org.springframework.stereotype.Service;
 import org.w3c.dom.Document;
 import org.w3c.dom.NodeList;
 
-import jakarta.annotation.PostConstruct;
-
 import lombok.extern.slf4j.Slf4j;
 
 import scripta.software.common.model.ApplicationProperties;
 import scripta.software.common.service.ServerCertificateServiceInterface;
+import scripta.software.core.config.BouncyCastleRegistration;
 
 @Service
 @Slf4j
@@ -86,12 +84,6 @@ public class CertificateValidationService {
     private static final String STATUS_SUPERVISION_IN_CESSATION =
             "http://uri.etsi.org/TrstSvc/TrustedList/Svcstatus/supervisionincessation";
 
-    static {
-        if (java.security.Security.getProvider("BC") == null) {
-            java.security.Security.addProvider(new BouncyCastleProvider());
-        }
-    }
-
     public CertificateValidationService(
             @Autowired(required = false) ServerCertificateServiceInterface serverCertificateService,
             ApplicationProperties applicationProperties) {
@@ -99,7 +91,21 @@ public class CertificateValidationService {
         this.applicationProperties = applicationProperties;
     }
 
-    @PostConstruct
+    // Loading the certificate bundles is slow, so the store is built when a signature first needs it.
+    private volatile boolean trustStoreReady;
+
+    private synchronized void ensureTrustStore() {
+        BouncyCastleRegistration.ensure();
+        if (trustStoreReady) {
+            return;
+        }
+        try {
+            initializeTrustStore();
+        } catch (Exception e) {
+            throw new IllegalStateException("Could not build the signing trust store", e);
+        }
+    }
+
     private void initializeTrustStore() throws Exception {
         signingTrustAnchors = KeyStore.getInstance(KeyStore.getDefaultType());
         signingTrustAnchors.load(null, null);
@@ -122,6 +128,7 @@ public class CertificateValidationService {
         if (validation.getTrust().isUseMozillaBundle()) loadBundledMozillaCACerts();
         if (validation.getTrust().isUseAATL()) loadAATLCertificates();
         if (validation.getTrust().isUseEUTL()) loadEUTLCertificates();
+        trustStoreReady = true;
     }
 
     /**
@@ -140,6 +147,7 @@ public class CertificateValidationService {
             X509Certificate customTrustAnchor,
             Date validationTime)
             throws GeneralSecurityException {
+        ensureTrustStore();
 
         // Build trust anchors
         Set<TrustAnchor> anchors = new HashSet<>();
@@ -228,6 +236,7 @@ public class CertificateValidationService {
      * @return ValidationTime containing date and source, or null if not found
      */
     public ValidationTime extractValidationTime(SignerInformation signerInfo) {
+        BouncyCastleRegistration.ensure();
         try {
             // 1) Check for timestamp token (RFC 3161) - highest priority
             var unsignedAttrs = signerInfo.getUnsignedAttributes();
@@ -865,6 +874,7 @@ public class CertificateValidationService {
 
     /** Get signing trust store */
     public KeyStore getSigningTrustStore() {
+        ensureTrustStore();
         return signingTrustAnchors;
     }
 }

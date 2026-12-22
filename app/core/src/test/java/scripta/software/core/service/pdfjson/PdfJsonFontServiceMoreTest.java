@@ -44,6 +44,12 @@ class PdfJsonFontServiceMoreTest {
         Field f = PdfJsonFontService.class.getDeclaredField(name);
         f.setAccessible(true);
         f.set(service, value);
+        if (name.endsWith("CffConverterAvailable")) {
+            // A set availability stands in for the probe, so the service must not rerun it.
+            Field probed = PdfJsonFontService.class.getDeclaredField("convertersProbed");
+            probed.setAccessible(true);
+            probed.set(service, true);
+        }
     }
 
     private Object invoke(String method, Class<?>[] sig, Object... args) throws Exception {

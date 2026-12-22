@@ -40,7 +40,6 @@ import org.bouncycastle.asn1.x500.RDN;
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x500.style.BCStyle;
 import org.bouncycastle.asn1.x500.style.IETFUtils;
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.openssl.PEMDecryptorProvider;
 import org.bouncycastle.openssl.PEMEncryptedKeyPair;
 import org.bouncycastle.openssl.PEMKeyPair;
@@ -84,6 +83,7 @@ import scripta.software.common.util.GeneralUtils;
 import scripta.software.common.util.TempFile;
 import scripta.software.common.util.TempFileManager;
 import scripta.software.common.util.WebResponseUtils;
+import scripta.software.core.config.BouncyCastleRegistration;
 import scripta.software.core.config.swagger.StandardPdfResponse;
 import scripta.software.core.model.api.security.SignPDFWithCertRequest;
 import scripta.software.core.pdf.signature.CreateSignatureBase;
@@ -94,10 +94,6 @@ import scripta.software.core.service.HardwareKeyStoreService;
 @Slf4j
 @Tag(name = "Security", description = "Security APIs")
 public class CertSignController {
-
-    static {
-        Security.addProvider(new BouncyCastleProvider());
-    }
 
     @InitBinder
     public void initBinder(WebDataBinder binder) {
@@ -138,6 +134,7 @@ public class CertSignController {
             String location,
             String reason,
             Boolean showLogo) {
+        BouncyCastleRegistration.ensure();
         try (PDDocument doc = pdfDocumentFactory.load(input)) {
             PDSignature signature = new PDSignature();
             signature.setFilter(PDSignature.FILTER_ADOBE_PPKLITE);
@@ -182,6 +179,7 @@ public class CertSignController {
     public ResponseEntity<Resource> signPDFWithCert(
             @ModelAttribute SignPDFWithCertRequest request, HttpServletRequest httpRequest)
             throws Exception {
+        BouncyCastleRegistration.ensure();
         MultipartFile pdf = request.getFileInput();
         String certType = request.getCertType();
         MultipartFile privateKeyFile = request.getPrivateKeyFile();

@@ -68,7 +68,6 @@ import {
 import { useFolders } from "@app/contexts/FolderContext";
 import { useNewFolderFlow } from "@app/hooks/useNewFolderFlow";
 import { NewFolderButton } from "@app/components/filesPage/NewFolderButton";
-import MobileUploadModal from "@app/components/shared/MobileUploadModal";
 import { useLibraryRefresh } from "@app/hooks/useLibraryRefresh";
 import { useAuth } from "@app/auth/UseSession";
 import { canPickDirectory } from "@app/services/directoryPicker";
@@ -894,13 +893,6 @@ const MyFilesSidebarOverrides = forwardRef<HTMLDivElement, FileSidebarProps>(
     } = useNewFolderFlow();
     const { refreshing, refresh: refreshLibrary } = useLibraryRefresh();
     const { isAnonymous } = useAuth();
-    const { config: appConfig } = useAppConfig();
-    const [mobileUploadOpen, setMobileUploadOpen] = useState(false);
-    const isMobileViewport = useIsMobile();
-    // The scanner sends files from a phone to this screen, so it is a desktop
-    // affordance: on a phone you are already where the files are.
-    const mobileUploadAvailable =
-      Boolean(appConfig?.enableMobileScanner) && !isMobileViewport;
     const signInRequired = isAnonymous
       ? t("filesPage.signInRequired", "Sign in to use cloud storage.")
       : null;
@@ -948,27 +940,7 @@ const MyFilesSidebarOverrides = forwardRef<HTMLDivElement, FileSidebarProps>(
               disabledTooltip: signInRequired ?? undefined,
               testId: "files-rail-refresh",
             },
-            ...(mobileUploadAvailable
-              ? [
-                  {
-                    icon: <Icon name="qr-code" />,
-                    label: t(
-                      "filesPage.uploadFromMobile",
-                      "Upload from Mobile",
-                    ),
-                    onClick: () => setMobileUploadOpen(true),
-                    testId: "files-rail-mobile-upload",
-                  },
-                ]
-              : []),
           ]}
-        />
-        <MobileUploadModal
-          opened={mobileUploadOpen}
-          onClose={() => setMobileUploadOpen(false)}
-          onFilesReceived={(files) => {
-            if (files.length > 0) void handleUpload(files);
-          }}
         />
       </>
     );

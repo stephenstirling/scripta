@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@app/ui/Icon";
 import { ActionIcon } from "@app/ui/ActionIcon";
 import { Tooltip } from "@app/components/shared/Tooltip";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { truncateCenter } from "@app/utils/textUtils";
 import { FileId } from "@app/types/file";
 import {
@@ -48,7 +47,7 @@ export function DisabledFileTrack({
     >
       <header ref={setHandleRef} className={styles.trackHeader} {...listeners}>
         <span className={styles.trackName}>
-          <PrivateContent>{truncateCenter(name, 40)}</PrivateContent>
+          <>{truncateCenter(name, 40)}</>
         </span>
         <div className={styles.trackActions}>
           <Tooltip position="bottom" content={closeLabel}>

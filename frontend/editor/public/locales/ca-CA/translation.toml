@@ -1767,102 +1767,6 @@ label = "Habilita els enllaços de compartició"
 description = "Permet als usuaris crear sessions de signatura de documents amb múltiples participants. Requereix tenir habilitat l'emmagatzematge de fitxers al servidor."
 title = "Activa la signatura de grup"
 
-[admin.settings.telegram]
-description = "Configura la connectivitat del bot de Telegram, els controls d'accés i el comportament dels missatges de retroacció."
-title = "Bot de Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Restringeix quins usuaris o canals poden interactuar amb el bot."
-title = "Control d'accés"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Introdueix els ID de canal de Telegram que poden interactuar amb el bot."
-label = "ID de canal permesos"
-placeholder = "Afegeix un ID de canal i prem Retorn"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Introdueix els ID d'usuari de Telegram que poden interactuar amb el bot."
-label = "ID d'usuari permesos"
-placeholder = "Afegeix un ID d'usuari i prem Retorn"
-
-[admin.settings.telegram.botToken]
-description = "Token d'API proporcionat per BotFather per al bot de Telegram."
-label = "Token del bot"
-
-[admin.settings.telegram.botUsername]
-description = "El nom d'usuari públic del bot de Telegram."
-label = "Nom d'usuari del bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Afegeix l'ID del xat a les carpetes de fitxers entrants per aïllar les pujades per xat."
-label = "Usa un sufix personalitzat de carpeta"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Quan està habilitat, només els ID de canal llistats poden utilitzar el bot."
-label = "Permet ID de canal específics"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Quan està habilitat, només els ID d'usuari llistats poden utilitzar el bot."
-label = "Permet ID d'usuari específics"
-
-[admin.settings.telegram.enabled]
-description = "Permet als usuaris interactuar amb Scripta a través del bot de Telegram configurat."
-label = "Habilita el bot de Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Tria quan el bot ha d'enviar retroacció als usuaris i canals."
-title = "Missatges de retroacció"
-
-[admin.settings.telegram.feedback.channel]
-title = "Regles de retroacció del canal"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Mostra missatges d'error detallats per als canals."
-label = "Mostra missatges d'error (canal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Envia missatges d'error de processament als canals."
-label = "Mostra errors de processament (canal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Suprimeix la resposta de «no hi ha cap document vàlid» per a pujades al canal."
-label = "Mostra «No hi ha cap document vàlid» (canal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Controla si el bot envia missatges de retroacció."
-label = "Habilita la retroacció"
-
-[admin.settings.telegram.feedback.user]
-title = "Regles de retroacció de l'usuari"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Mostra missatges d'error detallats per als usuaris."
-label = "Mostra missatges d'error (usuari)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Envia missatges d'error de processament als usuaris."
-label = "Mostra errors de processament (usuari)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Suprimeix la resposta de «no hi ha cap document vàlid» per a pujades d'usuari."
-label = "Mostra «No hi ha cap document vàlid» (usuari)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Carpeta dins del directori de pipeline on s'emmagatzemen els fitxers entrants de Telegram."
-label = "Carpeta d'entrada"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval entre comprovacions de noves actualitzacions de Telegram."
-label = "Interval de consulta (ms)"
-
-[admin.settings.telegram.processing]
-description = "Controla els intervals de consulta i els temps d'espera del processament per a pujades de Telegram."
-title = "Processament"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Temps màxim d'espera d'una tasca de processament abans d'informar d'un error."
-label = "Temps d'espera del processament (segons)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continua editant"
 discard = "Descarta els canvis"
@@ -1894,12 +1798,6 @@ japanese = "Japonès"
 korean = "Coreà"
 roman = "Romà"
 thai = "Tailandès"
-
-[analytics]
-learnMore = "Més informació sobre les nostres analítiques"
-paragraph1 = "Scripta té analítiques opcionals per ajudar-nos a millorar el producte. No fem seguiment de cap informació personal ni del contingut dels fitxers."
-paragraph2 = "Si us plau, considera habilitar les analítiques per ajudar Scripta a créixer i permetre'ns entendre millor els nostres usuaris."
-title = "Vols ajudar a fer que Scripta sigui millor?"
 
 [annotate]
 tags = "anotar,ressaltar,dibuixar,marcatge,comentari,notes,revisió,redline,feedback,eines de marcatge,notes adhesives,formes,fletxes,quadre de text,mà alçada"
@@ -3346,45 +3244,6 @@ any = "Qualsevol"
 images = "Imatges"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "D'acord"
-acceptNecessaryBtn = "No, gràcies"
-showPreferencesBtn = "Gestiona les preferències"
-title = "Com fem servir les galetes"
-
-[cookieBanner.popUp.description]
-1 = "Utilitzem cookies i altres tecnologies per fer que Scripta funcioni millor per a tu, ajudant-nos a millorar les nostres eines i a continuar creant funcions que t'agradaran."
-2 = "Si prefereixes que no, en fer clic a 'No Thanks' només s'activaran les cookies essencials necessàries perquè tot funcioni correctament."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Accepta-ho tot"
-acceptNecessaryBtn = "Rebutja-ho tot"
-closeIconLabel = "Tanca el modal"
-savePreferencesBtn = "Desa les preferències"
-serviceCounterLabel = "Servei|Serveis"
-subtitle = "Ús de galetes"
-title = "Centre de preferències de consentiment"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Aquestes cookies ens ajuden a entendre com s'utilitzen les nostres eines, de manera que ens podem centrar a crear les funcions que més valora la nostra comunitat. Tingues la seguretat que Scripta no pot ni podrà mai fer seguiment del contingut dels documents amb què treballes."
-title = "Analítica"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta utilitza galetes i tecnologies similars per millorar la vostra experiència i entendre com s'utilitzen les nostres eines. Això ens ajuda a millorar el rendiment, desenvolupar les funcionalitats que més us importen i oferir suport continu als nostres usuaris."
-2 = "Scripta no pot, ni podrà mai, fer seguiment ni accedir al contingut dels documents que utilitzes."
-3 = "La vostra privadesa i confiança són al cor del que fem."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Aquestes cookies són essencials perquè el lloc web funcioni correctament. Permeten funcions bàsiques com establir les preferències de privadesa, iniciar sessió i emplenar formularis, motiu pel qual no es poden desactivar."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Galetes estrictament necessàries"
-2 = "Sempre habilitades"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Títol de la pàgina de portada"
 coverTitlePlaceholder = "Cartera PDF"
@@ -3784,7 +3643,6 @@ filesUnavailable = "No s'ha pogut afegir: {{names}}"
 fileUnavailable = "{{name}} ja no està disponible."
 folderPath = "Camí de la carpeta"
 fromComputer = "Des de l'ordinador"
-fromPhone = "Des del telèfon"
 limit = "Trieu fins a {{count}} fitxers."
 selectedLimit = "{{count}} de {{limit}} seleccionats"
 selectVersion = "Seleccioneu la versió {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Desmunta"
 unmountFolderBody = "Voleu desmuntar \"{{name}}\"? La carpeta i els seus fitxers romandran al disc."
 unmountFolderTitle = "Voleu desmuntar de Scripta?"
 upload = "Puja"
-uploadFromMobile = "Puja des del mòbil"
 versionActions = "Accions de la versió"
 versionCollapse = "Replega les versions intermèdies"
 versionHistory = "Historial de versions"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,aïllat,sense internet,desconnectat,segur,aïllament 
 title = "Configuració air-gapped"
 
 [home.devApi]
-desc = "Enllaç a la documentació de l'API"
 tags = "API,desenvolupament,documentació,desenvolupador,REST,integració,endpoints,programàtic,automatització,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Enllaç a la guia d'escaneig automàtic de carpetes"
 tags = "automatització,carpeta,escaneig,carpeta vigilada,hot folder,processament automàtic,lot,monitorar carpeta,processar automàticament,monitoratge de carpeta"
 title = "Escaneig automàtic de carpeta"
 
@@ -5011,7 +4866,6 @@ accessibility = "Accessibilitat"
 cookie = "Política de galetes"
 impressum = "Avís Legal"
 privacy = "Política de Privacitat"
-showCookieBanner = "Preferències de galetes"
 terms = "Termes i condicions"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Ordena els fitxers"
 title = "Resum de la configuració de combinació"
 
 [mobileScanner]
-addMore = "Afegeix-ne més"
-back = "Enrere"
-camera = "Càmera"
-cameraAccessDenied = "S'ha denegat l'accés a la càmera. Habilita l'accés a la càmera."
-cameraDescription = "Escaneja documents amb la càmera del dispositiu amb detecció automàtica de vores"
-capture = "Captura la foto"
-chooseMethod = "Tria el mètode de pujada"
-chooseMethodDescription = "Selecciona com vols escanejar i pujar documents"
-clearAll = "Esborra-ho tot"
-closeTabHint = "Ara podeu tancar aquesta pestanya."
-dismiss = "Descarta"
-edgeDetection = "Detecció de vores"
-fileDescription = "Puja fotos o documents existents des del dispositiu"
-fileReadFailed = "No s'ha pogut llegir aquest fitxer."
-fileUpload = "Pujada de fitxers"
-flashlight = "Llanterna"
-httpsRequired = "L'accés a la càmera requereix HTTPS o localhost. Utilitza HTTPS o accedeix mitjançant localhost."
-imageCount_one = "{{count}} imatge"
-imageCount_other = "{{count}} imatges"
-imagePosition = "Imatge {{index}} de {{total}}"
-invalidFileType = "Trieu un fitxer d'imatge."
-noSessionMessage = "Escaneja un codi QR vàlid per accedir a aquesta pàgina."
-processing = "Processant..."
-remove = "Elimina"
-retake = "Torna a fer-la"
-scanAnother = "Escaneja'n una altra"
-selectFilesPrompt = "Selecciona els fitxers per pujar"
-selectImages = "Selecciona imatges"
-sessionExpired = "Aquesta sessió ha caducat. Actualitza i torna-ho a provar."
-sessionInvalid = "Error de sessió"
-sessionNotFound = "No s'ha trobat la sessió. Actualitza i torna-ho a provar."
-sessionValidationError = "No s'ha pogut verificar la sessió. Torna-ho a provar."
-startingCamera = "S'està iniciant la càmera…"
 title = "Escàner mòbil"
-uploadFailed = "La pujada ha fallat. Torna-ho a provar."
-uploading = "Pujant..."
-uploadSuccess = "Pujada correcta!"
-uploadSuccessMessage = "Les imatges s'han transferit."
-uploadWithCount = "Puja ({{total}})"
-validating = "Validant la sessió..."
 
 [mobileSign]
 clear = "Esborra"
@@ -5146,17 +4961,6 @@ placeholder = "El teu nom"
 previewPlaceholder = "Previsualització de la signatura"
 
 [mobileUpload]
-description = "Escaneja per pujar fotos. Les imatges es converteixen automàticament a PDF."
-descriptionNoConvert = "Escaneja per pujar fotos des del dispositiu mòbil."
-error = "Error de connexió"
-expiryWarning = "La sessió caducarà aviat"
-expiryWarningMessage = "Aquest codi QR caducarà d'aquí a {{seconds}} segons. Es generarà un codi nou automàticament."
-filesReceived_one = "{{count}} fitxer rebut"
-filesReceived_other = "{{count}} fitxers rebuts"
-instructions = "Escaneja amb la càmera del telèfon. Les imatges es converteixen automàticament a PDF."
-instructionsNoConvert = "Escaneja amb la càmera del telèfon per pujar fitxers."
-pollingError = "Error en comprovar si hi ha fitxers"
-sessionCreateError = "No s'ha pogut crear la sessió"
 title = "Puja des del mòbil"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Condicions, política de privadesa i preferències de cookies."
 label = "Legal"
 title = "Legal"
 
-[settings.legal.cookiePreferences]
-description = "Revisa o canvia les teves opcions de consentiment de cookies."
-manage = "Gestiona"
-
 [settings.legal.documents]
 description = "Polítiques i informació legal d'aquest servei."
 title = "Documents legals"
@@ -8352,7 +8152,6 @@ update = "Actualitza la contrasenya"
 [settings.securityAuth]
 connections = "Inici de sessió únic"
 security = "Inici de sessió i seguretat"
-telegram = "Telegram"
 title = "Seguretat i inici de sessió"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Eines"
 title = "Enquesta de Scripta"
 
 [swagger]
-clickHere = "fes clic aquí"
-fallback = "Si no s'ha obert automàticament,"
-opening = "S'està obrint Swagger UI en una pestanya nova..."
 tags = "api,documentació,swagger,endpoints,desenvolupament"
 title = "Documentació de l'API"
 

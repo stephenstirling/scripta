@@ -1,18 +1,15 @@
 /**
- * Unit tests for buildMobileScannerUrl.
+ * Unit tests for buildMobileRouteUrl.
  *
  * Regression guard: the SaaS frontend is served under a base path (e.g.
- * `/app`), and `/mobile-scanner` is a public route that only matches under that
+ * `/app`), and `/mobile-sign` is a public route that only matches under that
  * base path. The backend advertises `frontendUrl` as a bare origin (no
  * subpath), so the generated QR URL must still carry the base path. Dropping it
  * sent phones to the auth-gated catch-all route / login page.
  */
 
 import { describe, test, expect } from "vitest";
-import {
-  buildMobileRouteUrl,
-  buildMobileScannerUrl,
-} from "@app/utils/mobileScannerUrl";
+import { buildMobileRouteUrl } from "@app/utils/mobileScannerUrl";
 
 const sessionId = "abc-123";
 
@@ -54,103 +51,112 @@ describe("buildMobileRouteUrl", () => {
   });
 });
 
-describe("buildMobileScannerUrl", () => {
+describe("buildMobileRouteUrl base path", () => {
   test("origin-only frontendUrl keeps the app base path (SaaS web regression)", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "https://app.scripta.example",
         sessionId,
         origin: "https://app.scripta.example",
         basePath: "/app",
+        routePath: "mobile-sign",
       }),
-    ).toBe("https://app.scripta.example/app/mobile-scanner?session=abc-123");
+    ).toBe("https://app.scripta.example/app/mobile-sign?session=abc-123");
   });
 
   test("origin-only frontendUrl with a trailing slash keeps the app base path", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "https://app.scripta.example/",
         sessionId,
         origin: "https://app.scripta.example",
         basePath: "/app",
+        routePath: "mobile-sign",
       }),
-    ).toBe("https://app.scripta.example/app/mobile-scanner?session=abc-123");
+    ).toBe("https://app.scripta.example/app/mobile-sign?session=abc-123");
   });
 
   test("configured URL that already carries the subpath is used verbatim (no doubled base)", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "https://app.scripta.example/app",
         sessionId,
         origin: "https://elsewhere.example",
         basePath: "/app",
+        routePath: "mobile-sign",
       }),
-    ).toBe("https://app.scripta.example/app/mobile-scanner?session=abc-123");
+    ).toBe("https://app.scripta.example/app/mobile-sign?session=abc-123");
   });
 
   test("configured URL subpath with trailing slash is normalized", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "https://host.example/app/",
         sessionId,
         origin: "https://host.example",
         basePath: "",
+        routePath: "mobile-sign",
       }),
-    ).toBe("https://host.example/app/mobile-scanner?session=abc-123");
+    ).toBe("https://host.example/app/mobile-sign?session=abc-123");
   });
 
   test("no base path and no configured URL uses the current origin", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "",
         sessionId,
         origin: "http://localhost:5173",
         basePath: "",
+        routePath: "mobile-sign",
       }),
-    ).toBe("http://localhost:5173/mobile-scanner?session=abc-123");
+    ).toBe("http://localhost:5173/mobile-sign?session=abc-123");
   });
 
   test("empty configured URL falls back to origin + base path", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "   ",
         sessionId,
         origin: "https://app.scripta.example",
         basePath: "/app",
+        routePath: "mobile-sign",
       }),
-    ).toBe("https://app.scripta.example/app/mobile-scanner?session=abc-123");
+    ).toBe("https://app.scripta.example/app/mobile-sign?session=abc-123");
   });
 
   test("custom port (LAN/desktop) is preserved", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "http://192.168.1.50:8080",
         sessionId,
         origin: "http://localhost:8080",
         basePath: "",
+        routePath: "mobile-sign",
       }),
-    ).toBe("http://192.168.1.50:8080/mobile-scanner?session=abc-123");
+    ).toBe("http://192.168.1.50:8080/mobile-sign?session=abc-123");
   });
 
   test("invalid configured URL falls back to the current origin + base path", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "not a url",
         sessionId,
         origin: "https://app.scripta.example",
         basePath: "/app",
+        routePath: "mobile-sign",
       }),
-    ).toBe("https://app.scripta.example/app/mobile-scanner?session=abc-123");
+    ).toBe("https://app.scripta.example/app/mobile-sign?session=abc-123");
   });
 
   test("non-http(s) configured URL is ignored (no javascript: injection)", () => {
     expect(
-      buildMobileScannerUrl({
+      buildMobileRouteUrl({
         configuredUrl: "javascript:alert(1)",
         sessionId,
         origin: "https://app.scripta.example",
         basePath: "/app",
+        routePath: "mobile-sign",
       }),
-    ).toBe("https://app.scripta.example/app/mobile-scanner?session=abc-123");
+    ).toBe("https://app.scripta.example/app/mobile-sign?session=abc-123");
   });
 });

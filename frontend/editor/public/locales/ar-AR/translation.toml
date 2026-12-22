@@ -1767,102 +1767,6 @@ label = "تمكين روابط المشاركة"
 description = "السماح للمستخدمين بإنشاء جلسات توقيع بمشاركة عدة أطراف. يتطلب تمكين تخزين ملفات الخادم."
 title = "تفعيل توقيع المجموعة"
 
-[admin.settings.telegram]
-description = "اضبط اتصال روبوت Telegram، ضوابط الوصول، وسلوك التغذية الراجعة."
-title = "روبوت Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "تقييد المستخدمين أو القنوات التي يمكنها التفاعل مع الروبوت."
-title = "التحكم بالوصول"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "أدخل معرّفات قنوات Telegram المسموح لها بالتفاعل مع الروبوت."
-label = "معرّفات القنوات المسموح بها"
-placeholder = "أضف معرّف قناة واضغط إدخال"
-
-[admin.settings.telegram.allowUserIDs]
-description = "أدخل معرّفات مستخدم Telegram المسموح لها بالتفاعل مع الروبوت."
-label = "معرّفات المستخدم المسموح بها"
-placeholder = "أضف معرّف مستخدم واضغط إدخال"
-
-[admin.settings.telegram.botToken]
-description = "رمز API المُقدَّم من BotFather لروبوت Telegram."
-label = "رمز الروبوت"
-
-[admin.settings.telegram.botUsername]
-description = "الاسم العام لروبوت Telegram."
-label = "اسم مستخدم الروبوت"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "إلحاق معرّف الدردشة بمجلدات الملفات الواردة لعزل الرفع لكل دردشة."
-label = "استخدام لاحقة مجلد مخصصة"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "عند التمكين، يمكن فقط لمعرفات القنوات المدرجة استخدام الروبوت."
-label = "السماح بمعرفات قنوات محددة"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "عند التمكين، يمكن فقط لمعرفات المستخدم المدرجة استخدام الروبوت."
-label = "السماح بمعرفات مستخدم محددة"
-
-[admin.settings.telegram.enabled]
-description = "السماح للمستخدمين بالتفاعل مع Scripta عبر روبوت Telegram المُكوَّن لديك."
-label = "تمكين روبوت Telegram"
-
-[admin.settings.telegram.feedback]
-description = "اختر متى يجب أن يرسل الروبوت رسائل تغذية راجعة للمستخدمين والقنوات."
-title = "رسائل التغذية الراجعة"
-
-[admin.settings.telegram.feedback.channel]
-title = "قواعد تغذية القنوات"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "إظهار رسائل خطأ مفصّلة للقنوات."
-label = "إظهار رسائل الخطأ (القناة)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "إرسال رسائل أخطاء المعالجة إلى القنوات."
-label = "إظهار أخطاء المعالجة (القناة)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "إخفاء رد عدم وجود مستند صالح لرفع القنوات."
-label = "إظهار \"لا يوجد مستند صالح\" (القناة)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "التحكم فيما إذا كان الروبوت يرسل رسائل تغذية راجعة من عدمه."
-label = "تمكين التغذية الراجعة"
-
-[admin.settings.telegram.feedback.user]
-title = "قواعد تغذية المستخدم"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "إظهار رسائل خطأ مفصّلة للمستخدمين."
-label = "إظهار رسائل الخطأ (المستخدم)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "إرسال رسائل أخطاء المعالجة إلى المستخدمين."
-label = "إظهار أخطاء المعالجة (المستخدم)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "إخفاء رد عدم وجود مستند صالح لرفع المستخدمين."
-label = "إظهار \"لا يوجد مستند صالح\" (المستخدم)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "مجلد تحت دليل خط المعالجة حيث تُخزَّن ملفات Telegram الواردة."
-label = "مجلد الوارد"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "الفاصل بين التحقق من تحديثات Telegram الجديدة."
-label = "فاصل الاستطلاع (مللي ثانية)"
-
-[admin.settings.telegram.processing]
-description = "التحكم بفواصل الاستطلاع ومهلات المعالجة لعمليات الرفع عبر Telegram."
-title = "المعالجة"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "المدة القصوى لانتظار مهمة معالجة قبل الإبلاغ عن خطأ."
-label = "مهلة المعالجة (ثوانٍ)"
-
 [admin.settings.unsavedChanges]
 cancel = "متابعة التحرير"
 discard = "تجاهل التغييرات"
@@ -1894,12 +1798,6 @@ japanese = "اليابانية"
 korean = "الكورية"
 roman = "الرومانية"
 thai = "التايلاندية"
-
-[analytics]
-learnMore = "تعرّف على المزيد حول تحليلاتنا"
-paragraph1 = "يحتوي Scripta على تحليلات اختيارية لمساعدتنا في تحسين المنتج. لا نتتبع أي معلومات شخصية أو محتويات ملفات."
-paragraph2 = "يرجى مراعاة تفعيل الإحصائيات لمساعدتنا على نمو Scripta وتوفير فهم أفضل لمستخدمينا."
-title = "هل تريد المساعدة في جعل Scripta أفضل؟"
 
 [annotate]
 tags = "تعليق توضيحي,تمييز,رسم,ترميز,تعليق,ملاحظات,مراجعة,خط أحمر,ملاحظات,أدوات ترميز,ملاحظات لاصقة,أشكال,أسهم,مربع نص,رسم حر"
@@ -3346,45 +3244,6 @@ any = "أي"
 images = "صور"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "حسنًا"
-acceptNecessaryBtn = "لا شكرًا"
-showPreferencesBtn = "إدارة التفضيلات"
-title = "كيف نستخدم ملفات تعريف الارتباط"
-
-[cookieBanner.popUp.description]
-1 = "نستخدم ملفات تعريف الارتباط وتقنيات أخرى لجعل Scripta يعمل بشكل أفضل لك - مما يساعدنا على تحسين أدواتنا ومواصلة بناء ميزات ستعجبك."
-2 = "إذا كنت تفضّل عدم ذلك، فإن النقر على 'لا شكرًا' سيُمكّن فقط ملفات تعريف الارتباط الأساسية اللازمة للحفاظ على عمل الأمور بسلاسة."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "قبول الكل"
-acceptNecessaryBtn = "رفض الكل"
-closeIconLabel = "إغلاق النافذة"
-savePreferencesBtn = "حفظ التفضيلات"
-serviceCounterLabel = "خدمة|خدمات"
-subtitle = "استخدام ملفات تعريف الارتباط"
-title = "مركز تفضيلات الموافقة"
-
-[cookieBanner.preferencesModal.analytics]
-description = "تساعدنا ملفات تعريف الارتباط هذه على فهم كيفية استخدام أدواتنا، حتى نركز على بناء الميزات التي يقدّرها مجتمعنا أكثر. اطمئن - لا يستطيع Scripta ولن يتتبع أبدًا محتوى المستندات التي تعمل عليها."
-title = "التحليلات"
-
-[cookieBanner.preferencesModal.description]
-1 = "يستخدم Scripta ملفات تعريف الارتباط وتقنيات مشابهة لتحسين تجربتك وفهم كيفية استخدام أدواتنا. يساعدنا ذلك على تحسين الأداء وتطوير الميزات التي تهمك وتقديم دعم مستمر لمستخدمينا."
-2 = "لا يستطيع Scripta - ولن يفعل أبدًا - تتبع أو الوصول إلى محتوى المستندات التي تستخدمها."
-3 = "خصوصيتك وثقتك في صميم ما نقوم به."
-
-[cookieBanner.preferencesModal.necessary]
-description = "ملفات تعريف الارتباط هذه ضرورية لكي يعمل الموقع بشكل صحيح. فهي تمكّن الميزات الأساسية مثل ضبط تفضيلات الخصوصية، وتسجيل الدخول، وملء النماذج - ولهذا لا يمكن إيقافها."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "ملفات تعريف الارتباط الضرورية للغاية"
-2 = "مفعّلة دائمًا"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "عنوان صفحة الغلاف"
 coverTitlePlaceholder = "حافظة PDF"
@@ -3784,7 +3643,6 @@ filesUnavailable = "تعذرت الإضافة: {{names}}"
 fileUnavailable = "لم يعد {{name}} متاحًا."
 folderPath = "مسار المجلد"
 fromComputer = "من جهاز الكمبيوتر الخاص بك"
-fromPhone = "من هاتفك"
 limit = "اختر ما يصل إلى {{count}} ملفات."
 selectedLimit = "تم تحديد {{count}} من {{limit}}"
 selectVersion = "حدد الإصدار {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "إلغاء التحميل"
 unmountFolderBody = "إلغاء تحميل \"{{name}}\"؟ سيبقى المجلد وملفاته على قرصك."
 unmountFolderTitle = "إلغاء التحميل من Scripta؟"
 upload = "رفع"
-uploadFromMobile = "رفع من الجوال"
 versionActions = "إجراءات الإصدار"
 versionCollapse = "طي الإصدارات الوسطى"
 versionHistory = "سجل الإصدارات"
@@ -4735,12 +4592,10 @@ tags = "معزول شبكيًا,offline,معزول,بدون إنترنت,غير 
 title = "إعداد معزول"
 
 [home.devApi]
-desc = "رابط إلى توثيق API"
 tags = "API,تطوير,وثائق,مطوّر,REST,تكامل,endpoints,برمجي,أتمتة,برمجة نصية"
 title = "API"
 
 [home.devFolderScanning]
-desc = "رابط إلى دليل المسح الآلي للمجلدات"
 tags = "أتمتة,مجلد,مسح,مجلد مراقب,مجلد ساخن,معالجة تلقائية,دفعة,مراقبة المجلد,معالجة تلقائية,مراقبة المجلد"
 title = "المسح الآلي للمجلدات"
 
@@ -5011,7 +4866,6 @@ accessibility = "إمكانية الوصول"
 cookie = "سياسة ملفات تعريف الارتباط"
 impressum = "بيان الهوية"
 privacy = "سياسة الخصوصية"
-showCookieBanner = "تفضيلات ملفات الارتباط"
 terms = "شروط الاستخدام"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "فرز الملفات"
 title = "نظرة عامة على إعدادات الدمج"
 
 [mobileScanner]
-addMore = "إضافة المزيد"
-back = "رجوع"
-camera = "الكاميرا"
-cameraAccessDenied = "تم رفض الوصول إلى الكاميرا. يرجى تمكين الوصول إلى الكاميرا."
-cameraDescription = "امسح المستندات بكاميرا جهازك مع اكتشاف تلقائي للحواف"
-capture = "التقاط صورة"
-chooseMethod = "اختر طريقة الرفع"
-chooseMethodDescription = "حدّد كيف تريد مسح المستندات ورفعها"
-clearAll = "مسح الكل"
-closeTabHint = "يمكنك إغلاق علامة التبويب هذه الآن."
-dismiss = "تجاهل"
-edgeDetection = "اكتشاف الحواف"
-fileDescription = "ارفع صورًا أو مستندات موجودة من جهازك"
-fileReadFailed = "تعذرت قراءة هذا الملف."
-fileUpload = "رفع ملف"
-flashlight = "المصباح"
-httpsRequired = "يتطلب الوصول إلى الكاميرا HTTPS أو localhost. يرجى استخدام HTTPS أو الوصول عبر localhost."
-imageCount_one = "{{count}} صورة"
-imageCount_other = "{{count}} صور"
-imagePosition = "الصورة {{index}} من {{total}}"
-invalidFileType = "يرجى اختيار ملف صورة."
-noSessionMessage = "يرجى مسح رمز QR صالح للوصول إلى هذه الصفحة."
-processing = "جارٍ المعالجة..."
-remove = "إزالة"
-retake = "إعادة الالتقاط"
-scanAnother = "مسح آخر"
-selectFilesPrompt = "اختر الملفات للرفع"
-selectImages = "تحديد الصور"
-sessionExpired = "انتهت صلاحية هذه الجلسة. يرجى التحديث والمحاولة مرة أخرى."
-sessionInvalid = "خطأ في الجلسة"
-sessionNotFound = "الجلسة غير موجودة. يرجى التحديث والمحاولة مرة أخرى."
-sessionValidationError = "تعذّر التحقق من الجلسة. يرجى المحاولة مرة أخرى."
-startingCamera = "جارٍ تشغيل الكاميرا…"
 title = "الماسح عبر الهاتف"
-uploadFailed = "فشل الرفع. يرجى المحاولة مرة أخرى."
-uploading = "جارٍ الرفع..."
-uploadSuccess = "تم الرفع بنجاح!"
-uploadSuccessMessage = "تم نقل صورك."
-uploadWithCount = "رفع ({{total}})"
-validating = "جارٍ التحقق من الجلسة..."
 
 [mobileSign]
 clear = "مسح"
@@ -5146,17 +4961,6 @@ placeholder = "اسمك"
 previewPlaceholder = "معاينة التوقيع"
 
 [mobileUpload]
-description = "امسح ضوئيًا لرفع الصور. تتحول الصور تلقائيًا إلى PDF."
-descriptionNoConvert = "امسح ضوئيًا لرفع الصور من جهازك المحمول."
-error = "خطأ في الاتصال"
-expiryWarning = "ستنتهي صلاحية الجلسة قريبًا"
-expiryWarningMessage = "ستنتهي صلاحية رمز QR هذا خلال {{seconds}} ثانية. سيتم توليد رمز جديد تلقائيًا."
-filesReceived_one = "تم استلام {{count}} ملف"
-filesReceived_other = "تم استلام {{count}} ملفات"
-instructions = "امسح باستخدام كاميرا هاتفك. تُحوَّل الصور إلى PDF تلقائيًا."
-instructionsNoConvert = "امسح باستخدام كاميرا هاتفك لرفع الملفات."
-pollingError = "خطأ أثناء التحقق من الملفات"
-sessionCreateError = "فشل إنشاء الجلسة"
 title = "رفع من الهاتف المحمول"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "الشروط، وسياسة الخصوصية، وتفضيلات �
 label = "قانوني"
 title = "قانوني"
 
-[settings.legal.cookiePreferences]
-description = "راجع أو غيّر اختيارات موافقتك على ملفات تعريف الارتباط."
-manage = "إدارة"
-
 [settings.legal.documents]
 description = "السياسات والمعلومات القانونية لهذه الخدمة."
 title = "المستندات القانونية"
@@ -8352,7 +8152,6 @@ update = "تحديث كلمة المرور"
 [settings.securityAuth]
 connections = "تسجيل الدخول الأحادي"
 security = "تسجيل الدخول والأمان"
-telegram = "Telegram"
 title = "الأمان وتسجيل الدخول"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "الأدوات"
 title = "استبيان Scripta"
 
 [swagger]
-clickHere = "انقر هنا"
-fallback = "إذا لم يفتح تلقائيًا،"
-opening = "جارٍ فتح Swagger UI في علامة تبويب جديدة..."
 tags = "api,توثيق,swagger,endpoints,تطوير"
 title = "توثيق API"
 

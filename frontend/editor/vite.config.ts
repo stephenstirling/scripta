@@ -432,8 +432,6 @@ export default defineConfig(async ({ mode, command }) => {
                 return "vendor-ui";
               }
               if (id.includes("@supabase")) return "vendor-supabase";
-              if (id.includes("posthog-js") || id.includes("@posthog"))
-                return "vendor-posthog";
               if (id.includes("@cantoo/pdf-lib") || id.includes("pdf-lib"))
                 return "vendor-pdflib";
               if (

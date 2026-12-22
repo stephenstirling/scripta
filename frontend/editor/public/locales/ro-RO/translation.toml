@@ -1767,102 +1767,6 @@ label = "Activați linkurile de partajare"
 description = "Permite utilizatorilor să creeze sesiuni de semnare a documentelor cu mai mulți participanți. Necesită activarea stocării fișierelor pe server."
 title = "Activează semnarea în grup"
 
-[admin.settings.telegram]
-description = "Configurați conectivitatea botului Telegram, controalele de acces și comportamentul mesajelor de feedback."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Restrângeți ce utilizatori sau canale pot interacționa cu botul."
-title = "Control acces"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Introduceți ID-urile de canal Telegram permise să interacționeze cu botul."
-label = "ID-uri de canal permise"
-placeholder = "Adăugați un ID canal și apăsați Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Introduceți ID-urile de utilizator Telegram permise să interacționeze cu botul."
-label = "ID-uri de utilizator permise"
-placeholder = "Adăugați un ID utilizator și apăsați Enter"
-
-[admin.settings.telegram.botToken]
-description = "Token API furnizat de BotFather pentru botul dvs. Telegram."
-label = "Token bot"
-
-[admin.settings.telegram.botUsername]
-description = "Numele de utilizator public al botului Telegram."
-label = "Nume de utilizator bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Adaugă ID-ul conversației la folderele fișierelor primite pentru a izola încărcările per chat."
-label = "Folosește sufix personalizat pentru folder"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Când este activat, doar ID-urile de canal listate pot folosi botul."
-label = "Permite ID-uri specifice de canal"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Când este activat, doar ID-urile de utilizator listate pot folosi botul."
-label = "Permite ID-uri specifice de utilizator"
-
-[admin.settings.telegram.enabled]
-description = "Permite utilizatorilor să interacționeze cu Scripta prin botul Telegram configurat."
-label = "Activează botul Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Alegeți când botul ar trebui să trimită feedback utilizatorilor și canalelor."
-title = "Mesaje de feedback"
-
-[admin.settings.telegram.feedback.channel]
-title = "Reguli de feedback pentru canale"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Afișează mesaje de eroare detaliate pentru canale."
-label = "Afișează mesajele de eroare (Canal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Trimite mesaje de eroare de procesare către canale."
-label = "Afișează erorile de procesare (Canal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Suprimă răspunsul „no valid document” pentru încărcările în canale."
-label = "Afișează „No valid document” (Canal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Controlați dacă botul trimite sau nu mesaje de feedback."
-label = "Activează feedback-ul"
-
-[admin.settings.telegram.feedback.user]
-title = "Reguli de feedback pentru utilizatori"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Afișează mesaje de eroare detaliate pentru utilizatori."
-label = "Afișează mesajele de eroare (Utilizator)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Trimite mesaje de eroare de procesare către utilizatori."
-label = "Afișează erorile de procesare (Utilizator)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Suprimă răspunsul „no valid document” pentru încărcările utilizatorilor."
-label = "Afișează „No valid document” (Utilizator)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Folder în directorul pipeline unde sunt stocate fișierele primite din Telegram."
-label = "Folder Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervalul dintre verificările pentru noi actualizări Telegram."
-label = "Interval de interogare (ms)"
-
-[admin.settings.telegram.processing]
-description = "Controlați intervalele de interogare și timpii de expirare ai procesării pentru încărcările din Telegram."
-title = "Procesare"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Timpul maxim de așteptare pentru o sarcină de procesare înainte de raportarea unei erori."
-label = "Timeout procesare (secunde)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continuă editarea"
 discard = "Renunță la modificări"
@@ -1894,12 +1798,6 @@ japanese = "Japoneză"
 korean = "Coreeană"
 roman = "Latin"
 thai = "Thailandeză"
-
-[analytics]
-learnMore = "Aflați mai multe despre analytics"
-paragraph1 = "Scripta are analytics opțional pentru a ne ajuta să îmbunătățim produsul. Nu urmărim informații personale sau conținutul fișierelor."
-paragraph2 = "Vă rugăm să luați în considerare activarea analizelor pentru a ajuta Scripta să crească și pentru a ne permite să ne înțelegem mai bine utilizatorii."
-title = "Doriți să ajutați la îmbunătățirea Scripta?"
 
 [annotate]
 tags = "adnotează,evidențiază,desenează,marcaj,comentariu,notițe,revizuire,redline,feedback,instrumente marcaj,notițe lipicioase,forme,săgeți,casetă text,mână liberă"
@@ -3346,45 +3244,6 @@ any = "Oricare"
 images = "Imagini"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "OK"
-acceptNecessaryBtn = "Nu, mulțumesc"
-showPreferencesBtn = "Gestionați preferințele"
-title = "Cum folosim cookie-urile"
-
-[cookieBanner.popUp.description]
-1 = "Folosim cookie-uri și alte tehnologii pentru ca Scripta să funcționeze mai bine pentru dvs. - ajutându-ne să ne îmbunătățim instrumentele și să continuăm să construim funcții care vă vor plăcea."
-2 = "Dacă preferați să nu, făcând clic pe „Nu, mulțumesc” vor fi activate doar cookie-urile esențiale necesare pentru funcționarea fără probleme."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Acceptă toate"
-acceptNecessaryBtn = "Respinge toate"
-closeIconLabel = "Închide fereastra"
-savePreferencesBtn = "Salvează preferințele"
-serviceCounterLabel = "Serviciu|Servicii"
-subtitle = "Utilizarea cookie-urilor"
-title = "Centrul preferințelor de consimțământ"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Aceste cookie-uri ne ajută să înțelegem cum sunt folosite instrumentele noastre, pentru a ne concentra pe construirea funcțiilor pe care comunitatea noastră le apreciază cel mai mult. Fiți sigur - Scripta nu poate și nu va urmări niciodată conținutul documentelor cu care lucrați."
-title = "Analiză"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta folosește cookie-uri și tehnologii similare pentru a vă îmbunătăți experiența și a înțelege cum sunt folosite instrumentele noastre. Aceasta ne ajută să îmbunătățim performanța, să dezvoltăm funcțiile care vă interesează și să oferim suport constant utilizatorilor noștri."
-2 = "Scripta nu poate - și nu va putea niciodată - să urmărească sau să acceseze conținutul documentelor pe care le folosiți."
-3 = "Confidențialitatea și încrederea dvs. sunt în centrul a tot ceea ce facem."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Aceste cookie-uri sunt esențiale pentru funcționarea corectă a site-ului. Ele activează funcții de bază precum setarea preferințelor de confidențialitate, autentificarea și completarea formularelor - de aceea nu pot fi dezactivate."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookie-uri strict necesare"
-2 = "Întotdeauna activat"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Titlul paginii de copertă"
 coverTitlePlaceholder = "Portofoliu PDF"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Nu s-au putut adăuga: {{names}}"
 fileUnavailable = "{{name}} nu mai este disponibil."
 folderPath = "Cale folder"
 fromComputer = "De pe computerul dvs."
-fromPhone = "De pe telefonul dvs."
 limit = "Alege până la {{count}} fișiere."
 selectedLimit = "{{count}} din {{limit}} selectate"
 selectVersion = "Selectează versiunea {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Demontează"
 unmountFolderBody = "Demontezi „{{name}}”? Folderul și fișierele sale rămân pe discul tău."
 unmountFolderTitle = "Demontezi din Scripta?"
 upload = "Încărcați"
-uploadFromMobile = "Încărcați de pe mobil"
 versionActions = "Acțiuni versiune"
 versionCollapse = "Restrângeți versiunile intermediare"
 versionHistory = "Istoric versiuni"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,izolat,fără internet,deconectat,securizat,izolare r
 title = "Configurare air-gapped"
 
 [home.devApi]
-desc = "Link către documentația API"
 tags = "API,dezvoltare,documentație,dezvoltator,REST,integrare,endpoints,programatic,automatizare,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link către ghidul de scanare automată a folderelor"
 tags = "automatizare,folder,scanare,folder supravegheat,hot folder,procesare automată,lot,monitorizare folder,procesare automată,monitorizare foldere"
 title = "Scanare automată foldere"
 
@@ -5011,7 +4866,6 @@ accessibility = "Accesibilitate"
 cookie = "Politica privind cookie-urile"
 impressum = "Impressum"
 privacy = "Politica de confidențialitate"
-showCookieBanner = "Preferințe cookie"
 terms = "Termeni și condiții"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Sortează fișierele"
 title = "Prezentare setări de îmbinare"
 
 [mobileScanner]
-addMore = "Adaugă mai multe"
-back = "Înapoi"
-camera = "Cameră"
-cameraAccessDenied = "Acces la cameră refuzat. Activați accesul la cameră."
-cameraDescription = "Scanați documente folosind camera dispozitivului, cu detectare automată a marginilor"
-capture = "Capturați fotografie"
-chooseMethod = "Alegeți metoda de încărcare"
-chooseMethodDescription = "Selectați cum doriți să scanați și să încărcați documente"
-clearAll = "Șterge tot"
-closeTabHint = "Poți închide acum această filă."
-dismiss = "Închide"
-edgeDetection = "Detectare margini"
-fileDescription = "Încărcați fotografii sau documente existente de pe dispozitiv"
-fileReadFailed = "Fișierul nu a putut fi citit."
-fileUpload = "Încărcare fișier"
-flashlight = "Lanternă"
-httpsRequired = "Accesul la cameră necesită HTTPS sau localhost. Folosiți HTTPS sau accesați prin localhost."
-imageCount_one = "{{count}} imagine"
-imageCount_other = "{{count}} imagini"
-imagePosition = "Imaginea {{index}} din {{total}}"
-invalidFileType = "Te rugăm să alegi un fișier imagine."
-noSessionMessage = "Scanați un cod QR valid pentru a accesa această pagină."
-processing = "Se procesează..."
-remove = "Elimină"
-retake = "Refaceți"
-scanAnother = "Scanează altul"
-selectFilesPrompt = "Selectați fișiere de încărcat"
-selectImages = "Selectează imagini"
-sessionExpired = "Această sesiune a expirat. Reîmprospătați și încercați din nou."
-sessionInvalid = "Eroare de sesiune"
-sessionNotFound = "Sesiunea nu a fost găsită. Reîmprospătați și încercați din nou."
-sessionValidationError = "Nu s-a putut verifica sesiunea. Încercați din nou."
-startingCamera = "Se pornește camera…"
 title = "Scanner mobil"
-uploadFailed = "Încărcarea a eșuat. Încercați din nou."
-uploading = "Se încarcă..."
-uploadSuccess = "Încărcare reușită!"
-uploadSuccessMessage = "Imaginile au fost transferate."
-uploadWithCount = "Încarcă ({{total}})"
-validating = "Se validează sesiunea..."
 
 [mobileSign]
 clear = "Șterge"
@@ -5146,17 +4961,6 @@ placeholder = "Numele tău"
 previewPlaceholder = "Previzualizare semnătură"
 
 [mobileUpload]
-description = "Scanați pentru a încărca fotografii. Imaginile se convertesc automat în PDF."
-descriptionNoConvert = "Scanați pentru a încărca fotografii de pe dispozitivul mobil."
-error = "Eroare de conexiune"
-expiryWarning = "Sesiunea expiră în curând"
-expiryWarningMessage = "Acest cod QR va expira în {{seconds}} secunde. Un nou cod va fi generat automat."
-filesReceived_one = "{{count}} fișier primit"
-filesReceived_other = "{{count}} fișiere primite"
-instructions = "Scanați cu camera telefonului. Imaginile se convertesc automat în PDF."
-instructionsNoConvert = "Scanați cu camera telefonului pentru a încărca fișiere."
-pollingError = "Eroare la verificarea fișierelor"
-sessionCreateError = "Nu s-a putut crea sesiunea"
 title = "Încărcare de pe mobil"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Termeni, politică de confidențialitate și preferințele dvs. p
 label = "Legal"
 title = "Legal"
 
-[settings.legal.cookiePreferences]
-description = "Revizuiește sau schimbă opțiunile de consimțământ pentru cookie-uri."
-manage = "Gestionează"
-
 [settings.legal.documents]
 description = "Politici și informații legale pentru acest serviciu."
 title = "Documente legale"
@@ -8352,7 +8152,6 @@ update = "Actualizați parola"
 [settings.securityAuth]
 connections = "Autentificare unică"
 security = "Autentificare și securitate"
-telegram = "Telegram"
 title = "Securitate și autentificare"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Instrumente"
 title = "Sondaj Scripta"
 
 [swagger]
-clickHere = "faceți clic aici"
-fallback = "Dacă nu s-a deschis automat,"
-opening = "Se deschide Swagger UI într-o filă nouă..."
 tags = "api,documentație,swagger,endpoint-uri,dezvoltare"
 title = "Documentație API"
 

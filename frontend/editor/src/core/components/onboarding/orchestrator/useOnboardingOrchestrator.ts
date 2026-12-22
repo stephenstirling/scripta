@@ -179,8 +179,6 @@ export function useOnboardingOrchestrator(
   useEffect(() => {
     setRuntimeState((prev) => ({
       ...prev,
-      analyticsEnabled: config?.enableAnalytics === true,
-      analyticsNotConfigured: config?.enableAnalytics == null,
       desktopSlideEnabled: config?.enableDesktopInstallSlide ?? true,
       licenseNotice: {
         totalUsers: serverExperience.totalUsers,
@@ -192,7 +190,6 @@ export function useOnboardingOrchestrator(
       },
     }));
   }, [
-    config?.enableAnalytics,
     serverExperience.totalUsers,
     serverExperience.freeTierLimit,
     serverExperience.overFreeTierLimit,

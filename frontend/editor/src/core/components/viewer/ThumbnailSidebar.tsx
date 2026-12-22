@@ -3,7 +3,6 @@ import { Box, ScrollArea, Text } from "@mantine/core";
 import { ActionIcon } from "@app/ui/ActionIcon";
 import { useTranslation } from "react-i18next";
 import { useViewer } from "@app/contexts/ViewerContext";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { Icon } from "@app/ui/Icon";
 import "@app/components/viewer/SidebarBase.css";
 
@@ -249,7 +248,7 @@ export function ThumbnailSidebar({
                       {/* Thumbnail Image */}
                       {thumbnails[pageIndex] &&
                       thumbnails[pageIndex] !== "error" ? (
-                        <PrivateContent>
+                        <>
                           <img
                             src={thumbnails[pageIndex]}
                             alt={t(
@@ -265,7 +264,7 @@ export function ThumbnailSidebar({
                               border: "1px solid var(--c-border-subtle)",
                             }}
                           />
-                        </PrivateContent>
+                        </>
                       ) : thumbnails[pageIndex] === "error" ? (
                         <div
                           style={{

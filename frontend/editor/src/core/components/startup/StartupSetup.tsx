@@ -4,10 +4,8 @@ import { Modal, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@app/auth/UseSession";
 import { useAppConfig } from "@app/contexts/AppConfigContext";
-import { useServerExperience } from "@app/hooks/useServerExperience";
 import { useAccountLogout } from "@app/extensions/accountLogout";
 import { accountService, type AccountData } from "@app/services/accountService";
-import apiClient from "@app/services/apiClient";
 import { withBasePath } from "@app/constants/app";
 import { DEFAULT_RUNTIME_STATE } from "@app/components/onboarding/orchestrator/onboardingConfig";
 import StaticOnboardingSlide from "@app/components/onboarding/StaticOnboardingSlide";
@@ -30,31 +28,18 @@ function requiresMfaSetup(account: AccountData): boolean {
   }
 }
 
-/** Rechecks setup on app entry; deferred backends can supply config without another fetch. */
-export function StartupSetup({
-  children,
-  refreshConfigOnMount = true,
-}: {
-  children: ReactNode;
-  refreshConfigOnMount?: boolean;
-}) {
+/** Rechecks setup on app entry. */
+export function StartupSetup({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
-  const { config, refetch } = useAppConfig();
+  const { config } = useAppConfig();
   const { user, signOut, isAnonymous } = useAuth();
-  const { effectiveIsAdmin } = useServerExperience();
   const accountLogout = useAccountLogout();
-  const [analyticsError, setAnalyticsError] = useState<string | null>(null);
-  const [analyticsLoading, setAnalyticsLoading] = useState(false);
-  const [analyticsConfigured, setAnalyticsConfigured] = useState(false);
   const [mfaCompleted, setMfaCompleted] = useState(false);
   const loginEnabled = config?.enableLogin === true;
 
   const requirements = useQuery({
     queryKey: ["startup", "requirements", user?.id, loginEnabled],
     queryFn: async () => {
-      // Editor and Processor have separate query caches. Re-read server settings
-      // on entry so an analytics choice made in the other app is respected.
-      if (refreshConfigOnMount) await refetch();
       if (!loginEnabled || !user || isAnonymous) return null;
       const [account, login] = await Promise.all([
         accountService.getAccountData(),
@@ -68,26 +53,6 @@ export function StartupSetup({
     refetchOnReconnect: false,
     retry: false,
   });
-
-  const handleAnalyticsChoice = async (enabled: boolean) => {
-    if (analyticsLoading) return;
-    setAnalyticsLoading(true);
-    setAnalyticsError(null);
-    const formData = new FormData();
-    formData.append("enabled", String(enabled));
-    try {
-      await apiClient.post(
-        "/api/v1/settings/update-enable-analytics",
-        formData,
-      );
-      await refetch();
-      setAnalyticsConfigured(true);
-    } catch (error) {
-      setAnalyticsError(error instanceof Error ? error.message : String(error));
-    } finally {
-      setAnalyticsLoading(false);
-    }
-  };
 
   const handlePasswordChanged = async () => {
     await accountLogout({
@@ -121,28 +86,6 @@ export function StartupSetup({
   }
 
   const runtimeState = DEFAULT_RUNTIME_STATE;
-  if (
-    !analyticsConfigured &&
-    effectiveIsAdmin &&
-    config?.enableAnalytics == null
-  ) {
-    return (
-      <StaticOnboardingSlide
-        key="analytics-choice"
-        slideId="analytics-choice"
-        runtimeState={runtimeState}
-        params={{ analyticsError, analyticsLoading }}
-        onSkip={() => {}}
-        allowDismiss={false}
-        onAction={(action) => {
-          if (action === "enable-analytics" || action === "disable-analytics") {
-            void handleAnalyticsChoice(action === "enable-analytics");
-          }
-        }}
-      />
-    );
-  }
-
   const { account, login } = requirements.data ?? {};
   if (account?.changeCredsFlag) {
     return (

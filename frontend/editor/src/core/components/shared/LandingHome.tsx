@@ -6,8 +6,6 @@ import { useFilesPage } from "@app/contexts/FilesPageContext";
 import { useFolders } from "@app/contexts/FolderContext";
 import { useFileActions } from "@app/contexts/FileContext";
 import { useToolWorkflow } from "@app/contexts/ToolWorkflowContext";
-import { useAppConfig } from "@app/contexts/AppConfigContext";
-import { useIsMobile } from "@app/hooks/useIsMobile";
 import { folderKind } from "@app/types/folder";
 import { CreateProcessingFolderButton } from "@app/components/policies/CreateProcessingFolderButton";
 import ScanModal from "@app/components/shared/ScanModal";
@@ -17,7 +15,6 @@ const RECENT_COUNT = 5;
 
 interface LandingHomeProps {
   onUploadClick: () => void;
-  onMobileUploadClick: () => void;
 }
 
 interface HomeAction {
@@ -47,7 +44,6 @@ function formatWhen(timestamp: number, locale: string): string {
  */
 export function LandingHome({
   onUploadClick,
-  onMobileUploadClick,
 }: LandingHomeProps) {
   const { t, i18n } = useTranslation();
   const { openFilesModal } = useFilesModalContext();
@@ -55,8 +51,6 @@ export function LandingHome({
   const folders = useFolders();
   const { actions: fileActions } = useFileActions();
   const { handleToolSelect } = useToolWorkflow();
-  const { config } = useAppConfig();
-  const isMobile = useIsMobile();
   const [scanOpen, setScanOpen] = useState(false);
 
   // Mounted directories are listed on demand, so their files may not be cached yet.
@@ -90,17 +84,6 @@ export function LandingHome({
       hint: t("landing.home.scanHint", "Network scanners, flatbed or feeder"),
       onClick: () => setScanOpen(true),
     },
-    ...(config?.enableMobileScanner && !isMobile
-      ? [
-          {
-            id: "phone",
-            icon: "qr-code" as IconName,
-            title: t("landing.home.phone", "Import from phone"),
-            hint: t("landing.home.phoneHint", "Scan a QR code, send a photo"),
-            onClick: onMobileUploadClick,
-          },
-        ]
-      : []),
     {
       id: "ocr",
       icon: "scan-text",

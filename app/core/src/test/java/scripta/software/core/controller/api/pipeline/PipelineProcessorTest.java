@@ -26,12 +26,9 @@ import scripta.software.common.util.TempFileManager;
 import scripta.software.core.model.PipelineConfig;
 import scripta.software.core.model.PipelineOperation;
 import scripta.software.core.model.PipelineResult;
-import scripta.software.core.service.ApiDocService;
 
 @ExtendWith(MockitoExtension.class)
 class PipelineProcessorTest {
-
-    @Mock ApiDocService apiDocService;
 
     @Mock ToolMetadataService toolMetadataService;
 
@@ -44,8 +41,7 @@ class PipelineProcessorTest {
     @BeforeEach
     void setUp() throws Exception {
         pipelineProcessor =
-                new PipelineProcessor(
-                        apiDocService, toolMetadataService, internalApiClient, tempFileManager);
+                new PipelineProcessor(toolMetadataService, internalApiClient, tempFileManager);
     }
 
     @Test
@@ -63,7 +59,7 @@ class PipelineProcessorTest {
                 .thenReturn(false);
         when(toolMetadataService.getExtensionTypes(false, "/api/v1/filter/filter-page-count"))
                 .thenReturn(List.of("pdf"));
-        when(apiDocService.isValidOperation(eq("/api/v1/filter/filter-page-count"), anyMap()))
+        when(toolMetadataService.isKnownOperation("/api/v1/filter/filter-page-count"))
                 .thenReturn(true);
 
         Path emptyTemp = Files.createTempFile("empty", ".tmp");
@@ -107,7 +103,7 @@ class PipelineProcessorTest {
         when(toolMetadataService.isMultiInput(anyString())).thenReturn(false);
         when(toolMetadataService.getExtensionTypes(anyBoolean(), anyString()))
                 .thenReturn(List.of("pdf"));
-        when(apiDocService.isValidOperation(anyString(), anyMap())).thenReturn(true);
+        when(toolMetadataService.isKnownOperation(anyString())).thenReturn(true);
 
         when(internalApiClient.post(anyString(), any()))
                 .thenReturn(new ResponseEntity<>(outputResource, HttpStatus.OK));

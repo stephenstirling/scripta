@@ -1767,102 +1767,6 @@ label = "啟用共用連結"
 description = "允許使用者建立多方參與的文件簽署工作階段。需先啟用伺服器檔案儲存。"
 title = "啟用群組簽署"
 
-[admin.settings.telegram]
-description = "設定 Telegram 機器人的連線、存取控制與回饋行為。"
-title = "Telegram 機器人"
-
-[admin.settings.telegram.accessControl]
-description = "限制哪些使用者或頻道可以與機器人互動。"
-title = "存取控制"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "輸入允許與機器人互動的 Telegram 頻道 ID。"
-label = "允許的頻道 ID"
-placeholder = "新增頻道 ID 並按 Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "輸入允許與機器人互動的 Telegram 使用者 ID。"
-label = "允許的使用者 ID"
-placeholder = "新增使用者 ID 並按 Enter"
-
-[admin.settings.telegram.botToken]
-description = "由 BotFather 提供的 Telegram 機器人 API token。"
-label = "機器人 Token"
-
-[admin.settings.telegram.botUsername]
-description = "您的 Telegram 機器人的公開使用者名稱。"
-label = "機器人使用者名稱"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "在傳入檔案資料夾後附加聊天 ID，以分隔各聊天的上傳。"
-label = "使用自訂資料夾後綴"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "啟用後，只有清單中的頻道 ID 可使用機器人。"
-label = "僅允許特定頻道 ID"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "啟用後，只有清單中的使用者 ID 可使用機器人。"
-label = "僅允許特定使用者 ID"
-
-[admin.settings.telegram.enabled]
-description = "允許使用者透過您設定的 Telegram 機器人操作 Scripta。"
-label = "啟用 Telegram 機器人"
-
-[admin.settings.telegram.feedback]
-description = "選擇機器人何時向使用者與頻道傳送回饋。"
-title = "回饋訊息"
-
-[admin.settings.telegram.feedback.channel]
-title = "頻道回饋規則"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "向頻道顯示詳細錯誤訊息。"
-label = "顯示錯誤訊息（頻道）"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "將處理錯誤訊息傳送至頻道。"
-label = "顯示處理錯誤（頻道）"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "對頻道上傳抑制「沒有有效文件」的回應。"
-label = "顯示「沒有有效文件」（頻道）"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "控制機器人是否要傳送回饋訊息。"
-label = "啟用回饋"
-
-[admin.settings.telegram.feedback.user]
-title = "使用者回饋規則"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "向使用者顯示詳細錯誤訊息。"
-label = "顯示錯誤訊息（使用者）"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "將處理錯誤訊息傳送給使用者。"
-label = "顯示處理錯誤（使用者）"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "對使用者上傳抑制「沒有有效文件」的回應。"
-label = "顯示「沒有有效文件」（使用者）"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "pipeline 目錄下儲存來自 Telegram 之傳入檔案的資料夾。"
-label = "收件匣資料夾"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "檢查新的 Telegram 更新之間的間隔。"
-label = "輪詢間隔（毫秒）"
-
-[admin.settings.telegram.processing]
-description = "控制 Telegram 上傳的輪詢間隔與處理逾時。"
-title = "處理"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "等待處理工作的最長時間，超過即回報錯誤。"
-label = "處理逾時（秒）"
-
 [admin.settings.unsavedChanges]
 cancel = "繼續編輯"
 discard = "捨棄變更"
@@ -1894,12 +1798,6 @@ japanese = "日文"
 korean = "韓文"
 roman = "羅馬字母"
 thai = "泰文"
-
-[analytics]
-learnMore = "進一步了解我們的分析功能"
-paragraph1 = "Scripta 提供選擇加入的分析功能，協助我們改善產品。我們不會追蹤任何個人資訊或檔案內容。"
-paragraph2 = "請考慮啟用分析功能，以協助 Scripta 成長並讓我們更了解使用者需求。"
-title = "您想協助讓 Scripta 變得更好嗎？"
 
 [annotate]
 tags = "註解,醒目提示,繪製,標記,評論,筆記,審閱,紅線,意見回饋,標記工具,便利貼,形狀,箭頭,文字方塊,手繪"
@@ -3346,45 +3244,6 @@ any = "任何"
 images = "影像"
 msgOutlook = "MSG（Outlook）"
 
-[cookieBanner.popUp]
-acceptAllBtn = "接受"
-acceptNecessaryBtn = "不，謝謝"
-showPreferencesBtn = "管理偏好設定"
-title = "我們如何使用 Cookies"
-
-[cookieBanner.popUp.description]
-1 = "我們使用 cookies 和其他技術，讓 Scripta 更好地為您服務，協助我們改進工具並持續打造您會喜愛的功能。"
-2 = "如果您仍不想，點選「不，謝謝」只會開啟必要的 Cookies 好讓網站功能保持運作"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "全部接受"
-acceptNecessaryBtn = "全部拒絕"
-closeIconLabel = "關閉視窗"
-savePreferencesBtn = "儲存設定"
-serviceCounterLabel = "服務 | 服務"
-subtitle = "Cookies 的用途"
-title = "喜好設定中心"
-
-[cookieBanner.preferencesModal.analytics]
-description = "這些 cookies 協助我們了解工具的使用方式，讓我們能專注打造社群最重視的功能。請放心，Scripta 無法也絕不會追蹤您處理的文件內容。"
-title = "分析 Cookies"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta 使用 Cookies 與其他相似技術去改善您的體驗和分析您如何使用我們的工具。這有助於我們改善效能、開發您注目的功能，和提供使用者協助。"
-2 = "Scripta 無法也絕不會追蹤或存取您使用的文件內容。"
-3 = "您的隱私和信任是我們的核心理念。"
-
-[cookieBanner.preferencesModal.necessary]
-description = "這些 cookies 對網站正常運作至關重要。它們啟用核心功能，例如設定您的隱私偏好、登入以及填寫表單，因此無法關閉。"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "必要的 Cookies"
-2 = "永遠開啟"
-
-[cookieBanner.services]
-posthog = "PostHog 分析"
-scarf = "Scarf 像素"
-
 [createPortfolio]
 coverTitle = "封面頁標題"
 coverTitlePlaceholder = "PDF 文件集"
@@ -3784,7 +3643,6 @@ filesUnavailable = "無法新增：{{names}}"
 fileUnavailable = "{{name}} 已無法使用。"
 folderPath = "資料夾路徑"
 fromComputer = "從您的電腦"
-fromPhone = "從您的手機"
 limit = "最多選擇 {{count}} 個檔案。"
 selectedLimit = "已選取 {{count}} / {{limit}}"
 selectVersion = "選擇版本 {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "卸除掛載"
 unmountFolderBody = "要卸除「{{name}}」的掛載嗎？資料夾及其中的檔案仍會保留在磁碟上。"
 unmountFolderTitle = "要從 Scripta 卸除掛載嗎？"
 upload = "上傳"
-uploadFromMobile = "從行動裝置上傳"
 versionActions = "版本動作"
 versionCollapse = "摺疊中間版本"
 versionHistory = "版本歷程"
@@ -4735,12 +4592,10 @@ tags = "離線,隔離,無網路,斷線,安全,網路隔離,獨立運作,air-gapp
 title = "隔離網路設定"
 
 [home.devApi]
-desc = "連結至 API 文件"
 tags = "API,開發,文件,development,documentation,developer,REST,integration,endpoints,programmatic,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "連結至自動化資料夾掃描指南"
 tags = "自動化,資料夾,掃描,automation,folder,scanning,watch folder,hot folder,automatic processing,batch,monitor folder,auto process,folder monitoring"
 title = "自動化資料夾掃描"
 
@@ -5011,7 +4866,6 @@ accessibility = "無障礙性聲明"
 cookie = "Cookie 政策"
 impressum = "法律資訊"
 privacy = "隱私權政策"
-showCookieBanner = "Cookie 偏好設定"
 terms = "使用條款"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "排序檔案"
 title = "合併設定概覽"
 
 [mobileScanner]
-addMore = "新增更多"
-back = "返回"
-camera = "相機"
-cameraAccessDenied = "相機權限被拒。請啟用相機存取權。"
-cameraDescription = "使用裝置相機掃描文件並自動進行邊緣偵測"
-capture = "拍攝照片"
-chooseMethod = "選擇上傳方式"
-chooseMethodDescription = "選擇您要如何掃描並上傳檔案"
-clearAll = "全部清除"
-closeTabHint = "你現在可以關閉此分頁。"
-dismiss = "關閉"
-edgeDetection = "邊緣偵測"
-fileDescription = "從裝置上傳現有的相片或文件"
-fileReadFailed = "無法讀取該檔案。"
-fileUpload = "檔案上傳"
-flashlight = "手電筒"
-httpsRequired = "相機存取需要 HTTPS 或 localhost。請使用 HTTPS 或透過 localhost 存取。"
-imageCount_one = "{{count}} 張圖片"
-imageCount_other = "{{count}} 張圖片"
-imagePosition = "第 {{index}} 張圖片，共 {{total}} 張"
-invalidFileType = "請選擇圖片檔案。"
-noSessionMessage = "請掃描有效的 QR Code 以存取此頁面。"
-processing = "處理中…"
-remove = "移除"
-retake = "重拍"
-scanAnother = "再掃描一張"
-selectFilesPrompt = "選擇要上傳的檔案"
-selectImages = "選擇圖片"
-sessionExpired = "此工作階段已到期。請重新整理後再試一次。"
-sessionInvalid = "工作階段錯誤"
-sessionNotFound = "找不到工作階段。請重新整理後再試一次。"
-sessionValidationError = "無法驗證工作階段。請再試一次。"
-startingCamera = "正在啟動相機…"
 title = "行動掃描器"
-uploadFailed = "上傳失敗。請再試一次。"
-uploading = "上傳中…"
-uploadSuccess = "上傳成功！"
-uploadSuccessMessage = "您的影像已傳送完成。"
-uploadWithCount = "上傳（{{total}}）"
-validating = "正在驗證工作階段…"
 
 [mobileSign]
 clear = "清除"
@@ -5146,17 +4961,6 @@ placeholder = "您的姓名"
 previewPlaceholder = "簽名預覽"
 
 [mobileUpload]
-description = "掃描即可上傳相片。影像會自動轉換為 PDF。"
-descriptionNoConvert = "掃描即可從行動裝置上傳相片。"
-error = "連線錯誤"
-expiryWarning = "工作階段即將到期"
-expiryWarningMessage = "此 QR Code 將在 {{seconds}} 秒後到期。系統會自動產生新的 QR Code。"
-filesReceived_one = "已收到 {{count}} 個檔案"
-filesReceived_other = "已收到 {{count}} 個檔案"
-instructions = "以手機相機掃描。影像會自動轉為 PDF。"
-instructionsNoConvert = "以手機相機掃描以上傳檔案。"
-pollingError = "檢查檔案時發生錯誤"
-sessionCreateError = "建立工作階段失敗"
 title = "從行動裝置上傳"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "條款、隱私權政策與您的 Cookie 偏好設定。"
 label = "法律"
 title = "法律"
 
-[settings.legal.cookiePreferences]
-description = "檢視或變更 Cookie 同意選項。"
-manage = "管理"
-
 [settings.legal.documents]
 description = "此服務的政策與法律資訊。"
 title = "法律文件"
@@ -8352,7 +8152,6 @@ update = "更新密碼"
 [settings.securityAuth]
 connections = "單一登入"
 security = "登入與安全性"
-telegram = "Telegram"
 title = "安全性與登入"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "工具"
 title = "Scripta 問卷"
 
 [swagger]
-clickHere = "點選這裡"
-fallback = "如果未自動開啟，"
-opening = "正在新分頁中開啟 Swagger UI..."
 tags = "api,文件,swagger,端點,開發"
 title = "API 文件"
 

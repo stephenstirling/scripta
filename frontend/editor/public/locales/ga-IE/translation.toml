@@ -1767,102 +1767,6 @@ label = "Cumasaigh naisc chomhroinnte"
 description = "Ceadaigh d'úsáideoirí seisiúin sínithe doiciméid il-rannpháirtithe a chruthú. Ní mór stóráil chomhad freastalaí a bheith cumasaithe."
 title = "Cumasaigh Síniú Grúpa"
 
-[admin.settings.telegram]
-description = "Cumraigh nascacht bot Telegram, rialuithe rochtana, agus iompar aiseolais."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Srian cé na húsáideoirí nó cainéil is féidir leo idirghníomhú leis an mbot."
-title = "Rialú Rochtana"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Iontráil IDanna cainéil Telegram a bhfuil cead acu idirghníomhú leis an mbot."
-label = "IDanna Cainéil Ceadaithe"
-placeholder = "Cuir ID cainéil leis agus brúigh Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Iontráil IDanna úsáideora Telegram a bhfuil cead acu idirghníomhú leis an mbot."
-label = "IDanna Úsáideora Ceadaithe"
-placeholder = "Cuir ID úsáideora leis agus brúigh Enter"
-
-[admin.settings.telegram.botToken]
-description = "Tócan API a sholáthraíonn BotFather do do bhota Telegram."
-label = "Tócan an bhota"
-
-[admin.settings.telegram.botUsername]
-description = "Ainm úsáideora poiblí do bhota Telegram."
-label = "Ainm úsáideora an bhota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Cuir an chat ID leis na fillteáin comhaid isteach chun uaslódálacha a leithlisiú de réir comhrá."
-label = "Úsáid iarmhír fhillteáin shaincheaptha"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Nuair a chumasaítear é, ní féidir ach leis na IDanna cainéil liostaithe an bot a úsáid."
-label = "Ceadaigh IDanna Cainéil Sonracha"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Nuair a chumasaítear é, ní féidir ach leis na IDanna úsáideora liostaithe an bot a úsáid."
-label = "Ceadaigh IDanna Úsáideora Sonracha"
-
-[admin.settings.telegram.enabled]
-description = "Ceadaigh d’úsáideoirí idirghníomhú le Scripta tríd do bot Telegram cumraithe."
-label = "Cumasaigh Bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Roghnaigh cathain ba chóir don bot aiseolas a sheoladh chuig úsáideoirí agus cainéil."
-title = "Teachtaireachtaí Aiseolais"
-
-[admin.settings.telegram.feedback.channel]
-title = "Rialacha Aiseolais Cainéil"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Taispeáin teachtaireachtaí earráide mionsonraithe do chainéil."
-label = "Taispeáin teachtaireachtaí earráide (Cainéal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Seol teachtaireachtaí earráide próiseála chuig cainéil."
-label = "Taispeáin earráidí próiseála (Cainéal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Cuir faoi chois an freagra \"Gan cáipéis bhailí\" do uaslódálacha cainéil."
-label = "Taispeáin \"Gan cáipéis bhailí\" (Cainéal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Rialaigh an seolann an bot teachtaireachtaí aiseolais ar chor ar bith."
-label = "Cumasaigh Aiseolas"
-
-[admin.settings.telegram.feedback.user]
-title = "Rialacha Aiseolais Úsáideora"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Taispeáin teachtaireachtaí earráide mionsonraithe d’úsáideoirí."
-label = "Taispeáin teachtaireachtaí earráide (Úsáideoir)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Seol teachtaireachtaí earráide próiseála chuig úsáideoirí."
-label = "Taispeáin earráidí próiseála (Úsáideoir)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Cuir faoi chois an freagra \"Gan cáipéis bhailí\" d’uaslódálacha úsáideoirí."
-label = "Taispeáin \"Gan cáipéis bhailí\" (Úsáideoir)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Fillteán faoin eolaire pipeline ina stóráiltear comhaid Telegram isteach."
-label = "Fillteán Isteach"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "An t-eatramh idir sheiceálacha le haghaidh nuashonruithe nua Telegram."
-label = "Eatramh Seiceála (ms)"
-
-[admin.settings.telegram.processing]
-description = "Rialaigh eatraimh sheiceála agus teorainneacha ama próiseála d’uaslódálacha Telegram."
-title = "Próiseáil"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Uasmhéid ama le fanacht le tasc próiseála sula dtuairiscítear earráid."
-label = "Teorainn Ama Próiseála (soicind)"
-
 [admin.settings.unsavedChanges]
 cancel = "Lean ar eagarthóireacht"
 discard = "Cuir athruithe i leataobh"
@@ -1894,12 +1798,6 @@ japanese = "Seapánach"
 korean = "Cóiréach"
 roman = "Rómhánach"
 thai = "Téalannach"
-
-[analytics]
-learnMore = "Foghlaim tuilleadh faoinár n-anailísíocht"
-paragraph1 = "Tá anailísíocht roghnach ag Scripta chun cabhrú linn an táirge a fheabhsú. Ní rianaímid aon fhaisnéis phearsanta ná ábhar comhad."
-paragraph2 = "Smaoinigh le do thoil ar anailísíocht a chumasú chun cabhrú le Scripta fás agus chun ligean dúinn ár n-úsáideoirí a thuiscint níos fearr."
-title = "Ar mhaith leat cabhrú le Scripta a dhéanamh níos fearr?"
 
 [annotate]
 tags = "anótáil,aibhsigh,tarraing,marcáil,nóta tráchta,nótaí,athbhreithniú,redline,aiseolas,uirlisí marcála,nótaí greamaitheacha,cruthanna,saigheada,bosca téacs,lámhshaor"
@@ -3346,45 +3244,6 @@ any = "Aon cheann"
 images = "Íomhánna"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Ceart go leor"
-acceptNecessaryBtn = "Níl, go raibh maith agat"
-showPreferencesBtn = "Bainistigh sainroghanna"
-title = "Conas a Úsáidimid Fianáin"
-
-[cookieBanner.popUp.description]
-1 = "Úsáidimid cookies agus teicneolaíochtaí eile chun go n-oibreoidh Scripta níos fearr duit - ag cabhrú linn ár n-uirlisí a fheabhsú agus gnéithe a thógáil a thaitneoidh leat."
-2 = "Mura mian leat, ní chuirfear ar chumas ach na fianáin riachtanacha atá riachtanach chun go n-oibreoidh rudaí go réidh má chliceálann tú ar 'Níl Go raibh maith agat'."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Glac le gach rud"
-acceptNecessaryBtn = "Diúltaigh do chách"
-closeIconLabel = "Dún an mhodal"
-savePreferencesBtn = "Sábháil sainroghanna"
-serviceCounterLabel = "Seirbhís|Seirbhísí"
-subtitle = "Úsáid Fianáin"
-title = "Lárionad Sainroghanna Toilithe"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Cabhraíonn na cookies seo linn tuiscint a fháil ar conas atá ár n-uirlisí á n-úsáid, ionas gur féidir linn díriú ar na gnéithe is mó a bhfuil meas ag ár bpobal orthu a thógáil. Bí cinnte de - ní féidir le Scripta ábhar na ndoiciméad a n-oibríonn tú leo a rianú agus ní dhéanfaidh sé sin choíche."
-title = "Anailísíocht"
-
-[cookieBanner.preferencesModal.description]
-1 = "Úsáideann Scripta fianáin agus teicneolaíochtaí cosúil leo chun do thaithí a fheabhsú agus chun tuiscint a fháil ar conas a úsáidtear ár n-uirlisí. Cabhraíonn sé seo linn feidhmíocht a fheabhsú, na gnéithe a bhfuil cúram agat fúthu a fhorbairt, agus tacaíocht leanúnach a sholáthar dár n-úsáideoirí."
-2 = "Ní féidir le Scripta - agus ní dhéanfaidh sé choíche - ábhar na ndoiciméad a úsáideann tú a rianú ná rochtain a fháil air."
-3 = "Tá do phríobháideachas agus do mhuinín i gcroílár ár gcuid oibre."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Tá na cookies seo riachtanach chun go bhfeidhmeoidh an suíomh gréasáin i gceart. Cumasaíonn siad príomhghnéithe cosúil le do roghanna príobháideachais a shocrú, logáil isteach, agus foirmeacha a líonadh - sin an fáth nach féidir iad a mhúchadh."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Fianáin Riachtanacha go Docht"
-2 = "Cumasaithe i gcónaí"
-
-[cookieBanner.services]
-posthog = "Anailísíocht PostHog"
-scarf = "Scairf Picteilín"
-
 [createPortfolio]
 coverTitle = "Teideal an leathanaigh chlúdaigh"
 coverTitlePlaceholder = "Punann PDF"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Níorbh fhéidir cur leis: {{names}}"
 fileUnavailable = "Níl {{name}} ar fáil a thuilleadh."
 folderPath = "Conair fillteáin"
 fromComputer = "Ó do ríomhaire"
-fromPhone = "Ó d'fhón"
 limit = "Roghnaigh suas le {{count}} comhad."
 selectedLimit = "{{count}} as {{limit}} roghnaithe"
 selectVersion = "Roghnaigh leagan {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Díghléas"
 unmountFolderBody = "Díghléas \"{{name}}\"? Fanann an fillteán agus a chomhaid ar do dhiosca."
 unmountFolderTitle = "Díghléas ó Scripta?"
 upload = "Uaslódáil"
-uploadFromMobile = "Uaslódáil ón bhfón póca"
 versionActions = "Gníomhartha leagain"
 versionCollapse = "Fill lárleaganacha"
 versionHistory = "Stair leaganacha"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,as líne,scoite,gan idirlíon,dícheangailte,slán,aonrú lí
 title = "Socrú Air-gapped"
 
 [home.devApi]
-desc = "Nasc le doiciméadú API"
 tags = "API,forbairt,doiciméadú,forbróir,REST,comhtháthú,endpoints,clárúil,uathoibriú,scripteáil"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Nasc le treoir scantha fillteán uathoibrithe"
 tags = "uathoibriú,fillteán,scanadh,watch folder,hot folder,próiseáil uathoibríoch,baisc,déan monatóireacht ar fhillteán,uathphróiseáil,monatóireacht fillteáin"
 title = "Scanadh Fillteán Uathoibríoch"
 
@@ -5011,7 +4866,6 @@ accessibility = "Inrochtaineacht"
 cookie = "Polasaí Fianán"
 impressum = "Impressum"
 privacy = "Polasaí Príobháideachta"
-showCookieBanner = "Sainroghanna Fianán"
 terms = "Téarmaí agus Coinníollacha"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Sórtáil Comhaid"
 title = "Forbhreathnú ar Shocruithe Cumaisc"
 
 [mobileScanner]
-addMore = "Cuir Tuilleadh Leis"
-back = "Ar ais"
-camera = "Ceamara"
-cameraAccessDenied = "Diúltaíodh rochtain ceamara. Cumasaigh rochtain ceamara le do thoil."
-cameraDescription = "Scan doiciméid ag baint úsáide as ceamara do ghléis le braiteadh imeall uathoibríoch"
-capture = "Gabh Grianghraf"
-chooseMethod = "Roghnaigh Modh Uaslódála"
-chooseMethodDescription = "Roghnaigh conas is mian leat doiciméid a scanadh agus a uaslódáil"
-clearAll = "Glan Uile"
-closeTabHint = "Is féidir leat an cluaisín seo a dhúnadh anois."
-dismiss = "Díbhe"
-edgeDetection = "Braith Imeall"
-fileDescription = "Uaslódáil grianghraif nó doiciméid atá ann cheana féin ó do ghléas"
-fileReadFailed = "Níorbh fhéidir an comhad sin a léamh."
-fileUpload = "Uaslódáil Comhad"
-flashlight = "Splanc"
-httpsRequired = "Éilíonn rochtain ceamara HTTPS nó localhost. Bain úsáid as HTTPS nó rochtain trí localhost."
-imageCount_one = "{{count}} íomhá"
-imageCount_other = "{{count}} íomhá"
-imagePosition = "Íomhá {{index}} as {{total}}"
-invalidFileType = "Roghnaigh comhad íomhá, le do thoil."
-noSessionMessage = "Scanáil cód QR bailí le do thoil chun rochtain a fháil ar an leathanach seo."
-processing = "Ag Próiseáil..."
-remove = "Bain"
-retake = "Athghlac"
-scanAnother = "Scan ceann eile"
-selectFilesPrompt = "Roghnaigh comhaid le huaslódáil"
-selectImages = "Roghnaigh Íomhánna"
-sessionExpired = "Tá an seisiún seo imithe in éag. Athnuachan agus déan iarracht arís."
-sessionInvalid = "Earráid Seisiúin"
-sessionNotFound = "Níor aimsíodh an seisiún. Athnuachan agus déan iarracht arís."
-sessionValidationError = "Ní féidir an seisiún a fhíorú. Déan iarracht arís."
-startingCamera = "Ceamara á thosú…"
 title = "Scanóir Soghluaiste"
-uploadFailed = "Theip ar an uaslódáil. Déan iarracht arís."
-uploading = "Ag uaslódáil..."
-uploadSuccess = "Uaslódáil Rathúil!"
-uploadSuccessMessage = "Tá do chuid íomhánna aistrithe."
-uploadWithCount = "Uaslódáil ({{total}})"
-validating = "Ag bailíochtú an tseisiúin..."
 
 [mobileSign]
 clear = "Glan"
@@ -5146,17 +4961,6 @@ placeholder = "D’ainm"
 previewPlaceholder = "Réamhamharc sínithe"
 
 [mobileUpload]
-description = "Scan an cód QR seo le do ghléas soghluaiste chun grianghraif a uaslódáil go díreach chuig an leathanach seo."
-descriptionNoConvert = "Scanáil chun grianghraif a uaslódáil ó do ghléas soghluaiste."
-error = "Earráid Ceangail"
-expiryWarning = "Seisiún ag Dul in Éag go Luath"
-expiryWarningMessage = "Rachaidh an cód QR seo in éag i {{seconds}} soicind. Ginfear cód nua go huathoibríoch."
-filesReceived_one = "Fuarthas {{count}} chomhad"
-filesReceived_other = "Fuarthas {{count}} chomhad"
-instructions = "Oscail an aip ceamara ar do ghuthán agus scan an cód seo. Aistreofar comhaid go díreach idir gléasanna."
-instructionsNoConvert = "Scanáil le ceamara do ghutháin chun comhaid a uaslódáil."
-pollingError = "Earráid ag seiceáil comhad"
-sessionCreateError = "Theip ar chruthú seisiúin"
 title = "Uaslódáil ó Shoghluaiste"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Téarmaí, polasaí príobháideachais agus do roghanna fianán."
 label = "Dlíthiúil"
 title = "Dlíthiúil"
 
-[settings.legal.cookiePreferences]
-description = "Athbhreithnigh nó athraigh do roghanna toilithe fianán."
-manage = "Bainistigh"
-
 [settings.legal.documents]
 description = "Polasaithe agus faisnéis dhlíthiúil don tseirbhís seo."
 title = "Doiciméid Dhlíthiúla"
@@ -8352,7 +8152,6 @@ update = "Nuashonraigh an focal faire"
 [settings.securityAuth]
 connections = "Síniú isteach aonair"
 security = "Síniú isteach & slándáil"
-telegram = "Telegram"
 title = "Slándáil & síniú isteach"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Uirlisí"
 title = "Suirbhé Scripta"
 
 [swagger]
-clickHere = "cliceáil anseo"
-fallback = "Mura n-osclaíodh é go huathoibríoch,"
-opening = "Swagger UI á oscailt i gcluaisín nua..."
 tags = "api,doiciméadú,swagger,críochphointí,forbairt"
 title = "Doiciméadú API"
 

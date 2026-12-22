@@ -195,5 +195,11 @@ class PdfJsonFontServiceTest {
         Field field = target.getClass().getDeclaredField(fieldName);
         field.setAccessible(true);
         field.set(target, value);
+        if (fieldName.endsWith("CffConverterAvailable")) {
+            // A set availability stands in for the probe, so the service must not rerun it.
+            Field probed = target.getClass().getDeclaredField("convertersProbed");
+            probed.setAccessible(true);
+            probed.set(target, true);
+        }
     }
 }

@@ -6,7 +6,6 @@ import { ActionIcon } from "@app/ui/ActionIcon";
 import { Tooltip } from "@app/components/shared/Tooltip";
 import { useFileSelectors } from "@app/contexts/FileContext";
 import { thumbnailGenerationService } from "@app/services/thumbnailGenerationService";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import {
   TrackPage,
   isSourcePage,
@@ -142,12 +141,11 @@ export function TrackPageViewModal({
           {page.kind === "blank" ? (
             <BlankPagePreview page={page} placement="view" />
           ) : src ? (
-            <PrivateContent>
+            <>
               <img
                 className={[
                   styles.pageViewImage,
                   quarterTurn ? styles.pageViewQuarter : "",
-                  "ph-no-capture",
                 ]
                   .filter(Boolean)
                   .join(" ")}
@@ -155,7 +153,7 @@ export function TrackPageViewModal({
                 alt=""
                 style={{ transform: `rotate(${page.rotation}deg)` }}
               />
-            </PrivateContent>
+            </>
           ) : failed ? (
             <Text c="dimmed" size="sm">
               {t("pageTracks.viewError", "Couldn't render this page")}

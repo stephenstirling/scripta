@@ -15,9 +15,6 @@ export interface AppConfig {
   shouldShowUpdate?: boolean;
   enableAlphaFunctionality?: boolean;
   scriptaOfficeConversion?: boolean;
-  enableAnalytics?: boolean | null;
-  enablePosthog?: boolean | null;
-  enableScarf?: boolean | null;
   enableDesktopInstallSlide?: boolean;
   /** False strips the hidden novelty features - see useSecretClicks. */
   enableEasterEggs?: boolean;
@@ -41,12 +38,7 @@ export interface AppConfig {
   SSOAutoLogin?: boolean;
   serverCertificateEnabled?: boolean;
   hardwareSigningAvailable?: boolean;
-  enableMobileScanner?: boolean;
   enableMobileSignature?: boolean;
-  mobileScannerConvertToPdf?: boolean;
-  mobileScannerImageResolution?: string;
-  mobileScannerPageFormat?: string;
-  mobileScannerStretchToFit?: boolean;
   appVersion?: string;
   machineType?: string;
   activeSecurity?: boolean;

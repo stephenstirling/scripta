@@ -1767,102 +1767,6 @@ label = "Megosztási linkek engedélyezése"
 description = "Engedélyezi több résztvevős dokumentum-aláírási munkamenetek létrehozását. A szerveres fájltárolás engedélyezése szükséges."
 title = "Csoportos aláírás engedélyezése"
 
-[admin.settings.telegram]
-description = "A Telegram bot csatlakozásának, hozzáférésének és visszajelzési viselkedésének konfigurálása."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Korlátozza, mely felhasználók vagy csatornák léphetnek kapcsolatba a bottal."
-title = "Hozzáférés-szabályozás"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Adja meg a Telegram csatornaazonosítókat, amelyek használhatják a botot."
-label = "Engedélyezett csatornaazonosítók"
-placeholder = "Adjon hozzá csatornaazonosítót és nyomja meg az entert"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Adja meg a Telegram felhasználóazonosítókat, akik használhatják a botot."
-label = "Engedélyezett felhasználóazonosítók"
-placeholder = "Adjon hozzá azonosítót és nyomja meg az entert"
-
-[admin.settings.telegram.botToken]
-description = "A BotFather által biztosított API token a Telegram bothoz."
-label = "Bot token"
-
-[admin.settings.telegram.botUsername]
-description = "A Telegram bot nyilvános felhasználóneve."
-label = "Bot felhasználónév"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "A csevegés azonosítójának hozzáfűzése a bejövő fájlmappákhoz, hogy csevegésenként elkülönüljenek a feltöltések."
-label = "Egyedi mappautótag használata"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Bekapcsolva csak a listában szereplő csatornaazonosítók használhatják a botot."
-label = "Csak megadott csatornaazonosítók engedélyezése"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Bekapcsolva csak a listában szereplő felhasználóazonosítók használhatják a botot."
-label = "Csak megadott felhasználóazonosítók engedélyezése"
-
-[admin.settings.telegram.enabled]
-description = "Lehetővé teszi a felhasználóknak a Scripta használatát a beállított Telegram botján keresztül."
-label = "Telegram bot engedélyezése"
-
-[admin.settings.telegram.feedback]
-description = "Válassza ki, mikor küldjön a bot visszajelzést a felhasználóknak és csatornáknak."
-title = "Visszajelzések"
-
-[admin.settings.telegram.feedback.channel]
-title = "Csatorna visszajelzési szabályok"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Részletes hibaüzenetek megjelenítése csatornák számára."
-label = "Hibaüzenetek megjelenítése (csatorna)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Feldolgozási hibaüzenetek küldése csatornáknak."
-label = "Feldolgozási hibák megjelenítése (csatorna)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "A „nincs érvényes dokumentum” válasz elnyomása csatorna feltöltéseknél."
-label = "„Nincs érvényes dokumentum” megjelenítése (csatorna)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Szabályozza, küld-e a bot egyáltalán visszajelzéseket."
-label = "Visszajelzések engedélyezése"
-
-[admin.settings.telegram.feedback.user]
-title = "Felhasználói visszajelzési szabályok"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Részletes hibaüzenetek megjelenítése felhasználók számára."
-label = "Hibaüzenetek megjelenítése (felhasználó)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Feldolgozási hibaüzenetek küldése felhasználóknak."
-label = "Feldolgozási hibák megjelenítése (felhasználó)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "A „nincs érvényes dokumentum” válasz elnyomása felhasználói feltöltéseknél."
-label = "„Nincs érvényes dokumentum” megjelenítése (felhasználó)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "A pipeline könyvtár alatti mappa, ahová a beérkező Telegram fájlok kerülnek."
-label = "Bejövő mappa"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Az új Telegram frissítések ellenőrzései közti időköz."
-label = "Lekérdezési időköz (ms)"
-
-[admin.settings.telegram.processing]
-description = "A lekérdezési időközök és időkorlátok szabályozása a Telegram feltöltésekhez."
-title = "Feldolgozás"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximális várakozási idő egy feldolgozási feladatra hiba jelentése előtt."
-label = "Feldolgozási időkorlát (másodperc)"
-
 [admin.settings.unsavedChanges]
 cancel = "Szerkesztés folytatása"
 discard = "Módosítások elvetése"
@@ -1894,12 +1798,6 @@ japanese = "Japán"
 korean = "Koreai"
 roman = "Latin"
 thai = "thai"
-
-[analytics]
-learnMore = "További információ az analitikánkról"
-paragraph1 = "A Scripta választható analitikát használ, hogy segítsen javítani a terméket. Nem követünk semmilyen személyes információt vagy fájltartalmat."
-paragraph2 = "Kérjük, fontolja meg az analitika engedélyezését, hogy segítse a Scripta növekedését és jobban megérthessük felhasználóink igényeit."
-title = "Szeretne segíteni a Scripta fejlesztésében?"
 
 [annotate]
 tags = "jegyzetelés,kiemelés,rajzolás,jelölés,megjegyzés,jegyzetek,áttekintés,korrektúra,visszajelzés,jelölő eszközök,öntapadós jegyzetek,alakzatok,nyilak,szövegdoboz,szabadkézi"
@@ -3346,45 +3244,6 @@ any = "Bármely"
 images = "Képek"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Elfogadom"
-acceptNecessaryBtn = "Nem, köszönöm"
-showPreferencesBtn = "Preferenciák kezelése"
-title = "Hogy használjuk a sütiket"
-
-[cookieBanner.popUp.description]
-1 = "Cookie-kat és más technológiákat használunk, hogy a Scripta jobban működjön Önnek – segítve eszközeink fejlesztését és olyan funkciók építését, amelyeket szeretni fog."
-2 = "Ha inkább nem szeretné, a „Nem, köszönöm” gombra kattintva csak a zökkenőmentes működéshez szükséges alapvető cookie-k lesznek engedélyezve."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Minden süti elfogadása"
-acceptNecessaryBtn = "Csak a szükséges sütik elfogadása"
-closeIconLabel = "Bezárás"
-savePreferencesBtn = "Preferenciák mentése"
-serviceCounterLabel = "Szolgáltatás|Szolgáltatások"
-subtitle = "Süti használat"
-title = "Beleegyezési preferenciák központja"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Ezek a cookie-k segítenek megérteni, hogyan használják eszközeinket, így azokra a funkciókra összpontosíthatunk, amelyeket közösségünk a legtöbbre értékel. Biztos lehet benne – a Scripta nem tudja és soha nem fogja követni az Ön által kezelt dokumentumok tartalmát."
-title = "Adatelemzések"
-
-[cookieBanner.preferencesModal.description]
-1 = "A Scripta sütiket és hasonló technológiákat használ az Ön élményének javítása, valamint eszközeink használatának megértése érdekében. Ez segít nekünk abban, hogy javítsuk a teljesítményt, fejlesszük az Ön számára fontos funkciókat, és folyamatos támogatást nyújtsunk felhasználóinknak."
-2 = "A Scripta nem tudja – és soha nem fogja – követni vagy elérni az Ön által használt dokumentumok tartalmát."
-3 = "Az Ön bizalma és adatainak védelme a tevékenységünk középpontjában áll."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Ezek a cookie-k elengedhetetlenek a webhely megfelelő működéséhez. Lehetővé teszik az alapvető funkciókat, például az adatvédelmi beállítások megadását, a bejelentkezést és az űrlapok kitöltését – ezért nem kapcsolhatók ki."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Szükséges sütik"
-2 = "Mindig aktív"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Borítólap címe"
 coverTitlePlaceholder = "PDF portfólió"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Nem sikerült hozzáadni: {{names}}"
 fileUnavailable = "{{name}} már nem érhető el."
 folderPath = "Mappa elérési útja"
 fromComputer = "A számítógépéről"
-fromPhone = "A telefonjáról"
 limit = "Válassz legfeljebb {{count}} fájlt."
 selectedLimit = "{{count}} / {{limit}} kiválasztva"
 selectVersion = "{{version}} verzió kiválasztása"
@@ -3979,7 +3837,6 @@ unmount = "Leválasztás"
 unmountFolderBody = "Leválasztod ezt: „{{name}}”? A mappa és a fájljai a lemezeden maradnak."
 unmountFolderTitle = "Leválasztás a Scriptaből?"
 upload = "Feltöltés"
-uploadFromMobile = "Feltöltés mobilról"
 versionActions = "Verzióműveletek"
 versionCollapse = "Köztes verziók összecsukása"
 versionHistory = "Verzióelőzmények"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,izolált,nincs internet,leválasztott,biztonságos,h�
 title = "Air-gapped beállítás"
 
 [home.devApi]
-desc = "Hivatkozás az API-dokumentációra"
 tags = "API,fejlesztés,dokumentáció,fejlesztő,REST,integráció,endpoints,programozott,automatizálás,szkriptelés"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Hivatkozás az automatikus mappaszkennelés útmutatójára"
 tags = "automatizálás,mappa,szkennelés,figyelt mappa,hot folder,automatikus feldolgozás,kötegelt,mappa figyelése,automatikus feldolgozás,mappafelügyelet"
 title = "Automatikus mappaszkennelés"
 
@@ -5011,7 +4866,6 @@ accessibility = "Akadálymentesítési nyilatkozat"
 cookie = "Süti szabályzat"
 impressum = "Impresszum"
 privacy = "Adatvédelmi irányelvek"
-showCookieBanner = "Süti beállítások"
 terms = "Felhasználási feltételek"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Fájlok rendezése"
 title = "Összefűzési beállítások áttekintése"
 
 [mobileScanner]
-addMore = "További hozzáadása"
-back = "Vissza"
-camera = "Kamera"
-cameraAccessDenied = "Kamera-hozzáférés megtagadva. Engedélyezze a kamerához való hozzáférést."
-cameraDescription = "Dokumentumok szkennelése az eszköz kamerájával, automatikus szegélyfelismeréssel"
-capture = "Fénykép készítése"
-chooseMethod = "Feltöltési mód választása"
-chooseMethodDescription = "Válassza ki, hogyan kíván dokumentumokat szkennelni és feltölteni"
-clearAll = "Összes törlése"
-closeTabHint = "Most bezárhatod ezt a lapot."
-dismiss = "Elvetés"
-edgeDetection = "Szegélyfelismerés"
-fileDescription = "Létező fotók vagy dokumentumok feltöltése az eszközről"
-fileReadFailed = "Nem sikerült beolvasni azt a fájlt."
-fileUpload = "Fájlfeltöltés"
-flashlight = "Zseblámpa"
-httpsRequired = "A kameraeléréshez HTTPS vagy localhost szükséges. Használjon HTTPS-t, vagy érje el localhoston keresztül."
-imageCount_one = "{{count}} kép"
-imageCount_other = "{{count}} kép"
-imagePosition = "{{index}}. kép / {{total}}"
-invalidFileType = "Kérjük, válassz képfájlt."
-noSessionMessage = "Kérjük, érvényes QR-kód beolvasásával érje el ezt az oldalt."
-processing = "Feldolgozás..."
-remove = "Eltávolítás"
-retake = "Újrafotózás"
-scanAnother = "Másik beolvasása"
-selectFilesPrompt = "Válassza ki a feltöltendő fájlokat"
-selectImages = "Képek kiválasztása"
-sessionExpired = "A munkamenet lejárt. Frissítsen, és próbálja újra."
-sessionInvalid = "Munkamenet hiba"
-sessionNotFound = "A munkamenet nem található. Frissítsen, és próbálja újra."
-sessionValidationError = "Nem sikerült ellenőrizni a munkamenetet. Próbálja újra."
-startingCamera = "Kamera indítása…"
 title = "Mobil szkenner"
-uploadFailed = "A feltöltés nem sikerült. Próbálja újra."
-uploading = "Feltöltés..."
-uploadSuccess = "Sikeres feltöltés!"
-uploadSuccessMessage = "A képei átkerültek."
-uploadWithCount = "Feltöltés ({{total}})"
-validating = "Munkamenet ellenőrzése..."
 
 [mobileSign]
 clear = "Törlés"
@@ -5146,17 +4961,6 @@ placeholder = "A neved"
 previewPlaceholder = "Aláírás előnézete"
 
 [mobileUpload]
-description = "Szkenneljen a fotók feltöltéséhez. A képek automatikusan PDF-be konvertálódnak."
-descriptionNoConvert = "Szkenneljen a fotók feltöltéséhez a mobileszközéről."
-error = "Kapcsolódási hiba"
-expiryWarning = "A munkamenet hamarosan lejár"
-expiryWarningMessage = "Ez a QR-kód {{seconds}} másodperc múlva lejár. Új kód automatikusan generálódik."
-filesReceived_one = "{{count}} fájl érkezett"
-filesReceived_other = "{{count}} fájl érkezett"
-instructions = "Olvassa be a telefon kamerájával. A képek automatikusan PDF-be konvertálódnak."
-instructionsNoConvert = "Olvassa be a telefon kamerájával a fájlok feltöltéséhez."
-pollingError = "Hiba a fájlok ellenőrzésekor"
-sessionCreateError = "Nem sikerült létrehozni a munkamenetet"
 title = "Feltöltés mobilról"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Feltételek, adatvédelmi szabályzat és cookie-beállítások."
 label = "Jogi"
 title = "Jogi"
 
-[settings.legal.cookiePreferences]
-description = "Tekintsd át vagy módosítsd a cookie-hozzájárulási beállításaidat."
-manage = "Kezelés"
-
 [settings.legal.documents]
 description = "Szabályzatok és jogi információk ehhez a szolgáltatáshoz."
 title = "Jogi dokumentumok"
@@ -8352,7 +8152,6 @@ update = "Jelszó frissítése"
 [settings.securityAuth]
 connections = "Egyszeri bejelentkezés"
 security = "Bejelentkezés és biztonság"
-telegram = "Telegram"
 title = "Biztonság és bejelentkezés"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Eszközök"
 title = "Scripta felmérés"
 
 [swagger]
-clickHere = "kattintson ide"
-fallback = "Ha nem nyílt meg automatikusan,"
-opening = "Swagger UI megnyitása új lapon..."
 tags = "api,dokumentáció,swagger,végpontok,fejlesztés"
 title = "API-dokumentáció"
 

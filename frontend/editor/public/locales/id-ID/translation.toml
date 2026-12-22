@@ -1767,102 +1767,6 @@ label = "Aktifkan Tautan Berbagi"
 description = "Izinkan pengguna membuat sesi penandatanganan dokumen multi-peserta. Memerlukan penyimpanan file di server diaktifkan."
 title = "Aktifkan Penandatanganan Grup"
 
-[admin.settings.telegram]
-description = "Konfigurasikan konektivitas bot Telegram, kontrol akses, dan perilaku umpan balik."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Batasi pengguna atau channel mana yang dapat berinteraksi dengan bot."
-title = "Kontrol Akses"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Masukkan ID channel Telegram yang diizinkan berinteraksi dengan bot."
-label = "ID Channel yang Diizinkan"
-placeholder = "Tambahkan ID channel lalu tekan Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Masukkan ID pengguna Telegram yang diizinkan berinteraksi dengan bot."
-label = "ID Pengguna yang Diizinkan"
-placeholder = "Tambahkan ID pengguna lalu tekan Enter"
-
-[admin.settings.telegram.botToken]
-description = "Token API yang diberikan oleh BotFather untuk bot Telegram Anda."
-label = "Token Bot"
-
-[admin.settings.telegram.botUsername]
-description = "Nama pengguna publik bot Telegram Anda."
-label = "Nama Pengguna Bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Tambahkan ID obrolan ke folder file masuk untuk memisahkan unggahan per obrolan."
-label = "Gunakan Akhiran Folder Kustom"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Saat diaktifkan, hanya ID channel yang terdaftar yang dapat menggunakan bot."
-label = "Izinkan ID Channel Tertentu"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Saat diaktifkan, hanya ID pengguna yang terdaftar yang dapat menggunakan bot."
-label = "Izinkan ID Pengguna Tertentu"
-
-[admin.settings.telegram.enabled]
-description = "Izinkan pengguna berinteraksi dengan Scripta melalui bot Telegram yang Anda konfigurasi."
-label = "Aktifkan Bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Pilih kapan bot harus mengirim umpan balik ke pengguna dan channel."
-title = "Pesan Umpan Balik"
-
-[admin.settings.telegram.feedback.channel]
-title = "Aturan Umpan Balik Channel"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Tampilkan pesan kesalahan terperinci untuk channel."
-label = "Tampilkan pesan kesalahan (Channel)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Kirim pesan kesalahan pemrosesan ke channel."
-label = "Tampilkan kesalahan pemrosesan (Channel)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Sembunyikan respons tidak ada dokumen yang valid untuk unggahan channel."
-label = "Tampilkan \"Tidak ada dokumen yang valid\" (Channel)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kendalikan apakah bot mengirim pesan umpan balik sama sekali."
-label = "Aktifkan Umpan Balik"
-
-[admin.settings.telegram.feedback.user]
-title = "Aturan Umpan Balik Pengguna"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Tampilkan pesan kesalahan terperinci untuk pengguna."
-label = "Tampilkan pesan kesalahan (Pengguna)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Kirim pesan kesalahan pemrosesan ke pengguna."
-label = "Tampilkan kesalahan pemrosesan (Pengguna)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Sembunyikan respons tidak ada dokumen yang valid untuk unggahan pengguna."
-label = "Tampilkan \"Tidak ada dokumen yang valid\" (Pengguna)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Folder di bawah direktori pipeline tempat file Telegram masuk disimpan."
-label = "Folder Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval antara pemeriksaan pembaruan Telegram baru."
-label = "Interval Polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kendalikan interval polling dan batas waktu pemrosesan untuk unggahan Telegram."
-title = "Pemrosesan"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Waktu maksimum menunggu pekerjaan pemrosesan sebelum melaporkan kesalahan."
-label = "Batas Waktu Pemrosesan (detik)"
-
 [admin.settings.unsavedChanges]
 cancel = "Lanjutkan Mengedit"
 discard = "Buang Perubahan"
@@ -1894,12 +1798,6 @@ japanese = "Jepang"
 korean = "Korea"
 roman = "Romawi"
 thai = "Thai"
-
-[analytics]
-learnMore = "Pelajari lebih lanjut tentang analytics kami"
-paragraph1 = "Scripta memiliki analytics opt-in untuk membantu kami meningkatkan produk. Kami tidak melacak informasi pribadi atau isi file apa pun."
-paragraph2 = "Silakan pertimbangkan untuk mengaktifkan analitik agar Scripta dapat berkembang dan untuk memungkinkan kami memahami pengguna kami dengan lebih baik."
-title = "Apakah Anda ingin membantu membuat Scripta lebih baik?"
 
 [annotate]
 tags = "anotasi,sorot,gambar,markup,komentar,catatan,tinjau,redline,umpan balik,alat markup,catatan tempel,bentuk,panah,kotak teks,freehand"
@@ -3346,45 +3244,6 @@ any = "Apa pun"
 images = "Gambar"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Oke"
-acceptNecessaryBtn = "Tidak, terima kasih"
-showPreferencesBtn = "Kelola preferensi"
-title = "Bagaimana kami menggunakan Cookie"
-
-[cookieBanner.popUp.description]
-1 = "Kami menggunakan cookies dan teknologi lain agar Scripta bekerja lebih baik untuk Anda-membantu kami meningkatkan alat kami dan terus membangun fitur yang akan Anda sukai."
-2 = "Jika Anda memilih tidak, mengeklik 'No Thanks' hanya akan mengaktifkan cookies penting yang diperlukan agar semuanya berjalan lancar."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Terima semua"
-acceptNecessaryBtn = "Tolak semua"
-closeIconLabel = "Tutup modal"
-savePreferencesBtn = "Simpan preferensi"
-serviceCounterLabel = "Layanan|Layanan"
-subtitle = "Penggunaan Cookie"
-title = "Pusat Preferensi Persetujuan"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Cookies ini membantu kami memahami bagaimana alat kami digunakan, sehingga kami dapat fokus membangun fitur yang paling dihargai komunitas kami. Tenang saja-Scripta tidak dapat dan tidak akan pernah melacak isi dokumen yang Anda kerjakan."
-title = "Analitik"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman Anda dan memahami bagaimana alat kami digunakan. Ini membantu kami meningkatkan kinerja, mengembangkan fitur yang Anda pedulikan, dan memberikan dukungan berkelanjutan kepada pengguna kami."
-2 = "Scripta tidak dapat-dan tidak akan pernah-melacak atau mengakses isi dokumen yang Anda gunakan."
-3 = "Privasi dan kepercayaan Anda adalah inti dari apa yang kami lakukan."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Cookies ini penting agar website berfungsi dengan benar. Cookies ini mengaktifkan fitur inti seperti mengatur preferensi privasi, login, dan mengisi formulir-itulah sebabnya tidak dapat dinonaktifkan."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookie yang Sangat Diperlukan"
-2 = "Selalu Diaktifkan"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Judul halaman sampul"
 coverTitlePlaceholder = "Portfolio PDF"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Tidak dapat menambahkan: {{names}}"
 fileUnavailable = "{{name}} tidak lagi tersedia."
 folderPath = "Jalur folder"
 fromComputer = "Dari komputer Anda"
-fromPhone = "Dari ponsel Anda"
 limit = "Pilih hingga {{count}} file."
 selectedLimit = "{{count}} dari {{limit}} dipilih"
 selectVersion = "Pilih versi {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Lepas kaitan"
 unmountFolderBody = "Lepas kaitan \"{{name}}\"? Folder dan filenya tetap berada di disk Anda."
 unmountFolderTitle = "Lepas kaitan dari Scripta?"
 upload = "Unggah"
-uploadFromMobile = "Unggah dari Ponsel"
 versionActions = "Tindakan versi"
 versionCollapse = "Ciutkan versi tengah"
 versionHistory = "Riwayat versi"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,terisolasi,tanpa internet,terputus,aman,isolasi jarin
 title = "Penyiapan Air-gapped"
 
 [home.devApi]
-desc = "Tautan ke dokumentasi API"
 tags = "API,pengembangan,dokumentasi,pengembang,REST,integrasi,endpoints,programatik,otomasi,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Tautan ke panduan pemindaian folder otomatis"
 tags = "otomasi,folder,pemindaian,watch folder,hot folder,pemrosesan otomatis,batch,pantau folder,proses otomatis,pemantauan folder"
 title = "Pemindaian Folder Otomatis"
 
@@ -5011,7 +4866,6 @@ accessibility = "Aksesibilitas"
 cookie = "Kebijakan Kuki"
 impressum = "Impresum"
 privacy = "Kebijakan Privasi"
-showCookieBanner = "Preferensi Cookie"
 terms = "Syarat dan Ketentuan"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Urutkan File"
 title = "Ringkasan Pengaturan Gabung"
 
 [mobileScanner]
-addMore = "Tambahkan Lagi"
-back = "Kembali"
-camera = "Kamera"
-cameraAccessDenied = "Akses kamera ditolak. Harap aktifkan akses kamera."
-cameraDescription = "Pindai dokumen menggunakan kamera perangkat Anda dengan deteksi tepi otomatis"
-capture = "Ambil Foto"
-chooseMethod = "Pilih Metode Unggah"
-chooseMethodDescription = "Pilih cara Anda ingin memindai dan mengunggah dokumen"
-clearAll = "Hapus Semua"
-closeTabHint = "Anda dapat menutup tab ini sekarang."
-dismiss = "Tutup"
-edgeDetection = "Deteksi Tepi"
-fileDescription = "Unggah foto atau dokumen yang sudah ada dari perangkat Anda"
-fileReadFailed = "Tidak dapat membaca file tersebut."
-fileUpload = "Unggah File"
-flashlight = "Senter"
-httpsRequired = "Akses kamera memerlukan HTTPS atau localhost. Harap gunakan HTTPS atau akses melalui localhost."
-imageCount_one = "{{count}} gambar"
-imageCount_other = "{{count}} gambar"
-imagePosition = "Gambar {{index}} dari {{total}}"
-invalidFileType = "Silakan pilih file gambar."
-noSessionMessage = "Harap pindai Kode QR yang valid untuk mengakses halaman ini."
-processing = "Memproses..."
-remove = "Hapus"
-retake = "Ambil Ulang"
-scanAnother = "Pindai yang lain"
-selectFilesPrompt = "Pilih file untuk diunggah"
-selectImages = "Pilih Gambar"
-sessionExpired = "Sesi ini telah kedaluwarsa. Harap segarkan dan coba lagi."
-sessionInvalid = "Kesalahan Sesi"
-sessionNotFound = "Sesi tidak ditemukan. Harap segarkan dan coba lagi."
-sessionValidationError = "Tidak dapat memverifikasi sesi. Silakan coba lagi."
-startingCamera = "Memulai kamera…"
 title = "Pemindai Ponsel"
-uploadFailed = "Unggah gagal. Silakan coba lagi."
-uploading = "Mengunggah..."
-uploadSuccess = "Unggah Berhasil!"
-uploadSuccessMessage = "Gambar Anda telah ditransfer."
-uploadWithCount = "Unggah ({{total}})"
-validating = "Memvalidasi sesi..."
 
 [mobileSign]
 clear = "Hapus"
@@ -5146,17 +4961,6 @@ placeholder = "Nama Anda"
 previewPlaceholder = "Pratinjau tanda tangan"
 
 [mobileUpload]
-description = "Pindai untuk mengunggah foto. Gambar otomatis dikonversi ke PDF."
-descriptionNoConvert = "Pindai untuk mengunggah foto dari perangkat seluler Anda."
-error = "Kesalahan Koneksi"
-expiryWarning = "Sesi Akan Segera Berakhir"
-expiryWarningMessage = "Kode QR ini akan kedaluwarsa dalam {{seconds}} detik. Kode baru akan dibuat secara otomatis."
-filesReceived_one = "{{count}} file diterima"
-filesReceived_other = "{{count}} file diterima"
-instructions = "Pindai dengan kamera ponsel Anda. Gambar otomatis dikonversi ke PDF."
-instructionsNoConvert = "Pindai dengan kamera ponsel Anda untuk mengunggah file."
-pollingError = "Kesalahan saat memeriksa file"
-sessionCreateError = "Gagal membuat sesi"
 title = "Unggah dari Ponsel"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Ketentuan, kebijakan privasi, dan preferensi cookie Anda."
 label = "Hukum"
 title = "Hukum"
 
-[settings.legal.cookiePreferences]
-description = "Tinjau atau ubah pilihan persetujuan cookie Anda."
-manage = "Kelola"
-
 [settings.legal.documents]
 description = "Kebijakan dan informasi hukum untuk layanan ini."
 title = "Dokumen Hukum"
@@ -8352,7 +8152,6 @@ update = "Perbarui kata sandi"
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "Masuk & keamanan"
-telegram = "Telegram"
 title = "Keamanan & masuk"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Alat"
 title = "Survei Scripta"
 
 [swagger]
-clickHere = "klik di sini"
-fallback = "Jika tidak terbuka secara otomatis,"
-opening = "Membuka Swagger UI di tab baru..."
 tags = "api,dokumentasi,swagger,endpoint,pengembangan"
 title = "Dokumentasi API"
 

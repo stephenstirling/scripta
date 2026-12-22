@@ -50,16 +50,6 @@ class RuntimePathConfigTest {
 
             String expectedPipeline = Path.of(BASE_PATH, "pipeline").toString();
             assertEquals(expectedPipeline, config.getPipelinePath());
-            // Watched folders are resolved to an absolute, normalized path by the production code.
-            assertEquals(
-                    Path.of(expectedPipeline, "watchedFolders")
-                            .toAbsolutePath()
-                            .normalize()
-                            .toString(),
-                    config.getPipelineWatchedFoldersPath());
-            assertEquals(
-                    Path.of(expectedPipeline, "finishedFolders").toString(),
-                    config.getPipelineFinishedFoldersPath());
             assertEquals(
                     Path.of(expectedPipeline, "defaultWebUIConfigs").toString(),
                     config.getPipelineDefaultWebUiConfigs());
@@ -77,9 +67,6 @@ class RuntimePathConfigTest {
             assertEquals("/custom/pipeline", config.getPipelinePath());
             // Sub-folders are derived from the (already-resolved) custom pipeline path.
             assertEquals(
-                    Path.of("/custom/pipeline", "finishedFolders").toString(),
-                    config.getPipelineFinishedFoldersPath());
-            assertEquals(
                     Path.of("/custom/pipeline", "defaultWebUIConfigs").toString(),
                     config.getPipelineDefaultWebUiConfigs());
         }
@@ -96,173 +83,15 @@ class RuntimePathConfigTest {
         }
 
         @Test
-        @DisplayName("Custom finished and webUI configs dirs override defaults")
-        void customFinishedAndWebUiDirs() {
+        @DisplayName("Custom webUI configs dir overrides the default")
+        void customWebUiDir() {
             ApplicationProperties properties = newProperties();
             Pipeline pipeline = properties.getSystem().getCustomPaths().getPipeline();
-            pipeline.setFinishedFoldersDir("/custom/finished");
             pipeline.setWebUIConfigsDir("/custom/webui");
 
             RuntimePathConfig config = build(properties);
 
-            assertEquals("/custom/finished", config.getPipelineFinishedFoldersPath());
             assertEquals("/custom/webui", config.getPipelineDefaultWebUiConfigs());
-        }
-    }
-
-    @Nested
-    @DisplayName("Watched folder resolution")
-    class WatchedFolders {
-
-        @Test
-        @DisplayName("Default watched folder is <pipeline>/watchedFolders and list has one entry")
-        void defaultWatchedFolder() {
-            RuntimePathConfig config = build(newProperties());
-
-            // Watched folders are resolved to an absolute, normalized path by the production code.
-            String expected =
-                    Path.of(Path.of(BASE_PATH, "pipeline").toString(), "watchedFolders")
-                            .toAbsolutePath()
-                            .normalize()
-                            .toString();
-            assertEquals(expected, config.getPipelineWatchedFoldersPath());
-            assertEquals(1, config.getPipelineWatchedFoldersPaths().size());
-            assertEquals(expected, config.getPipelineWatchedFoldersPaths().get(0));
-        }
-
-        @Test
-        @DisplayName("Legacy single watchedFoldersDir is used when no list is provided")
-        void legacyWatchedFolder() {
-            ApplicationProperties properties = newProperties();
-            properties
-                    .getSystem()
-                    .getCustomPaths()
-                    .getPipeline()
-                    .setWatchedFoldersDir("relativeWatched");
-
-            RuntimePathConfig config = build(properties);
-
-            // Legacy paths are normalized to absolute.
-            String expected = Path.of("relativeWatched").toAbsolutePath().normalize().toString();
-            assertEquals(1, config.getPipelineWatchedFoldersPaths().size());
-            assertEquals(expected, config.getPipelineWatchedFoldersPath());
-        }
-
-        @Test
-        @DisplayName("New list config takes precedence over the legacy single dir")
-        void listTakesPrecedenceOverLegacy() {
-            ApplicationProperties properties = newProperties();
-            Pipeline pipeline = properties.getSystem().getCustomPaths().getPipeline();
-            pipeline.setWatchedFoldersDir("legacyDir");
-            pipeline.setWatchedFoldersDirs(new ArrayList<>(Arrays.asList("listDirA", "listDirB")));
-
-            RuntimePathConfig config = build(properties);
-
-            List<String> paths = config.getPipelineWatchedFoldersPaths();
-            assertEquals(2, paths.size());
-            assertEquals(Path.of("listDirA").toAbsolutePath().normalize().toString(), paths.get(0));
-            assertEquals(Path.of("listDirB").toAbsolutePath().normalize().toString(), paths.get(1));
-            // The legacy value must NOT appear when the list is present.
-            assertFalse(
-                    paths.contains(Path.of("legacyDir").toAbsolutePath().normalize().toString()));
-        }
-
-        @Test
-        @DisplayName("Duplicate paths in the list are de-duplicated after normalization")
-        void duplicatePathsAreDeduplicated() {
-            ApplicationProperties properties = newProperties();
-            properties
-                    .getSystem()
-                    .getCustomPaths()
-                    .getPipeline()
-                    .setWatchedFoldersDirs(
-                            new ArrayList<>(Arrays.asList("dupDir", "dupDir", "otherDir")));
-
-            RuntimePathConfig config = build(properties);
-
-            List<String> paths = config.getPipelineWatchedFoldersPaths();
-            assertEquals(2, paths.size());
-            assertEquals(Path.of("dupDir").toAbsolutePath().normalize().toString(), paths.get(0));
-            assertEquals(Path.of("otherDir").toAbsolutePath().normalize().toString(), paths.get(1));
-        }
-
-        @Test
-        @DisplayName("Blank and whitespace-only list entries are sanitized out")
-        void blankListEntriesAreFiltered() {
-            ApplicationProperties properties = newProperties();
-            properties
-                    .getSystem()
-                    .getCustomPaths()
-                    .getPipeline()
-                    .setWatchedFoldersDirs(
-                            new ArrayList<>(Arrays.asList("  ", "", "validDir", "   ")));
-
-            RuntimePathConfig config = build(properties);
-
-            List<String> paths = config.getPipelineWatchedFoldersPaths();
-            assertEquals(1, paths.size());
-            assertEquals(Path.of("validDir").toAbsolutePath().normalize().toString(), paths.get(0));
-        }
-
-        @Test
-        @DisplayName("List entries are trimmed before resolution")
-        void listEntriesAreTrimmed() {
-            ApplicationProperties properties = newProperties();
-            properties
-                    .getSystem()
-                    .getCustomPaths()
-                    .getPipeline()
-                    .setWatchedFoldersDirs(new ArrayList<>(Arrays.asList("  spacedDir  ")));
-
-            RuntimePathConfig config = build(properties);
-
-            assertEquals(
-                    Path.of("spacedDir").toAbsolutePath().normalize().toString(),
-                    config.getPipelineWatchedFoldersPath());
-        }
-
-        @Test
-        @DisplayName("An all-blank list falls back to the legacy dir, then default")
-        void allBlankListFallsBackToDefault() {
-            ApplicationProperties properties = newProperties();
-            properties
-                    .getSystem()
-                    .getCustomPaths()
-                    .getPipeline()
-                    .setWatchedFoldersDirs(new ArrayList<>(Arrays.asList("", "   ")));
-
-            RuntimePathConfig config = build(properties);
-
-            // sanitizePathList strips everything -> empty -> falls through to default watched
-            // folder.
-            // The default is also resolved to an absolute, normalized path by the production code.
-            String expectedDefault =
-                    Path.of(Path.of(BASE_PATH, "pipeline").toString(), "watchedFolders")
-                            .toAbsolutePath()
-                            .normalize()
-                            .toString();
-            assertEquals(1, config.getPipelineWatchedFoldersPaths().size());
-            assertEquals(expectedDefault, config.getPipelineWatchedFoldersPath());
-        }
-
-        @Test
-        @DisplayName("First watched folder path is always exposed via the singular getter")
-        void singularGetterReturnsFirstEntry() {
-            ApplicationProperties properties = newProperties();
-            properties
-                    .getSystem()
-                    .getCustomPaths()
-                    .getPipeline()
-                    .setWatchedFoldersDirs(new ArrayList<>(Arrays.asList("firstDir", "secondDir")));
-
-            RuntimePathConfig config = build(properties);
-
-            assertEquals(
-                    config.getPipelineWatchedFoldersPaths().get(0),
-                    config.getPipelineWatchedFoldersPath());
-            assertEquals(
-                    Path.of("firstDir").toAbsolutePath().normalize().toString(),
-                    config.getPipelineWatchedFoldersPath());
         }
     }
 
@@ -514,9 +343,6 @@ class RuntimePathConfigTest {
             RuntimePathConfig config = build(newProperties());
 
             assertNotNull(config.getPipelinePath());
-            assertNotNull(config.getPipelineWatchedFoldersPath());
-            assertNotNull(config.getPipelineWatchedFoldersPaths());
-            assertNotNull(config.getPipelineFinishedFoldersPath());
             assertNotNull(config.getPipelineDefaultWebUiConfigs());
             assertNotNull(config.getWeasyPrintPath());
             assertNotNull(config.getUnoConvertPath());

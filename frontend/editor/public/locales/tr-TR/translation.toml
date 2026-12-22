@@ -1767,102 +1767,6 @@ label = "Paylaşım Bağlantılarını Etkinleştir"
 description = "Kullanıcıların çok katılımcılı belge imzalama oturumları oluşturmasına izin verin. Sunucu dosya depolamasının etkin olmasını gerektirir."
 title = "Grup imzalamayı etkinleştir"
 
-[admin.settings.telegram]
-description = "Telegram bot bağlantısını, erişim kontrollerini ve geri bildirim davranışını yapılandırın."
-title = "Telegram Botu"
-
-[admin.settings.telegram.accessControl]
-description = "Botla hangi kullanıcı veya kanalların etkileşime girebileceğini kısıtlayın."
-title = "Erişim Kontrolü"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Botla etkileşime izin verilen Telegram kanal kimliklerini girin."
-label = "İzin Verilen Kanal Kimlikleri"
-placeholder = "Kanal kimliği ekleyin ve enter'a basın"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Botla etkileşime izin verilen Telegram kullanıcı kimliklerini girin."
-label = "İzin Verilen Kullanıcı Kimlikleri"
-placeholder = "Kullanıcı kimliği ekleyin ve enter'a basın"
-
-[admin.settings.telegram.botToken]
-description = "Telegram botunuz için BotFather tarafından sağlanan API token'ı."
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "Telegram botunuzun herkese açık kullanıcı adı."
-label = "Bot Kullanıcı Adı"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Gelen dosya klasörlerine sohbet kimliğini ekleyerek yüklemeleri sohbet başına ayırın."
-label = "Özel Klasör Soneki Kullan"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Etkinleştirildiğinde yalnızca listelenen kanal kimlikleri botu kullanabilir."
-label = "Belirli Kanal Kimliklerine İzin Ver"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Etkinleştirildiğinde yalnızca listelenen kullanıcı kimlikleri botu kullanabilir."
-label = "Belirli Kullanıcı Kimliklerine İzin Ver"
-
-[admin.settings.telegram.enabled]
-description = "Kullanıcıların yapılandırdığınız Telegram botu üzerinden Scripta ile etkileşim kurmasına izin verin."
-label = "Telegram Botunu Etkinleştir"
-
-[admin.settings.telegram.feedback]
-description = "Botun kullanıcılara ve kanallara ne zaman geri bildirim göndereceğini seçin."
-title = "Geri Bildirim Mesajları"
-
-[admin.settings.telegram.feedback.channel]
-title = "Kanal Geri Bildirim Kuralları"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Kanallar için ayrıntılı hata mesajlarını gösterin."
-label = "Hata mesajlarını göster (Kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Kanallara işleme hata mesajları gönderin."
-label = "İşleme hatalarını göster (Kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Kanal yüklemeleri için 'geçerli belge yok' yanıtını bastırın."
-label = "\"Geçerli belge yok\" mesajını göster (Kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Botun geri bildirim mesajları gönderip göndermeyeceğini kontrol edin."
-label = "Geri Bildirimi Etkinleştir"
-
-[admin.settings.telegram.feedback.user]
-title = "Kullanıcı Geri Bildirim Kuralları"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Kullanıcılar için ayrıntılı hata mesajlarını gösterin."
-label = "Hata mesajlarını göster (Kullanıcı)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Kullanıcılara işleme hata mesajları gönderin."
-label = "İşleme hatalarını göster (Kullanıcı)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Kullanıcı yüklemeleri için 'geçerli belge yok' yanıtını bastırın."
-label = "\"Geçerli belge yok\" mesajını göster (Kullanıcı)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Gelen Telegram dosyalarının saklandığı, pipeline dizini altındaki klasör."
-label = "Gelen Kutusu Klasörü"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Yeni Telegram güncellemelerini kontrol etme aralığı."
-label = "Yoklama Aralığı (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram yüklemeleri için yoklama aralıklarını ve işleme zaman aşımlarını kontrol edin."
-title = "İşleme"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Hata bildirmeden önce bir işin işlenmesi için beklenecek azami süre."
-label = "İşleme Zaman Aşımı (saniye)"
-
 [admin.settings.unsavedChanges]
 cancel = "Düzenlemeye Devam Et"
 discard = "Değişikliklerden Vazgeç"
@@ -1894,12 +1798,6 @@ japanese = "Japonca"
 korean = "Korece"
 roman = "Latin"
 thai = "Tayca"
-
-[analytics]
-learnMore = "Analytics hakkında daha fazla bilgi edinin"
-paragraph1 = "Scripta, ürünü geliştirmemize yardımcı olmak için isteğe bağlı analytics kullanır. Hiçbir kişisel bilgiyi veya dosya içeriğini izlemeyiz."
-paragraph2 = "Scripta’in büyümesine destek olmak ve kullanıcılarımızı daha iyi anlayabilmemiz için analizleri etkinleştirmeyi düşünebilirsiniz."
-title = "Scripta'yi daha iyi hale getirmeye yardımcı olmak ister misiniz?"
 
 [annotate]
 tags = "açıklama ekle,vurgula,çiz,işaretle,yorum,notlar,inceleme,redline,geri bildirim,işaretleme araçları,yapışkan notlar,şekiller,oklar,metin kutusu,serbest çizim"
@@ -3346,45 +3244,6 @@ any = "Herhangi biri"
 images = "Görseller"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Tamam"
-acceptNecessaryBtn = "Hayır Teşekkürler"
-showPreferencesBtn = "Tercihleri Yönet"
-title = "Çerezleri Nasıl Kullanıyoruz"
-
-[cookieBanner.popUp.description]
-1 = "Scripta'nin sizin için daha iyi çalışmasını sağlamak, araçlarımızı geliştirmemize yardımcı olmak ve seveceğiniz özellikler geliştirmeyi sürdürmek için çerezler ve diğer teknolojileri kullanıyoruz."
-2 = "Tercih etmezseniz, 'Hayır Teşekkürler'e tıklamak yalnızca işlerin sorunsuz çalışması için gereken temel çerezleri etkinleştirir."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Tümünü Kabul Et"
-acceptNecessaryBtn = "Tümünü Reddet"
-closeIconLabel = "Kapat"
-savePreferencesBtn = "Tercihleri Kaydet"
-serviceCounterLabel = "Hizmet|Hizmetler"
-subtitle = "Çerez Kullanımı"
-title = "Onay Tercih Merkezi"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Bu çerezler araçlarımızın nasıl kullanıldığını anlamamıza yardımcı olur; böylece topluluğumuzun en çok değer verdiği özellikleri geliştirmeye odaklanabiliriz. İçiniz rahat olsun; Scripta üzerinde çalıştığınız belgelerin içeriğini izleyemez ve asla izlemeyecektir."
-title = "Analitik"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta, deneyiminizi geliştirmek ve araçlarımızın nasıl kullanıldığını anlamak için çerezler ve benzeri teknolojiler kullanır. Bu, performansı iyileştirmemize, önemsediğiniz özellikleri geliştirmemize ve kullanıcılarımıza sürekli destek sağlamamıza yardımcı olur."
-2 = "Scripta, kullandığınız belgelerin içeriğini izleyemez veya erişemez ve bunu asla yapmayacaktır."
-3 = "Gizliliğiniz ve güveniniz bizim için en önemli şeydir."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Bu çerezler web sitesinin düzgün çalışması için gereklidir. Gizlilik tercihlerinizi ayarlama, oturum açma ve formları doldurma gibi temel özellikleri etkinleştirir; bu yüzden kapatılamazlar."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Kesinlikle Gerekli Çerezler"
-2 = "Her Zaman Etkin"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Kapak sayfası başlığı"
 coverTitlePlaceholder = "PDF Portföyü"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Eklenemedi: {{names}}"
 fileUnavailable = "{{name}} artık mevcut değil."
 folderPath = "Klasör yolu"
 fromComputer = "Bilgisayarınızdan"
-fromPhone = "Telefonunuzdan"
 limit = "En fazla {{count}} dosya seçin."
 selectedLimit = "{{limit}} içinden {{count}} seçildi"
 selectVersion = "{{version}} sürümünü seçin"
@@ -3979,7 +3837,6 @@ unmount = "Bağlantısını kaldır"
 unmountFolderBody = "\"{{name}}\" bağlantısı kaldırılsın mı? Klasör ve dosyaları diskinizde kalır."
 unmountFolderTitle = "Scripta'den bağlantısı kaldırılsın mı?"
 upload = "Yükle"
-uploadFromMobile = "Mobil'den yükle"
 versionActions = "Sürüm eylemleri"
 versionCollapse = "Ara sürümleri daralt"
 versionHistory = "Sürüm geçmişi"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,çevrimdışı,izole,internet yok,bağlantısız,güvenli,ağ
 title = "Ağdan İzole Kurulum"
 
 [home.devApi]
-desc = "API dokümantasyonuna bağlantı"
 tags = "API,geliştirme,dokümantasyon,geliştirici,REST,entegrasyon,endpoints,programatik,otomasyon,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Otomatik klasör tarama kılavuzuna bağlantı"
 tags = "otomasyon,klasör,tarama,izleme klasörü,hot folder,otomatik işleme,toplu,klasörü izle,otomatik işle,klasör izleme"
 title = "Otomatik Klasör Tarama"
 
@@ -5011,7 +4866,6 @@ accessibility = "Erişilebilirlik"
 cookie = "Çerez Politikası"
 impressum = "Hakkımızda"
 privacy = "Gizlilik Politikası"
-showCookieBanner = "Çerez Tercihleri"
 terms = "Şartlar ve koşullar"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Dosyaları Sırala"
 title = "Birleştirme Ayarlarına Genel Bakış"
 
 [mobileScanner]
-addMore = "Daha Fazla Ekle"
-back = "Geri"
-camera = "Kamera"
-cameraAccessDenied = "Kameraya erişim reddedildi. Lütfen kamera erişimini etkinleştirin."
-cameraDescription = "Cihazınızın kamerasını otomatik kenar algılama ile kullanarak belgeleri tarayın"
-capture = "Fotoğraf Çek"
-chooseMethod = "Yükleme Yöntemi Seçin"
-chooseMethodDescription = "Belgeleri nasıl tarayıp yüklemek istediğinizi seçin"
-clearAll = "Tümünü Temizle"
-closeTabHint = "Bu sekmeyi şimdi kapatabilirsiniz."
-dismiss = "Kapat"
-edgeDetection = "Kenar Algılama"
-fileDescription = "Cihazınızdaki mevcut fotoğrafları veya belgeleri yükleyin"
-fileReadFailed = "Bu dosya okunamadı."
-fileUpload = "Dosya Yükleme"
-flashlight = "El Feneri"
-httpsRequired = "Kameraya erişim HTTPS veya localhost gerektirir. Lütfen HTTPS kullanın veya localhost üzerinden erişin."
-imageCount_one = "{{count}} resim"
-imageCount_other = "{{count}} resim"
-imagePosition = "{{total}} resimden {{index}}."
-invalidFileType = "Lütfen bir resim dosyası seçin."
-noSessionMessage = "Bu sayfaya erişmek için lütfen geçerli bir QR kodu tarayın."
-processing = "İşleniyor..."
-remove = "Kaldır"
-retake = "Yeniden çek"
-scanAnother = "Başka tara"
-selectFilesPrompt = "Yüklenecek dosyaları seçin"
-selectImages = "Resimleri Seç"
-sessionExpired = "Bu oturumun süresi doldu. Lütfen yenileyip tekrar deneyin."
-sessionInvalid = "Oturum Hatası"
-sessionNotFound = "Oturum bulunamadı. Lütfen yenileyip tekrar deneyin."
-sessionValidationError = "Oturum doğrulanamıyor. Lütfen tekrar deneyin."
-startingCamera = "Kamera başlatılıyor…"
 title = "Mobil Tarayıcı"
-uploadFailed = "Yükleme başarısız. Lütfen tekrar deneyin."
-uploading = "Yükleniyor..."
-uploadSuccess = "Yükleme Başarılı!"
-uploadSuccessMessage = "Görselleriniz aktarıldı."
-uploadWithCount = "Yükle ({{total}})"
-validating = "Oturum doğrulanıyor..."
 
 [mobileSign]
 clear = "Temizle"
@@ -5146,17 +4961,6 @@ placeholder = "Adınız"
 previewPlaceholder = "İmza önizlemesi"
 
 [mobileUpload]
-description = "Fotoğrafları yüklemek için tarayın. Görseller otomatik olarak PDF'ye dönüştürülür."
-descriptionNoConvert = "Mobil cihazınızdan fotoğrafları yüklemek için tarayın."
-error = "Bağlantı Hatası"
-expiryWarning = "Oturum Yakında Sona Eriyor"
-expiryWarningMessage = "Bu QR kodunun süresi {{seconds}} saniye içinde dolacak. Yeni bir kod otomatik olarak oluşturulacak."
-filesReceived_one = "{{count}} dosya alındı"
-filesReceived_other = "{{count}} dosya alındı"
-instructions = "Telefonunuzun kamerasıyla tarayın. Görseller otomatik olarak PDF'ye dönüştürülür."
-instructionsNoConvert = "Dosyaları yüklemek için telefon kameranızla tarayın."
-pollingError = "Dosyalar kontrol edilirken hata oluştu"
-sessionCreateError = "Oturum oluşturulamadı"
 title = "Mobil Cihazdan Yükle"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Şartlar, gizlilik politikası ve cookie tercihleriniz."
 label = "Yasal"
 title = "Yasal"
 
-[settings.legal.cookiePreferences]
-description = "Cookie onayı seçimlerinizi gözden geçirin veya değiştirin."
-manage = "Yönet"
-
 [settings.legal.documents]
 description = "Bu hizmet için ilkeler ve yasal bilgiler."
 title = "Yasal Belgeler"
@@ -8352,7 +8152,6 @@ update = "Şifreyi güncelle"
 [settings.securityAuth]
 connections = "Tek oturum açma"
 security = "Oturum açma ve güvenlik"
-telegram = "Telegram"
 title = "Güvenlik ve oturum açma"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Araçlar"
 title = "Scripta Anketi"
 
 [swagger]
-clickHere = "buraya tıklayın"
-fallback = "Otomatik olarak açılmadıysa,"
-opening = "Swagger UI yeni bir sekmede açılıyor..."
 tags = "api,dokümantasyon,swagger,uç noktalar,geliştirme"
 title = "API Dokümantasyonu"
 

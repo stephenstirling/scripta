@@ -24,7 +24,7 @@ class ApplicationPropertiesDynamicYamlPropertySourceTest {
                 ui:
                   appName: "My App"
                 system:
-                  enableAnalytics: true
+                  defaultLocale: en-GB
                 """;
         Path tmp = Files.createTempFile("spdf-settings-", ".yml");
         Files.writeString(tmp, yaml);
@@ -39,7 +39,7 @@ class ApplicationPropertiesDynamicYamlPropertySourceTest {
             props.dynamicYamlPropertySource(env);
 
             assertEquals("My App", env.getProperty("ui.appName"));
-            assertEquals("true", env.getProperty("system.enableAnalytics"));
+            assertEquals("en-GB", env.getProperty("system.defaultLocale"));
         }
     }
 

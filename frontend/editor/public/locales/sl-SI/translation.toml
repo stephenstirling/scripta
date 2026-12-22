@@ -1767,102 +1767,6 @@ label = "Omogoči povezave za skupno rabo"
 description = "Dovoli uporabnikom ustvariti seje podpisovanja dokumentov z več udeleženci. Zahteva omogočeno shranjevanje datotek na strežniku."
 title = "Omogoči skupinsko podpisovanje"
 
-[admin.settings.telegram]
-description = "Konfigurirajte povezljivost Telegram bota, nadzor dostopa in vedenje povratnih sporočil."
-title = "Telegram bot"
-
-[admin.settings.telegram.accessControl]
-description = "Omejite, kateri uporabniki ali kanali lahko komunicirajo z botom."
-title = "Nadzor dostopa"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Vnesite Telegram ID-je kanalov, ki smejo komunicirati z botom."
-label = "Dovoljeni ID-ji kanalov"
-placeholder = "Dodajte ID kanala in pritisnite Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Vnesite Telegram ID-je uporabnikov, ki smejo komunicirati z botom."
-label = "Dovoljeni ID-ji uporabnikov"
-placeholder = "Dodajte ID uporabnika in pritisnite Enter"
-
-[admin.settings.telegram.botToken]
-description = "API žeton, ki ga zagotovi BotFather za vaš Telegram bot."
-label = "Žeton bota"
-
-[admin.settings.telegram.botUsername]
-description = "Javno uporabniško ime vašega Telegram bota."
-label = "Uporabniško ime bota"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Mapam z dohodnimi datotekami pripni ID klepeta za izolacijo nalaganj po klepetih."
-label = "Uporabi pripono mape po meri"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Ko je omogočeno, lahko bot uporabljajo samo navedeni ID-ji kanalov."
-label = "Dovoli določene ID-je kanalov"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Ko je omogočeno, lahko bot uporabljajo samo navedeni ID-ji uporabnikov."
-label = "Dovoli določene ID-je uporabnikov"
-
-[admin.settings.telegram.enabled]
-description = "Dovoli uporabnikom interakcijo s Scripta prek konfiguriranega Telegram bota."
-label = "Omogoči Telegram bota"
-
-[admin.settings.telegram.feedback]
-description = "Izberite, kdaj naj bot pošilja povratne informacije uporabnikom in kanalom."
-title = "Povratna sporočila"
-
-[admin.settings.telegram.feedback.channel]
-title = "Pravila povratnih sporočil za kanale"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Prikaži podrobna sporočila o napakah za kanale."
-label = "Prikaži sporočila o napakah (kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Pošiljaj sporočila o napakah obdelave kanalom."
-label = "Prikaži napake pri obdelavi (kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Zatre odgovor \"Ni veljavnega dokumenta\" za nalaganja v kanalu."
-label = "Prikaži \"Ni veljavnega dokumenta\" (kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Nadzira, ali bot sploh pošilja povratna sporočila."
-label = "Omogoči povratna sporočila"
-
-[admin.settings.telegram.feedback.user]
-title = "Pravila povratnih sporočil za uporabnike"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Prikaži podrobna sporočila o napakah za uporabnike."
-label = "Prikaži sporočila o napakah (uporabnik)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Pošiljaj sporočila o napakah obdelave uporabnikom."
-label = "Prikaži napake pri obdelavi (uporabnik)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Zatre odgovor \"Ni veljavnega dokumenta\" za uporabniška nalaganja."
-label = "Prikaži \"Ni veljavnega dokumenta\" (uporabnik)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Mapa pod imenikom pipeline, kjer so shranjene dohodne Telegram datoteke."
-label = "Mapa Prejeto"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval med preverjanjem novih posodobitev Telegrama."
-label = "Interval preverjanja (ms)"
-
-[admin.settings.telegram.processing]
-description = "Nadzirajte intervale preverjanja in časovne omejitve obdelave za nalaganja prek Telegrama."
-title = "Obdelava"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Najdaljši čas čakanja na opravilo obdelave, preden se prijavi napaka."
-label = "Časovna omejitev obdelave (sekunde)"
-
 [admin.settings.unsavedChanges]
 cancel = "Nadaljujte z urejanjem"
 discard = "Zavrzite spremembe"
@@ -1894,12 +1798,6 @@ japanese = "Japonska"
 korean = "Korejska"
 roman = "Latinska"
 thai = "Tajska"
-
-[analytics]
-learnMore = "Več o naši analitiki"
-paragraph1 = "Scripta ima izbirno analitiko, ki nam pomaga izboljšati izdelek. Ne sledimo nobenim osebnim podatkom ali vsebini datotek."
-paragraph2 = "Prosimo, razmislite o omogočanju analitike, ki bo pomagala rasti Scripta in nam bo omogočila boljše razumevanje naših uporabnikov."
-title = "Želite pomagati izboljšati Scripta?"
 
 [annotate]
 tags = "opombe,označi,nariši,markup,komentar,zapisi,pregled,redline,povratne informacije,orodja za označevanje,lepljivi listki,oblike,puščice,besedilno polje,prostoročno"
@@ -3346,45 +3244,6 @@ any = "Poljubno"
 images = "Slike"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "V redu"
-acceptNecessaryBtn = "Ne, hvala"
-showPreferencesBtn = "Upravljaj nastavitve"
-title = "Kako uporabljamo piškotke"
-
-[cookieBanner.popUp.description]
-1 = "Uporabljamo piškotke in druge tehnologije, da Scripta deluje bolje za vas - pomagajo nam izboljševati orodja in še naprej graditi funkcije, ki vam bodo všeč."
-2 = "Če tega ne želite, bo klik na 'Ne, hvala' omogočil samo nujne piškotke, potrebne za nemoteno delovanje."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Sprejmi vse"
-acceptNecessaryBtn = "Zavrni vse"
-closeIconLabel = "Zapri okno"
-savePreferencesBtn = "Shrani nastavitve"
-serviceCounterLabel = "Storitev|Storitve"
-subtitle = "Uporaba piškotkov"
-title = "Center za nastavitve soglasja"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Ti piškotki nam pomagajo razumeti, kako se uporabljajo naša orodja, da se lahko osredotočimo na funkcije, ki jih naša skupnost najbolj ceni. Bodite brez skrbi - Scripta ne more in nikoli ne bo sledil vsebini dokumentov, s katerimi delate."
-title = "Analitika"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta uporablja piškotke in podobne tehnologije za izboljšanje vaše izkušnje in razumevanje uporabe naših orodij. To nam pomaga izboljšati zmogljivost, razvijati funkcije, ki so vam pomembne, in nenehno podpirati naše uporabnike."
-2 = "Scripta ne more - in nikoli ne bo - sledil ali dostopal do vsebine dokumentov, ki jih uporabljate."
-3 = "Vaša zasebnost in zaupanje sta v središču našega dela."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Ti piškotki so nujni za pravilno delovanje spletnega mesta. Omogočajo osnovne funkcije, kot so nastavitev vaših zasebnostnih nastavitev, prijava in izpolnjevanje obrazcev - zato jih ni mogoče izklopiti."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strogo potrebni piškotki"
-2 = "Vedno omogočeno"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Naslov naslovnice"
 coverTitlePlaceholder = "PDF portfelj"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Ni bilo mogoče dodati: {{names}}"
 fileUnavailable = "{{name}} ni več na voljo."
 folderPath = "Pot mape"
 fromComputer = "Iz računalnika"
-fromPhone = "Iz telefona"
 limit = "Izberite do {{count}} datotek."
 selectedLimit = "Izbranih {{count}} od {{limit}}"
 selectVersion = "Izberite različico {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Odklopi"
 unmountFolderBody = "Odklopiti \"{{name}}\"? Mapa in njene datoteke ostanejo na vašem disku."
 unmountFolderTitle = "Odklopiti iz Scripta?"
 upload = "Naloži"
-uploadFromMobile = "Naloži z mobilnika"
 versionActions = "Dejanja različice"
 versionCollapse = "Strni vmesne različice"
 versionHistory = "Zgodovina različic"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,brez povezave,izolirano,brez interneta,prekinjena povezava,va
 title = "Izolirana namestitev"
 
 [home.devApi]
-desc = "Povezava do dokumentacije API"
 tags = "API,razvoj,dokumentacija,razvijalec,REST,integracija,endpoints,programsko,avtomatizacija,skriptiranje"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Povezava do vodiča za avtomatizirano skeniranje map"
 tags = "avtomatizacija,mapa,skeniranje,nadzorovana mapa,hot folder,samodejna obdelava,paket,spremljaj mapo,samodejno obdelaj,spremljanje mape"
 title = "Samodejno skeniranje map"
 
@@ -5011,7 +4866,6 @@ accessibility = "Dostopnost"
 cookie = "Pravilnik o piškotkih"
 impressum = "Impresum"
 privacy = "Politika zasebnosti"
-showCookieBanner = "Nastavitve piškotkov"
 terms = "Določila in pogoji"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Razvrsti datoteke"
 title = "Pregled nastavitev združevanja"
 
 [mobileScanner]
-addMore = "Dodaj več"
-back = "Nazaj"
-camera = "Kamera"
-cameraAccessDenied = "Dostop do kamere zavrnjen. Omogočite dostop do kamere."
-cameraDescription = "Skenirajte dokumente z vašo kamero naprave s samodejnim zaznavanjem robov"
-capture = "Zajemi fotografijo"
-chooseMethod = "Izberite način nalaganja"
-chooseMethodDescription = "Izberite, kako želite skenirati in nalagati dokumente"
-clearAll = "Počisti vse"
-closeTabHint = "Ta zavihek lahko zdaj zaprete."
-dismiss = "Opusti"
-edgeDetection = "Zaznavanje robov"
-fileDescription = "Naložite obstoječe fotografije ali dokumente z vaše naprave"
-fileReadFailed = "Te datoteke ni bilo mogoče prebrati."
-fileUpload = "Nalaganje datotek"
-flashlight = "Svetilka"
-httpsRequired = "Dostop do kamere zahteva HTTPS ali localhost. Uporabite HTTPS ali dostopajte prek localhost."
-imageCount_one = "{{count}} slika"
-imageCount_other = "{{count}} slik"
-imagePosition = "Slika {{index}} od {{total}}"
-invalidFileType = "Izberite slikovno datoteko."
-noSessionMessage = "Skenirajte veljavno QR kodo za dostop do te strani."
-processing = "Obdelava..."
-remove = "Odstrani"
-retake = "Ponovi zajem"
-scanAnother = "Skeniraj drugo"
-selectFilesPrompt = "Izberite datoteke za nalaganje"
-selectImages = "Izberi slike"
-sessionExpired = "Ta seja je potekla. Osvežite in poskusite znova."
-sessionInvalid = "Napaka seje"
-sessionNotFound = "Seje ni bilo mogoče najti. Prosimo, osvežite in poskusite znova."
-sessionValidationError = "Seje ni mogoče preveriti. Poskusite znova."
-startingCamera = "Zagon kamere…"
 title = "Mobilni skener"
-uploadFailed = "Nalaganje ni uspelo. Poskusite znova."
-uploading = "Nalaganje..."
-uploadSuccess = "Nalaganje uspešno!"
-uploadSuccessMessage = "Vaše slike so bile prenesene."
-uploadWithCount = "Naloži ({{total}})"
-validating = "Preverjanje seje..."
 
 [mobileSign]
 clear = "Počisti"
@@ -5146,17 +4961,6 @@ placeholder = "Vaše ime"
 previewPlaceholder = "Predogled podpisa"
 
 [mobileUpload]
-description = "Skenirajte za nalaganje fotografij. Slike se samodejno pretvorijo v PDF."
-descriptionNoConvert = "Skenirajte za nalaganje fotografij z vaše mobilne naprave."
-error = "Napaka povezave"
-expiryWarning = "Seja bo kmalu potekla"
-expiryWarningMessage = "Ta QR koda bo potekla čez {{seconds}} sekund. Nova koda bo ustvarjena samodejno."
-filesReceived_one = "Prejeta {{count}} datoteka"
-filesReceived_other = "Prejetih {{count}} datotek"
-instructions = "Skenirajte s kamero telefona. Slike se samodejno pretvorijo v PDF."
-instructionsNoConvert = "Skenirajte s kamero telefona za nalaganje datotek."
-pollingError = "Napaka pri preverjanju datotek"
-sessionCreateError = "Ustvarjanje seje ni uspelo"
 title = "Naloži iz mobilne naprave"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Pogoji, pravilnik o zasebnosti in vaše nastavitve piškotkov."
 label = "Pravno"
 title = "Pravno"
 
-[settings.legal.cookiePreferences]
-description = "Preglejte ali spremenite svoje izbire soglasja za piškotke."
-manage = "Upravljaj"
-
 [settings.legal.documents]
 description = "Pravilniki in pravne informacije za to storitev."
 title = "Pravni dokumenti"
@@ -8352,7 +8152,6 @@ update = "Posodobi geslo"
 [settings.securityAuth]
 connections = "Enotna prijava"
 security = "Prijava in varnost"
-telegram = "Telegram"
 title = "Varnost in prijava"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Orodja"
 title = "Anketa Scripta"
 
 [swagger]
-clickHere = "kliknite tukaj"
-fallback = "Če se ni odprlo samodejno,"
-opening = "Odpiranje Swagger UI v novem zavihku..."
 tags = "api,dokumentacija,swagger,končne-točke,razvoj"
 title = "Dokumentacija API"
 

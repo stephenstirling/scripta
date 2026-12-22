@@ -1767,102 +1767,6 @@ label = "فعال‌سازی لینک‌های اشتراک"
 description = "به کاربران اجازه دهید نشست‌های امضای چندشرکت‌کننده بسازند. نیازمند فعال بودن ذخیره‌سازی فایل روی سرور است."
 title = "فعال‌سازی امضای گروهی"
 
-[admin.settings.telegram]
-description = "پیکربندی اتصال ربات تلگرام، کنترل‌های دسترسی و رفتار بازخورد."
-title = "ربات تلگرام"
-
-[admin.settings.telegram.accessControl]
-description = "محدود کنید کدام کاربران یا کانال‌ها می‌توانند با ربات تعامل داشته باشند."
-title = "کنترل دسترسی"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "شناسه‌های کانال تلگرام مجاز برای تعامل با ربات را وارد کنید."
-label = "شناسه‌های کانال مجاز"
-placeholder = "شناسه کانال را اضافه کرده و اینتر بزنید"
-
-[admin.settings.telegram.allowUserIDs]
-description = "شناسه‌های کاربری تلگرام مجاز برای تعامل با ربات را وارد کنید."
-label = "شناسه‌های کاربری مجاز"
-placeholder = "شناسه کاربری را اضافه کرده و اینتر بزنید"
-
-[admin.settings.telegram.botToken]
-description = "توکن API ارائه‌شده توسط BotFather برای ربات تلگرام شما."
-label = "توکن ربات"
-
-[admin.settings.telegram.botUsername]
-description = "نام کاربری عمومی ربات تلگرام شما."
-label = "نام کاربری ربات"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "شناسه چت را به پوشه‌های فایل ورودی اضافه کنید تا آپلودها به ازای هر چت جدا شوند."
-label = "استفاده از پسوند پوشه سفارشی"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "در صورت فعال‌سازی، فقط شناسه‌های کانال فهرست‌شده می‌توانند از ربات استفاده کنند."
-label = "اجازه به شناسه‌های کانال خاص"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "در صورت فعال‌سازی، فقط شناسه‌های کاربری فهرست‌شده می‌توانند از ربات استفاده کنند."
-label = "اجازه به شناسه‌های کاربری خاص"
-
-[admin.settings.telegram.enabled]
-description = "اجازه دهید کاربران از طریق ربات تلگرام پیکربندی‌شده شما با Scripta تعامل داشته باشند."
-label = "فعالسازی ربات تلگرام"
-
-[admin.settings.telegram.feedback]
-description = "انتخاب کنید ربات چه زمانی باید به کاربران و کانال‌ها بازخورد بدهد."
-title = "پیام‌های بازخورد"
-
-[admin.settings.telegram.feedback.channel]
-title = "قوانین بازخورد کانال"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "نمایش پیام‌های خطای تفصیلی برای کانال‌ها."
-label = "نمایش پیام‌های خطا (کانال)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "ارسال پیام‌های خطای پردازش به کانال‌ها."
-label = "نمایش خطاهای پردازش (کانال)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "پاسخ «سند معتبر نیست» را برای آپلودهای کانال سرکوب کنید."
-label = "نمایش «سند معتبر نیست» (کانال)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "کنترل اینکه آیا ربات اصلاً پیام بازخورد ارسال کند یا نه."
-label = "فعالسازی بازخورد"
-
-[admin.settings.telegram.feedback.user]
-title = "قوانین بازخورد کاربر"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "نمایش پیام‌های خطای تفصیلی برای کاربران."
-label = "نمایش پیام‌های خطا (کاربر)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "ارسال پیام‌های خطای پردازش برای کاربران."
-label = "نمایش خطاهای پردازش (کاربر)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "پاسخ «سند معتبر نیست» را برای آپلودهای کاربر سرکوب کنید."
-label = "نمایش «سند معتبر نیست» (کاربر)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "پوشه‌ای در زیر دایرکتوری pipeline که فایل‌های ورودی تلگرام در آن ذخیره می‌شوند."
-label = "پوشه صندوق ورودی"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "بازه بین بررسی به‌روزرسانی‌های جدید تلگرام."
-label = "بازه پایش (ms)"
-
-[admin.settings.telegram.processing]
-description = "کنترل بازه پایش و مهلت‌های پردازش برای آپلودهای تلگرام."
-title = "پردازش"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "حداکثر زمان انتظار برای یک کار پردازش پیش از گزارش خطا."
-label = "مهلت پردازش (ثانیه)"
-
 [admin.settings.unsavedChanges]
 cancel = "ادامه ویرایش"
 discard = "نادیده گرفتن تغییرات"
@@ -1894,12 +1798,6 @@ japanese = "ژاپنی"
 korean = "کره‌ای"
 roman = "رومی"
 thai = "تایلندی"
-
-[analytics]
-learnMore = "درباره تحلیل‌های ما بیشتر بدانید"
-paragraph1 = "Scripta تحلیل‌های opt-in دارد تا به ما در بهبود محصول کمک کند. ما هیچ اطلاعات شخصی یا محتوای فایل‌ها را ردیابی نمی‌کنیم."
-paragraph2 = "لطفاً در نظر بگیرید که تحلیل‌ها را فعال کنید تا به رشد Scripta کمک کرده و ما را در درک بهتر کاربران یاری کنید."
-title = "می‌خواهید به بهتر شدن Scripta کمک کنید؟"
 
 [annotate]
 tags = "حاشیه‌نویسی,هایلایت,رسم,نشانه‌گذاری,نظر,یادداشت‌ها,بازبینی,خط قرمز,بازخورد,ابزارهای نشانه‌گذاری,یادداشت چسبان,شکل‌ها,فلش‌ها,کادر متن,دست‌آزاد"
@@ -3346,45 +3244,6 @@ any = "هرکدام"
 images = "تصاویر"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "باشه"
-acceptNecessaryBtn = "نه، ممنون"
-showPreferencesBtn = "مدیریت تنظیمات"
-title = "چگونه از کوکی‌ها استفاده می‌کنیم"
-
-[cookieBanner.popUp.description]
-1 = "ما از cookies و فناوری‌های دیگر استفاده می‌کنیم تا Scripta برای شما بهتر کار کند-به ما کمک می‌کند ابزارهایمان را بهبود دهیم و قابلیت‌هایی بسازیم که دوست خواهید داشت."
-2 = "اگر ترجیح می‌دهید این‌طور نباشد، کلیک روی 'No Thanks' فقط cookies ضروری را که برای اجرای روان لازم‌اند فعال می‌کند."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "پذیرش همه"
-acceptNecessaryBtn = "رد همه"
-closeIconLabel = "بستن پنجره"
-savePreferencesBtn = "ذخیره تنظیمات"
-serviceCounterLabel = "خدمت|خدمات"
-subtitle = "کاربرد کوکی"
-title = "مرکز تنظیمات رضایت"
-
-[cookieBanner.preferencesModal.analytics]
-description = "این cookies به ما کمک می‌کنند بفهمیم ابزارهای ما چگونه استفاده می‌شوند، تا بتوانیم روی ساخت قابلیت‌هایی تمرکز کنیم که جامعه ما بیشترین ارزش را برایشان قائل است. مطمئن باشید-Scripta نمی‌تواند و هرگز محتوای اسنادی را که با آن‌ها کار می‌کنید ردیابی نخواهد کرد."
-title = "تحلیل‌ها"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta از کوکی‌ها و فناوری‌های مشابه برای بهبود تجربه شما و درک چگونگی استفاده از ابزارهای ما استفاده می‌کند. این به ما کمک می‌کند عملکرد را بهبود دهیم، قابلیت‌های مورد علاقه شما را توسعه دهیم و به کاربران خود پشتیبانی مستمر ارائه کنیم."
-2 = "Scripta نمی‌تواند-و هرگز نخواهد توانست-محتوای اسنادی را که استفاده می‌کنید ردیابی کند یا به آن دسترسی داشته باشد."
-3 = "حریم خصوصی و اعتماد شما در قلب کار ماست."
-
-[cookieBanner.preferencesModal.necessary]
-description = "این cookies برای عملکرد درست وب‌سایت ضروری هستند. آن‌ها قابلیت‌های اصلی مانند تنظیم ترجیحات حریم خصوصی، ورود و پر کردن فرم‌ها را فعال می‌کنند-به همین دلیل نمی‌توان آن‌ها را خاموش کرد."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "کوکی‌های کاملاً ضروری"
-2 = "همیشه فعال"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "عنوان صفحه جلد"
 coverTitlePlaceholder = "پورتفولیوی PDF"
@@ -3784,7 +3643,6 @@ filesUnavailable = "امکان افزودن وجود نداشت: {{names}}"
 fileUnavailable = "{{name}} دیگر در دسترس نیست."
 folderPath = "مسیر پوشه"
 fromComputer = "از رایانه شما"
-fromPhone = "از تلفن شما"
 limit = "تا {{count}} فایل انتخاب کنید."
 selectedLimit = "{{count}} از {{limit}} انتخاب شده"
 selectVersion = "انتخاب نسخه {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "برداشتن اتصال"
 unmountFolderBody = "اتصال \"{{name}}\" برداشته شود؟ پوشه و فایل‌های آن روی دیسک شما باقی می‌مانند."
 unmountFolderTitle = "اتصال از Scripta برداشته شود؟"
 upload = "بارگذاری"
-uploadFromMobile = "بارگذاری از موبایل"
 versionActions = "اقدامات نسخه"
 versionCollapse = "جمع‌کردن نسخه‌های میانی"
 versionHistory = "تاریخچه نسخه‌ها"
@@ -4735,12 +4592,10 @@ tags = "air-gapped،آفلاین،ایزوله،بدون اینترنت،قطع�
 title = "راه‌اندازی Air-gapped"
 
 [home.devApi]
-desc = "پیوند به مستندات API"
 tags = "API،توسعه،مستندات،توسعه‌دهنده،REST،یکپارچه‌سازی،endpoints،برنامه‌نویسی،اتوماسیون،اسکریپت‌نویسی"
 title = "API"
 
 [home.devFolderScanning]
-desc = "پیوند به راهنمای اسکن خودکار پوشه"
 tags = "اتوماسیون،پوشه،اسکن،پوشه تحت نظارت،hot folder،پردازش خودکار،دسته‌ای،نظارت بر پوشه،پردازش خودکار،پایش پوشه"
 title = "اسکن خودکار پوشه"
 
@@ -5011,7 +4866,6 @@ accessibility = "دسترسی"
 cookie = "سیاست کوکی‌ها"
 impressum = "توضیحات قانونی"
 privacy = "سیاست حفظ حریم خصوصی"
-showCookieBanner = "تنظیمات کوکی"
 terms = "شرایط و ضوابط"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "مرتب‌سازی فایل‌ها"
 title = "نمای کلی تنظیمات ادغام"
 
 [mobileScanner]
-addMore = "افزودن بیشتر"
-back = "بازگشت"
-camera = "دوربین"
-cameraAccessDenied = "دسترسی به دوربین رد شد. لطفاً دسترسی دوربین را فعال کنید."
-cameraDescription = "اسناد را با دوربین دستگاه خود با تشخیص خودکار لبه اسکن کنید"
-capture = "گرفتن عکس"
-chooseMethod = "انتخاب روش آپلود"
-chooseMethodDescription = "انتخاب کنید چگونه می‌خواهید اسناد را اسکن و آپلود کنید"
-clearAll = "پاک کردن همه"
-closeTabHint = "اکنون می‌توانید این زبانه را ببندید."
-dismiss = "رد کردن"
-edgeDetection = "تشخیص لبه"
-fileDescription = "عکس‌ها یا اسناد موجود را از دستگاه خود آپلود کنید"
-fileReadFailed = "آن فایل خوانده نشد."
-fileUpload = "آپلود فایل"
-flashlight = "چراغ‌قوه"
-httpsRequired = "دسترسی به دوربین نیازمند HTTPS یا localhost است. لطفاً از HTTPS استفاده کنید یا از طریق localhost دسترسی یابید."
-imageCount_one = "{{count}} تصویر"
-imageCount_other = "{{count}} تصویر"
-imagePosition = "تصویر {{index}} از {{total}}"
-invalidFileType = "لطفاً یک فایل تصویر انتخاب کنید."
-noSessionMessage = "لطفاً برای دسترسی به این صفحه یک کد QR معتبر اسکن کنید."
-processing = "در حال پردازش..."
-remove = "حذف"
-retake = "عکس مجدد"
-scanAnother = "اسکن یکی دیگر"
-selectFilesPrompt = "فایل‌ها را برای آپلود انتخاب کنید"
-selectImages = "انتخاب تصاویر"
-sessionExpired = "این نشست منقضی شده است. لطفاً نوسازی و دوباره تلاش کنید."
-sessionInvalid = "خطای نشست"
-sessionNotFound = "نشست یافت نشد. لطفاً نوسازی و دوباره تلاش کنید."
-sessionValidationError = "امکان تأیید نشست نیست. لطفاً دوباره تلاش کنید."
-startingCamera = "در حال راه‌اندازی دوربین…"
 title = "اسکنر موبایل"
-uploadFailed = "آپلود ناموفق بود. لطفاً دوباره تلاش کنید."
-uploading = "در حال آپلود..."
-uploadSuccess = "آپلود موفق!"
-uploadSuccessMessage = "تصاویر شما منتقل شدند."
-uploadWithCount = "بارگذاری ({{total}})"
-validating = "در حال اعتبارسنجی نشست..."
 
 [mobileSign]
 clear = "پاک کردن"
@@ -5146,17 +4961,6 @@ placeholder = "نام شما"
 previewPlaceholder = "پیش‌نمایش امضا"
 
 [mobileUpload]
-description = "برای آپلود عکس‌ها اسکن کنید. تصاویر به‌صورت خودکار به PDF تبدیل می‌شوند."
-descriptionNoConvert = "برای آپلود عکس‌ها از دستگاه موبایل خود اسکن کنید."
-error = "خطای اتصال"
-expiryWarning = "نشست به‌زودی منقضی می‌شود"
-expiryWarningMessage = "این کد QR تا {{seconds}} ثانیه دیگر منقضی می‌شود. یک کد جدید به‌صورت خودکار تولید خواهد شد."
-filesReceived_one = "{{count}} فایل دریافت شد"
-filesReceived_other = "{{count}} فایل دریافت شدند"
-instructions = "با دوربین گوشی خود اسکن کنید. تصاویر به‌صورت خودکار به PDF تبدیل می‌شوند."
-instructionsNoConvert = "برای آپلود فایل‌ها با دوربین گوشی خود اسکن کنید."
-pollingError = "خطا در بررسی فایل‌ها"
-sessionCreateError = "ایجاد نشست ناموفق بود"
 title = "آپلود از موبایل"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "شرایط، سیاست حریم خصوصی و ترجیحات coo
 label = "حقوقی"
 title = "حقوقی"
 
-[settings.legal.cookiePreferences]
-description = "انتخاب‌های رضایت cookie خود را بررسی یا تغییر دهید."
-manage = "مدیریت"
-
 [settings.legal.documents]
 description = "سیاست‌ها و اطلاعات حقوقی برای این سرویس."
 title = "اسناد حقوقی"
@@ -8352,7 +8152,6 @@ update = "به‌روزرسانی رمز عبور"
 [settings.securityAuth]
 connections = "ورود یکپارچه"
 security = "ورود و امنیت"
-telegram = "Telegram"
 title = "امنیت و ورود"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "ابزارها"
 title = "نظرسنجی Scripta"
 
 [swagger]
-clickHere = "اینجا کلیک کنید"
-fallback = "اگر به‌صورت خودکار باز نشد،"
-opening = "در حال باز کردن Swagger UI در یک تب جدید..."
 tags = "api,مستندات,swagger,پایانه‌ها,توسعه"
 title = "مستندات API"
 

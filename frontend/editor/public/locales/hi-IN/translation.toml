@@ -1767,102 +1767,6 @@ label = "शेयर लिंक सक्षम करें"
 description = "उपयोगकर्ताओं को बहु-प्रतिभागी दस्तावेज़ हस्ताक्षर सत्र बनाने की अनुमति दें। इसके लिए सर्वर फ़ाइल भंडारण सक्षम होना आवश्यक है।"
 title = "समूह हस्ताक्षर सक्षम करें"
 
-[admin.settings.telegram]
-description = "Telegram बॉट कनेक्टिविटी, एक्सेस नियंत्रण और फ़ीडबैक व्यवहार कॉन्फ़िगर करें।"
-title = "Telegram बॉट"
-
-[admin.settings.telegram.accessControl]
-description = "कौन-से उपयोगकर्ता या चैनल बॉट के साथ इंटरेक्ट कर सकते हैं, इसे सीमित करें।"
-title = "प्रवेश नियंत्रण"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "बॉट से इंटरेक्ट करने के लिए अनुमत Telegram चैनल IDs दर्ज करें।"
-label = "अनुमत चैनल IDs"
-placeholder = "चैनल ID जोड़ें और एंटर दबाएँ"
-
-[admin.settings.telegram.allowUserIDs]
-description = "बॉट से इंटरेक्ट करने के लिए अनुमत Telegram उपयोगकर्ता IDs दर्ज करें।"
-label = "अनुमत उपयोगकर्ता IDs"
-placeholder = "उपयोगकर्ता ID जोड़ें और एंटर दबाएँ"
-
-[admin.settings.telegram.botToken]
-description = "आपके Telegram बॉट के लिए BotFather द्वारा प्रदत्त API टोकन।"
-label = "बॉट टोकन"
-
-[admin.settings.telegram.botUsername]
-description = "आपके Telegram बॉट का सार्वजनिक उपयोगकर्ता नाम।"
-label = "बॉट उपयोगकर्ता नाम"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "प्रत्येक चैट के अपलोड अलग रखने हेतु आने वाली फ़ाइल फ़ोल्डरों में चैट ID जोड़ें।"
-label = "कस्टम फ़ोल्डर प्रत्यय उपयोग करें"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "सक्रिय होने पर, केवल सूचीबद्ध चैनल IDs बॉट का उपयोग कर सकते हैं।"
-label = "विशिष्ट चैनल IDs को अनुमति दें"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "सक्रिय होने पर, केवल सूचीबद्ध उपयोगकर्ता IDs बॉट का उपयोग कर सकते हैं।"
-label = "विशिष्ट उपयोगकर्ता IDs को अनुमति दें"
-
-[admin.settings.telegram.enabled]
-description = "उपयोगकर्ताओं को आपके कॉन्फ़िगर किए गए Telegram बॉट के माध्यम से Scripta के साथ इंटरेक्ट करने दें।"
-label = "Telegram बॉट सक्षम करें"
-
-[admin.settings.telegram.feedback]
-description = "बॉट उपयोगकर्ताओं और चैनलों को फ़ीडबैक कब भेजे, यह चुनें।"
-title = "फ़ीडबैक संदेश"
-
-[admin.settings.telegram.feedback.channel]
-title = "चैनल फ़ीडबैक नियम"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "चैनलों के लिए विस्तृत त्रुटि संदेश दिखाएँ।"
-label = "त्रुटि संदेश दिखाएँ (चैनल)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "प्रोसेसिंग त्रुटि संदेश चैनलों को भेजें।"
-label = "प्रोसेसिंग त्रुटियाँ दिखाएँ (चैनल)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "चैनल अपलोड के लिए 'no valid document' प्रतिक्रिया को दबाएँ।"
-label = "\"No valid document\" दिखाएँ (चैनल)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "नियंत्रित करें कि बॉट कोई फ़ीडबैक संदेश भेजे या नहीं।"
-label = "फ़ीडबैक सक्षम करें"
-
-[admin.settings.telegram.feedback.user]
-title = "उपयोगकर्ता फ़ीडबैक नियम"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "उपयोगकर्ताओं के लिए विस्तृत त्रुटि संदेश दिखाएँ।"
-label = "त्रुटि संदेश दिखाएँ (उपयोगकर्ता)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "प्रोसेसिंग त्रुटि संदेश उपयोगकर्ताओं को भेजें।"
-label = "प्रोसेसिंग त्रुटियाँ दिखाएँ (उपयोगकर्ता)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "उपयोगकर्ता अपलोड के लिए 'no valid document' प्रतिक्रिया को दबाएँ।"
-label = "\"No valid document\" दिखाएँ (उपयोगकर्ता)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "पाइपलाइन डायरेक्टरी के अंतर्गत वह फ़ोल्डर जहाँ आने वाली Telegram फ़ाइलें संग्रहीत होती हैं।"
-label = "इनबॉक्स फ़ोल्डर"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "नए Telegram अपडेट की जाँच के बीच का अंतराल।"
-label = "पोलिंग अंतराल (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram अपलोड के लिए पोलिंग अंतराल और प्रोसेसिंग टाइमआउट नियंत्रित करें।"
-title = "प्रसंस्करण"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "त्रुटि रिपोर्ट करने से पहले प्रोसेसिंग जॉब के लिए प्रतीक्षा का अधिकतम समय।"
-label = "प्रोसेसिंग टाइमआउट (सेकंड)"
-
 [admin.settings.unsavedChanges]
 cancel = "संपादन जारी रखें"
 discard = "परिवर्तन त्यागें"
@@ -1894,12 +1798,6 @@ japanese = "जापानी"
 korean = "कोरियाई"
 roman = "रोमन"
 thai = "थाई"
-
-[analytics]
-learnMore = "हमारी analytics के बारे में और जानें"
-paragraph1 = "Scripta में product को बेहतर बनाने में हमारी मदद के लिए opt-in analytics है। हम कोई personal information या file contents track नहीं करते।"
-paragraph2 = "कृपया Scripta को बढ़ने में मदद करने और हमें अपने उपयोगकर्ताओं को बेहतर समझने के लिए विश्लेषण सक्षम करने पर विचार करें।"
-title = "क्या आप Scripta को बेहतर बनाने में मदद करना चाहते हैं?"
 
 [annotate]
 tags = "एनोटेट,हाइलाइट,ड्रॉ,मार्कअप,टिप्पणी,नोट्स,समीक्षा,रेडलाइन,फ़ीडबैक,मार्कअप टूल्स,स्टिकी नोट्स,आकृतियाँ,तीर,टेक्स्ट बॉक्स,फ्रीहैंड"
@@ -3346,45 +3244,6 @@ any = "कोई भी"
 images = "छवियाँ"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "ठीक है"
-acceptNecessaryBtn = "नहीं, धन्यवाद"
-showPreferencesBtn = "प्राथमिकताएँ प्रबंधित करें"
-title = "हम कुकीज़ का उपयोग कैसे करते हैं"
-
-[cookieBanner.popUp.description]
-1 = "हम Scripta को आपके लिए बेहतर बनाने के लिए cookies और अन्य technologies का उपयोग करते हैं—इससे हमें अपने tools सुधारने और वे features बनाते रहने में मदद मिलती है जो आपको पसंद आएँगे।"
-2 = "यदि आप ऐसा नहीं चाहते, तो 'No Thanks' क्लिक करने पर केवल आवश्यक cookies सक्षम होंगी जो चीज़ों को सुचारू रूप से चलाए रखने के लिए जरूरी हैं।"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "सभी स्वीकार करें"
-acceptNecessaryBtn = "सभी अस्वीकार करें"
-closeIconLabel = "मोडल बंद करें"
-savePreferencesBtn = "प्राथमिकताएँ सहेजें"
-serviceCounterLabel = "सेवा|सेवाएँ"
-subtitle = "कुकी उपयोग"
-title = "सहमति प्राथमिकताएँ केंद्र"
-
-[cookieBanner.preferencesModal.analytics]
-description = "ये cookies हमें समझने में मदद करती हैं कि हमारे tools कैसे उपयोग किए जा रहे हैं, ताकि हम उन features पर ध्यान दे सकें जिन्हें हमारी community सबसे अधिक महत्व देती है। निश्चिंत रहें—Scripta आपके द्वारा काम किए जाने वाले documents की content track नहीं कर सकता और कभी नहीं करेगा।"
-title = "एनालिटिक्स"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta आपके अनुभव को बेहतर बनाने और यह समझने के लिए कि हमारे टूल कैसे उपयोग होते हैं, कुकीज़ और समान तकनीकों का उपयोग करता है। इससे हमें प्रदर्शन सुधारने, आपकी पसंद के फीचर्स विकसित करने और उपयोगकर्ताओं को निरंतर समर्थन देने में मदद मिलती है।"
-2 = "Scripta आपके उपयोग किए जाने वाले documents की content track या access नहीं कर सकता—और कभी नहीं करेगा।"
-3 = "आपकी गोपनीयता और भरोसा हमारे कार्य के मूल में है।"
-
-[cookieBanner.preferencesModal.necessary]
-description = "ये cookies website के ठीक से काम करने के लिए आवश्यक हैं। वे आपकी privacy preferences सेट करने, login करने और forms भरने जैसी core features सक्षम करती हैं—इसीलिए इन्हें बंद नहीं किया जा सकता।"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "कड़ाई से आवश्यक कुकीज़"
-2 = "हमेशा सक्षम"
-
-[cookieBanner.services]
-posthog = "PostHog एनालिटिक्स"
-scarf = "Scarf पिक्सेल"
-
 [createPortfolio]
 coverTitle = "कवर पेज शीर्षक"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "जोड़ी नहीं जा सकीं: {{names}}"
 fileUnavailable = "{{name}} अब उपलब्ध नहीं है।"
 folderPath = "फ़ोल्डर पथ"
 fromComputer = "आपके कंप्यूटर से"
-fromPhone = "आपके फ़ोन से"
 limit = "अधिकतम {{count}} फ़ाइलें चुनें।"
 selectedLimit = "{{limit}} में से {{count}} चयनित"
 selectVersion = "संस्करण {{version}} चुनें"
@@ -3979,7 +3837,6 @@ unmount = "अनमाउंट"
 unmountFolderBody = "\"{{name}}\" को अनमाउंट करें? फ़ोल्डर और इसकी फ़ाइलें आपकी डिस्क पर रहेंगी।"
 unmountFolderTitle = "Scripta से अनमाउंट करें?"
 upload = "अपलोड"
-uploadFromMobile = "मोबाइल से अपलोड करें"
 versionActions = "संस्करण क्रियाएँ"
 versionCollapse = "बीच के संस्करण समेटें"
 versionHistory = "वर्शन इतिहास"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,अलग-थलग,no internet,डिस्कने
 title = "एयर-गैप्ड सेटअप"
 
 [home.devApi]
-desc = "API दस्तावेज़ के लिए लिंक"
 tags = "API,development,documentation,developer,REST,integration,endpoints,programmatic,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "स्वचालित फ़ोल्डर स्कैनिंग गाइड के लिए लिंक"
 tags = "automation,folder,scanning,watch folder,hot folder,automatic processing,batch,folder monitor करें,auto process,folder monitoring"
 title = "स्वचालित फ़ोल्डर स्कैनिंग"
 
@@ -5011,7 +4866,6 @@ accessibility = "सुलभता"
 cookie = "कुकी नीति"
 impressum = "इम्प्रेसम"
 privacy = "गोपनीयता नीति"
-showCookieBanner = "कुकी प्राथमिकताएँ"
 terms = "नियम और शर्तें"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "फ़ाइलें क्रमबद्ध करें"
 title = "मर्ज सेटिंग्स का अवलोकन"
 
 [mobileScanner]
-addMore = "और जोड़ें"
-back = "वापस"
-camera = "कैमरा"
-cameraAccessDenied = "कैमरा एक्सेस अस्वीकृत। कृपया कैमरा एक्सेस सक्षम करें।"
-cameraDescription = "अपने डिवाइस कैमरे से स्वचालित किनारा पहचान के साथ दस्तावेज़ स्कैन करें"
-capture = "फ़ोटो कैप्चर करें"
-chooseMethod = "अपलोड विधि चुनें"
-chooseMethodDescription = "दस्तावेज़ स्कैन और अपलोड करने का तरीका चुनें"
-clearAll = "सभी साफ़ करें"
-closeTabHint = "अब आप यह टैब बंद कर सकते हैं।"
-dismiss = "खारिज करें"
-edgeDetection = "किनारों की पहचान"
-fileDescription = "अपने डिवाइस से मौजूदा फ़ोटो या दस्तावेज़ अपलोड करें"
-fileReadFailed = "वह फ़ाइल पढ़ी नहीं जा सकी।"
-fileUpload = "फ़ाइल अपलोड"
-flashlight = "फ्लैशलाइट"
-httpsRequired = "कैमरा एक्सेस के लिए HTTPS या localhost आवश्यक है। कृपया HTTPS उपयोग करें या localhost के माध्यम से पहुँचें।"
-imageCount_one = "{{count}} छवि"
-imageCount_other = "{{count}} छवियाँ"
-imagePosition = "छवि {{index}} / {{total}}"
-invalidFileType = "कृपया कोई छवि फ़ाइल चुनें।"
-noSessionMessage = "इस पेज तक पहुँचने के लिए कृपया वैध QR कोड स्कैन करें।"
-processing = "प्रसंस्करण..."
-remove = "हटाएँ"
-retake = "फिर से लें"
-scanAnother = "दूसरा स्कैन करें"
-selectFilesPrompt = "अपलोड करने के लिए फ़ाइलें चुनें"
-selectImages = "छवियाँ चुनें"
-sessionExpired = "यह सेशन समाप्त हो गया है। कृपया रिफ़्रेश करें और फिर से प्रयास करें।"
-sessionInvalid = "सेशन त्रुटि"
-sessionNotFound = "सेशन नहीं मिला। कृपया रिफ़्रेश करें और फिर से प्रयास करें।"
-sessionValidationError = "सेशन सत्यापित नहीं हो सका। कृपया फिर से प्रयास करें।"
-startingCamera = "कैमरा शुरू हो रहा है…"
 title = "मोबाइल स्कैनर"
-uploadFailed = "अपलोड विफल। कृपया फिर से प्रयास करें।"
-uploading = "अपलोड हो रहा है..."
-uploadSuccess = "अपलोड सफल!"
-uploadSuccessMessage = "आपकी छवियाँ स्थानांतरित कर दी गई हैं।"
-uploadWithCount = "अपलोड ({{total}})"
-validating = "सेशन सत्यापित किया जा रहा है..."
 
 [mobileSign]
 clear = "साफ़ करें"
@@ -5146,17 +4961,6 @@ placeholder = "आपका नाम"
 previewPlaceholder = "हस्ताक्षर preview"
 
 [mobileUpload]
-description = "फ़ोटो अपलोड करने के लिए स्कैन करें। छवियाँ स्वतः PDF में बदल जाती हैं।"
-descriptionNoConvert = "अपने मोबाइल डिवाइस से फ़ोटो अपलोड करने के लिए स्कैन करें।"
-error = "कनेक्शन त्रुटि"
-expiryWarning = "सेशन शीघ्र ही समाप्त हो रहा है"
-expiryWarningMessage = "यह QR कोड {{seconds}} सेकंड में समाप्त हो जाएगा। नया कोड स्वचालित रूप से जनरेट हो जाएगा।"
-filesReceived_one = "{{count}} फ़ाइल प्राप्त हुई"
-filesReceived_other = "{{count}} फ़ाइलें प्राप्त हुईं"
-instructions = "अपने फ़ोन कैमरे से स्कैन करें। छवियाँ स्वतः PDF में बदल जाती हैं।"
-instructionsNoConvert = "फ़ाइलें अपलोड करने के लिए अपने फ़ोन कैमरे से स्कैन करें।"
-pollingError = "फ़ाइलें जाँचने में त्रुटि"
-sessionCreateError = "सेशन बनाने में विफल"
 title = "मोबाइल से अपलोड करें"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Terms, privacy policy और आपकी cookie preferences।"
 label = "कानूनी"
 title = "कानूनी"
 
-[settings.legal.cookiePreferences]
-description = "अपनी cookie सहमति पसंदों की समीक्षा करें या बदलें।"
-manage = "प्रबंधित करें"
-
 [settings.legal.documents]
 description = "इस सेवा के लिए नीतियाँ और कानूनी जानकारी।"
 title = "कानूनी दस्तावेज़"
@@ -8352,7 +8152,6 @@ update = "पासवर्ड अपडेट करें"
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "साइन-इन और सुरक्षा"
-telegram = "Telegram"
 title = "सुरक्षा और साइन-इन"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "टूल्स"
 title = "Scripta सर्वेक्षण"
 
 [swagger]
-clickHere = "यहाँ क्लिक करें"
-fallback = "यदि यह स्वचालित रूप से नहीं खुला,"
-opening = "Swagger UI नए टैब में खुल रहा है..."
 tags = "api,documentation,swagger,endpoints,development"
 title = "API दस्तावेज़ीकरण"
 

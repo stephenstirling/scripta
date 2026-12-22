@@ -5,7 +5,6 @@ import {
   type Page,
   type Route,
 } from "@playwright/test";
-import { seedCookieConsent } from "@app/tests/helpers/api-stubs";
 
 /**
  * E2E coverage for the portal Infrastructure → API Keys tab (PR #6961:
@@ -89,7 +88,6 @@ async function setUpApiKeys(
 
   const list = [...(opts.keys ?? [])];
 
-  await seedCookieConsent(page);
   await page.addInitScript((jwt) => {
     localStorage.setItem("scripta_jwt", jwt);
   }, token);

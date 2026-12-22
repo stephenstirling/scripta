@@ -10,7 +10,6 @@ type AddFilesFn = (
     selectFiles?: boolean;
     skipWorkspaceDispatch?: boolean;
     autoUnzip?: boolean;
-    skipUploadTracking?: boolean;
   },
 ) => Promise<ScriptaFile[]>;
 
@@ -57,8 +56,6 @@ export async function duplicateStoredFile(
       // Duplicating an archive must yield one copy, not its contents scattered
       // across the library.
       autoUnzip: false,
-      // A local copy is not a new document entering the system.
-      skipUploadTracking: true,
     },
   );
   if (!copy) return null;

@@ -190,28 +190,9 @@ public class ConfigController {
             String frontendUrl = applicationProperties.getSystem().getFrontendUrl();
             configData.put("frontendUrl", resolveFrontendUrl(request, appConfig));
 
-            // Add mobile scanner settings
-            configData.put(
-                    "enableMobileScanner",
-                    applicationProperties.getSystem().isEnableMobileScanner());
             configData.put(
                     "enableMobileSignature",
                     applicationProperties.getSystem().isEnableMobileSignature());
-            configData.put(
-                    "mobileScannerConvertToPdf",
-                    applicationProperties.getSystem().getMobileScannerSettings().isConvertToPdf());
-            configData.put(
-                    "mobileScannerImageResolution",
-                    applicationProperties
-                            .getSystem()
-                            .getMobileScannerSettings()
-                            .getImageResolution());
-            configData.put(
-                    "mobileScannerPageFormat",
-                    applicationProperties.getSystem().getMobileScannerSettings().getPageFormat());
-            configData.put(
-                    "mobileScannerStretchToFit",
-                    applicationProperties.getSystem().getMobileScannerSettings().isStretchToFit());
 
             // Extract values from ApplicationProperties
             configData.put("appNameNavbar", applicationProperties.getUi().getAppNameNavbar());
@@ -329,10 +310,6 @@ public class ConfigController {
                     applicationProperties.getSystem().isShowUpdate()
                             && (showAdmin == null || showAdmin.getShowUpdateOnlyAdmins());
             configData.put("shouldShowUpdate", shouldShowUpdate);
-            configData.put(
-                    "enableAnalytics", applicationProperties.getSystem().getEnableAnalytics());
-            configData.put("enablePosthog", applicationProperties.getSystem().getEnablePosthog());
-            configData.put("enableScarf", applicationProperties.getSystem().getEnableScarf());
             configData.put(
                     "enableDesktopInstallSlide",
                     applicationProperties.getSystem().getEnableDesktopInstallSlide());

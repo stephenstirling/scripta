@@ -4,7 +4,6 @@ import { AddPageNumbersParameters } from "@app/components/tools/addPageNumbers/u
 import { pdfWorkerManager } from "@app/services/pdfWorkerManager";
 import { useThumbnailGeneration } from "@app/hooks/useThumbnailGeneration";
 import styles from "@app/components/tools/addPageNumbers/PageNumberPreview.module.css";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { Button } from "@app/ui/Button";
 
 // Simple utilities for page numbers (adapted from stamp)
@@ -240,14 +239,14 @@ export default function PageNumberPreview({
         style={containerStyle}
       >
         {pageThumbnail && (
-          <PrivateContent>
+          <>
             <img
               src={pageThumbnail}
               alt={t("addPageNumbers.pagePreviewAlt", "Page preview")}
               className={styles.pageThumbnail}
               draggable={false}
             />
-          </PrivateContent>
+          </>
         )}
 
         {/* Quick position overlay grid - EXACT copy from stamp */}

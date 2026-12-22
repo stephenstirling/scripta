@@ -41,7 +41,6 @@ class WebMvcConfigTest {
     private static final String TAURI_PROP = "SCRIPTA_TAURI_MODE";
 
     @Mock private EndpointInterceptor endpointInterceptor;
-    @Mock private PdfMetricsInterceptor pdfMetricsInterceptor;
     @Mock private ApplicationProperties applicationProperties;
     @Mock private ApplicationProperties.System system;
 
@@ -52,8 +51,7 @@ class WebMvcConfigTest {
     void setUp() {
         originalTauriProp = System.getProperty(TAURI_PROP);
         System.clearProperty(TAURI_PROP);
-        config =
-                new WebMvcConfig(endpointInterceptor, pdfMetricsInterceptor, applicationProperties);
+        config = new WebMvcConfig(endpointInterceptor, applicationProperties);
     }
 
     @AfterEach
@@ -70,7 +68,7 @@ class WebMvcConfigTest {
     class AddInterceptors {
 
         @Test
-        @DisplayName("registers the endpoint, metrics and DocuSign guard interceptors")
+        @DisplayName("registers the endpoint and DocuSign guard interceptors")
         void registersTheInterceptors() {
             InterceptorRegistry registry = mock(InterceptorRegistry.class);
             InterceptorRegistration registration = mock(InterceptorRegistration.class);
@@ -79,7 +77,6 @@ class WebMvcConfigTest {
             config.addInterceptors(registry);
 
             verify(registry).addInterceptor(endpointInterceptor);
-            verify(registry).addInterceptor(pdfMetricsInterceptor);
             verify(registry).addInterceptor(any(DocuSignRequestGuard.class));
         }
     }

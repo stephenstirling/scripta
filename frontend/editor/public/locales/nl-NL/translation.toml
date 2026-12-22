@@ -1767,102 +1767,6 @@ label = "Koppelingen voor delen inschakelen"
 description = "Gebruikers toestaan ondertekeningssessies met meerdere deelnemers te maken. Vereist dat serverbestandsopslag is ingeschakeld."
 title = "Groepsondertekening inschakelen"
 
-[admin.settings.telegram]
-description = "Configureer Telegram-botconnectiviteit, toegangsbeheer en feedbackgedrag."
-title = "Telegram-bot"
-
-[admin.settings.telegram.accessControl]
-description = "Beperk welke gebruikers of kanalen met de bot kunnen communiceren."
-title = "Toegangsbeheer"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Voer Telegram-kanaal-ID's in die met de bot mogen communiceren."
-label = "Toegestane kanaal-ID's"
-placeholder = "Voeg kanaal-ID toe en druk op enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Voer Telegram-gebruikers-ID's in die met de bot mogen communiceren."
-label = "Toegestane gebruikers-ID's"
-placeholder = "Voeg gebruikers-ID toe en druk op enter"
-
-[admin.settings.telegram.botToken]
-description = "API token geleverd door BotFather voor je Telegram-bot."
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "De openbare gebruikersnaam van je Telegram-bot."
-label = "Bot-gebruikersnaam"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Voeg de chat-ID toe aan mappen voor binnenkomende bestanden om uploads per chat te isoleren."
-label = "Aangepast mapsuffix gebruiken"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Wanneer ingeschakeld, kunnen alleen vermelde kanaal-ID's de bot gebruiken."
-label = "Specifieke kanaal-ID's toestaan"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Wanneer ingeschakeld, kunnen alleen vermelde gebruikers-ID's de bot gebruiken."
-label = "Specifieke gebruikers-ID's toestaan"
-
-[admin.settings.telegram.enabled]
-description = "Sta gebruikers toe om via je geconfigureerde Telegram-bot met Scripta te communiceren."
-label = "Telegram-bot inschakelen"
-
-[admin.settings.telegram.feedback]
-description = "Kies wanneer de bot feedback naar gebruikers en kanalen moet sturen."
-title = "Feedbackberichten"
-
-[admin.settings.telegram.feedback.channel]
-title = "Feedbackregels voor kanalen"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Gedetailleerde foutmeldingen voor kanalen tonen."
-label = "Foutmeldingen tonen (kanaal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Verwerkingsfouten naar kanalen sturen."
-label = "Verwerkingsfouten tonen (kanaal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Onderdruk het antwoord voor geen geldig document bij kanaaluploads."
-label = "\"Geen geldig document\" tonen (kanaal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Bepaal of de bot überhaupt feedbackberichten stuurt."
-label = "Feedback inschakelen"
-
-[admin.settings.telegram.feedback.user]
-title = "Feedbackregels voor gebruikers"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Gedetailleerde foutmeldingen voor gebruikers tonen."
-label = "Foutmeldingen tonen (gebruiker)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Verwerkingsfouten naar gebruikers sturen."
-label = "Verwerkingsfouten tonen (gebruiker)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Onderdruk het antwoord voor geen geldig document bij gebruikersuploads."
-label = "\"Geen geldig document\" tonen (gebruiker)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Map onder de pipeline-map waar binnenkomende Telegram-bestanden worden opgeslagen."
-label = "Inboxmap"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval tussen controles op nieuwe Telegram-updates."
-label = "Pollinginterval (ms)"
-
-[admin.settings.telegram.processing]
-description = "Beheer pollingintervallen en verwerkingstime-outs voor Telegram-uploads."
-title = "Verwerking"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maximale tijd om op een verwerkingstaak te wachten voordat een fout wordt gemeld."
-label = "Verwerkingstime-out (seconden)"
-
 [admin.settings.unsavedChanges]
 cancel = "Verder bewerken"
 discard = "Wijzigingen verwerpen"
@@ -1894,12 +1798,6 @@ japanese = "Japans"
 korean = "Koreaans"
 roman = "Romeins"
 thai = "Thais"
-
-[analytics]
-learnMore = "Meer informatie over onze analytics"
-paragraph1 = "Scripta heeft opt-in analytics om ons te helpen het product te verbeteren. We volgen geen persoonlijke informatie of bestandsinhoud."
-paragraph2 = "Overweeg analyses in te schakelen om Scripta te helpen groeien en ons onze gebruikers beter te laten begrijpen."
-title = "Wilt u Scripta beter maken?"
 
 [annotate]
 tags = "annoteren,markeren,tekenen,markup,opmerking,notities,beoordelen,redline,feedback,markup-tools,plaknotities,vormen,pijlen,tekstvak,uit de vrije hand"
@@ -3346,45 +3244,6 @@ any = "Willekeurig"
 images = "Afbeeldingen"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Oké"
-acceptNecessaryBtn = "Nee, bedankt"
-showPreferencesBtn = "Voorkeuren beheren"
-title = "Hoe we cookies gebruiken"
-
-[cookieBanner.popUp.description]
-1 = "We gebruiken cookies en andere technologieën om Scripta beter voor je te laten werken - zodat we onze tools kunnen verbeteren en functies kunnen blijven bouwen waar je blij van wordt."
-2 = "Als je dat liever niet wilt, schakelt klikken op 'Nee bedankt' alleen de essentiële cookies in die nodig zijn om alles soepel te laten werken."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Alles accepteren"
-acceptNecessaryBtn = "Alles weigeren"
-closeIconLabel = "Dialoogvenster sluiten"
-savePreferencesBtn = "Voorkeuren opslaan"
-serviceCounterLabel = "Dienst|Diensten"
-subtitle = "Cookiegebruik"
-title = "Centrum voor toestemmingsvoorkeuren"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Deze cookies helpen ons te begrijpen hoe onze tools worden gebruikt, zodat we ons kunnen richten op het bouwen van functies die onze community het meest waardeert. Wees gerust: Scripta kan en zal nooit de inhoud volgen van de documenten waarmee je werkt."
-title = "Analyse"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta gebruikt cookies en vergelijkbare technologieën om uw ervaring te verbeteren en te begrijpen hoe onze tools worden gebruikt. Dit helpt ons de prestaties te verbeteren, de functies te ontwikkelen die jij belangrijk vindt en doorlopende ondersteuning te bieden."
-2 = "Scripta kan en zal nooit de inhoud van de documenten die je gebruikt volgen of openen."
-3 = "Uw privacy en vertrouwen staan centraal in wat we doen."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Deze cookies zijn essentieel om de website goed te laten functioneren. Ze maken kernfuncties mogelijk zoals het instellen van je privacyvoorkeuren, inloggen en formulieren invullen - daarom kunnen ze niet worden uitgeschakeld."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strikt noodzakelijke cookies"
-2 = "Altijd ingeschakeld"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Titel van voorpagina"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Kon niet toevoegen: {{names}}"
 fileUnavailable = "{{name}} is niet meer beschikbaar."
 folderPath = "Mappad"
 fromComputer = "Vanaf je computer"
-fromPhone = "Vanaf je telefoon"
 limit = "Kies maximaal {{count}} bestanden."
 selectedLimit = "{{count}} van {{limit}} geselecteerd"
 selectVersion = "Selecteer versie {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Ontkoppelen"
 unmountFolderBody = "\"{{name}}\" ontkoppelen? De map en de bestanden blijven op je schijf staan."
 unmountFolderTitle = "Ontkoppelen van Scripta?"
 upload = "Uploaden"
-uploadFromMobile = "Uploaden vanaf mobiel"
 versionActions = "Versieacties"
 versionCollapse = "Middelste versies samenvouwen"
 versionHistory = "Versiegeschiedenis"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,geïsoleerd,geen internet,losgekoppeld,veilig,netwerk
 title = "Air-gapped-installatie"
 
 [home.devApi]
-desc = "Link naar API-documentatie"
 tags = "API,ontwikkeling,documentatie,ontwikkelaar,REST,integratie,endpoints,programmatisch,automatisering,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link naar handleiding voor geautomatiseerd mappenscannen"
 tags = "automatisering,map,scannen,watch folder,hot folder,automatische verwerking,batch,map monitoren,automatisch verwerken,mapmonitoring"
 title = "Geautomatiseerd mappenscannen"
 
@@ -5011,7 +4866,6 @@ accessibility = "Toegankelijkheid"
 cookie = "Cookiesbeleid"
 impressum = "Imprint"
 privacy = "Privacybeleid"
-showCookieBanner = "Cookievoorkeuren"
 terms = "Voorwaarden van gebruik"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Bestanden sorteren"
 title = "Overzicht instellingen samenvoegen"
 
 [mobileScanner]
-addMore = "Meer toevoegen"
-back = "Terug"
-camera = "Camera"
-cameraAccessDenied = "Cameratoegang geweigerd. Schakel cameratoegang in."
-cameraDescription = "Scan documenten met de camera van je apparaat met automatische randdetectie"
-capture = "Foto maken"
-chooseMethod = "Uploadmethode kiezen"
-chooseMethodDescription = "Selecteer hoe je documenten wilt scannen en uploaden"
-clearAll = "Alles wissen"
-closeTabHint = "Je kunt dit tabblad nu sluiten."
-dismiss = "Sluiten"
-edgeDetection = "Randdetectie"
-fileDescription = "Upload bestaande foto's of documenten vanaf je apparaat"
-fileReadFailed = "Kon dat bestand niet lezen."
-fileUpload = "Bestand uploaden"
-flashlight = "Zaklamp"
-httpsRequired = "Cameratoegang vereist HTTPS of localhost. Gebruik HTTPS of open via localhost."
-imageCount_one = "{{count}} afbeelding"
-imageCount_other = "{{count}} afbeeldingen"
-imagePosition = "Afbeelding {{index}} van {{total}}"
-invalidFileType = "Kies een afbeeldingsbestand."
-noSessionMessage = "Scan een geldige QR-code om deze pagina te openen."
-processing = "Verwerken..."
-remove = "Verwijderen"
-retake = "Opnieuw maken"
-scanAnother = "Nog een scannen"
-selectFilesPrompt = "Selecteer bestanden om te uploaden"
-selectImages = "Afbeeldingen selecteren"
-sessionExpired = "Deze sessie is verlopen. Vernieuw en probeer opnieuw."
-sessionInvalid = "Sessiefout"
-sessionNotFound = "Sessie niet gevonden. Vernieuw en probeer opnieuw."
-sessionValidationError = "Kan sessie niet verifiëren. Probeer opnieuw."
-startingCamera = "Camera starten…"
 title = "Mobiele scanner"
-uploadFailed = "Uploaden mislukt. Probeer opnieuw."
-uploading = "Uploaden..."
-uploadSuccess = "Uploaden gelukt!"
-uploadSuccessMessage = "Je afbeeldingen zijn overgezet."
-uploadWithCount = "Uploaden ({{total}})"
-validating = "Sessie valideren..."
 
 [mobileSign]
 clear = "Wissen"
@@ -5146,17 +4961,6 @@ placeholder = "Je naam"
 previewPlaceholder = "Voorbeeld van handtekening"
 
 [mobileUpload]
-description = "Scan om foto's te uploaden. Afbeeldingen worden automatisch geconverteerd naar PDF."
-descriptionNoConvert = "Scan om foto's vanaf je mobiele apparaat te uploaden."
-error = "Verbindingsfout"
-expiryWarning = "Sessie verloopt binnenkort"
-expiryWarningMessage = "Deze QR-code verloopt over {{seconds}} seconden. Er wordt automatisch een nieuwe code gegenereerd."
-filesReceived_one = "{{count}} bestand ontvangen"
-filesReceived_other = "{{count}} bestanden ontvangen"
-instructions = "Scan met de camera van je telefoon. Afbeeldingen worden automatisch geconverteerd naar PDF."
-instructionsNoConvert = "Scan met de camera van je telefoon om bestanden te uploaden."
-pollingError = "Fout bij controleren op bestanden"
-sessionCreateError = "Sessie maken mislukt"
 title = "Uploaden vanaf mobiel"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Voorwaarden, privacybeleid en je cookievoorkeuren."
 label = "Juridisch"
 title = "Juridisch"
 
-[settings.legal.cookiePreferences]
-description = "Bekijk of wijzig je keuzes voor cookie-toestemming."
-manage = "Beheren"
-
 [settings.legal.documents]
 description = "Beleid en juridische informatie voor deze service."
 title = "Juridische documenten"
@@ -8352,7 +8152,6 @@ update = "Wachtwoord bijwerken"
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "Aanmelden & beveiliging"
-telegram = "Telegram"
 title = "Beveiliging & aanmelden"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Tools"
 title = "Scripta-enquête"
 
 [swagger]
-clickHere = "klik hier"
-fallback = "Als het niet automatisch is geopend,"
-opening = "Swagger UI wordt geopend in een nieuw tabblad..."
 tags = "api,documentatie,swagger,endpoints,ontwikkeling"
 title = "API-documentatie"
 

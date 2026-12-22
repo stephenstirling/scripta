@@ -1767,102 +1767,6 @@ label = "Aktiver delingslinks"
 description = "Tillad brugere at oprette underskriftssessioner med flere deltagere. Kræver at server-fillagring er aktiveret."
 title = "Aktivér gruppesignering"
 
-[admin.settings.telegram]
-description = "Konfigurer Telegram-botforbindelse, adgangskontrol og feedbackadfærd."
-title = "Telegram-bot"
-
-[admin.settings.telegram.accessControl]
-description = "Begræns hvilke brugere eller kanaler der kan interagere med botten."
-title = "Adgangskontrol"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Angiv Telegram-kanal-ID'er, der må interagere med botten."
-label = "Tilladte kanal-ID'er"
-placeholder = "Tilføj kanal-ID og tryk Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Angiv Telegram-bruger-ID'er, der må interagere med botten."
-label = "Tilladte bruger-ID'er"
-placeholder = "Tilføj bruger-ID og tryk Enter"
-
-[admin.settings.telegram.botToken]
-description = "API-token leveret af BotFather til din Telegram-bot."
-label = "Bot-token"
-
-[admin.settings.telegram.botUsername]
-description = "Det offentlige brugernavn for din Telegram-bot."
-label = "Bot-brugernavn"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Tilføj chat ID til indgående filmapper for at isolere uploads pr. chat."
-label = "Brug brugerdefineret mappesuffiks"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Når aktiveret, kan kun de angivne kanal-ID'er bruge botten."
-label = "Tillad specifikke kanal-ID'er"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Når aktiveret, kan kun de angivne bruger-ID'er bruge botten."
-label = "Tillad specifikke bruger-ID'er"
-
-[admin.settings.telegram.enabled]
-description = "Tillad brugere at interagere med Scripta via din konfigurerede Telegram-bot."
-label = "Aktivér Telegram-bot"
-
-[admin.settings.telegram.feedback]
-description = "Vælg hvornår botten skal sende feedback til brugere og kanaler."
-title = "Feedbackbeskeder"
-
-[admin.settings.telegram.feedback.channel]
-title = "Regler for kanal-feedback"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Vis detaljerede fejlmeddelelser for kanaler."
-label = "Vis fejlmeddelelser (kanal)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Send beskeder om behandlingsfejl til kanaler."
-label = "Vis behandlingsfejl (kanal)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Undertryk svaret 'Intet gyldigt dokument' for kanaluploads."
-label = "Vis \"Intet gyldigt dokument\" (kanal)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Styr om botten overhovedet sender feedbackbeskeder."
-label = "Aktivér feedback"
-
-[admin.settings.telegram.feedback.user]
-title = "Regler for bruger-feedback"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Vis detaljerede fejlmeddelelser for brugere."
-label = "Vis fejlmeddelelser (bruger)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Send beskeder om behandlingsfejl til brugere."
-label = "Vis behandlingsfejl (bruger)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Undertryk svaret 'Intet gyldigt dokument' for brugeruploads."
-label = "Vis \"Intet gyldigt dokument\" (bruger)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Mappe under pipeline-mappen, hvor indgående Telegram-filer gemmes."
-label = "Indbakke-mappe"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Interval mellem tjek for nye Telegram-opdateringer."
-label = "Polling-interval (ms)"
-
-[admin.settings.telegram.processing]
-description = "Styr pollingintervaller og behandlingstimeouts for Telegram-uploads."
-title = "Behandling"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Maksimal ventetid på en behandlingsopgave før fejl meldes."
-label = "Behandlingstimeout (sekunder)"
-
 [admin.settings.unsavedChanges]
 cancel = "Fortsæt redigering"
 discard = "Kassér ændringer"
@@ -1894,12 +1798,6 @@ japanese = "Japansk"
 korean = "Koreansk"
 roman = "Romersk"
 thai = "Thai"
-
-[analytics]
-learnMore = "Læs mere om vores analytics"
-paragraph1 = "Scripta har opt-in analytics for at hjælpe os med at forbedre produktet. Vi sporer ingen personlige oplysninger eller filindhold."
-paragraph2 = "Bevægelsesmæssigt aktiver du analytics for at hjælpe Scripta med at vokse og til atstå os bedre at forstå vores brugere."
-title = "Vil du hjælpe med at gøre Scripta bedre?"
 
 [annotate]
 tags = "annoter,fremhæv,tegn,markup,kommentar,noter,gennemgang,redline,feedback,markup-værktøjer,sticky notes,former,pile,tekstfelt,frihånd"
@@ -3346,45 +3244,6 @@ any = "Enhver"
 images = "Billeder"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Okay"
-acceptNecessaryBtn = "Nej tak"
-showPreferencesBtn = "Administrer præferencer"
-title = "Sådan bruger vi cookies"
-
-[cookieBanner.popUp.description]
-1 = "Vi bruger cookies og andre teknologier til at få Scripta til at fungere bedre for dig - og hjælpe os med at forbedre vores værktøjer og blive ved med at bygge funktioner, du vil elske."
-2 = "Hvis du hellere vil lade være, aktiverer et klik på 'Nej tak' kun de nødvendige cookies, der skal til for at holde tingene kørende problemfrit."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Acceptér alle"
-acceptNecessaryBtn = "Afvis alle"
-closeIconLabel = "Luk modal"
-savePreferencesBtn = "Gem præferencer"
-serviceCounterLabel = "Tjeneste|Tjenester"
-subtitle = "Brug af cookies"
-title = "Center for samtykkepræferencer"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Disse cookies hjælper os med at forstå, hvordan vores værktøjer bruges, så vi kan fokusere på at bygge de funktioner, vores community værdsætter mest. Du kan være tryg - Scripta kan og vil aldrig spore indholdet af de dokumenter, du arbejder med."
-title = "Analyser"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta bruger cookies og lignende teknologier til at forbedre din oplevelse og forstå, hvordan vores værktøjer bruges. Det hjælper os med at forbedre ydeevnen, udvikle de funktioner, du går op i, og yde løbende support til vores brugere."
-2 = "Scripta kan ikke - og vil aldrig - spore eller få adgang til indholdet af de dokumenter, du bruger."
-3 = "Din privatlivsbeskyttelse og tillid er kernen i alt, hvad vi gør."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Disse cookies er nødvendige for, at webstedet fungerer korrekt. De aktiverer kernefunktioner som at angive dine privatlivspræferencer, logge ind og udfylde formularer - og derfor kan de ikke slås fra."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Strengt nødvendige cookies"
-2 = "Altid aktiveret"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Titel på forside"
 coverTitlePlaceholder = "PDF-portefølje"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Kunne ikke tilføje: {{names}}"
 fileUnavailable = "{{name}} er ikke længere tilgængelig."
 folderPath = "Mappesti"
 fromComputer = "Fra din computer"
-fromPhone = "Fra din telefon"
 limit = "Vælg op til {{count}} filer."
 selectedLimit = "{{count}} af {{limit}} valgt"
 selectVersion = "Vælg version {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Afmonter"
 unmountFolderBody = "Afmonter \"{{name}}\"? Mappen og dens filer bliver på din disk."
 unmountFolderTitle = "Afmonter fra Scripta?"
 upload = "Upload"
-uploadFromMobile = "Upload fra mobil"
 versionActions = "Versionshandlinger"
 versionCollapse = "Skjul mellemliggende versioner"
 versionHistory = "Versionshistorik"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,isoleret,intet internet,afbrudt,sikker,netværksisole
 title = "Air-gapped opsætning"
 
 [home.devApi]
-desc = "Link til API-dokumentation"
 tags = "API,udvikling,dokumentation,udvikler,REST,integration,endpoints,programmatisk,automatisering,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link til guide for automatiseret mappescanning"
 tags = "automatisering,mappe,scanning,overvåg mappe,hot folder,automatisk behandling,batch,monitorer mappe,automatisk behandling,mappeovervågning"
 title = "Automatiseret mappescanning"
 
@@ -5011,7 +4866,6 @@ accessibility = "Adgangsnævnteglen"
 cookie = "Cokiebelejring"
 impressum = "Angivelse af ansvar"
 privacy = "Fortrolighedspolitik"
-showCookieBanner = "Cookieindstillinger"
 terms = "Vilkår og betingelser"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Sortér filer"
 title = "Overblik over fletteindstillinger"
 
 [mobileScanner]
-addMore = "Tilføj flere"
-back = "Tilbage"
-camera = "Kamera"
-cameraAccessDenied = "Kameradgang nægtet. Aktivér venligst kameradgang."
-cameraDescription = "Scan dokumenter med din enheds kamera med automatisk kantdetektion"
-capture = "Tag foto"
-chooseMethod = "Vælg uploadmetode"
-chooseMethodDescription = "Vælg hvordan du vil scanne og uploade dokumenter"
-clearAll = "Ryd alle"
-closeTabHint = "Du kan lukke denne fane nu."
-dismiss = "Afvis"
-edgeDetection = "Kantdetektion"
-fileDescription = "Upload eksisterende fotos eller dokumenter fra din enhed"
-fileReadFailed = "Kunne ikke læse den fil."
-fileUpload = "Filupload"
-flashlight = "Lommelygte"
-httpsRequired = "Kameradgang kræver HTTPS eller localhost. Brug venligst HTTPS eller få adgang via localhost."
-imageCount_one = "{{count}} billede"
-imageCount_other = "{{count}} billeder"
-imagePosition = "Billede {{index}} af {{total}}"
-invalidFileType = "Vælg en billedfil."
-noSessionMessage = "Scan en gyldig QR-kode for at få adgang til denne side."
-processing = "Behandler..."
-remove = "Fjern"
-retake = "Tag igen"
-scanAnother = "Scan en anden"
-selectFilesPrompt = "Vælg filer til upload"
-selectImages = "Vælg billeder"
-sessionExpired = "Denne session er udløbet. Opdater og prøv igen."
-sessionInvalid = "Sessionsfejl"
-sessionNotFound = "Session ikke fundet. Opdater og prøv igen."
-sessionValidationError = "Kan ikke verificere session. Prøv igen."
-startingCamera = "Starter kamera…"
 title = "Mobilscanner"
-uploadFailed = "Upload mislykkedes. Prøv igen."
-uploading = "Uploader..."
-uploadSuccess = "Upload gennemført!"
-uploadSuccessMessage = "Dine billeder er overført."
-uploadWithCount = "Upload ({{total}})"
-validating = "Validerer session..."
 
 [mobileSign]
 clear = "Ryd"
@@ -5146,17 +4961,6 @@ placeholder = "Dit navn"
 previewPlaceholder = "Forhåndsvisning af signatur"
 
 [mobileUpload]
-description = "Scan for at uploade fotos. Billeder konverteres automatisk til PDF."
-descriptionNoConvert = "Scan for at uploade fotos fra din mobilenhed."
-error = "Forbindelsesfejl"
-expiryWarning = "Session udløber snart"
-expiryWarningMessage = "Denne QR-kode udløber om {{seconds}} sekunder. En ny kode genereres automatisk."
-filesReceived_one = "{{count}} fil modtaget"
-filesReceived_other = "{{count}} filer modtaget"
-instructions = "Scan med din telefons kamera. Billeder konverteres automatisk til PDF."
-instructionsNoConvert = "Scan med din telefons kamera for at uploade filer."
-pollingError = "Fejl ved tjek for filer"
-sessionCreateError = "Kunne ikke oprette session"
 title = "Upload fra mobil"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Vilkår, privatlivspolitik og dine cookiepræferencer."
 label = "Juridisk"
 title = "Juridisk"
 
-[settings.legal.cookiePreferences]
-description = "Gennemgå eller ændr dine valg for cookie-samtykke."
-manage = "Administrer"
-
 [settings.legal.documents]
 description = "Politikker og juridiske oplysninger for denne tjeneste."
 title = "Juridiske dokumenter"
@@ -8352,7 +8152,6 @@ update = "Opdater adgangskode"
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "Login & sikkerhed"
-telegram = "Telegram"
 title = "Sikkerhed & login"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Værktøjer"
 title = "Scripta-undersøgelse"
 
 [swagger]
-clickHere = "klik her"
-fallback = "Hvis det ikke åbnede automatisk,"
-opening = "Åbner Swagger UI i en ny fane..."
 tags = "api,dokumentation,swagger,endpoints,udvikling"
 title = "API-dokumentation"
 

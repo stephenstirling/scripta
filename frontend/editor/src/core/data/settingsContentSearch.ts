@@ -40,7 +40,6 @@ const SECTION_TRANSLATION_PREFIXES: Partial<Record<string, string[]>> = {
   adminConnections: [
     "admin.settings.connections",
     "admin.settings.mail",
-    "admin.settings.telegram",
     "admin.settings.mcp",
   ],
   adminLegal: ["admin.settings.legal", "admin.settings.privacy"],

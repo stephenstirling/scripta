@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import styles from "@app/components/tools/sign/createSignature/TransparentPreview.module.css";
 
 interface TransparentPreviewProps {
@@ -16,9 +15,9 @@ export function TransparentPreview({
   return (
     <div className={styles.preview} role="img" aria-label={label}>
       {src && (
-        <PrivateContent>
+        <>
           <img className={styles.image} src={src} alt="" />
-        </PrivateContent>
+        </>
       )}
       {overlay && <span className={styles.overlay}>{overlay}</span>}
     </div>

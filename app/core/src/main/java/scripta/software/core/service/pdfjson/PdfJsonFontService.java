@@ -40,9 +40,42 @@ public class PdfJsonFontService {
     private volatile boolean pythonCffConverterAvailable;
     private volatile boolean fontForgeCffConverterAvailable;
 
+    // Probing runs both converters, so it waits for the first font that needs one.
+    private volatile boolean convertersProbed;
+
     @PostConstruct
+    private void loadConfigurationAtStartup() {
+        loadConfiguration();
+    }
+
     private void initialiseCffConverterAvailability() {
         loadConfiguration();
+        probeConverters();
+    }
+
+    private boolean pythonConverterAvailable() {
+        probeConvertersOnce();
+        return pythonCffConverterAvailable;
+    }
+
+    private boolean fontForgeConverterAvailable() {
+        probeConvertersOnce();
+        return fontForgeCffConverterAvailable;
+    }
+
+    private void probeConvertersOnce() {
+        if (convertersProbed) {
+            return;
+        }
+        synchronized (this) {
+            if (!convertersProbed) {
+                probeConverters();
+            }
+        }
+    }
+
+    private void probeConverters() {
+        convertersProbed = true;
         if (!cffConversionEnabled) {
             log.warn("[FONT-DEBUG] CFF conversion is DISABLED in configuration");
             pythonCffConverterAvailable = false;
@@ -103,7 +136,7 @@ public class PdfJsonFontService {
                 cffConverterMethod);
 
         if ("python".equalsIgnoreCase(cffConverterMethod)) {
-            if (!pythonCffConverterAvailable) {
+            if (!pythonConverterAvailable()) {
                 log.debug("[FONT-DEBUG] Python CFF converter not available, skipping conversion");
                 return null;
             }
@@ -113,7 +146,7 @@ public class PdfJsonFontService {
                     result == null ? "null" : result.length + " bytes");
             return result;
         } else if ("fontforge".equalsIgnoreCase(cffConverterMethod)) {
-            if (!fontForgeCffConverterAvailable) {
+            if (!fontForgeConverterAvailable()) {
                 log.debug(
                         "[FONT-DEBUG] FontForge CFF converter not available, skipping conversion");
                 return null;
@@ -127,7 +160,7 @@ public class PdfJsonFontService {
             log.debug(
                     "[FONT-DEBUG] Unknown CFF converter method: {}, falling back to Python",
                     cffConverterMethod);
-            if (!pythonCffConverterAvailable) {
+            if (!pythonConverterAvailable()) {
                 log.debug("[FONT-DEBUG] Python CFF converter not available, skipping conversion");
                 return null;
             }
@@ -195,7 +228,7 @@ public class PdfJsonFontService {
     }
 
     private byte[] convertCffUsingPython(byte[] fontBytes, String toUnicode) {
-        if (!pythonCffConverterAvailable) {
+        if (!pythonConverterAvailable()) {
             log.debug("[FONT-DEBUG] Python CFF converter not available");
             return null;
         }
@@ -271,7 +304,7 @@ public class PdfJsonFontService {
     }
 
     public byte[] convertCffUsingFontForge(byte[] fontBytes) {
-        if (!fontForgeCffConverterAvailable) {
+        if (!fontForgeConverterAvailable()) {
             log.debug("FontForge CFF converter not available");
             return null;
         }

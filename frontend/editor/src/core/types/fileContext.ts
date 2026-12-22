@@ -393,7 +393,6 @@ export interface FileContextActions {
       selectFiles?: boolean;
       /** Suppress the duplicate modal while retaining a policy hold on encrypted bytes. */
       skipAutomaticPasswordPrompt?: boolean;
-      skipUploadTracking?: boolean;
       /**
        * Produced in-app rather than uploaded, which stops the policy auto-run enforcing an upload
        * policy on it. Set by anything adding a file already through a policy or a tool.
@@ -414,7 +413,6 @@ export interface FileContextActions {
         fileName: string,
       ) => Promise<boolean>;
       allowDuplicates?: boolean;
-      skipUploadTracking?: boolean;
     },
   ) => Promise<ScriptaFile[]>;
   addScriptaFileStubs: (

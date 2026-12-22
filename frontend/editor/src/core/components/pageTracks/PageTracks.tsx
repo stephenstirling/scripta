@@ -30,7 +30,6 @@ import {
 } from "@app/contexts/NavigationContext";
 import { useViewer } from "@app/contexts/ViewerContext";
 import { useWheelZoom } from "@app/hooks/useWheelZoom";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { truncateCenter } from "@app/utils/textUtils";
 import { FileId } from "@app/types/file";
 import { WorkbenchExportFile } from "@app/types/workbenchBar";
@@ -1168,12 +1167,12 @@ export default function PageTracks() {
                   <div className={styles.track}>
                     <header className={styles.trackHeader}>
                       <span className={styles.trackName}>
-                        <PrivateContent>
+                        <>
                           {truncateCenter(
                             fileState.files.byId[row.id]?.name ?? row.id,
                             40,
                           )}
-                        </PrivateContent>
+                        </>
                       </span>
                       <span className={styles.trackMeta}>
                         {t("pageTracks.readingPages", "Reading pages...")}

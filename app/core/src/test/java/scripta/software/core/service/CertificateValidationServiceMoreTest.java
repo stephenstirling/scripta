@@ -103,9 +103,7 @@ class CertificateValidationServiceMoreTest {
         return new CertificateValidationService(null, props);
     }
 
-    /**
-     * Invoke the private @PostConstruct so signingTrustAnchors is created without a Spring context.
-     */
+    /** Build signingTrustAnchors directly, as the first signature check would. */
     private static void initTrustStore(CertificateValidationService svc) throws Exception {
         Method m = CertificateValidationService.class.getDeclaredMethod("initializeTrustStore");
         m.setAccessible(true);

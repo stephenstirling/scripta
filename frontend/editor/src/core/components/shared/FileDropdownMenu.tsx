@@ -4,7 +4,6 @@ import { ActionIcon } from "@app/ui/ActionIcon";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@app/ui/Icon";
 import FitText from "@app/components/shared/FitText";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { FileId } from "@app/types/file";
 import { truncateCenter } from "@app/utils/textUtils";
 
@@ -45,13 +44,13 @@ export const FileDropdownMenu: React.FC<FileDropdownMenuProps> = ({
           ) : (
             <Icon name="file" size={20} style={{ flexShrink: 0 }} />
           )}
-          <PrivateContent>
+          <>
             <FitText
               text={truncateCenter(displayName, 30)}
               minimumFontScale={0.6}
               style={{ maxWidth: "12rem", display: "inline-block" }}
             />
-          </PrivateContent>
+          </>
           <Icon name="chevron-down" size={20} style={{ flexShrink: 0 }} />
         </div>
       </Menu.Target>
@@ -86,13 +85,13 @@ export const FileDropdownMenu: React.FC<FileDropdownMenuProps> = ({
                 style={{ width: "100%", justifyContent: "space-between" }}
               >
                 <div style={{ flex: 1, textAlign: "left", minWidth: 0 }}>
-                  <PrivateContent>
+                  <>
                     <FitText
                       text={truncateCenter(itemName, 50)}
                       minimumFontScale={0.7}
                       style={{ display: "block", width: "100%" }}
                     />
-                  </PrivateContent>
+                  </>
                 </div>
                 <Group gap="xs" style={{ flexShrink: 0 }}>
                   {file.versionNumber && file.versionNumber > 1 && (

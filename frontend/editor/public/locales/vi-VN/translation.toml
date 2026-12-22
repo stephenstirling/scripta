@@ -1767,102 +1767,6 @@ label = "Bật Liên kết Chia sẻ"
 description = "Cho phép người dùng tạo phiên ký tài liệu nhiều người tham gia. Cần bật lưu trữ tệp trên máy chủ."
 title = "Bật ký nhóm"
 
-[admin.settings.telegram]
-description = "Cấu hình kết nối bot Telegram, kiểm soát truy cập và hành vi phản hồi."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Hạn chế người dùng hoặc kênh được phép tương tác với bot."
-title = "Kiểm soát truy cập"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Nhập các Telegram Channel ID được phép tương tác với bot."
-label = "Channel ID được phép"
-placeholder = "Thêm channel ID và nhấn Enter"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Nhập các Telegram User ID được phép tương tác với bot."
-label = "User ID được phép"
-placeholder = "Thêm user ID và nhấn Enter"
-
-[admin.settings.telegram.botToken]
-description = "API token do BotFather cung cấp cho bot Telegram của bạn."
-label = "Bot Token"
-
-[admin.settings.telegram.botUsername]
-description = "Tên người dùng công khai của bot Telegram của bạn."
-label = "Tên người dùng Bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Thêm chat ID vào thư mục tệp đến để tách biệt tải lên theo từng cuộc trò chuyện."
-label = "Dùng hậu tố thư mục tùy chỉnh"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Khi bật, chỉ các Channel ID trong danh sách mới được dùng bot."
-label = "Chỉ cho phép Channel ID cụ thể"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Khi bật, chỉ các User ID trong danh sách mới được dùng bot."
-label = "Chỉ cho phép User ID cụ thể"
-
-[admin.settings.telegram.enabled]
-description = "Cho phép người dùng tương tác với Scripta qua bot Telegram đã cấu hình của bạn."
-label = "Bật Bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Chọn thời điểm bot nên gửi phản hồi cho người dùng và kênh."
-title = "Tin nhắn phản hồi"
-
-[admin.settings.telegram.feedback.channel]
-title = "Quy tắc phản hồi kênh"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Hiển thị thông báo lỗi chi tiết cho kênh."
-label = "Hiển thị thông báo lỗi (Kênh)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Gửi tin nhắn lỗi xử lý tới các kênh."
-label = "Hiển thị lỗi xử lý (Kênh)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Ẩn phản hồi không có tài liệu hợp lệ đối với tải lên từ kênh."
-label = "Hiển thị \"Không có tài liệu hợp lệ\" (Kênh)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Kiểm soát việc bot có gửi tin nhắn phản hồi hay không."
-label = "Bật phản hồi"
-
-[admin.settings.telegram.feedback.user]
-title = "Quy tắc phản hồi người dùng"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Hiển thị thông báo lỗi chi tiết cho người dùng."
-label = "Hiển thị thông báo lỗi (Người dùng)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Gửi tin nhắn lỗi xử lý tới người dùng."
-label = "Hiển thị lỗi xử lý (Người dùng)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Ẩn phản hồi không có tài liệu hợp lệ đối với tải lên của người dùng."
-label = "Hiển thị \"Không có tài liệu hợp lệ\" (Người dùng)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Thư mục dưới thư mục pipeline nơi lưu trữ tệp Telegram đến."
-label = "Thư mục Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Khoảng thời gian giữa các lần kiểm tra bản cập nhật Telegram mới."
-label = "Khoảng thăm dò (ms)"
-
-[admin.settings.telegram.processing]
-description = "Kiểm soát khoảng thăm dò và thời gian chờ xử lý cho tải lên từ Telegram."
-title = "Xử lý"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Thời gian tối đa chờ một tác vụ xử lý trước khi báo lỗi."
-label = "Thời gian chờ xử lý (giây)"
-
 [admin.settings.unsavedChanges]
 cancel = "Tiếp tục chỉnh sửa"
 discard = "Bỏ thay đổi"
@@ -1894,12 +1798,6 @@ japanese = "Tiếng Nhật"
 korean = "Tiếng Hàn"
 roman = "Chữ La Mã"
 thai = "Tiếng Thái"
-
-[analytics]
-learnMore = "Tìm hiểu thêm về phân tích của chúng tôi"
-paragraph1 = "Scripta có phân tích opt-in để giúp chúng tôi cải thiện sản phẩm. Chúng tôi không theo dõi bất kỳ thông tin cá nhân hoặc nội dung tệp nào."
-paragraph2 = "Vui lòng cân nhắc bật phân tích để giúp Scripta phát triển và cho phép chúng tôi hiểu người dùng tốt hơn."
-title = "Bạn có muốn giúp Scripta tốt hơn không?"
 
 [annotate]
 tags = "chú thích,tô sáng,vẽ,đánh dấu,bình luận,ghi chú,đánh giá,redline,phản hồi,công cụ đánh dấu,ghi chú dán,hình dạng,mũi tên,hộp văn bản,vẽ tay"
@@ -3346,45 +3244,6 @@ any = "Bất kỳ"
 images = "Hình ảnh"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Đồng ý"
-acceptNecessaryBtn = "Không, cảm ơn"
-showPreferencesBtn = "Quản lý tùy chọn"
-title = "Cách chúng tôi sử dụng Cookie"
-
-[cookieBanner.popUp.description]
-1 = "Chúng tôi dùng cookies và các công nghệ khác để Scripta hoạt động tốt hơn cho bạn - giúp chúng tôi cải thiện công cụ và tiếp tục xây dựng các tính năng bạn sẽ thích."
-2 = "Nếu bạn không muốn, nhấp 'Không, cảm ơn' sẽ chỉ bật các cookies thiết yếu cần thiết để mọi thứ chạy trơn tru."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Chấp nhận tất cả"
-acceptNecessaryBtn = "Từ chối tất cả"
-closeIconLabel = "Đóng hộp thoại"
-savePreferencesBtn = "Lưu tùy chọn"
-serviceCounterLabel = "Dịch vụ|Các dịch vụ"
-subtitle = "Cách sử dụng cookie"
-title = "Trung tâm tùy chọn đồng ý"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Những cookies này giúp chúng tôi hiểu cách các công cụ được sử dụng, để có thể tập trung xây dựng những tính năng mà cộng đồng coi trọng nhất. Hãy yên tâm - Scripta không thể và sẽ không bao giờ theo dõi nội dung tài liệu bạn làm việc."
-title = "Phân tích"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta sử dụng cookie và các công nghệ tương tự để nâng cao trải nghiệm của bạn và hiểu cách các công cụ được sử dụng. Điều này giúp chúng tôi cải thiện hiệu năng, phát triển các tính năng bạn quan tâm và hỗ trợ người dùng lâu dài."
-2 = "Scripta không thể - và sẽ không bao giờ - theo dõi hoặc truy cập nội dung tài liệu bạn sử dụng."
-3 = "Quyền riêng tư và sự tin tưởng của bạn là cốt lõi trong những gì chúng tôi làm."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Những cookies này rất cần thiết để website hoạt động đúng. Chúng bật các tính năng cốt lõi như đặt tùy chọn quyền riêng tư, đăng nhập và điền biểu mẫu - vì vậy chúng không thể bị tắt."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookie tuyệt đối cần thiết"
-2 = "Luôn bật"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Tiêu đề trang bìa"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Không thể thêm: {{names}}"
 fileUnavailable = "{{name}} không còn khả dụng."
 folderPath = "Đường dẫn thư mục"
 fromComputer = "Từ máy tính của bạn"
-fromPhone = "Từ điện thoại của bạn"
 limit = "Chọn tối đa {{count}} tệp."
 selectedLimit = "Đã chọn {{count}} trên {{limit}}"
 selectVersion = "Chọn phiên bản {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Ngắt gắn kết"
 unmountFolderBody = "Ngắt gắn kết \"{{name}}\"? Thư mục và các tệp của nó vẫn nằm trên ổ đĩa của bạn."
 unmountFolderTitle = "Ngắt gắn kết khỏi Scripta?"
 upload = "Tải lên"
-uploadFromMobile = "Tải lên từ Di động"
 versionActions = "Hành động phiên bản"
 versionCollapse = "Thu gọn các phiên bản ở giữa"
 versionHistory = "Lịch sử phiên bản"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,cô lập,không internet,ngắt kết nối,bảo m�
 title = "Thiết lập cách ly mạng"
 
 [home.devApi]
-desc = "Liên kết tới tài liệu API"
 tags = "API,phát triển,tài liệu,nhà phát triển,REST,tích hợp,endpoints,lập trình,tự động hóa,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Liên kết tới hướng dẫn quét thư mục tự động"
 tags = "tự động hóa,thư mục,quét,thư mục theo dõi,hot folder,xử lý tự động,batch,theo dõi thư mục,tự động xử lý,giám sát thư mục"
 title = "Quét thư mục tự động"
 
@@ -5011,7 +4866,6 @@ accessibility = "Khả năng truy cập"
 cookie = "Chính sách Cookie"
 impressum = "Impressum"
 privacy = "Chính sách quyền riêng tư"
-showCookieBanner = "Tùy chọn Cookie"
 terms = "Điều khoản và điều kiện"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Sắp xếp tệp"
 title = "Tổng quan cài đặt gộp"
 
 [mobileScanner]
-addMore = "Thêm nữa"
-back = "Quay lại"
-camera = "Máy ảnh"
-cameraAccessDenied = "Bị từ chối truy cập camera. Vui lòng bật quyền camera."
-cameraDescription = "Quét tài liệu bằng camera thiết bị với tự động phát hiện viền"
-capture = "Chụp ảnh"
-chooseMethod = "Chọn phương thức tải lên"
-chooseMethodDescription = "Chọn cách bạn muốn quét và tải tài liệu"
-clearAll = "Xóa tất cả"
-closeTabHint = "Bây giờ bạn có thể đóng tab này."
-dismiss = "Bỏ qua"
-edgeDetection = "Phát hiện viền"
-fileDescription = "Tải lên ảnh hoặc tài liệu có sẵn từ thiết bị của bạn"
-fileReadFailed = "Không thể đọc tệp đó."
-fileUpload = "Tải tệp lên"
-flashlight = "Đèn pin"
-httpsRequired = "Truy cập camera yêu cầu HTTPS hoặc localhost. Vui lòng dùng HTTPS hoặc truy cập qua localhost."
-imageCount_one = "{{count}} hình ảnh"
-imageCount_other = "{{count}} hình ảnh"
-imagePosition = "Hình ảnh {{index}} trên {{total}}"
-invalidFileType = "Vui lòng chọn tệp hình ảnh."
-noSessionMessage = "Vui lòng quét mã QR hợp lệ để truy cập trang này."
-processing = "Đang xử lý..."
-remove = "Xóa"
-retake = "Chụp lại"
-scanAnother = "Quét tệp khác"
-selectFilesPrompt = "Chọn tệp để tải lên"
-selectImages = "Chọn hình ảnh"
-sessionExpired = "Phiên này đã hết hạn. Vui lòng làm mới và thử lại."
-sessionInvalid = "Lỗi phiên"
-sessionNotFound = "Không tìm thấy phiên. Vui lòng làm mới và thử lại."
-sessionValidationError = "Không thể xác minh phiên. Vui lòng thử lại."
-startingCamera = "Đang khởi động camera…"
 title = "Máy quét di động"
-uploadFailed = "Tải lên thất bại. Vui lòng thử lại."
-uploading = "Đang tải lên..."
-uploadSuccess = "Tải lên thành công!"
-uploadSuccessMessage = "Hình ảnh của bạn đã được chuyển."
-uploadWithCount = "Tải lên ({{total}})"
-validating = "Đang xác thực phiên..."
 
 [mobileSign]
 clear = "Xóa"
@@ -5146,17 +4961,6 @@ placeholder = "Tên của bạn"
 previewPlaceholder = "Xem trước chữ ký"
 
 [mobileUpload]
-description = "Quét để tải ảnh. Hình ảnh tự động chuyển sang PDF."
-descriptionNoConvert = "Quét để tải ảnh từ thiết bị di động của bạn."
-error = "Lỗi kết nối"
-expiryWarning = "Phiên sắp hết hạn"
-expiryWarningMessage = "Mã QR này sẽ hết hạn trong {{seconds}} giây. Mã mới sẽ được tạo tự động."
-filesReceived_one = "Đã nhận {{count}} tệp"
-filesReceived_other = "Đã nhận {{count}} tệp"
-instructions = "Quét bằng camera điện thoại của bạn. Hình ảnh sẽ tự động chuyển sang PDF."
-instructionsNoConvert = "Quét bằng camera điện thoại để tải tệp lên."
-pollingError = "Lỗi kiểm tra tệp"
-sessionCreateError = "Không thể tạo phiên"
 title = "Tải lên từ Di động"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Điều khoản, chính sách quyền riêng tư và tùy chọn 
 label = "Pháp lý"
 title = "Pháp lý"
 
-[settings.legal.cookiePreferences]
-description = "Xem lại hoặc thay đổi lựa chọn đồng ý cookie của bạn."
-manage = "Quản lý"
-
 [settings.legal.documents]
 description = "Chính sách và thông tin pháp lý cho dịch vụ này."
 title = "Tài liệu pháp lý"
@@ -8352,7 +8152,6 @@ update = "Cập nhật mật khẩu"
 [settings.securityAuth]
 connections = "Đăng nhập một lần"
 security = "Đăng nhập & bảo mật"
-telegram = "Telegram"
 title = "Bảo mật & đăng nhập"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Công cụ"
 title = "Khảo sát Scripta"
 
 [swagger]
-clickHere = "nhấp vào đây"
-fallback = "Nếu không tự động mở,"
-opening = "Đang mở Swagger UI trong tab mới..."
 tags = "api,tài liệu,swagger,điểm cuối,phát triển"
 title = "Tài liệu API"
 

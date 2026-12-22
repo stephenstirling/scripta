@@ -10,7 +10,6 @@ import { VisuallyHidden } from "@mantine/core";
 import { Button } from "@app/ui/Button";
 import { Icon } from "@app/ui/Icon";
 import { SegmentedControl } from "@app/ui/SegmentedControl";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 import { InkSwatches } from "@app/components/tools/sign/createSignature/InkSwatches";
 import {
   DEFAULT_INK,
@@ -93,14 +92,14 @@ export const DrawSignaturePanel = forwardRef<
             {t("sign.wallet.draw.hint", "Sign above the line")}
           </span>
         )}
-        <PrivateContent>
+        <>
           <canvas
             ref={canvasRef}
             className={styles.canvas}
             aria-label={t("sign.wallet.draw.pad", "Signature pad")}
             data-testid="signature-draw-pad"
           />
-        </PrivateContent>
+        </>
         <div className={styles.padTools}>
           <Button
             variant="secondary"

@@ -11,6 +11,7 @@ import javax.imageio.ImageIO;
 
 import org.springdoc.core.customizers.GlobalOpenApiCustomizer;
 import org.springdoc.core.customizers.GlobalOperationCustomizer;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.web.method.HandlerMethod;
 
@@ -32,6 +33,10 @@ import scripta.software.common.service.ToolIOParameterDefaults;
  * published text is unchanged without anyone maintaining it.
  */
 @Component
+@ConditionalOnProperty(
+        name = "springdoc.api-docs.enabled",
+        havingValue = "true",
+        matchIfMissing = true)
 public class ToolIOOperationCustomizer
         implements GlobalOperationCustomizer, GlobalOpenApiCustomizer {
 

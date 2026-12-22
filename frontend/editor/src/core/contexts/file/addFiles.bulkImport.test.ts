@@ -53,7 +53,6 @@ describe("addFiles with skipMetadataHydration", () => {
         files: [pdf("a.pdf"), pdf("b.pdf")],
         skipWorkspaceDispatch: true,
         skipMetadataHydration: true,
-        skipUploadTracking: true,
         presetClassification: { labels: ["invoice"], confidence: "low" },
       },
       h.stateRef,
@@ -80,7 +79,7 @@ describe("addFiles with skipMetadataHydration", () => {
     generateThumbnailPairWithMetadata.mockReturnValue(new Promise(() => {}));
     const h = harness();
     await addFiles(
-      { files: [pdf("a.pdf")], skipUploadTracking: true },
+      { files: [pdf("a.pdf")] },
       h.stateRef,
       h.filesRef,
       h.dispatch,
@@ -101,7 +100,6 @@ describe("addFiles with skipMetadataHydration", () => {
       {
         files: [pdf("a.pdf")],
         skipMetadataHydration: true,
-        skipUploadTracking: true,
       },
       h.stateRef,
       h.filesRef,

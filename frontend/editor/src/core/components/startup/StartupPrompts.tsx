@@ -2,16 +2,6 @@ import { useAuth } from "@app/auth/UseSession";
 import { useAppConfig } from "@app/contexts/AppConfigContext";
 import { StartupSetup } from "@app/components/startup/StartupSetup";
 import LoginAgreementModal from "@app/components/shared/LoginAgreementModal";
-import { useCookieConsentInitialization } from "@app/hooks/useCookieConsentInitialization";
-import { usePosthogTracking } from "@app/hooks/usePosthogTracking";
-import { useScarfTracking } from "@app/hooks/useScarfTracking";
-
-function StartupTracking() {
-  useCookieConsentInitialization();
-  usePosthogTracking();
-  useScarfTracking();
-  return null;
-}
 
 /** Mount once in each app's main routes, below its auth, config and theme providers. */
 export function StartupPrompts() {
@@ -24,9 +14,7 @@ export function StartupPrompts() {
 
   return (
     <StartupSetup key={user?.id ?? "anonymous"}>
-      <LoginAgreementModal>
-        <StartupTracking />
-      </LoginAgreementModal>
+      <LoginAgreementModal />
     </StartupSetup>
   );
 }

@@ -1767,102 +1767,6 @@ label = "ഷെയർ ലിങ്കുകൾ പ്രവർത്തനക്
 description = "ബഹു-പങ്കാളി ഡോക്യുമെന്റ് ഒപ്പിടൽ സെഷനുകൾ സൃഷ്ടിക്കാൻ ഉപയോക്താക്കൾക്ക് അനുവാദം നൽകുക. ഇതിന് സെർവർ ഫയൽ സംഭരണം പ്രവർത്തനക്ഷമമാക്കണം."
 title = "ഗ്രൂപ്പ് സൈനിംഗ് പ്രവർത്തനക്ഷമമാക്കുക"
 
-[admin.settings.telegram]
-description = "Telegram ബോട്ടിന്റെ കണക്റ്റിവിറ്റി, ആക്സസ് നിയന്ത്രണങ്ങൾ, ഫീഡ്ബാക്ക് പെരുമാറ്റം എന്നിവ കോൺഫിഗർ ചെയ്യുക."
-title = "Telegram ബോട്ട്"
-
-[admin.settings.telegram.accessControl]
-description = "ഏത് ഉപയോക്താക്കളോ ചാനലുകളോ ബോട്ടുമായി ഇടപഴകാമെന്ന് നിയന്ത്രിക്കുക."
-title = "പ്രവേശന നിയന്ത്രണം"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "ബോട്ടുമായി ഇടപഴകാൻ അനുവദിച്ച Telegram Channel IDകൾ നൽകുക."
-label = "അനുവദിച്ച Channel IDകൾ"
-placeholder = "Channel ID ചേർക്കുക, Enter അമർത്തുക"
-
-[admin.settings.telegram.allowUserIDs]
-description = "ബോട്ടുമായി ഇടപഴകാൻ അനുവദിച്ച Telegram User IDകൾ നൽകുക."
-label = "അനുവദിച്ച User IDകൾ"
-placeholder = "User ID ചേർക്കുക, Enter അമർത്തുക"
-
-[admin.settings.telegram.botToken]
-description = "നിങ്ങളുടെ Telegram ബോട്ടിനായി BotFather നൽകുന്ന API ടോക്കൺ."
-label = "ബോട്ട് ടോക്കൺ"
-
-[admin.settings.telegram.botUsername]
-description = "നിങ്ങളുടെ Telegram ബോട്ടിന്റെ പൊതു യൂസർനെയിം."
-label = "ബോട്ട് യൂസർനെയിം"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "ഓരോ ചാറ്റിനുമുള്ള അപ്‌ലോഡുകൾ വേർതിരിക്കാൻ, വരുന്ന ഫയൽ ഫോൾഡറുകൾക്ക് ചാറ്റ് ID ചേർക്കുക."
-label = "ഇഷ്ടാനുസൃത ഫോൾഡർ സഫിക്സ് ഉപയോഗിക്കുക"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "ഇത് പ്രവർത്തനക്ഷമമാക്കിയാൽ, പട്ടികപ്പെടുത്തിയ Channel IDകൾക്ക് മാത്രം ബോട്ട് ഉപയോഗിക്കാം."
-label = "നിർദ്ദിഷ്ട Channel IDകൾ അനുവദിക്കുക"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "ഇത് പ്രവർത്തനക്ഷമമാക്കിയാൽ, പട്ടികപ്പെടുത്തിയ User IDകൾക്ക് മാത്രം ബോട്ട് ഉപയോഗിക്കാം."
-label = "നിർദ്ദിഷ്ട User IDകൾ അനുവദിക്കുക"
-
-[admin.settings.telegram.enabled]
-description = "കോൺഫിഗർ ചെയ്ത Telegram ബോട്ടിലൂടെ ഉപയോക്താക്കൾക്ക് Scripta ഉപയോഗിക്കാൻ അനുവദിക്കുക."
-label = "Telegram ബോട്ട് പ്രവർത്തനക്ഷമമാക്കുക"
-
-[admin.settings.telegram.feedback]
-description = "ബോട്ട് ഉപയോക്താക്കൾക്കും ചാനലുകൾക്കും എപ്പോൾ ഫീഡ്ബാക്ക് അയയ്‌ക്കണമെന്ന് തിരഞ്ഞെടുക്കുക."
-title = "ഫീഡ്ബാക്ക് സന്ദേശങ്ങൾ"
-
-[admin.settings.telegram.feedback.channel]
-title = "ചാനൽ ഫീഡ്ബാക്ക് ചട്ടങ്ങൾ"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "ചാനലുകൾക്ക് വിശദമായ പിശക് സന്ദേശങ്ങൾ കാണിക്കുക."
-label = "പിശക് സന്ദേശങ്ങൾ കാണിക്കുക (ചാനൽ)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "പ്രോസസ്സിംഗ് പിശക് സന്ദേശങ്ങൾ ചാനലുകൾക്ക് അയയ്ക്കുക."
-label = "പ്രോസസ്സിംഗ് പിശകുകൾ കാണിക്കുക (ചാനൽ)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "ചാനൽ അപ്‌ലോഡുകളിൽ \"No valid document\" പ്രതികരണം പ്രദർശിപ്പിക്കാതിരിക്കുക."
-label = "\"No valid document\" കാണിക്കുക (ചാനൽ)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "ബോട്ട് ഫീഡ്ബാക്ക് സന്ദേശങ്ങൾ അയയ്ക്കണമോ എന്നത് നിയന്ത്രിക്കുക."
-label = "ഫീഡ്ബാക്ക് പ്രവർത്തനക്ഷമമാക്കുക"
-
-[admin.settings.telegram.feedback.user]
-title = "ഉപയോക്തൃ ഫീഡ്ബാക്ക് ചട്ടങ്ങൾ"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "ഉപയോക്താക്കൾക്ക് വിശദമായ പിശക് സന്ദേശങ്ങൾ കാണിക്കുക."
-label = "പിശക് സന്ദേശങ്ങൾ കാണിക്കുക (ഉപയോക്താവ്)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "പ്രോസസ്സിംഗ് പിശക് സന്ദേശങ്ങൾ ഉപയോക്താക്കൾക്ക് അയയ്ക്കുക."
-label = "പ്രോസസ്സിംഗ് പിശകുകൾ കാണിക്കുക (ഉപയോക്താവ്)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "ഉപയോക്തൃ അപ്‌ലോഡുകളിൽ \"No valid document\" പ്രതികരണം പ്രദർശിപ്പിക്കാതിരിക്കുക."
-label = "\"No valid document\" കാണിക്കുക (ഉപയോക്താവ്)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "പൈപ്പ്‌ലൈനിൻറെ ഡയറക്ടറിയിൽ Telegram ഫയലുകൾ സംഭരിക്കുന്ന ഫോൾഡർ."
-label = "ഇൻബോക്സ് ഫോൾഡർ"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "പുതിയ Telegram അപ്‌ഡേറ്റുകൾ പരിശോധിക്കുന്നതിനിടയിലെ ഇടവേള."
-label = "പോളിംഗ് ഇൻറർവാൽ (ms)"
-
-[admin.settings.telegram.processing]
-description = "Telegram അപ്‌ലോഡുകൾക്കുള്ള പോളിംഗ് ഇൻറർവാലുകളും പ്രോസസ്സിംഗ് ടൈംഔട്ടുകളും നിയന്ത്രിക്കുക."
-title = "പ്രോസസ്സിംഗ്"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "പിശക് റിപ്പോർട്ട് ചെയ്യുന്നതിന് മുമ്പ് പ്രോസസ്സിംഗ് ജോബിനായി കാത്തിരിക്കുന്ന പരമാവധി സമയം."
-label = "പ്രോസസ്സിംഗ് ടൈംഔട്ട് (സെക്കൻഡ്‌)"
-
 [admin.settings.unsavedChanges]
 cancel = "എഡിറ്റിംഗ് തുടരുക"
 discard = "മാറ്റങ്ങൾ തള്ളുക"
@@ -1894,12 +1798,6 @@ japanese = "ജാപ്പനീസ്"
 korean = "കൊറിയൻ"
 roman = "റോമൻ"
 thai = "തായ്"
-
-[analytics]
-learnMore = "ഞങ്ങളുടെ analytics-നെക്കുറിച്ച് കൂടുതൽ അറിയുക"
-paragraph1 = "ഉൽപ്പന്നം മെച്ചപ്പെടുത്താൻ സഹായിക്കുന്നതിന് Scripta-ൽ opt-in analytics ഉണ്ട്. ഞങ്ങൾ വ്യക്തിഗത വിവരങ്ങളോ ഫയൽ ഉള്ളടക്കങ്ങളോ track ചെയ്യുന്നില്ല."
-paragraph2 = "സ്റ്റെർലിംഗ്-PDF വളരാനും ഞങ്ങളുടെ ഉപയോക്താക്കളെ നന്നായി മനസ്സിലാക്കാനും അനലിറ്റിക്സ് പ്രവർത്തനക്ഷമമാക്കുന്നത് പരിഗണിക്കുക."
-title = "Scripta മെച്ചപ്പെടുത്താൻ സഹായിക്കണോ?"
 
 [annotate]
 tags = "അനോട്ടേറ്റ്,ഹൈലൈറ്റ്,വരയ്‌ക്കുക,മാർക്കപ്പ്,കമന്റ്,കുറിപ്പുകൾ,റിവ്യൂ,റെഡ്‌ലൈൻ,ഫീഡ്‌ബാക്ക്,മാർക്കപ്പ് ടൂളുകൾ,സ്റ്റിക്കി നോട്ടുകൾ,ആകൃതികൾ,അമ്പുകൾ,ടെക്സ്റ്റ് ബോക്സ്,ഫ്രീഹാൻഡ്"
@@ -3346,45 +3244,6 @@ any = "ഏതും"
 images = "ചിത്രങ്ങൾ"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "ശരി"
-acceptNecessaryBtn = "വേണ്ട നന്ദി"
-showPreferencesBtn = "മുൻഗണനകൾ കൈകാര്യം ചെയ്യുക"
-title = "ഞങ്ങൾ കുക്കികൾ എങ്ങനെ ഉപയോഗിക്കുന്നു"
-
-[cookieBanner.popUp.description]
-1 = "Scripta നിങ്ങൾക്കായി കൂടുതൽ നന്നായി പ്രവർത്തിക്കാൻ ഞങ്ങൾ cookies-ഉം മറ്റു technologies-ഉം ഉപയോഗിക്കുന്നു-ഞങ്ങളുടെ tools മെച്ചപ്പെടുത്താനും നിങ്ങൾക്ക് ഇഷ്ടപ്പെടുന്ന features നിർമ്മിച്ചുകൊണ്ടിരിക്കാനും ഇത് സഹായിക്കുന്നു."
-2 = "നിങ്ങൾക്ക് വേണ്ടെങ്കിൽ, 'No Thanks' click ചെയ്താൽ കാര്യങ്ങൾ സുഗമമായി പ്രവർത്തിക്കാൻ ആവശ്യമായ essential cookies മാത്രം enable ചെയ്യും."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "എല്ലാം സ്വീകരിക്കുക"
-acceptNecessaryBtn = "എല്ലാം നിരസിക്കുക"
-closeIconLabel = "മോഡൽ അടയ്ക്കുക"
-savePreferencesBtn = "മുൻഗണനകൾ സംരക്ഷിക്കുക"
-serviceCounterLabel = "സേവനം|സേവനങ്ങൾ"
-subtitle = "കുക്കി ഉപയോഗം"
-title = "സമ്മത മുൻഗണനാ കേന്ദ്രം"
-
-[cookieBanner.preferencesModal.analytics]
-description = "ഞങ്ങളുടെ tools എങ്ങനെ ഉപയോഗിക്കപ്പെടുന്നു എന്ന് മനസ്സിലാക്കാൻ ഈ cookies സഹായിക്കുന്നു, അതുവഴി community ഏറ്റവും വിലമതിക്കുന്ന features നിർമ്മിക്കുന്നതിൽ ശ്രദ്ധ കേന്ദ്രീകരിക്കാം. ആശങ്ക വേണ്ട-Scripta നിങ്ങൾ പ്രവർത്തിക്കുന്ന documents-ന്റെ content track ചെയ്യാനോ ഒരിക്കലും access ചെയ്യാനോ കഴിയില്ല."
-title = "അനലിറ്റിക്സ്"
-
-[cookieBanner.preferencesModal.description]
-1 = "നിങ്ങളുടെ അനുഭവം മെച്ചപ്പെടുത്തുന്നതിനും ഞങ്ങളുടെ ടൂളുകൾ എങ്ങനെ ഉപയോഗിക്കുന്നുവെന്ന് മനസ്സിലാക്കുന്നതിനും സ്റ്റെർലിംഗ് PDF കുക്കികളും സമാന സാങ്കേതികവിദ്യകളും ഉപയോഗിക്കുന്നു. പ്രകടനം മെച്ചപ്പെടുത്താനും നിങ്ങൾ വിലമതിക്കുന്ന ഫീച്ചറുകൾ വികസിപ്പിക്കാനും ഞങ്ങളുടെ ഉപയോക്താക്കൾക്ക് തുടർന്നും പിന്തുണ നൽകാനും ഇത് ഞങ്ങളെ സഹായിക്കുന്നു."
-2 = "Scripta നിങ്ങൾ ഉപയോഗിക്കുന്ന documents-ന്റെ content track ചെയ്യുകയോ access ചെയ്യുകയോ ചെയ്യാൻ കഴിയില്ല-ഒരിക്കലും ചെയ്യുകയുമില്ല."
-3 = "നിങ്ങളുടെ സ്വകാര്യതയും വിശ്വാസവുമാണ് ഞങ്ങൾ ചെയ്യുന്നതിന്റെ കാതൽ."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Website ശരിയായി പ്രവർത്തിക്കാൻ ഈ cookies അത്യാവശ്യമാണ്. Privacy preferences സജ്ജമാക്കൽ, login, forms പൂരിപ്പിക്കൽ പോലുള്ള core features ഇവ enable ചെയ്യുന്നു-അതുകൊണ്ടാണ് ഇവ off ചെയ്യാനാകാത്തത്."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "കർശനമായി ആവശ്യമായ കുക്കികൾ"
-2 = "എപ്പോഴും പ്രവർത്തനക്ഷമം"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "കവർ പേജ് തലക്കെട്ട്"
 coverTitlePlaceholder = "PDF Portfolio"
@@ -3784,7 +3643,6 @@ filesUnavailable = "ചേർക്കാനായില്ല: {{names}}"
 fileUnavailable = "{{name}} ഇനി ലഭ്യമല്ല."
 folderPath = "ഫോൾഡർ പാത"
 fromComputer = "നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ നിന്ന്"
-fromPhone = "നിങ്ങളുടെ ഫോണിൽ നിന്ന്"
 limit = "{{count}} ഫയലുകൾ വരെ തിരഞ്ഞെടുക്കുക."
 selectedLimit = "{{limit}}ൽ {{count}} തിരഞ്ഞെടുത്തു"
 selectVersion = "പതിപ്പ് {{version}} തിരഞ്ഞെടുക്കുക"
@@ -3979,7 +3837,6 @@ unmount = "അൺമൗണ്ട്"
 unmountFolderBody = "\"{{name}}\" അൺമൗണ്ട് ചെയ്യണോ? ഫോൾഡറും അതിലെ ഫയലുകളും നിങ്ങളുടെ ഡിസ്കിൽ തുടരും."
 unmountFolderTitle = "Scriptaൽ നിന്ന് അൺമൗണ്ട് ചെയ്യണോ?"
 upload = "അപ്‌ലോഡ്"
-uploadFromMobile = "മൊബൈലിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക"
 versionActions = "വേർഷൻ പ്രവർത്തനങ്ങൾ"
 versionCollapse = "ഇടയിലെ വേർഷനുകൾ ചുരുക്കുക"
 versionHistory = "പതിപ്പ് ചരിത്രം"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,offline,ഒറ്റപ്പെട്ട,no internet,disconn
 title = "Air-gapped സെറ്റപ്പ്"
 
 [home.devApi]
-desc = "API ഡോക്യുമെന്റേഷനിലേക്കുള്ള ലിങ്ക്"
 tags = "API,വികസനം,ഡോക്യുമെന്റേഷൻ,ഡെവലപ്പർ,REST,സംയോജനം,എൻഡ്പോയിന്റുകൾ,പ്രോഗ്രാമാറ്റിക്,ഓട്ടോമേഷൻ,സ്ക്രിപ്റ്റിംഗ്"
 title = "API"
 
 [home.devFolderScanning]
-desc = "ഓട്ടോമേറ്റഡ് ഫോൾഡർ സ്കാനിംഗ് ഗൈഡിലേക്കുള്ള ലിങ്ക്"
 tags = "automation,ഫോൾഡർ,scanning,watch folder,hot folder,automatic processing,batch,monitor folder,auto process,folder monitoring"
 title = "ഓട്ടോമേറ്റഡ് ഫോൾഡർ സ്കാനിംഗ്"
 
@@ -5011,7 +4866,6 @@ accessibility = "ലഭ്യത"
 cookie = "കുക്കി നയം"
 impressum = "ഇംപ്രെസ്സം"
 privacy = "സ്വകാര്യതാ നയം"
-showCookieBanner = "കുക്കി മുൻഗണനകൾ"
 terms = "നിബന്ധനകളും വ്യവസ്ഥകളും"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "ഫയലുകൾ ക്രമീകരിക്കുക"
 title = "മർജ് സെറ്റിങ്ങുകളുടെ അവലോകനം"
 
 [mobileScanner]
-addMore = "കൂടുതൽ ചേർക്കുക"
-back = "മടങ്ങുക"
-camera = "ക്യാമറ"
-cameraAccessDenied = "ക്യാമറ ആക്‌സസ് നിരസിച്ചു. ദയവായി ക്യാമറ ആക്‌സസ് പ്രവർത്തനക്ഷമമാക്കുക."
-cameraDescription = "സ്വയമേവ എഡ്ജ് കണ്ടെത്തലോടുകൂടി നിങ്ങളുടെ ഉപകരണത്തിന്റെ ക്യാമറ ഉപയോഗിച്ച് ഡോക്യുമെന്റുകൾ സ്‌കാൻ ചെയ്യുക"
-capture = "ഫോട്ടോ പകർത്തുക"
-chooseMethod = "അപ്‌ലോഡ് രീതി തിരഞ്ഞെടുക്കുക"
-chooseMethodDescription = "ഡോക്യുമെന്റുകൾ എങ്ങനെ സ്‌കാൻ ചെയ്ത് അപ്‌ലോഡ് ചെയ്യണമെന്ന് തിരഞ്ഞെടുക്കുക"
-clearAll = "എല്ലാം മായ്ക്കുക"
-closeTabHint = "നിങ്ങൾക്ക് ഇപ്പോൾ ഈ ടാബ് അടയ്ക്കാം."
-dismiss = "ഒഴിവാക്കുക"
-edgeDetection = "എഡ്ജ് കണ്ടെത്തൽ"
-fileDescription = "നിങ്ങളുടെ ഉപകരണത്തിൽ നിന്ന് നിലവിലുള്ള ഫോട്ടോകൾ അല്ലെങ്കിൽ ഡോക്യുമെന്റുകൾ അപ്‌ലോഡ് ചെയ്യുക"
-fileReadFailed = "ആ ഫയൽ വായിക്കാനായില്ല."
-fileUpload = "ഫയൽ അപ്‌ലോഡ്"
-flashlight = "ഫ്ലാഷ്‌ലൈറ്റ്"
-httpsRequired = "ക്യാമറ ആക്‌സസിന് HTTPS അല്ലെങ്കിൽ localhost ആവശ്യമാണ്. ദയവായി HTTPS ഉപയോഗിക്കുകയോ localhost വഴി പ്രവേശിക്കുകയോ ചെയ്യുക."
-imageCount_one = "{{count}} ചിത്രം"
-imageCount_other = "{{count}} ചിത്രങ്ങൾ"
-imagePosition = "{{total}}ൽ {{index}} ചിത്രം"
-invalidFileType = "ദയവായി ഒരു ഇമേജ് ഫയൽ തിരഞ്ഞെടുക്കുക."
-noSessionMessage = "ഈ പേജ് ആക്സസ് ചെയ്യാൻ സാധുവായ QR കോഡ് സ്കാൻ ചെയ്യുക."
-processing = "പ്രോസസ്സിംഗ്..."
-remove = "നീക്കംചെയ്യുക"
-retake = "വീണ്ടും എടുക്കുക"
-scanAnother = "മറ്റൊന്ന് സ്കാൻ ചെയ്യുക"
-selectFilesPrompt = "അപ്‌ലോഡ് ചെയ്യാൻ ഫയലുകൾ തിരഞ്ഞെടുക്കുക"
-selectImages = "ചിത്രങ്ങൾ തിരഞ്ഞെടുക്കുക"
-sessionExpired = "ഈ സെഷന്റെ കാലാവധി കഴിഞ്ഞു. ദയവായി റിഫ്രെഷ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക."
-sessionInvalid = "സെഷൻ പിശക്"
-sessionNotFound = "സെഷൻ കണ്ടെത്തിയില്ല. ദയവായി റിഫ്രെഷ് ചെയ്ത് വീണ്ടും ശ്രമിക്കുക."
-sessionValidationError = "സെഷൻ സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക."
-startingCamera = "ക്യാമറ ആരംഭിക്കുന്നു…"
 title = "മൊബൈൽ സ്‌കാനർ"
-uploadFailed = "അപ്‌ലോഡ് പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക."
-uploading = "അപ്‌ലോഡ് ചെയ്യുന്നു..."
-uploadSuccess = "അപ്‌ലോഡ് വിജയകരം!"
-uploadSuccessMessage = "നിങ്ങളുടെ ചിത്രങ്ങൾ മാറ്റി."
-uploadWithCount = "അപ്‌ലോഡ് ({{total}})"
-validating = "സെഷൻ ശരിവെയ്ക്കുന്നു..."
 
 [mobileSign]
 clear = "മായ്ക്കുക"
@@ -5146,17 +4961,6 @@ placeholder = "നിങ്ങളുടെ പേര്"
 previewPlaceholder = "ഒപ്പ് preview"
 
 [mobileUpload]
-description = "സ്കാൻ ചെയ്ത് ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യുക. ചിത്രങ്ങൾ സ്വയമേവ PDF-യായി മാറും."
-descriptionNoConvert = "നിങ്ങളുടെ മൊബൈൽ ഉപകരണത്തിൽ നിന്ന് ചിത്രങ്ങൾ അപ്‌ലോഡ് ചെയ്യാൻ സ്കാൻ ചെയ്യുക."
-error = "കണക്ഷൻ പിശക്"
-expiryWarning = "സെഷൻ ഉടൻ കാലഹരണം പ്രാപിക്കും"
-expiryWarningMessage = "ഈ QR കോഡ് {{seconds}} സെക്കൻഡിൽ കാലഹരണം പ്രാപിക്കും. പുതിയ കോഡ് സ്വയമേവ സൃഷ്ടിക്കും."
-filesReceived_one = "{{count}} ഫയൽ ലഭിച്ചു"
-filesReceived_other = "{{count}} ഫയലുകൾ ലഭിച്ചു"
-instructions = "നിങ്ങളുടെ ഫോണിന്റെ ക്യാമറ ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക. ചിത്രങ്ങൾ സ്വയം PDF-യായി മാറും."
-instructionsNoConvert = "ഫയലുകൾ അപ്‌ലോഡ് ചെയ്യാൻ ഫോണിന്റെ ക്യാമറ ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക."
-pollingError = "ഫയലുകൾ പരിശോധിക്കുമ്പോൾ പിശക്"
-sessionCreateError = "സെഷൻ സൃഷ്ടിക്കാൻ പരാജയപ്പെട്ടു"
 title = "മൊബൈലിൽ നിന്ന് അപ്‌ലോഡ് ചെയ്യുക"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Terms, privacy policy, നിങ്ങളുടെ cookie prefere
 label = "നിയമപരമായത്"
 title = "നിയമപരമായത്"
 
-[settings.legal.cookiePreferences]
-description = "നിങ്ങളുടെ cookie consent തിരഞ്ഞെടുപ്പുകൾ പരിശോധിക്കുക അല്ലെങ്കിൽ മാറ്റുക."
-manage = "മാനേജ് ചെയ്യുക"
-
 [settings.legal.documents]
 description = "ഈ സേവനത്തിനായുള്ള നയങ്ങളും നിയമ വിവരങ്ങളും."
 title = "നിയമ പ്രമാണങ്ങൾ"
@@ -8352,7 +8152,6 @@ update = "പാസ്‌വേഡ് അപ്‌ഡേറ്റ് ചെയ�
 [settings.securityAuth]
 connections = "Single sign-on"
 security = "Sign-in & സുരക്ഷ"
-telegram = "Telegram"
 title = "സുരക്ഷ & sign-in"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "ടൂളുകൾ"
 title = "Scripta സർവേ"
 
 [swagger]
-clickHere = "ഇവിടെ ക്ലിക്ക് ചെയ്യുക"
-fallback = "അത് സ്വയമേവ തുറന്നില്ലെങ്കിൽ,"
-opening = "പുതിയ ടാബിൽ Swagger UI തുറക്കുന്നു..."
 tags = "api,documentation,swagger,endpoints,development"
 title = "API ഡോക്യുമെന്റേഷൻ"
 

@@ -1,7 +1,6 @@
 import { Group, Modal, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Button } from "@app/ui/Button";
-import { PrivateContent } from "@app/components/shared/PrivateContent";
 
 export interface CloseFileEntry {
   /** Stable key: two open files can share a name, their ids cannot. */
@@ -44,7 +43,7 @@ export function CloseFilesConfirmModal({
         <Text size="md">{message}</Text>
         {files.map((file) => (
           <Text key={file.id} size="sm" c="dimmed" fw={500}>
-            <PrivateContent>{file.name}</PrivateContent>
+            <>{file.name}</>
           </Text>
         ))}
         <Group justify="flex-end" gap="sm">

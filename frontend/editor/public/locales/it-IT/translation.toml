@@ -1767,102 +1767,6 @@ label = "Abilita link di condivisione"
 description = "Consenti agli utenti di creare sessioni di firma del documento con più partecipanti. Richiede che l'archiviazione file sul server sia abilitata."
 title = "Abilita firma di gruppo"
 
-[admin.settings.telegram]
-description = "Configura la connettività del bot Telegram, i controlli di accesso e il comportamento dei messaggi di feedback."
-title = "Bot Telegram"
-
-[admin.settings.telegram.accessControl]
-description = "Limita quali utenti o canali possono interagire con il bot."
-title = "Controllo accessi"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "Inserisci gli ID canale Telegram autorizzati a interagire con il bot."
-label = "ID canale consentiti"
-placeholder = "Aggiungi ID canale e premi invio"
-
-[admin.settings.telegram.allowUserIDs]
-description = "Inserisci gli ID utente Telegram autorizzati a interagire con il bot."
-label = "ID utente consentiti"
-placeholder = "Aggiungi ID utente e premi invio"
-
-[admin.settings.telegram.botToken]
-description = "Token API fornito da BotFather per il tuo bot Telegram."
-label = "Token del bot"
-
-[admin.settings.telegram.botUsername]
-description = "Il nome utente pubblico del tuo bot Telegram."
-label = "Nome utente bot"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "Aggiungi l'ID chat alle cartelle dei file in arrivo per isolare i caricamenti per chat."
-label = "Usa suffisso cartella personalizzato"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "Se abilitato, solo gli ID canale elencati possono usare il bot."
-label = "Consenti ID canale specifici"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "Se abilitato, solo gli ID utente elencati possono usare il bot."
-label = "Consenti ID utente specifici"
-
-[admin.settings.telegram.enabled]
-description = "Consenti agli utenti di interagire con Scripta tramite il tuo bot Telegram configurato."
-label = "Abilita bot Telegram"
-
-[admin.settings.telegram.feedback]
-description = "Scegli quando il bot deve inviare feedback a utenti e canali."
-title = "Messaggi di feedback"
-
-[admin.settings.telegram.feedback.channel]
-title = "Regole di feedback per canali"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "Mostra messaggi di errore dettagliati per i canali."
-label = "Mostra messaggi di errore (Canali)"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "Invia messaggi di errore di elaborazione ai canali."
-label = "Mostra errori di elaborazione (Canali)"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "Sopprimi la risposta \"nessun documento valido\" per i caricamenti nei canali."
-label = "Mostra \"Nessun documento valido\" (Canali)"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "Controlla se il bot invia messaggi di feedback."
-label = "Abilita feedback"
-
-[admin.settings.telegram.feedback.user]
-title = "Regole di feedback per utenti"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "Mostra messaggi di errore dettagliati per gli utenti."
-label = "Mostra messaggi di errore (Utenti)"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "Invia messaggi di errore di elaborazione agli utenti."
-label = "Mostra errori di elaborazione (Utenti)"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "Sopprimi la risposta \"nessun documento valido\" per i caricamenti degli utenti."
-label = "Mostra \"Nessun documento valido\" (Utenti)"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "Cartella sotto la directory pipeline in cui vengono archiviati i file Telegram in arrivo."
-label = "Cartella Inbox"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "Intervallo tra i controlli per nuovi aggiornamenti Telegram."
-label = "Intervallo di polling (ms)"
-
-[admin.settings.telegram.processing]
-description = "Controlla intervalli di polling e timeout di elaborazione per i caricamenti Telegram."
-title = "Elaborazione"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "Tempo massimo di attesa per un processo prima di segnalare un errore."
-label = "Timeout elaborazione (secondi)"
-
 [admin.settings.unsavedChanges]
 cancel = "Continua a modificare"
 discard = "Scarta modifiche"
@@ -1894,12 +1798,6 @@ japanese = "Giapponese"
 korean = "Coreano"
 roman = "Romano"
 thai = "Thailandese"
-
-[analytics]
-learnMore = "Scopri di più sui nostri analytics"
-paragraph1 = "Scripta dispone di analytics opt-in per aiutarci a migliorare il prodotto. Non tracciamo informazioni personali né contenuti dei file."
-paragraph2 = "Si prega di prendere in considerazione l'attivazione dell'analytics per aiutare Scripta a crescere e consentirci di comprendere meglio i nostri utenti."
-title = "Vuoi aiutarci a migliorare Scripta?"
 
 [annotate]
 tags = "annota,evidenzia,disegna,markup,commento,note,recensione,linea rossa,feedback,strumenti di markup,note adesive,forme,frecce,casella di testo,mano libera"
@@ -3346,45 +3244,6 @@ any = "Qualsiasi"
 images = "Immagini"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Acconsento"
-acceptNecessaryBtn = "No grazie"
-showPreferencesBtn = "Gestisci preferenze"
-title = "Come utilizziamo i cookie"
-
-[cookieBanner.popUp.description]
-1 = "Utilizziamo cookie e altre tecnologie per far funzionare meglio Scripta per te, aiutandoci a migliorare i nostri strumenti e a continuare a creare funzionalità che apprezzerai."
-2 = "Se preferisci di no, facendo clic su 'No grazie' verranno abilitati solo i cookie essenziali necessari per mantenere tutto in funzione correttamente."
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "Accetta tutto"
-acceptNecessaryBtn = "Rifiuta tutto"
-closeIconLabel = "Chiusura modale"
-savePreferencesBtn = "Salva preferenze"
-serviceCounterLabel = "Servizio|Servizi"
-subtitle = "Utilizzo dei cookie"
-title = "Gestore delle preferenze per il consenso"
-
-[cookieBanner.preferencesModal.analytics]
-description = "Questi cookie ci aiutano a capire come vengono utilizzati i nostri strumenti, così possiamo concentrarci sulla creazione delle funzionalità più apprezzate dalla nostra community. Stai tranquillo: Scripta non può e non traccerà mai il contenuto dei documenti con cui lavori."
-title = "Analitics"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta utilizza cookie e tecnologie simili per migliorare la tua esperienza e comprendere come vengono utilizzati i nostri strumenti. Questo ci aiuta a migliorare le prestazioni, a sviluppare le funzionalità che ti interessano e a fornire supporto continuo ai nostri utenti."
-2 = "Scripta non può, e non lo farà mai, tracciare o accedere al contenuto dei documenti che usi."
-3 = "La tua privacy e la tua fiducia sono al centro del nostro operato."
-
-[cookieBanner.preferencesModal.necessary]
-description = "Questi cookie sono essenziali per il corretto funzionamento del sito web. Abilitano funzionalità di base come l'impostazione delle preferenze privacy, il login e la compilazione dei moduli: per questo non possono essere disattivati."
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "Cookie strettamente necessari"
-2 = "Sempre abilitati"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "Titolo pagina di copertina"
 coverTitlePlaceholder = "Portfolio PDF"
@@ -3784,7 +3643,6 @@ filesUnavailable = "Impossibile aggiungere: {{names}}"
 fileUnavailable = "{{name}} non è più disponibile."
 folderPath = "Percorso cartella"
 fromComputer = "Dal tuo computer"
-fromPhone = "Dal tuo telefono"
 limit = "Scegli fino a {{count}} file."
 selectedLimit = "{{count}} di {{limit}} selezionati"
 selectVersion = "Seleziona versione {{version}}"
@@ -3979,7 +3837,6 @@ unmount = "Smonta"
 unmountFolderBody = "Smontare \"{{name}}\"? La cartella e i suoi file rimangono sul tuo disco."
 unmountFolderTitle = "Smontare da Scripta?"
 upload = "Carica"
-uploadFromMobile = "Carica da dispositivo mobile"
 versionActions = "Azioni versione"
 versionCollapse = "Comprimi versioni intermedie"
 versionHistory = "Cronologia versioni"
@@ -4735,12 +4592,10 @@ tags = "isolatamento,offline,isolato,senza internet,disconnesso,sicuro,isolament
 title = "Setup isolato (air‑gapped)"
 
 [home.devApi]
-desc = "Link alla documentazione API"
 tags = "API,sviluppo,documentazione,sviluppatore,REST,integrazione,endpoints,programmatico,automazione,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link alla guida per scansione cartelle automatizzata"
 tags = "automazione,cartella,scansione,cartella monitorata,hot folder,elaborazione automatica,batch,monitora cartella,processo automatico,monitoraggio cartella"
 title = "Scansione automatica cartelle"
 
@@ -5011,7 +4866,6 @@ accessibility = "Accessibilità"
 cookie = "Informativa sui cookie"
 impressum = "Informazioni legali"
 privacy = "Informativa sulla privacy"
-showCookieBanner = "Preferenze sui cookie"
 terms = "Termini e Condizioni"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "Ordina file"
 title = "Panoramica impostazioni unione"
 
 [mobileScanner]
-addMore = "Aggiungi altro"
-back = "Indietro"
-camera = "Fotocamera"
-cameraAccessDenied = "Accesso alla fotocamera negato. Abilita l'accesso alla fotocamera."
-cameraDescription = "Scansiona documenti usando la fotocamera del dispositivo con rilevamento automatico dei bordi"
-capture = "Scatta foto"
-chooseMethod = "Scegli metodo di caricamento"
-chooseMethodDescription = "Seleziona come vuoi scansionare e caricare documenti"
-clearAll = "Cancella tutto"
-closeTabHint = "Ora puoi chiudere questa scheda."
-dismiss = "Ignora"
-edgeDetection = "Rilevamento bordi"
-fileDescription = "Carica foto o documenti esistenti dal tuo dispositivo"
-fileReadFailed = "Impossibile leggere quel file."
-fileUpload = "Caricamento file"
-flashlight = "Torcia"
-httpsRequired = "L'accesso alla fotocamera richiede HTTPS o localhost. Usa HTTPS o accedi tramite localhost."
-imageCount_one = "{{count}} immagine"
-imageCount_other = "{{count}} immagini"
-imagePosition = "Immagine {{index}} di {{total}}"
-invalidFileType = "Scegli un file immagine."
-noSessionMessage = "Scansiona un QR code valido per accedere a questa pagina."
-processing = "Elaborazione..."
-remove = "Rimuovi"
-retake = "Ripeti scatto"
-scanAnother = "Scansiona un'altra"
-selectFilesPrompt = "Seleziona i file da caricare"
-selectImages = "Seleziona immagini"
-sessionExpired = "Questa sessione è scaduta. Aggiorna e riprova."
-sessionInvalid = "Errore di sessione"
-sessionNotFound = "Sessione non trovata. Aggiorna e riprova."
-sessionValidationError = "Impossibile verificare la sessione. Riprova."
-startingCamera = "Avvio fotocamera…"
 title = "Scanner mobile"
-uploadFailed = "Caricamento non riuscito. Riprova."
-uploading = "Caricamento..."
-uploadSuccess = "Caricamento riuscito!"
-uploadSuccessMessage = "Le tue immagini sono state trasferite."
-uploadWithCount = "Carica ({{total}})"
-validating = "Validazione della sessione..."
 
 [mobileSign]
 clear = "Cancella"
@@ -5146,17 +4961,6 @@ placeholder = "Il tuo nome"
 previewPlaceholder = "Anteprima della firma"
 
 [mobileUpload]
-description = "Scansiona per caricare foto. Le immagini vengono convertite automaticamente in PDF."
-descriptionNoConvert = "Scansiona per caricare foto dal tuo dispositivo mobile."
-error = "Errore di connessione"
-expiryWarning = "Sessione in scadenza"
-expiryWarningMessage = "Questo QR code scadrà tra {{seconds}} secondi. Un nuovo codice verrà generato automaticamente."
-filesReceived_one = "{{count}} file recevuto"
-filesReceived_other = "{{count}} file recevuti"
-instructions = "Scansiona con la fotocamera del telefono. Le immagini vengono convertite automaticamente in PDF."
-instructionsNoConvert = "Scansiona con la fotocamera del telefono per caricare i file."
-pollingError = "Errore nel controllo dei file"
-sessionCreateError = "Impossibile creare la sessione"
 title = "Carica da dispositivo mobile"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "Termini, informativa sulla privacy e preferenze sui cookie."
 label = "Note legali"
 title = "Informative legali"
 
-[settings.legal.cookiePreferences]
-description = "Rivedi o modifica le tue preferenze sul consenso dei cookie."
-manage = "Gestisci"
-
 [settings.legal.documents]
 description = "Informative e note legali per questo servizio."
 title = "Documenti legali"
@@ -8352,7 +8152,6 @@ update = "Aggiorna password"
 [settings.securityAuth]
 connections = "Single Sign-On"
 security = "Accesso e sicurezza"
-telegram = "Telegram"
 title = "Sicurezza e accesso"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "Strumenti"
 title = "Sondaggio su Scripta"
 
 [swagger]
-clickHere = "fai clic qui"
-fallback = "Se non si è aperto automaticamente,"
-opening = "Apertura di Swagger UI in una nuova scheda..."
 tags = "api,documentazione,swagger,endpoint,sviluppo"
 title = "Documentazione API"
 

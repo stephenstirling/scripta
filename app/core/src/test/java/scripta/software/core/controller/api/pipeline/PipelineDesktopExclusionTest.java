@@ -3,19 +3,12 @@ package scripta.software.core.controller.api.pipeline;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
-import java.util.List;
-
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import scripta.software.common.configuration.RuntimePathConfig;
-import scripta.software.common.service.PostHogService;
-import scripta.software.common.service.ToolMetadataService;
-import scripta.software.common.util.FileReadinessChecker;
 import scripta.software.common.util.TempFileManager;
-import scripta.software.core.service.ApiDocService;
 
 import tools.jackson.databind.ObjectMapper;
 
@@ -26,31 +19,24 @@ class PipelineDesktopExclusionTest {
 
     private final ApplicationContextRunner runner =
             new ApplicationContextRunner()
-                    .withUserConfiguration(
-                            PipelineDependencies.class,
-                            PipelineDirectoryProcessor.class,
-                            PipelineController.class);
+                    .withUserConfiguration(PipelineDependencies.class, PipelineController.class);
 
     @Test
-    void scheduledScannerAndRouteAreAbsentInTheDesktopBundle() {
+    void routeIsAbsentInTheDesktopBundle() {
         runner.withPropertyValues(TAURI_PROP + "=true")
                 .run(
                         context ->
                                 assertThat(context)
                                         .hasNotFailed()
-                                        .doesNotHaveBean(PipelineDirectoryProcessor.class)
                                         .doesNotHaveBean(PipelineController.class));
     }
 
     @Test
-    void scheduledScannerAndRouteWireOnAServer() {
+    void routeWiresOnAServer() {
         // Absent property is the server case, so the guard must not fail closed.
         runner.run(
                 context ->
-                        assertThat(context)
-                                .hasNotFailed()
-                                .hasSingleBean(PipelineDirectoryProcessor.class)
-                                .hasSingleBean(PipelineController.class));
+                        assertThat(context).hasNotFailed().hasSingleBean(PipelineController.class));
     }
 
     @Test
@@ -60,7 +46,6 @@ class PipelineDesktopExclusionTest {
                         context ->
                                 assertThat(context)
                                         .hasNotFailed()
-                                        .hasSingleBean(PipelineDirectoryProcessor.class)
                                         .hasSingleBean(PipelineController.class));
     }
 
@@ -73,41 +58,13 @@ class PipelineDesktopExclusionTest {
         }
 
         @Bean
-        ApiDocService apiDocService() {
-            return mock(ApiDocService.class);
-        }
-
-        @Bean
-        ToolMetadataService toolMetadataService() {
-            return mock(ToolMetadataService.class);
-        }
-
-        @Bean
         PipelineProcessor pipelineProcessor() {
             return mock(PipelineProcessor.class);
         }
 
         @Bean
-        PostHogService postHogService() {
-            return mock(PostHogService.class);
-        }
-
-        @Bean
-        FileReadinessChecker fileReadinessChecker() {
-            return mock(FileReadinessChecker.class);
-        }
-
-        @Bean
         TempFileManager tempFileManager() {
             return mock(TempFileManager.class);
-        }
-
-        @Bean
-        RuntimePathConfig runtimePathConfig() {
-            RuntimePathConfig config = mock(RuntimePathConfig.class);
-            org.mockito.Mockito.when(config.getPipelineWatchedFoldersPaths()).thenReturn(List.of());
-            org.mockito.Mockito.when(config.getPipelineFinishedFoldersPath()).thenReturn("");
-            return config;
         }
     }
 }

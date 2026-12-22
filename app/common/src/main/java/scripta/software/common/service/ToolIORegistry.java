@@ -82,6 +82,11 @@ public class ToolIORegistry implements ToolMetadataService, ToolIOSource {
     }
 
     @Override
+    public boolean isKnownOperation(String operationPath) {
+        return specsByPath.containsKey(operationPath);
+    }
+
+    @Override
     public boolean isMultiInput(String operationPath) {
         return find(operationPath).map(spec -> spec.arity().isMultiInput()).orElse(false);
     }

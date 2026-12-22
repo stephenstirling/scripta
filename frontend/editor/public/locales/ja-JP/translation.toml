@@ -1767,102 +1767,6 @@ label = "共有リンクを有効化"
 description = "複数参加者のドキュメント署名セッションの作成を許可します。サーバーファイルストレージの有効化が必要です。"
 title = "グループ署名を有効化"
 
-[admin.settings.telegram]
-description = "Telegram ボットの接続、アクセス制御、フィードバック動作を構成します。"
-title = "Telegram ボット"
-
-[admin.settings.telegram.accessControl]
-description = "ボットとやり取りできるユーザーやチャンネルを制限します。"
-title = "アクセス制御"
-
-[admin.settings.telegram.allowChannelIDs]
-description = "ボットとのやり取りを許可する Telegram のチャンネル ID を入力します。"
-label = "許可するチャンネル ID"
-placeholder = "チャンネル ID を追加して Enter を押す"
-
-[admin.settings.telegram.allowUserIDs]
-description = "ボットとのやり取りを許可する Telegram のユーザー ID を入力します。"
-label = "許可するユーザー ID"
-placeholder = "ユーザー ID を追加して Enter を押す"
-
-[admin.settings.telegram.botToken]
-description = "Telegram ボット用の BotFather から提供される API トークン。"
-label = "ボットトークン"
-
-[admin.settings.telegram.botUsername]
-description = "Telegram ボットの公開ユーザー名。"
-label = "ボットのユーザー名"
-
-[admin.settings.telegram.customFolderSuffix]
-description = "チャット ID を受信フォルダー名に追加し、チャットごとのアップロードを分離します。"
-label = "カスタムフォルダーサフィックスを使用"
-
-[admin.settings.telegram.enableAllowChannelIDs]
-description = "有効にすると、一覧のチャンネル ID のみがボットを使用できます。"
-label = "特定のチャンネル ID を許可"
-
-[admin.settings.telegram.enableAllowUserIDs]
-description = "有効にすると、一覧のユーザー ID のみがボットを使用できます。"
-label = "特定のユーザー ID を許可"
-
-[admin.settings.telegram.enabled]
-description = "設定済みの Telegram ボットを通じてユーザーが Scripta とやり取りできるようにします。"
-label = "Telegram ボットを有効化"
-
-[admin.settings.telegram.feedback]
-description = "ボットがユーザーやチャンネルにフィードバックを送信するタイミングを選択します。"
-title = "フィードバックメッセージ"
-
-[admin.settings.telegram.feedback.channel]
-title = "チャンネルのフィードバックルール"
-
-[admin.settings.telegram.feedback.channel.errorMessage]
-description = "チャンネル向けの詳細なエラーメッセージを表示します。"
-label = "エラーメッセージを表示（チャンネル）"
-
-[admin.settings.telegram.feedback.channel.errorProcessing]
-description = "処理エラーメッセージをチャンネルに送信します。"
-label = "処理エラーを表示（チャンネル）"
-
-[admin.settings.telegram.feedback.channel.noValidDocument]
-description = "チャンネルへのアップロードで「有効なドキュメントがありません」の応答を抑制します。"
-label = "「有効なドキュメントがありません」を表示（チャンネル）"
-
-[admin.settings.telegram.feedback.general.enabled]
-description = "ボットがフィードバックメッセージを送信するかどうかを制御します。"
-label = "フィードバックを有効化"
-
-[admin.settings.telegram.feedback.user]
-title = "ユーザーのフィードバックルール"
-
-[admin.settings.telegram.feedback.user.errorMessage]
-description = "ユーザー向けの詳細なエラーメッセージを表示します。"
-label = "エラーメッセージを表示（ユーザー）"
-
-[admin.settings.telegram.feedback.user.errorProcessing]
-description = "処理エラーメッセージをユーザーに送信します。"
-label = "処理エラーを表示（ユーザー）"
-
-[admin.settings.telegram.feedback.user.noValidDocument]
-description = "ユーザーのアップロードで「有効なドキュメントがありません」の応答を抑制します。"
-label = "「有効なドキュメントがありません」を表示（ユーザー）"
-
-[admin.settings.telegram.pipelineInboxFolder]
-description = "受信した Telegram ファイルを保存する、パイプラインディレクトリ配下のフォルダー。"
-label = "受信フォルダー"
-
-[admin.settings.telegram.pollingIntervalMillis]
-description = "新しい Telegram 更新を確認する間隔。"
-label = "ポーリング間隔（ms）"
-
-[admin.settings.telegram.processing]
-description = "Telegram アップロードのポーリング間隔と処理タイムアウトを制御します。"
-title = "処理"
-
-[admin.settings.telegram.processingTimeoutSeconds]
-description = "エラーを報告する前に処理ジョブを待機する最大時間。"
-label = "処理タイムアウト（秒）"
-
 [admin.settings.unsavedChanges]
 cancel = "編集を続ける"
 discard = "変更を破棄"
@@ -1894,12 +1798,6 @@ japanese = "日本語"
 korean = "韓国語"
 roman = "ローマ字"
 thai = "タイ語"
-
-[analytics]
-learnMore = "分析について詳しく見る"
-paragraph1 = "Scripta には、製品改善に役立てるためのオプトイン分析があります。個人情報やファイル内容は追跡しません。"
-paragraph2 = "Scripta-PDFの成長を支援しユーザーをより深く理解できるように分析を有効にすることを検討してください。"
-title = "Scripta の改善にご協力いただけますか？"
 
 [annotate]
 tags = "注釈,ハイライト,描画,マークアップ,コメント,メモ,レビュー,赤入れ,フィードバック,マークアップツール,付箋,図形,矢印,テキストボックス,フリーハンド"
@@ -3346,45 +3244,6 @@ any = "任意"
 images = "画像"
 msgOutlook = "MSG (Outlook)"
 
-[cookieBanner.popUp]
-acceptAllBtn = "Ok"
-acceptNecessaryBtn = "いいえ"
-showPreferencesBtn = "設定の管理"
-title = "クッキーの使用方法"
-
-[cookieBanner.popUp.description]
-1 = "Scripta をより便利に使えるようにするため、Cookie やその他の技術を使用しています。ツールの改善と、皆さまに気に入っていただける機能の開発に役立ちます。"
-2 = "希望しない場合は、「いいえ、結構です」をクリックすると、正常な動作に必要な必須 Cookie のみが有効になります。"
-
-[cookieBanner.preferencesModal]
-acceptAllBtn = "すべて受け入れる"
-acceptNecessaryBtn = "すべて拒否する"
-closeIconLabel = "モーダルを閉じる"
-savePreferencesBtn = "環境設定の保存"
-serviceCounterLabel = "サービス"
-subtitle = "Cookieの使用"
-title = "同意管理センター"
-
-[cookieBanner.preferencesModal.analytics]
-description = "これらの Cookie はツールの利用状況を理解するのに役立ち、コミュニティが最も重視する機能の開発に集中できます。ご安心ください。Scripta は、作業するドキュメントの内容を追跡できず、今後も決して追跡しません。"
-title = "分析"
-
-[cookieBanner.preferencesModal.description]
-1 = "Scripta PDFはお客様の体験の向上、ツールの利用状況を把握するためにCookieなどのテクノロジーを使用しています。これによりパフォーマンスの向上、お客様が求める機能の開発、そしてユーザーへの継続的なサポートの提供が可能になります。"
-2 = "Scripta は、使用するドキュメントの内容を追跡またはアクセスできず、今後も決して行いません。"
-3 = "お客様のプライバシーと信頼は当社の活動の中核です。"
-
-[cookieBanner.preferencesModal.necessary]
-description = "これらの Cookie は Web サイトが正しく機能するために不可欠です。プライバシー設定、ログイン、フォーム入力などのコア機能を有効にするため、オフにすることはできません。"
-
-[cookieBanner.preferencesModal.necessary.title]
-1 = "厳密に必要なCookie"
-2 = "常に有効"
-
-[cookieBanner.services]
-posthog = "PostHog Analytics"
-scarf = "Scarf Pixel"
-
 [createPortfolio]
 coverTitle = "表紙ページのタイトル"
 coverTitlePlaceholder = "PDF ポートフォリオ"
@@ -3784,7 +3643,6 @@ filesUnavailable = "追加できませんでした: {{names}}"
 fileUnavailable = "{{name}} はもう利用できません。"
 folderPath = "フォルダーパス"
 fromComputer = "コンピューターから"
-fromPhone = "スマートフォンから"
 limit = "最大{{count}}個のファイルを選択してください。"
 selectedLimit = "{{limit}}個中{{count}}個を選択済み"
 selectVersion = "バージョン{{version}}を選択"
@@ -3979,7 +3837,6 @@ unmount = "アンマウント"
 unmountFolderBody = "\"{{name}}\" をアンマウントしますか？フォルダーとそのファイルはディスク上に残ります。"
 unmountFolderTitle = "Scripta からアンマウントしますか？"
 upload = "アップロード"
-uploadFromMobile = "モバイルからアップロード"
 versionActions = "バージョンの操作"
 versionCollapse = "中間のバージョンを折りたたむ"
 versionHistory = "バージョン履歴"
@@ -4735,12 +4592,10 @@ tags = "air-gapped,オフライン,隔離,インターネットなし,切断,安
 title = "エアギャップ設定"
 
 [home.devApi]
-desc = "API ドキュメントへのリンク"
 tags = "API,開発,ドキュメント,開発者,REST,統合,endpoints,プログラム,自動化,スクリプト"
 title = "API"
 
 [home.devFolderScanning]
-desc = "自動フォルダスキャン ガイドへのリンク"
 tags = "自動化,フォルダー,スキャン,監視フォルダー,ホットフォルダー,自動処理,バッチ,フォルダー監視,自動処理,フォルダーモニタリング"
 title = "自動フォルダスキャン"
 
@@ -5011,7 +4866,6 @@ accessibility = "アクセシビリティ"
 cookie = "Cookieポリシー"
 impressum = "著作権利者情報"
 privacy = "プライバシーポリシー"
-showCookieBanner = "クッキーの設定"
 terms = "利用規約"
 
 [licenses]
@@ -5074,46 +4928,7 @@ title = "ファイルを並べ替え"
 title = "結合設定の概要"
 
 [mobileScanner]
-addMore = "さらに追加"
-back = "戻る"
-camera = "カメラ"
-cameraAccessDenied = "カメラへのアクセスが拒否されました。カメラアクセスを有効にしてください。"
-cameraDescription = "自動エッジ検出付きでデバイスのカメラを使って文書をスキャン"
-capture = "撮影"
-chooseMethod = "アップロード方法を選択"
-chooseMethodDescription = "文書のスキャンとアップロード方法を選択してください"
-clearAll = "すべてクリア"
-closeTabHint = "このタブは閉じてもかまいません。"
-dismiss = "閉じる"
-edgeDetection = "エッジ検出"
-fileDescription = "デバイス内の既存の写真や文書をアップロード"
-fileReadFailed = "そのファイルを読み取れませんでした。"
-fileUpload = "ファイルアップロード"
-flashlight = "フラッシュライト"
-httpsRequired = "カメラアクセスには HTTPS または localhost が必要です。HTTPS を使用するか、localhost からアクセスしてください。"
-imageCount_one = "{{count}}枚の画像"
-imageCount_other = "{{count}}枚の画像"
-imagePosition = "画像 {{index}} / {{total}}"
-invalidFileType = "画像ファイルを選択してください。"
-noSessionMessage = "有効な QR コードをスキャンしてこのページにアクセスしてください。"
-processing = "処理中..."
-remove = "削除"
-retake = "撮り直し"
-scanAnother = "別のものをスキャン"
-selectFilesPrompt = "アップロードするファイルを選択"
-selectImages = "画像を選択"
-sessionExpired = "このセッションの有効期限が切れました。更新して再試行してください。"
-sessionInvalid = "セッションエラー"
-sessionNotFound = "セッションが見つかりません。更新して再試行してください。"
-sessionValidationError = "セッションを検証できません。もう一度お試しください。"
-startingCamera = "カメラを起動しています…"
 title = "モバイルスキャナー"
-uploadFailed = "アップロードに失敗しました。もう一度お試しください。"
-uploading = "アップロード中..."
-uploadSuccess = "アップロード成功！"
-uploadSuccessMessage = "画像の転送が完了しました。"
-uploadWithCount = "Upload（{{total}}）"
-validating = "セッションを検証中..."
 
 [mobileSign]
 clear = "クリア"
@@ -5146,17 +4961,6 @@ placeholder = "あなたの名前"
 previewPlaceholder = "署名プレビュー"
 
 [mobileUpload]
-description = "スキャンして写真をアップロード。画像は自動で PDF に変換されます。"
-descriptionNoConvert = "モバイルデバイスから写真をアップロードするためにスキャンします。"
-error = "接続エラー"
-expiryWarning = "セッションの有効期限が間もなく切れます"
-expiryWarningMessage = "この QR コードは {{seconds}} 秒で期限切れになります。新しいコードは自動生成されます。"
-filesReceived_one = "{{count}} 個のファイルを受信しました"
-filesReceived_other = "{{count}} 個のファイルを受信しました"
-instructions = "スマホのカメラでスキャン。画像は自動的に PDF に変換されます。"
-instructionsNoConvert = "スマホのカメラでスキャンしてファイルをアップロード。"
-pollingError = "ファイル確認中にエラーが発生しました"
-sessionCreateError = "セッションの作成に失敗しました"
 title = "モバイルからアップロード"
 
 [multiTool]
@@ -8229,10 +8033,6 @@ description = "利用規約、プライバシーポリシー、Cookie 設定。"
 label = "法的情報"
 title = "法的情報"
 
-[settings.legal.cookiePreferences]
-description = "Cookie 同意の選択を確認または変更します。"
-manage = "管理"
-
 [settings.legal.documents]
 description = "このサービスのポリシーと法的情報です。"
 title = "法的文書"
@@ -8352,7 +8152,6 @@ update = "パスワードを更新"
 [settings.securityAuth]
 connections = "シングルサインオン"
 security = "サインインとセキュリティ"
-telegram = "Telegram"
 title = "セキュリティとサインイン"
 
 [settings.server]
@@ -9161,9 +8960,6 @@ tools = "ツール"
 title = "Scripta アンケート"
 
 [swagger]
-clickHere = "ここをクリック"
-fallback = "自動的に開かなかった場合は、"
-opening = "Swagger UI を新しいタブで開いています..."
 tags = "API,ドキュメント,swagger,エンドポイント,開発"
 title = "API ドキュメント"
 
