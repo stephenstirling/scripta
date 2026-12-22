@@ -323,6 +323,12 @@ subprojects {
         jvmArgs '--enable-native-access=ALL-UNNAMED'
         systemProperty 'java.awt.headless', 'true'
         systemProperty 'apple.awt.UIElement', 'true'
+        // Settings, logs and pipelines go under this task's own build folder, never the working tree or a real
+        // profile; LOCALAPPDATA too, for anything that asks for the user-data folder.
+        def testData = layout.buildDirectory.dir("test-data/${name}").get().asFile
+        systemProperty 'scripta.base-path', testData.absolutePath
+        environment 'LOCALAPPDATA', testData.absolutePath
+        doFirst { testData.mkdirs() }
 
         testLogging {
             events "skipped", "failed"
