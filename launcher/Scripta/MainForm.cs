@@ -6,8 +6,9 @@ using Microsoft.Web.WebView2.WinForms;
 namespace Scripta.Launcher;
 
 /// <summary>
-/// The Scripta window: a <see cref="LoadingScreen"/> while the engine starts, then the UI in a WebView2 control. The
-/// window never navigates away from the engine's own address; links to other sites open in the browser.
+/// The Scripta window: a <see cref="LoadingScreen"/> for the moment the page takes to load, then the UI in a WebView2
+/// control, shown before the engine is up (see <see cref="PageFiles"/>). The window never navigates away from the
+/// engine's own address; links to other sites open in the browser.
 ///
 /// Besides <see cref="HostFiles"/> and <see cref="HostScanner"/>, the page may post
 /// <c>{"type":"scripta.theme","dark":bool}</c> (the title bar follows it) and
@@ -32,6 +33,7 @@ internal sealed class MainForm : Form
     private readonly Task _engineStarted;
     private readonly LoadingScreen _loading = new() { Dock = DockStyle.Fill };
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill };
+    private readonly PageFiles _pages = new(Engine.JarPath);
     private readonly HostFiles _files;
     private readonly HostScanner _scanner;
     private readonly OpenTimer? _timer;
@@ -143,14 +145,20 @@ internal sealed class MainForm : Form
                 if (IsEngineAddress(e.Source)) OnPageMessage(e.WebMessageAsJson);
             };
 
-            if (!await _engine.WaitUntilReadyAsync(StartupTimeout))
+            // The page shows now, from the jar; what it asks of the engine waits until the engine is up.
+            var engineUp = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            _pages.Attach(_web.CoreWebView2, environment, _engine.Url, engineUp.Task);
+            _web.CoreWebView2.Navigate(_engine.Url);
+            if (_timer is not null) _ = TimeHomeScreenAsync(_timer);
+
+            var ready = await _engine.WaitUntilReadyAsync(StartupTimeout);
+            engineUp.TrySetResult();
+            if (!ready)
             {
                 Fail($"Scripta's engine did not start.\n\n{_engine.LogTail(12)}\n\nThe full log is at {_engine.LogPath}");
                 return;
             }
             _timer?.Mark("engine");
-            _web.CoreWebView2.Navigate(_engine.Url);
-            if (_timer is not null) await TimeHomeScreenAsync(_timer);
         }
         catch (WebView2RuntimeNotFoundException)
         {
@@ -168,9 +176,10 @@ internal sealed class MainForm : Form
         var drawn = $"document.querySelector('{OpenTimer.HomeSelector}') !== null";
         while (!timer.TimedOut)
         {
-            if (_web.CoreWebView2 is { } core && await core.ExecuteScriptAsync(drawn) == "true")
-            {
+            if (!timer.Has("home") && _web.CoreWebView2 is { } core && await core.ExecuteScriptAsync(drawn) == "true")
                 timer.Mark("home");
+            if (timer.Has("home") && timer.Has("engine"))
+            {
                 timer.Write();
                 Close();
                 return;

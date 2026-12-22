@@ -125,7 +125,9 @@ const OperationButton = ({
     >
       {isLoading
         ? loadingText || t("loading", "Loading...")
-        : submitText || t("submit", "Submit")}
+        : blockedByBackend
+          ? t("backendHealth.startingShort", "Starting…")
+          : submitText || t("submit", "Submit")}
       {showCloudBadge && (
         <Box style={{ position: "absolute", top: 4, right: 4 }}>
           <CloudBadge />

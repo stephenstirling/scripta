@@ -50,12 +50,14 @@ internal sealed class Engine : IDisposable
     /// </summary>
     public static string CachePath => Path.Combine(AppContext.BaseDirectory, "app", "scripta.aot");
 
+    public static string JarPath => Path.Combine(AppContext.BaseDirectory, "app", "scripta.jar");
+
     /// <param name="recordCache">Write <see cref="CachePath"/> when the engine exits, instead of reading it.</param>
     public void Start(bool recordCache = false)
     {
         var root = AppContext.BaseDirectory;
         var java = Path.Combine(root, "runtime", "bin", "javaw.exe");
-        var jar = Path.Combine(root, "app", "scripta.jar");
+        var jar = JarPath;
         if (!File.Exists(java)) throw new FileNotFoundException($"The Java runtime is missing: {java}");
         if (!File.Exists(jar)) throw new FileNotFoundException($"The Scripta engine is missing: {jar}");
 
