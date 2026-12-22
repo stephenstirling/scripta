@@ -9,7 +9,6 @@ import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.SecureRandom;
-import java.security.Security;
 import java.util.Calendar;
 import java.util.HashSet;
 import java.util.List;
@@ -23,7 +22,6 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.interactive.digitalsignature.PDSignature;
 import org.bouncycastle.asn1.ASN1ObjectIdentifier;
 import org.bouncycastle.asn1.nist.NISTObjectIdentifiers;
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.tsp.TimeStampRequest;
 import org.bouncycastle.tsp.TimeStampRequestGenerator;
 import org.bouncycastle.tsp.TimeStampResponse;
@@ -50,6 +48,7 @@ import scripta.software.common.util.GeneralUtils;
 import scripta.software.common.util.TempFile;
 import scripta.software.common.util.TempFileManager;
 import scripta.software.common.util.WebResponseUtils;
+import scripta.software.core.config.BouncyCastleRegistration;
 import scripta.software.core.config.swagger.StandardPdfResponse;
 import scripta.software.core.model.api.security.TimestampPdfRequest;
 
@@ -57,10 +56,6 @@ import scripta.software.core.model.api.security.TimestampPdfRequest;
 @SecurityApi
 @RequiredArgsConstructor
 public class TimestampController {
-
-    static {
-        Security.addProvider(new BouncyCastleProvider());
-    }
 
     /** Built-in TSA presets with labels — single source of truth for backend + frontend. */
     public static final List<Map<String, String>> TSA_PRESETS =
@@ -95,6 +90,7 @@ public class TimestampController {
                             + " to the TSA - the PDF itself never leaves the server.")
     public ResponseEntity<Resource> timestampPdf(@ModelAttribute TimestampPdfRequest request)
             throws Exception {
+        BouncyCastleRegistration.ensure();
         MultipartFile inputFile = request.getFileInput();
         ApplicationProperties.Security.Timestamp tsConfig =
                 applicationProperties.getSecurity().getTimestamp();
