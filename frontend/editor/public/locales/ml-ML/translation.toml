@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,ഒറ്റപ്പെട്ട,no internet,disconn
 title = "Air-gapped സെറ്റപ്പ്"
 
 [home.devApi]
-desc = "API ഡോക്യുമെന്റേഷനിലേക്കുള്ള ലിങ്ക്"
 tags = "API,വികസനം,ഡോക്യുമെന്റേഷൻ,ഡെവലപ്പർ,REST,സംയോജനം,എൻഡ്പോയിന്റുകൾ,പ്രോഗ്രാമാറ്റിക്,ഓട്ടോമേഷൻ,സ്ക്രിപ്റ്റിംഗ്"
 title = "API"
 
 [home.devFolderScanning]
-desc = "ഓട്ടോമേറ്റഡ് ഫോൾഡർ സ്കാനിംഗ് ഗൈഡിലേക്കുള്ള ലിങ്ക്"
 tags = "automation,ഫോൾഡർ,scanning,watch folder,hot folder,automatic processing,batch,monitor folder,auto process,folder monitoring"
 title = "ഓട്ടോമേറ്റഡ് ഫോൾഡർ സ്കാനിംഗ്"
 
@@ -8962,9 +8960,6 @@ tools = "ടൂളുകൾ"
 title = "Scripta സർവേ"
 
 [swagger]
-clickHere = "ഇവിടെ ക്ലിക്ക് ചെയ്യുക"
-fallback = "അത് സ്വയമേവ തുറന്നില്ലെങ്കിൽ,"
-opening = "പുതിയ ടാബിൽ Swagger UI തുറക്കുന്നു..."
 tags = "api,documentation,swagger,endpoints,development"
 title = "API ഡോക്യുമെന്റേഷൻ"
 

@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,isolatua,internetik gabe,deskonektatua,segurua,sare-i
 title = "Sare isolatuko konfigurazioa"
 
 [home.devApi]
-desc = "Esteka API dokumentaziora"
 tags = "API,garapena,dokumentazioa,garatzailea,REST,integrazioa,endpoints,programatikoa,automatizazioa,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Esteka karpeta eskaneatze automatizatuaren gidara"
 tags = "automatizazioa,karpeta,eskaneatzea,watch folder,hot folder,prozesamendu automatikoa,batch,monitorizatu karpeta,auto prozesatu,karpeta-monitorizazioa"
 title = "Karpeta eskaneatze autom."
 
@@ -8962,9 +8960,6 @@ tools = "Tresnak"
 title = "Scripta inkesta"
 
 [swagger]
-clickHere = "egin klik hemen"
-fallback = "Automatikoki ireki ez bada,"
-opening = "Swagger UI fitxa berri batean irekitzen..."
 tags = "api,dokumentazioa,swagger,endpointak,garapena"
 title = "API Dokumentazioa"
 

@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,แยกเดี่ยว,ไม่มีอิน�
 title = "การตั้งค่า Air-gapped"
 
 [home.devApi]
-desc = "ลิงก์ไปยังเอกสาร API"
 tags = "API,การพัฒนา,เอกสารประกอบ,developer,REST,การผสานรวม,endpoints,programmatic,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "ลิงก์ไปยังคู่มือการสแกนโฟลเดอร์อัตโนมัติ"
 tags = "automation,โฟลเดอร์,การสแกน,watch folder,hot folder,การประมวลผลอัตโนมัติ,batch,ตรวจสอบโฟลเดอร์,ประมวลผลอัตโนมัติ,การติดตามโฟลเดอร์"
 title = "สแกน โฟลเดอร์ อัตโนมัติ"
 
@@ -8962,9 +8960,6 @@ tools = "เครื่องมือ"
 title = "แบบสำรวจ Scripta"
 
 [swagger]
-clickHere = "คลิกที่นี่"
-fallback = "หากไม่ได้เปิดโดยอัตโนมัติ"
-opening = "กำลังเปิด Swagger UI ในแท็บใหม่..."
 tags = "api,documentation,swagger,endpoints,development"
 title = "เอกสาร API"
 

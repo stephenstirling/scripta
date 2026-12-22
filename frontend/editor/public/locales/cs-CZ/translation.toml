@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolované,bez internetu,odpojené,zabezpečené,izol
 title = "Offline nastavení"
 
 [home.devApi]
-desc = "Odkaz na dokumentaci API"
 tags = "API,vývoj,dokumentace,vývojář,REST,integrace,endpoints,programové,automatizace,skriptování"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Odkaz na průvodce automatizovaným skenováním složek"
 tags = "automatizace,složka,skenování,sledovaná složka,hot folder,automatické zpracování,dávka,monitorovat složku,automaticky zpracovat,monitorování složky"
 title = "Autom. skenování složek"
 
@@ -8962,9 +8960,6 @@ tools = "Nástroje"
 title = "Průzkum Scripta"
 
 [swagger]
-clickHere = "klikněte sem"
-fallback = "Pokud se neotevřelo automaticky,"
-opening = "Otevírání Swagger UI v nové kartě..."
 tags = "api,dokumentace,swagger,endpointy,vývoj"
 title = "API Dokumentace"
 

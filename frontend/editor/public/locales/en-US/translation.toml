@@ -4820,12 +4820,10 @@ tags = "air-gapped,offline,isolated,no internet,disconnected,secure,network isol
 title = "Air-gapped Setup"
 
 [home.devApi]
-desc = "Link to API documentation"
 tags = "API,development,documentation,developer,REST,integration,endpoints,programmatic,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link to automated folder scanning guide"
 tags = "automation,folder,scanning,watch folder,hot folder,automatic processing,batch,monitor folder,auto process,folder monitoring"
 title = "Automated Folder Scanning"
 
@@ -9321,9 +9319,6 @@ tools = "Tools"
 title = "Scripta Survey"
 
 [swagger]
-clickHere = "click here"
-fallback = "If it didn't open automatically,"
-opening = "Opening Swagger UI in a new tab..."
 tags = "api,documentation,swagger,endpoints,development"
 title = "API Documentation"
 

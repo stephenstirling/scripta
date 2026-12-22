@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,aislado,sin internet,desconectado,seguro,aislamiento 
 title = "Configuración Aislada"
 
 [home.devApi]
-desc = "Enlace a la documentación de API"
 tags = "API,desarrollo,documentación,desarrollador,REST,integración,endpoints,programático,automatización,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Enlace a la guía de escaneo automatizado de carpetas"
 tags = "automatización,carpeta,escaneo,carpeta vigilada,hot folder,procesamiento automático,lote,monitorizar carpeta,procesamiento automático,monitorización de carpetas"
 title = "Escaneo Automatizado de Carpetas"
 
@@ -8962,9 +8960,6 @@ tools = "Herramientas"
 title = "Encuesta de Scripta"
 
 [swagger]
-clickHere = "haz clic aquí"
-fallback = "Si no se ha abierto automáticamente,"
-opening = "Abriendo Swagger UI en una nueva pestaña..."
 tags = "api,documentación,swagger,endpoints,desarrollo"
 title = "Documentación de API"
 

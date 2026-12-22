@@ -4592,12 +4592,10 @@ tags = "air-gapped,brez povezave,izolirano,brez interneta,prekinjena povezava,va
 title = "Izolirana namestitev"
 
 [home.devApi]
-desc = "Povezava do dokumentacije API"
 tags = "API,razvoj,dokumentacija,razvijalec,REST,integracija,endpoints,programsko,avtomatizacija,skriptiranje"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Povezava do vodiča za avtomatizirano skeniranje map"
 tags = "avtomatizacija,mapa,skeniranje,nadzorovana mapa,hot folder,samodejna obdelava,paket,spremljaj mapo,samodejno obdelaj,spremljanje mape"
 title = "Samodejno skeniranje map"
 
@@ -8962,9 +8960,6 @@ tools = "Orodja"
 title = "Anketa Scripta"
 
 [swagger]
-clickHere = "kliknite tukaj"
-fallback = "Če se ni odprlo samodejno,"
-opening = "Odpiranje Swagger UI v novem zavihku..."
 tags = "api,dokumentacija,swagger,končne-točke,razvoj"
 title = "Dokumentacija API"
 

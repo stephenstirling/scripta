@@ -1,7 +1,6 @@
 import { lazy, useMemo } from "react";
 import { Icon } from "@app/ui/Icon";
 import { useTranslation } from "react-i18next";
-import { devApiLink } from "@app/constants/links";
 import { reorganizePagesOperationConfig } from "@app/hooks/tools/reorganizePages/useReorganizePagesOperation";
 import {
   SubcategoryId,
@@ -1156,47 +1155,6 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
         supportsAutomate: false,
         automationSettings: null,
       },
-      devApi: {
-        icon: (
-          <Icon
-            name="external-link"
-            size="1.5rem"
-            style={{ color: "var(--c-accent-fg, var(--c-primary))" }}
-          />
-        ),
-        name: t("home.devApi.title", "API"),
-        component: null,
-        description: t("home.devApi.desc", "Link to API documentation"),
-        categoryId: ToolCategoryId.ADVANCED_TOOLS,
-        subcategoryId: SubcategoryId.DEVELOPER_TOOLS,
-        link: devApiLink,
-        endpoints: ["dev-api-docs"],
-        synonyms: getSynonyms(t, "devApi"),
-        supportsAutomate: false,
-        automationSettings: null,
-      },
-      devFolderScanning: {
-        icon: (
-          <Icon
-            name="external-link"
-            size="1.5rem"
-            style={{ color: "var(--c-accent-fg, var(--c-primary))" }}
-          />
-        ),
-        name: t("home.devFolderScanning.title", "Automated Folder Scanning"),
-        component: null,
-        description: t(
-          "home.devFolderScanning.desc",
-          "Link to automated folder scanning guide",
-        ),
-        categoryId: ToolCategoryId.ADVANCED_TOOLS,
-        subcategoryId: SubcategoryId.DEVELOPER_TOOLS,
-        link: "https://github.com/stephenstirling/scripta#readme",
-        endpoints: ["dev-folder-scanning-docs"],
-        synonyms: getSynonyms(t, "devFolderScanning"),
-        supportsAutomate: false,
-        automationSettings: null,
-      },
       // Recommended Tools
       compare: {
         icon: <Icon name="image-compare" size="1.5rem" />,
@@ -1336,7 +1294,8 @@ export function useTranslatedToolCatalog(): TranslatedToolCatalog {
       if (isSuperToolId(toolId)) {
         superTools[toolId] = entry;
       } else if (isLinkToolId(toolId)) {
-        linkTools[toolId] = entry;
+        // Widened: the core build has no link tools, so their id type is never.
+        (linkTools as Record<string, typeof entry>)[toolId] = entry;
       } else {
         regularTools[toolId] = entry;
       }

@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,terisolasi,tanpa internet,terputus,aman,isolasi jarin
 title = "Penyiapan Air-gapped"
 
 [home.devApi]
-desc = "Tautan ke dokumentasi API"
 tags = "API,pengembangan,dokumentasi,pengembang,REST,integrasi,endpoints,programatik,otomasi,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Tautan ke panduan pemindaian folder otomatis"
 tags = "otomasi,folder,pemindaian,watch folder,hot folder,pemrosesan otomatis,batch,pantau folder,proses otomatis,pemantauan folder"
 title = "Pemindaian Folder Otomatis"
 
@@ -8962,9 +8960,6 @@ tools = "Alat"
 title = "Survei Scripta"
 
 [swagger]
-clickHere = "klik di sini"
-fallback = "Jika tidak terbuka secara otomatis,"
-opening = "Membuka Swagger UI di tab baru..."
 tags = "api,dokumentasi,swagger,endpoint,pengembangan"
 title = "Dokumentasi API"
 

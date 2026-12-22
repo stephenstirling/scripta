@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,isolado,sem internet,desligado,seguro,isolamento de r
 title = "Configuração Air-gapped"
 
 [home.devApi]
-desc = "Ligação para a documentação da API"
 tags = "API,desenvolvimento,documentação,programador,REST,integração,endpoints,programático,automação,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Ligação para o guia de varrimento automático de pastas"
 tags = "automação,pasta,digitalização,pasta vigiada,hot folder,processamento automático,lote,monitorizar pasta,processar automaticamente,monitorização de pasta"
 title = "Varrimento auto de pastas"
 
@@ -8962,9 +8960,6 @@ tools = "Ferramentas"
 title = "Inquérito Scripta"
 
 [swagger]
-clickHere = "clique aqui"
-fallback = "Se não abriu automaticamente,"
-opening = "A abrir Swagger UI num novo separador..."
 tags = "api,documentação,swagger,endpoints,desenvolvimento"
 title = "Documentação da API"
 

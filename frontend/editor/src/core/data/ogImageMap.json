@@ -53,7 +53,5 @@
   "formFill": "form-fill",
   "multiTool": "multi-tool",
   "read": "read",
-  "automate": "automate",
-  "devApi": "dev-api",
-  "devFolderScanning": "dev-folder-scanning"
+  "automate": "automate"
 }

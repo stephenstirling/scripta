@@ -32,13 +32,11 @@ import scripta.software.common.util.ZipExtractionUtils;
 import scripta.software.core.model.PipelineConfig;
 import scripta.software.core.model.PipelineOperation;
 import scripta.software.core.model.PipelineResult;
-import scripta.software.core.service.ApiDocService;
 
 @Service
 @Slf4j
 public class PipelineProcessor {
 
-    private final ApiDocService apiDocService;
 
     private final ToolMetadataService toolMetadataService;
 
@@ -47,11 +45,9 @@ public class PipelineProcessor {
     private final TempFileManager tempFileManager;
 
     public PipelineProcessor(
-            ApiDocService apiDocService,
             ToolMetadataService toolMetadataService,
             InternalApiClient internalApiClient,
             TempFileManager tempFileManager) {
-        this.apiDocService = apiDocService;
         this.toolMetadataService = toolMetadataService;
         this.internalApiClient = internalApiClient;
         this.tempFileManager = tempFileManager;
@@ -108,10 +104,9 @@ public class PipelineProcessor {
                 inputFileTypes = new ArrayList<>(List.of("ALL"));
             }
 
-            if (!apiDocService.isValidOperation(operation, parameters)) {
-                log.error("Invalid operation or parameters: o:{} p:{}", operation, parameters);
-                throw new IllegalArgumentException(
-                        "Invalid operation: " + operation + " with parameters: " + parameters);
+            if (!toolMetadataService.isKnownOperation(operation)) {
+                log.error("Unknown pipeline operation: {}", operation);
+                throw new IllegalArgumentException("Invalid operation: " + operation);
             }
 
             List<Resource> newOutputFiles = new ArrayList<>();

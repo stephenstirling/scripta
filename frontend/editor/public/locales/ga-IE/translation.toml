@@ -4592,12 +4592,10 @@ tags = "air-gapped,as líne,scoite,gan idirlíon,dícheangailte,slán,aonrú lí
 title = "Socrú Air-gapped"
 
 [home.devApi]
-desc = "Nasc le doiciméadú API"
 tags = "API,forbairt,doiciméadú,forbróir,REST,comhtháthú,endpoints,clárúil,uathoibriú,scripteáil"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Nasc le treoir scantha fillteán uathoibrithe"
 tags = "uathoibriú,fillteán,scanadh,watch folder,hot folder,próiseáil uathoibríoch,baisc,déan monatóireacht ar fhillteán,uathphróiseáil,monatóireacht fillteáin"
 title = "Scanadh Fillteán Uathoibríoch"
 
@@ -8962,9 +8960,6 @@ tools = "Uirlisí"
 title = "Suirbhé Scripta"
 
 [swagger]
-clickHere = "cliceáil anseo"
-fallback = "Mura n-osclaíodh é go huathoibríoch,"
-opening = "Swagger UI á oscailt i gcluaisín nua..."
 tags = "api,doiciméadú,swagger,críochphointí,forbairt"
 title = "Doiciméadú API"
 

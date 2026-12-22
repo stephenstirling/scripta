@@ -4592,12 +4592,10 @@ tags = "air-gapped,오프라인,격리됨,인터넷 없음,연결 끊김,보안,
 title = "격리 환경 설정"
 
 [home.devApi]
-desc = "API 문서로 이동"
 tags = "API,개발,문서,개발자,REST,통합,endpoints,프로그래밍 방식,자동화,스크립팅"
 title = "API"
 
 [home.devFolderScanning]
-desc = "자동 폴더 스캔 가이드로 이동"
 tags = "자동화,폴더,스캔,감시 폴더,핫 폴더,자동 처리,일괄,폴더 모니터링,자동 처리,폴더 모니터링"
 title = "자동 폴더 스캔"
 
@@ -8962,9 +8960,6 @@ tools = "도구"
 title = "Scripta 설문조사"
 
 [swagger]
-clickHere = "여기를 클릭하세요"
-fallback = "자동으로 열리지 않았다면,"
-opening = "새 탭에서 Swagger UI를 여는 중..."
 tags = "api,문서,swagger,엔드포인트,개발"
 title = "API 문서"
 

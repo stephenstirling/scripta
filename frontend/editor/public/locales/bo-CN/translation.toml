@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,ལོགས་སུ་བཀར,དྲ་རྒྱ�
 title = "མཁའ་དབྱིངས་ཀྱི་ཆ་སྒྲིག་སྒྲིག་བཀོད།"
 
 [home.devApi]
-desc = "APIཡིག་ཆ་ལ་མཐུད་པ།"
 tags = "API,གསར་སྤེལ,ཡིག་ཆ,གསར་སྤེལ་པ,REST,མཉམ་སྒྲིལ,endpoints,programmatic,རང་འགུལ,script འབྲི་བ"
 title = "API"
 
 [home.devFolderScanning]
-desc = "རང་འགུལ་སྣོད་ཀྱི་པར་བཤེར་ལམ་སྟོན་ལ་འབྲེལ་མཐུད་བྱེད།"
 tags = "རང་འགུལ,folder,scanning,watch folder,hot folder,རང་འགུལ་སྒྲིག་གཅོད,batch,folder ལྟ་ཞིབ,རང་འགུལ་སྒྲིག་གཅོད,folder monitoring"
 title = "རང་འགུལ་ཅན་གྱི་སྣོད་བཅུད་པར་བཤུས།"
 
@@ -8962,9 +8960,6 @@ tools = "ལག་ཆ"
 title = "Scripta བསམ་འཆར་ཞིབ་འཇུག"
 
 [swagger]
-clickHere = "འདིར་གནོན"
-fallback = "གལ་ཏེ་རང་འགུལ་ཁ་མ་ཕྱེ་ན།"
-opening = "Swagger UI འདི tab གསར་པར་ཁ་འབྱེད་བཞིན་པ..."
 tags = "api, ཡིག་ཆ། ཐང་ག། མཐའ་སྟོན། འཕེལ་རྒྱས།"
 title = "APIཡིག་ཆ།"
 

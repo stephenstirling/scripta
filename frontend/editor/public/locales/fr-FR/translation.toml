@@ -4592,12 +4592,10 @@ tags = "air-gapped,hors ligne,isolé,sans internet,déconnecté,sécurisé,isola
 title = "Installation isolée"
 
 [home.devApi]
-desc = "Lien vers la documentation de l’API"
 tags = "API,développement,documentation,développeur,REST,intégration,endpoints,programmatique,automatisation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Lien vers le guide d’analyse de dossier automatisée"
 tags = "automatisation,dossier,analyse,dossier surveillé,hot folder,traitement automatique,lot,surveiller dossier,traitement auto,surveillance de dossier"
 title = "Scan auto de dossiers"
 
@@ -8962,9 +8960,6 @@ tools = "Outils"
 title = "Enquête Scripta"
 
 [swagger]
-clickHere = "cliquez ici"
-fallback = "Si cela ne s’est pas ouvert automatiquement,"
-opening = "Ouverture de Swagger UI dans un nouvel onglet..."
 tags = "api,documentation,swagger,points de terminaison,développement"
 title = "Documentation de l’API"
 

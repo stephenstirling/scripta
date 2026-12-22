@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,cô lập,không internet,ngắt kết nối,bảo m�
 title = "Thiết lập cách ly mạng"
 
 [home.devApi]
-desc = "Liên kết tới tài liệu API"
 tags = "API,phát triển,tài liệu,nhà phát triển,REST,tích hợp,endpoints,lập trình,tự động hóa,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Liên kết tới hướng dẫn quét thư mục tự động"
 tags = "tự động hóa,thư mục,quét,thư mục theo dõi,hot folder,xử lý tự động,batch,theo dõi thư mục,tự động xử lý,giám sát thư mục"
 title = "Quét thư mục tự động"
 
@@ -8962,9 +8960,6 @@ tools = "Công cụ"
 title = "Khảo sát Scripta"
 
 [swagger]
-clickHere = "nhấp vào đây"
-fallback = "Nếu không tự động mở,"
-opening = "Đang mở Swagger UI trong tab mới..."
 tags = "api,tài liệu,swagger,điểm cuối,phát triển"
 title = "Tài liệu API"
 

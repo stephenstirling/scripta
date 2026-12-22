@@ -476,7 +476,12 @@ subprojects {
 
         openApi {
             apiDocsUrl = "http://localhost:${openApiPort}/v1/api-docs"
-            customBootRun { args = ["--server.port=${openApiPort}"] }
+            customBootRun {
+                args = [
+                    "--server.port=${openApiPort}",
+                    "--springdoc.api-docs.enabled=true"
+                ]
+            }
             outputDir = file("$projectDir")
             outputFileName = "SwaggerDoc.json"
             waitTimeInSeconds = 60 // Increase the wait time to 60 seconds

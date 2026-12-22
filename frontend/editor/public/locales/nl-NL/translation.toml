@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,geïsoleerd,geen internet,losgekoppeld,veilig,netwerk
 title = "Air-gapped-installatie"
 
 [home.devApi]
-desc = "Link naar API-documentatie"
 tags = "API,ontwikkeling,documentatie,ontwikkelaar,REST,integratie,endpoints,programmatisch,automatisering,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link naar handleiding voor geautomatiseerd mappenscannen"
 tags = "automatisering,map,scannen,watch folder,hot folder,automatische verwerking,batch,map monitoren,automatisch verwerken,mapmonitoring"
 title = "Geautomatiseerd mappenscannen"
 
@@ -8962,9 +8960,6 @@ tools = "Tools"
 title = "Scripta-enquête"
 
 [swagger]
-clickHere = "klik hier"
-fallback = "Als het niet automatisch is geopend,"
-opening = "Swagger UI wordt geopend in een nieuw tabblad..."
 tags = "api,documentatie,swagger,endpoints,ontwikkeling"
 title = "API-documentatie"
 

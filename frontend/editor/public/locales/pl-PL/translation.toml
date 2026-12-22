@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolowany,bez internetu,odłączony,bezpieczny,izolac
 title = "Konfiguracja odizolowana"
 
 [home.devApi]
-desc = "Link do dokumentacji API"
 tags = "API,development,dokumentacja,developer,REST,integracja,endpoints,programowo,automatyzacja,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link do przewodnika automatycznego skanowania folderów"
 tags = "automatyzacja,folder,skanowanie,obserwowany folder,hot folder,automatyczne przetwarzanie,wsadowe,monitoruj folder,przetwarzaj automatycznie,monitorowanie folderu"
 title = "Auto skan folderów"
 
@@ -8962,9 +8960,6 @@ tools = "Narzędzia"
 title = "Ankieta Scripta"
 
 [swagger]
-clickHere = "kliknij tutaj"
-fallback = "Jeśli nie otworzyło się automatycznie,"
-opening = "Otwieranie Swagger UI w nowej karcie..."
 tags = "api,dokumentacja,swagger,endpointy,rozwój"
 title = "Dokumentacja API"
 

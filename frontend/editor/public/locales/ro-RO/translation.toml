@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolat,fără internet,deconectat,securizat,izolare r
 title = "Configurare air-gapped"
 
 [home.devApi]
-desc = "Link către documentația API"
 tags = "API,dezvoltare,documentație,dezvoltator,REST,integrare,endpoints,programatic,automatizare,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link către ghidul de scanare automată a folderelor"
 tags = "automatizare,folder,scanare,folder supravegheat,hot folder,procesare automată,lot,monitorizare folder,procesare automată,monitorizare foldere"
 title = "Scanare automată foldere"
 
@@ -8962,9 +8960,6 @@ tools = "Instrumente"
 title = "Sondaj Scripta"
 
 [swagger]
-clickHere = "faceți clic aici"
-fallback = "Dacă nu s-a deschis automat,"
-opening = "Se deschide Swagger UI într-o filă nouă..."
 tags = "api,documentație,swagger,endpoint-uri,dezvoltare"
 title = "Documentație API"
 

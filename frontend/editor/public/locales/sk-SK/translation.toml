@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolované,bez internetu,odpojené,zabezpečené,izol
 title = "Air-gapped nastavenie"
 
 [home.devApi]
-desc = "Odkaz na dokumentáciu API"
 tags = "API,vývoj,dokumentácia,vývojár,REST,integrácia,endpoints,programové,automatizácia,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Odkaz na príručku k automatizovanému skenovaniu priečinkov"
 tags = "automatizácia,priečinok,skenovanie,sledovaný priečinok,hot folder,automatické spracovanie,dávka,monitorovať priečinok,automaticky spracovať,monitorovanie priečinka"
 title = "Auto skenovanie priečinkov"
 
@@ -8962,9 +8960,6 @@ tools = "Nástroje"
 title = "Prieskum Scripta"
 
 [swagger]
-clickHere = "kliknite sem"
-fallback = "Ak sa neotvorilo automaticky,"
-opening = "Otvára sa Swagger UI na novej karte..."
 tags = "api,dokumentácia,swagger,endpoints,vývoj"
 title = "Dokumentácia API"
 

@@ -301,18 +301,6 @@
       "title": "PDF Workflow Automation - Scripta",
       "description": "Build multi-step workflows by chaining together PDF actions. Ideal for recurring tasks."
     },
-    "devApi": {
-      "image": "/og_images/dev-api.png",
-      "title": "API - Scripta",
-      "description": "Link to API documentation",
-      "noindex": true
-    },
-    "devFolderScanning": {
-      "image": "/og_images/dev-folder-scanning.png",
-      "title": "Automated Folder Scanning - Scripta",
-      "description": "Link to automated folder scanning guide",
-      "noindex": true
-    },
     "/editor": {
       "image": "/og_images/saas/app-editor.png",
       "title": "Scripta - The world's most secure PDF editor",
@@ -830,8 +818,6 @@
     "/multi-tool": "multiTool",
     "/read": "read",
     "/automate": "automate",
-    "/dev-api": "devApi",
-    "/dev-folder-scanning": "devFolderScanning",
     "/split-pdfs": "split",
     "/merge-pdfs": "merge",
     "/compress-pdf": "compress",

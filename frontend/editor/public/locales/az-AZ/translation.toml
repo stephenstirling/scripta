@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolyasiya edilmiş,internet yoxdur,bağlantı kəsil
 title = "Şəbəkəsiz quraşdırma"
 
 [home.devApi]
-desc = "API sənədləşməsinə keçid"
 tags = "API,inkişaf,sənədləşdirmə,tərtibatçı,REST,inteqrasiya,endpointlər,proqramatik,avtomatlaşdırma,skriptləşdirmə"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Avtomatlaşdırılmış qovluq skan təlimatına keçid"
 tags = "avtomatlaşdırma,qovluq,skanlama,izləmə qovluğu,hot folder,avtomatik emal,batch,qovluğu izlə,avtomatik emal et,qovluq monitorinqi"
 title = "Avtomatik qovluq skanı"
 
@@ -8962,9 +8960,6 @@ tools = "Alətlər"
 title = "Scripta Sorğusu"
 
 [swagger]
-clickHere = "buraya klikləyin"
-fallback = "Əgər avtomatik açılmadısa,"
-opening = "Swagger UI yeni tabda açılır..."
 tags = "api,sənədləşmə,swagger,endpointlər,inkişaf"
 title = "API sənədləşməsi"
 

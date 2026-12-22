@@ -4592,12 +4592,10 @@ tags = "離線,隔離,無網路,斷線,安全,網路隔離,獨立運作,air-gapp
 title = "隔離網路設定"
 
 [home.devApi]
-desc = "連結至 API 文件"
 tags = "API,開發,文件,development,documentation,developer,REST,integration,endpoints,programmatic,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "連結至自動化資料夾掃描指南"
 tags = "自動化,資料夾,掃描,automation,folder,scanning,watch folder,hot folder,automatic processing,batch,monitor folder,auto process,folder monitoring"
 title = "自動化資料夾掃描"
 
@@ -8962,9 +8960,6 @@ tools = "工具"
 title = "Scripta 問卷"
 
 [swagger]
-clickHere = "點選這裡"
-fallback = "如果未自動開啟，"
-opening = "正在新分頁中開啟 Swagger UI..."
 tags = "api,文件,swagger,端點,開發"
 title = "API 文件"
 

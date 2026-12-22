@@ -4592,12 +4592,10 @@ tags = "air-gapped,离线,隔离,无互联网,断开连接,安全,网络隔离,�
 title = "离线隔离部署"
 
 [home.devApi]
-desc = "链接到 API 文档"
 tags = "API,开发,文档,开发者,REST,集成,endpoints,程序化,自动化,脚本"
 title = "API"
 
 [home.devFolderScanning]
-desc = "链接到自动化文件夹扫描指南"
 tags = "自动化,文件夹,扫描,监视文件夹,热文件夹,自动处理,批量,监控文件夹,自动处理,文件夹监控"
 title = "自动化文件夹扫描"
 
@@ -8962,9 +8960,6 @@ tools = "工具"
 title = "Scripta 调查"
 
 [swagger]
-clickHere = "点击此处"
-fallback = "如果没有自动打开，"
-opening = "正在新标签页中打开 Swagger UI..."
 tags = "api,文档,swagger,端点,开发"
 title = "API 文档"
 

@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,isolerad,inget internet,frånkopplad,säker,nätverks
 title = "Isolerad installation"
 
 [home.devApi]
-desc = "Länk till API‑dokumentation"
 tags = "API,utveckling,dokumentation,utvecklare,REST,integration,endpoints,programmatisk,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Länk till guide för automatiserad mappskanning"
 tags = "automation,mapp,skanning,bevaka mapp,hot folder,automatisk bearbetning,batch,övervaka mapp,automatisk process,mappövervakning"
 title = "Automatiserad mappskanning"
 
@@ -8962,9 +8960,6 @@ tools = "Verktyg"
 title = "Scripta-enkät"
 
 [swagger]
-clickHere = "klicka här"
-fallback = "Om det inte öppnades automatiskt,"
-opening = "Öppnar Swagger UI i en ny flik..."
 tags = "api,dokumentation,swagger,ändpunkter,utveckling"
 title = "API-dokumentation"
 

@@ -4592,12 +4592,10 @@ tags = "معزول شبكيًا,offline,معزول,بدون إنترنت,غير 
 title = "إعداد معزول"
 
 [home.devApi]
-desc = "رابط إلى توثيق API"
 tags = "API,تطوير,وثائق,مطوّر,REST,تكامل,endpoints,برمجي,أتمتة,برمجة نصية"
 title = "API"
 
 [home.devFolderScanning]
-desc = "رابط إلى دليل المسح الآلي للمجلدات"
 tags = "أتمتة,مجلد,مسح,مجلد مراقب,مجلد ساخن,معالجة تلقائية,دفعة,مراقبة المجلد,معالجة تلقائية,مراقبة المجلد"
 title = "المسح الآلي للمجلدات"
 
@@ -8962,9 +8960,6 @@ tools = "الأدوات"
 title = "استبيان Scripta"
 
 [swagger]
-clickHere = "انقر هنا"
-fallback = "إذا لم يفتح تلقائيًا،"
-opening = "جارٍ فتح Swagger UI في علامة تبويب جديدة..."
 tags = "api,توثيق,swagger,endpoints,تطوير"
 title = "توثيق API"
 

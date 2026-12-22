@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,अलग-थलग,no internet,डिस्कने
 title = "एयर-गैप्ड सेटअप"
 
 [home.devApi]
-desc = "API दस्तावेज़ के लिए लिंक"
 tags = "API,development,documentation,developer,REST,integration,endpoints,programmatic,automation,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "स्वचालित फ़ोल्डर स्कैनिंग गाइड के लिए लिंक"
 tags = "automation,folder,scanning,watch folder,hot folder,automatic processing,batch,folder monitor करें,auto process,folder monitoring"
 title = "स्वचालित फ़ोल्डर स्कैनिंग"
 
@@ -8962,9 +8960,6 @@ tools = "टूल्स"
 title = "Scripta सर्वेक्षण"
 
 [swagger]
-clickHere = "यहाँ क्लिक करें"
-fallback = "यदि यह स्वचालित रूप से नहीं खुला,"
-opening = "Swagger UI नए टैब में खुल रहा है..."
 tags = "api,documentation,swagger,endpoints,development"
 title = "API दस्तावेज़ीकरण"
 

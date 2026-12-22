@@ -4592,12 +4592,10 @@ tags = "isolatamento,offline,isolato,senza internet,disconnesso,sicuro,isolament
 title = "Setup isolato (air‑gapped)"
 
 [home.devApi]
-desc = "Link alla documentazione API"
 tags = "API,sviluppo,documentazione,sviluppatore,REST,integrazione,endpoints,programmatico,automazione,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link alla guida per scansione cartelle automatizzata"
 tags = "automazione,cartella,scansione,cartella monitorata,hot folder,elaborazione automatica,batch,monitora cartella,processo automatico,monitoraggio cartella"
 title = "Scansione automatica cartelle"
 
@@ -8962,9 +8960,6 @@ tools = "Strumenti"
 title = "Sondaggio su Scripta"
 
 [swagger]
-clickHere = "fai clic qui"
-fallback = "Se non si è aperto automaticamente,"
-opening = "Apertura di Swagger UI in una nuova scheda..."
 tags = "api,documentazione,swagger,endpoint,sviluppo"
 title = "Documentazione API"
 

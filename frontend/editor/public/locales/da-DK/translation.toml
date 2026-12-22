@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,isoleret,intet internet,afbrudt,sikker,netværksisole
 title = "Air-gapped opsætning"
 
 [home.devApi]
-desc = "Link til API-dokumentation"
 tags = "API,udvikling,dokumentation,udvikler,REST,integration,endpoints,programmatisk,automatisering,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link til guide for automatiseret mappescanning"
 tags = "automatisering,mappe,scanning,overvåg mappe,hot folder,automatisk behandling,batch,monitorer mappe,automatisk behandling,mappeovervågning"
 title = "Automatiseret mappescanning"
 
@@ -8962,9 +8960,6 @@ tools = "Værktøjer"
 title = "Scripta-undersøgelse"
 
 [swagger]
-clickHere = "klik her"
-fallback = "Hvis det ikke åbnede automatisk,"
-opening = "Åbner Swagger UI i en ny fane..."
 tags = "api,dokumentation,swagger,endpoints,udvikling"
 title = "API-dokumentation"
 

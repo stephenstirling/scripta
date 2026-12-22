@@ -1,6 +1,7 @@
 package scripta.software.core.config;
 
 import org.springdoc.core.customizers.GlobalOpenApiCustomizer;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import io.swagger.v3.oas.models.OpenAPI;
@@ -16,6 +17,10 @@ import io.swagger.v3.oas.models.responses.ApiResponse;
  * operations under /api/v1/** paths.
  */
 @Component
+@ConditionalOnProperty(
+        name = "springdoc.api-docs.enabled",
+        havingValue = "true",
+        matchIfMissing = true)
 public class GlobalErrorResponseCustomizer implements GlobalOpenApiCustomizer {
 
     @Override

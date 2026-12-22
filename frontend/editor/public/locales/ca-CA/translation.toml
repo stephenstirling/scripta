@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,aïllat,sense internet,desconnectat,segur,aïllament 
 title = "Configuració air-gapped"
 
 [home.devApi]
-desc = "Enllaç a la documentació de l'API"
 tags = "API,desenvolupament,documentació,desenvolupador,REST,integració,endpoints,programàtic,automatització,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Enllaç a la guia d'escaneig automàtic de carpetes"
 tags = "automatització,carpeta,escaneig,carpeta vigilada,hot folder,processament automàtic,lot,monitorar carpeta,processar automàticament,monitoratge de carpeta"
 title = "Escaneig automàtic de carpeta"
 
@@ -8962,9 +8960,6 @@ tools = "Eines"
 title = "Enquesta de Scripta"
 
 [swagger]
-clickHere = "fes clic aquí"
-fallback = "Si no s'ha obert automàticament,"
-opening = "S'està obrint Swagger UI en una pestanya nova..."
 tags = "api,documentació,swagger,endpoints,desenvolupament"
 title = "Documentació de l'API"
 

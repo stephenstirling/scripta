@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolált,nincs internet,leválasztott,biztonságos,h�
 title = "Air-gapped beállítás"
 
 [home.devApi]
-desc = "Hivatkozás az API-dokumentációra"
 tags = "API,fejlesztés,dokumentáció,fejlesztő,REST,integráció,endpoints,programozott,automatizálás,szkriptelés"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Hivatkozás az automatikus mappaszkennelés útmutatójára"
 tags = "automatizálás,mappa,szkennelés,figyelt mappa,hot folder,automatikus feldolgozás,kötegelt,mappa figyelése,automatikus feldolgozás,mappafelügyelet"
 title = "Automatikus mappaszkennelés"
 
@@ -8962,9 +8960,6 @@ tools = "Eszközök"
 title = "Scripta felmérés"
 
 [swagger]
-clickHere = "kattintson ide"
-fallback = "Ha nem nyílt meg automatikusan,"
-opening = "Swagger UI megnyitása új lapon..."
 tags = "api,dokumentáció,swagger,végpontok,fejlesztés"
 title = "API-dokumentáció"
 

@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolirano,bez interneta,prekinuta veza,sigurno,mrežn
 title = "Air-gapped postavljanje"
 
 [home.devApi]
-desc = "Poveznica na API dokumentaciju"
 tags = "API,razvoj,dokumentacija,programer,REST,integracija,endpoints,programski,automatizacija,skriptiranje"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Poveznica na vodič za automatizirano skeniranje mapa"
 tags = "automatizacija,mapa,skeniranje,nadzirana mapa,hot folder,automatska obrada,skupno,nadziri mapu,automatska obrada,nadzor mape"
 title = "Auto skeniranje mapa"
 
@@ -8962,9 +8960,6 @@ tools = "Alati"
 title = "Scripta anketa"
 
 [swagger]
-clickHere = "kliknite ovdje"
-fallback = "Ako se nije automatski otvorilo,"
-opening = "Otvaranje Swagger UI u novoj kartici..."
 tags = "api,dokumentacija,swagger,endpoints,razvoj"
 title = "API dokumentacija"
 

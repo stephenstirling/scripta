@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,izolovano,bez interneta,isključeno,bezbedno,mrežna 
 title = "Air-gapped podešavanje"
 
 [home.devApi]
-desc = "Link ka API dokumentaciji"
 tags = "API,razvoj,dokumentacija"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link ka vodiču za automatsko skeniranje fascikli"
 tags = "automatizacija,fascikla,skener"
 title = "Automatsko skeniranje fascikli"
 
@@ -8962,9 +8960,6 @@ tools = "Alati"
 title = "Scripta anketa"
 
 [swagger]
-clickHere = "kliknite ovde"
-fallback = "Ako se nije automatski otvorilo,"
-opening = "Otvaranje Swagger UI u novoj kartici..."
 tags = "api,dokumentacija,swagger,krajnje tačke,razvoj"
 title = "API dokumentacija"
 

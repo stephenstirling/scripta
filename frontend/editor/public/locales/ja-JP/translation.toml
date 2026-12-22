@@ -4592,12 +4592,10 @@ tags = "air-gapped,オフライン,隔離,インターネットなし,切断,安
 title = "エアギャップ設定"
 
 [home.devApi]
-desc = "API ドキュメントへのリンク"
 tags = "API,開発,ドキュメント,開発者,REST,統合,endpoints,プログラム,自動化,スクリプト"
 title = "API"
 
 [home.devFolderScanning]
-desc = "自動フォルダスキャン ガイドへのリンク"
 tags = "自動化,フォルダー,スキャン,監視フォルダー,ホットフォルダー,自動処理,バッチ,フォルダー監視,自動処理,フォルダーモニタリング"
 title = "自動フォルダスキャン"
 
@@ -8962,9 +8960,6 @@ tools = "ツール"
 title = "Scripta アンケート"
 
 [swagger]
-clickHere = "ここをクリック"
-fallback = "自動的に開かなかった場合は、"
-opening = "Swagger UI を新しいタブで開いています..."
 tags = "API,ドキュメント,swagger,エンドポイント,開発"
 title = "API ドキュメント"
 

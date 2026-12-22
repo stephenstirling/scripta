@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,απομονωμένο,χωρίς internet,αποσυ
 title = "Ρύθμιση Air-gapped"
 
 [home.devApi]
-desc = "Σύνδεσμος προς την τεκμηρίωση API"
 tags = "API,ανάπτυξη,τεκμηρίωση,developer,REST,ενσωμάτωση,endpoints,προγραμματιστικά,αυτοματοποίηση,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Σύνδεσμος προς τον οδηγό αυτοματοποιημένης σάρωσης φακέλων"
 tags = "αυτοματοποίηση,φάκελος,σάρωση,φάκελος παρακολούθησης,hot folder,αυτόματη επεξεργασία,μαζικό,παρακολούθηση φακέλου,αυτόματη επεξεργασία,παρακολούθηση φακέλου"
 title = "Αυτόματη σάρωση φακέλων"
 
@@ -8962,9 +8960,6 @@ tools = "Εργαλεία"
 title = "Έρευνα Scripta"
 
 [swagger]
-clickHere = "κάντε κλικ εδώ"
-fallback = "Αν δεν άνοιξε αυτόματα,"
-opening = "Άνοιγμα του Swagger UI σε νέα καρτέλα..."
 tags = "api,τεκμηρίωση,swagger,endpoints,ανάπτυξη"
 title = "Τεκμηρίωση API"
 

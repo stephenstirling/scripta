@@ -4592,12 +4592,10 @@ tags = "air-gapped,offline,isoliert,kein internet,getrennt,sicher,netzwerkisolat
 title = "Offline-Setup"
 
 [home.devApi]
-desc = "Link zur API-Dokumentation"
 tags = "API,entwicklung,dokumentation,entwickler,REST,integration,endpoints,programmatisch,automatisierung,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Link zum Leitfaden für automatisches Ordner-Scannen"
 tags = "automatisierung,ordner,scanning,watch folder,hot folder,automatische verarbeitung,batch,ordner überwachen,automatisch verarbeiten,ordnerüberwachung"
 title = "Autom. Ordner-Scan"
 
@@ -8962,9 +8960,6 @@ tools = "Tools"
 title = "Scripta Umfrage"
 
 [swagger]
-clickHere = "hier klicken"
-fallback = "Falls die Seite nicht automatisch geöffnet wurde,"
-opening = "Swagger UI wird in einem neuen Tab geöffnet..."
 tags = "API,Dokumentation,Swagger,Endpunkte,Entwicklung"
 title = "API-Dokumentation"
 

@@ -4592,12 +4592,10 @@ tags = "air-gapped,çevrimdışı,izole,internet yok,bağlantısız,güvenli,ağ
 title = "Ağdan İzole Kurulum"
 
 [home.devApi]
-desc = "API dokümantasyonuna bağlantı"
 tags = "API,geliştirme,dokümantasyon,geliştirici,REST,entegrasyon,endpoints,programatik,otomasyon,scripting"
 title = "API"
 
 [home.devFolderScanning]
-desc = "Otomatik klasör tarama kılavuzuna bağlantı"
 tags = "otomasyon,klasör,tarama,izleme klasörü,hot folder,otomatik işleme,toplu,klasörü izle,otomatik işle,klasör izleme"
 title = "Otomatik Klasör Tarama"
 
@@ -8962,9 +8960,6 @@ tools = "Araçlar"
 title = "Scripta Anketi"
 
 [swagger]
-clickHere = "buraya tıklayın"
-fallback = "Otomatik olarak açılmadıysa,"
-opening = "Swagger UI yeni bir sekmede açılıyor..."
 tags = "api,dokümantasyon,swagger,uç noktalar,geliştirme"
 title = "API Dokümantasyonu"
 
