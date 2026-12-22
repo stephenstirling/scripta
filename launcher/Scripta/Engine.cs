@@ -86,6 +86,8 @@ internal sealed class Engine : IDisposable
             "-DSCRIPTA_TAURI_MODE=true",
             "-Dserver.address=127.0.0.1",
             $"-Dserver.port={Port}",
+            // The bean setup worked out when the jar was built (Spring AOT), rather than at every start.
+            "-Dspring.aot.enabled=true",
         };
         if (recordCache) arguments.Add($"-XX:AOTCacheOutput={CachePath}");
         else if (File.Exists(CachePath)) arguments.Add($"-XX:AOTCache={CachePath}");
