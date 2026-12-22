@@ -67,7 +67,11 @@ internal sealed class HostFiles
     {
         _core = core;
         core.AddWebResourceRequestedFilter(FileHost + "*", CoreWebView2WebResourceContext.All);
-        core.WebResourceRequested += (_, e) => e.Response = Serve(core, e.Request.Uri);
+        // Other requests reach this handler too (PageFiles intercepts the engine's address), and are left alone.
+        core.WebResourceRequested += (_, e) =>
+        {
+            if (e.Request.Uri.StartsWith(FileHost, StringComparison.Ordinal)) e.Response = Serve(core, e.Request.Uri);
+        };
         core.NavigationStarting += (_, e) => { if (isPageAddress(e.Uri)) _pageListening = false; };
         core.WebMessageReceived += (_, e) =>
         {
