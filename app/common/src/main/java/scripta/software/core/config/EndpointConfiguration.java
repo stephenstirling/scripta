@@ -5,13 +5,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
-import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
 import scripta.software.common.model.ApplicationProperties;
@@ -48,13 +49,19 @@ public class EndpointConfiguration {
 
     private static final String REMOVE_BLANKS = "remove-blanks";
     private final ApplicationProperties applicationProperties;
-    @Getter private Map<String, Boolean> endpointStatuses = new ConcurrentHashMap<>();
+    private Map<String, Boolean> endpointStatuses = new ConcurrentHashMap<>();
     private Map<String, Set<String>> endpointGroups = new ConcurrentHashMap<>();
     private Set<String> disabledGroups = ConcurrentHashMap.newKeySet();
     private Map<String, DisableReason> endpointDisableReasons = new ConcurrentHashMap<>();
     private Map<String, DisableReason> groupDisableReasons = new ConcurrentHashMap<>();
     private Map<String, Set<String>> endpointAlternatives = new ConcurrentHashMap<>();
     private final boolean runningProOrHigher;
+
+    /**
+     * Closed while the external tool checks run in the background after startup, so a reader waits
+     * for the availability those checks are about to settle instead of seeing every tool as on.
+     */
+    private volatile CountDownLatch dependencyChecks = new CountDownLatch(0);
     @Autowired @Lazy private LicenseServiceInterface licenseService;
     private final boolean pdfUaAvailable;
 
@@ -127,7 +134,32 @@ public class EndpointConfiguration {
         endpointDisableReasons.put(normalized, reason);
     }
 
+    /** Holds availability answers until {@link #endDependencyChecks()}. */
+    public void beginDependencyChecks() {
+        dependencyChecks = new CountDownLatch(1);
+    }
+
+    public void endDependencyChecks() {
+        dependencyChecks.countDown();
+    }
+
+    private void awaitDependencyChecks() {
+        try {
+            if (!dependencyChecks.await(30, TimeUnit.SECONDS)) {
+                log.warn("External tool checks still running after 30s; answering without them");
+            }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    public Map<String, Boolean> getEndpointStatuses() {
+        awaitDependencyChecks();
+        return endpointStatuses;
+    }
+
     public boolean isEndpointEnabled(String endpoint) {
+        awaitDependencyChecks();
         String original = endpoint;
         if (endpoint.startsWith("/")) {
             endpoint = endpoint.substring(1);
@@ -195,6 +227,7 @@ public class EndpointConfiguration {
     }
 
     public boolean isGroupEnabled(String group) {
+        awaitDependencyChecks();
         if ("enterprise".equals(group) && !hasPaidPlan()) return false;
         // Rule 1: If group is explicitly disabled, it stays disabled
         if (disabledGroups.contains(group)) {
@@ -300,6 +333,7 @@ public class EndpointConfiguration {
     }
 
     public Set<String> getDisabledGroups() {
+        awaitDependencyChecks();
         return new HashSet<>(disabledGroups);
     }
 
