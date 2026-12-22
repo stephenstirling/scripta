@@ -2159,6 +2159,8 @@ title = "Auto Split PDF"
 [backendHealth]
 checking = "Checking backend status..."
 offline = "Backend Offline"
+starting = "Scripta is still starting. This tool is ready in a moment."
+startingShort = "Starting…"
 
 [bookletImposition]
 paperSizeNote = "Paper size is automatically derived from your first page."
