@@ -9,7 +9,6 @@ import { PreferencesProvider } from "@app/contexts/PreferencesContext";
 import { AppRoot } from "@app/components/layout/AppRoot";
 import Onboarding from "@app/components/onboarding/Onboarding";
 
-const MobileScannerPage = lazy(() => import("@app/pages/MobileScannerPage"));
 const MobileSignPage = lazy(() => import("@app/pages/MobileSignPage"));
 
 // Import global styles
@@ -19,7 +18,7 @@ import "@app/styles/index.css";
 // Import file ID debugging helpers (development only)
 import "@app/utils/fileIdSafety";
 
-// Minimal providers for the public, no-auth mobile-scanner page - no API
+// Minimal providers for the public, no-auth phone signing page - no API
 // calls, no authentication
 function PublicRouteProviders({ children }: { children: React.ReactNode }) {
   return (
@@ -33,16 +32,6 @@ export default function App() {
   return (
     <Suspense fallback={<LoadingFallback />}>
       <Routes>
-        {/* Mobile scanner route - no backend needed, pure P2P WebRTC */}
-        <Route
-          path="/mobile-scanner"
-          element={
-            <PublicRouteProviders>
-              <MobileScannerPage />
-            </PublicRouteProviders>
-          }
-        />
-
         {/* Mobile signature drawing - reached from the Sign tool QR code */}
         <Route
           path="/mobile-sign"

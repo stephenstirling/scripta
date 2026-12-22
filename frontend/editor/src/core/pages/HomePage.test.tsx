@@ -93,9 +93,6 @@ vi.mock("@app/components/home/HomePageExtensions", () => ({
 }));
 vi.mock("@app/components/FileManager", () => ({ default: () => null }));
 vi.mock("@app/components/shared/FileSidebar", () => ({ default: () => null }));
-vi.mock("@app/components/shared/MobileUploadModal", () => ({
-  default: () => null,
-}));
 vi.mock("@app/components/viewer/readerRail/ReaderRail", () => ({
   ReaderRail: () => null,
 }));

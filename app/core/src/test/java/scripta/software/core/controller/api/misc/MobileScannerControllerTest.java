@@ -39,48 +39,21 @@ class MobileScannerControllerTest {
         controller = new MobileScannerController(mobileScannerService, applicationProperties);
     }
 
-    private void enableMobileScanner() {
+    private void enableMobileSignature() {
         when(applicationProperties.getSystem()).thenReturn(systemProps);
-        when(systemProps.isEnableMobileScanner()).thenReturn(true);
-    }
-
-    private void disableMobileScanner() {
-        when(applicationProperties.getSystem()).thenReturn(systemProps);
-        when(systemProps.isEnableMobileScanner()).thenReturn(false);
-    }
-
-    // --- shared-endpoint gating: scanner and mobile signature share this API ---
-
-    @Test
-    void createSession_whenOnlyMobileSignatureEnabled_returnsOk() {
-        // The signature feature must work with the scanner switched off.
-        when(applicationProperties.getSystem()).thenReturn(systemProps);
-        when(systemProps.isEnableMobileScanner()).thenReturn(false);
         when(systemProps.isEnableMobileSignature()).thenReturn(true);
-        SessionInfo sessionInfo = new SessionInfo("test-session", 1000L, 601000L, 600000L);
-        when(mobileScannerService.createSession("test-session")).thenReturn(sessionInfo);
-
-        ResponseEntity<Map<String, Object>> response = controller.createSession("test-session");
-
-        assertEquals(HttpStatus.OK, response.getStatusCode());
     }
 
-    @Test
-    void createSession_whenBothFeaturesDisabled_returnsForbidden() {
+    private void disableMobileSignature() {
         when(applicationProperties.getSystem()).thenReturn(systemProps);
-        when(systemProps.isEnableMobileScanner()).thenReturn(false);
         when(systemProps.isEnableMobileSignature()).thenReturn(false);
-
-        ResponseEntity<Map<String, Object>> response = controller.createSession("test-session");
-
-        assertEquals(HttpStatus.FORBIDDEN, response.getStatusCode());
     }
 
     // --- createSession tests ---
 
     @Test
     void createSession_whenEnabled_returnsOk() {
-        enableMobileScanner();
+        enableMobileSignature();
         SessionInfo sessionInfo = new SessionInfo("test-session", 1000L, 601000L, 600000L);
         when(mobileScannerService.createSession("test-session")).thenReturn(sessionInfo);
 
@@ -93,7 +66,7 @@ class MobileScannerControllerTest {
 
     @Test
     void createSession_whenDisabled_returnsForbidden() {
-        disableMobileScanner();
+        disableMobileSignature();
 
         ResponseEntity<Map<String, Object>> response = controller.createSession("test-session");
 
@@ -102,7 +75,7 @@ class MobileScannerControllerTest {
 
     @Test
     void createSession_withInvalidId_returnsBadRequest() {
-        enableMobileScanner();
+        enableMobileSignature();
         when(mobileScannerService.createSession("bad!id"))
                 .thenThrow(new IllegalArgumentException("Invalid session ID"));
 
@@ -115,7 +88,7 @@ class MobileScannerControllerTest {
 
     @Test
     void validateSession_whenValid_returnsOk() {
-        enableMobileScanner();
+        enableMobileSignature();
         SessionInfo sessionInfo = new SessionInfo("test-session", 1000L, 601000L, 600000L);
         when(mobileScannerService.validateSession("test-session")).thenReturn(sessionInfo);
 
@@ -127,7 +100,7 @@ class MobileScannerControllerTest {
 
     @Test
     void validateSession_whenNotFound_returns404() {
-        enableMobileScanner();
+        enableMobileSignature();
         when(mobileScannerService.validateSession("nonexistent")).thenReturn(null);
 
         ResponseEntity<Map<String, Object>> response = controller.validateSession("nonexistent");
@@ -138,7 +111,7 @@ class MobileScannerControllerTest {
 
     @Test
     void validateSession_whenDisabled_returnsForbidden() {
-        disableMobileScanner();
+        disableMobileSignature();
 
         ResponseEntity<Map<String, Object>> response = controller.validateSession("test-session");
 
@@ -149,7 +122,7 @@ class MobileScannerControllerTest {
 
     @Test
     void uploadFiles_withFiles_returnsOk() throws Exception {
-        enableMobileScanner();
+        enableMobileSignature();
         List<MultipartFile> files =
                 List.of(
                         new MockMultipartFile(
@@ -165,7 +138,7 @@ class MobileScannerControllerTest {
 
     @Test
     void uploadFiles_withNullFiles_returnsBadRequest() {
-        enableMobileScanner();
+        enableMobileSignature();
 
         ResponseEntity<Map<String, Object>> response = controller.uploadFiles("test-session", null);
 
@@ -174,7 +147,7 @@ class MobileScannerControllerTest {
 
     @Test
     void uploadFiles_withEmptyFiles_returnsBadRequest() {
-        enableMobileScanner();
+        enableMobileSignature();
 
         ResponseEntity<Map<String, Object>> response =
                 controller.uploadFiles("test-session", Collections.emptyList());
@@ -184,7 +157,7 @@ class MobileScannerControllerTest {
 
     @Test
     void uploadFiles_whenIOException_returns500() throws Exception {
-        enableMobileScanner();
+        enableMobileSignature();
         List<MultipartFile> files =
                 List.of(
                         new MockMultipartFile(
@@ -203,7 +176,7 @@ class MobileScannerControllerTest {
 
     @Test
     void getSessionFiles_returnsFileList() {
-        enableMobileScanner();
+        enableMobileSignature();
         List<FileMetadata> files = List.of(new FileMetadata("scan.jpg", 1234L, "image/jpeg"));
         when(mobileScannerService.getSessionFiles("test-session")).thenReturn(files);
 
@@ -217,7 +190,7 @@ class MobileScannerControllerTest {
 
     @Test
     void deleteSession_whenEnabled_returnsOk() {
-        enableMobileScanner();
+        enableMobileSignature();
 
         ResponseEntity<Map<String, Object>> response = controller.deleteSession("test-session");
 
@@ -227,7 +200,7 @@ class MobileScannerControllerTest {
 
     @Test
     void deleteSession_whenDisabled_returnsForbidden() {
-        disableMobileScanner();
+        disableMobileSignature();
 
         ResponseEntity<Map<String, Object>> response = controller.deleteSession("test-session");
 

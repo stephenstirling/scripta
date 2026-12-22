@@ -113,8 +113,7 @@ export async function handleHttpError(error: unknown): Promise<boolean> {
       pathname.includes("/auth/") ||
       pathname.includes("/invite/");
 
-    const isPublicMobilePage =
-      pathname.includes("/mobile-scanner") || pathname.includes("/mobile-sign");
+    const isPublicMobilePage = pathname.includes("/mobile-sign");
 
     // If not on auth page, redirect to login with expired session message
     if (!isAuthPage && !isPublicMobilePage && !skipAuthRedirect) {

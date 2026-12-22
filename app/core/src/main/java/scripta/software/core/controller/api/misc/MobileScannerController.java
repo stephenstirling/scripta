@@ -62,22 +62,17 @@ public class MobileScannerController {
     }
 
     /**
-     * Check if any feature backed by these transfer sessions is enabled. The mobile scanner and
-     * mobile signature drawing share this session/upload API, so the endpoints stay available while
-     * either feature is on; each flag independently controls only its own UI.
+     * Check that phone signing, the one feature these transfer sessions serve, is enabled.
      *
      * @return Error response if disabled, null if enabled
      */
     private ResponseEntity<Map<String, Object>> checkFeatureEnabled() {
-        boolean anyEnabled =
-                applicationProperties.getSystem().isEnableMobileScanner()
-                        || applicationProperties.getSystem().isEnableMobileSignature();
-        if (!anyEnabled) {
+        if (!applicationProperties.getSystem().isEnableMobileSignature()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                     .body(
                             Map.of(
                                     "error",
-                                    "Mobile scanner feature is not enabled",
+                                    "Phone signing is not enabled",
                                     "enabled",
                                     false));
         }
@@ -280,8 +275,7 @@ public class MobileScannerController {
             @Parameter(description = "Filename to download", required = true) @PathVariable
                     String filename) {
 
-        if (!applicationProperties.getSystem().isEnableMobileScanner()
-                && !applicationProperties.getSystem().isEnableMobileSignature()) {
+        if (!applicationProperties.getSystem().isEnableMobileSignature()) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
         }
 

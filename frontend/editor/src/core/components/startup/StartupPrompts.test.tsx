@@ -195,7 +195,7 @@ describe("startup prompts", () => {
     "/share/token/extra",
     "/invite",
     "/workflow/sign",
-    "/mobile-scanner/extra",
+    "/mobile-sign/extra",
     "/login/extra",
     "/auth",
     "/forgot-password",

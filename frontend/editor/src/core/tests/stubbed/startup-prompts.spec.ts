@@ -33,7 +33,6 @@ for (const path of [
   "/oauth/consent",
   "/workflow/sign",
   "/workflow/sign/token/extra",
-  "/mobile-scanner/extra",
   "/mobile-sign/extra",
   "/account-link/callback/extra",
   "/link",

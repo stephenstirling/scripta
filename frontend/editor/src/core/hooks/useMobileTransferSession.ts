@@ -5,13 +5,12 @@ import { buildMobileRouteUrl } from "@app/utils/mobileScannerUrl";
 import apiClient from "@app/services/apiClient";
 
 /**
- * Session lifecycle for phone-to-desktop transfer over the mobile-scanner
+ * Session lifecycle for phone-to-desktop transfer over the phone-transfer
  * backend (`/api/v1/mobile-scanner/*`): one temporary session, a QR-encodable
  * URL for the phone, polling for uploads, and cleanup.
  *
- * Consumers decide what a received file means — the scanner converts images to
- * PDF, the signature flow treats them as ink — so files are delivered raw, one
- * at a time, via `onFileReceived`.
+ * The signature flow treats a received file as ink, so files are delivered raw,
+ * one at a time, via `onFileReceived`.
  */
 
 interface MobileScannerFile {
@@ -59,7 +58,7 @@ export interface MobileTransferSessionInfo {
 interface UseMobileTransferSessionParams {
   /** Session exists and polling runs only while true (modal open). */
   active: boolean;
-  /** SPA route the phone opens, without slashes: "mobile-scanner", "mobile-sign". */
+  /** SPA route the phone opens, without slashes, such as "mobile-sign". */
   routePath: string;
   /** Called once per newly uploaded file, in upload order. */
   onFileReceived: (file: File) => void | Promise<void>;

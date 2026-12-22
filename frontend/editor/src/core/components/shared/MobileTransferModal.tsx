@@ -15,7 +15,7 @@ import { useMobileTransferSession } from "@app/hooks/useMobileTransferSession";
 interface MobileTransferModalProps {
   opened: boolean;
   onClose: () => void;
-  /** SPA route the phone opens, without slashes: "mobile-scanner", "mobile-sign". */
+  /** SPA route the phone opens, without slashes, such as "mobile-sign". */
   routePath: string;
   /** Called once per uploaded file; arrivals are untrusted, validate inside. */
   onFileReceived: (file: File) => void | Promise<void>;

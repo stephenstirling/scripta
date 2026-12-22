@@ -11,14 +11,12 @@ import { useFilesModalContext } from "@app/contexts/FilesModalContext";
 import { useFilesPage } from "@app/contexts/FilesPageContext";
 import { useFolders } from "@app/contexts/FolderContext";
 import { useAllFiles } from "@app/contexts/FileContext";
-import { useAppConfig } from "@app/contexts/AppConfigContext";
 import { useSharingEnabled } from "@app/hooks/useSharingEnabled";
 import { useGoogleDrivePicker } from "@app/hooks/useGoogleDrivePicker";
 import { useProcessingFolders } from "@app/hooks/useProcessingFolders";
 import { useFolderFileStates } from "@app/components/filesPage/useFolderFileStates";
 import { pendingFilePathMappings } from "@app/services/pendingFilePathMappings";
 import { createQuickKey } from "@app/types/fileContext";
-import { useIsMobile } from "@app/hooks/useIsMobile";
 import {
   FileGrid,
   type FilesPageEntry,
@@ -38,7 +36,6 @@ import {
   supportsPickerFile,
   type PickerItem,
 } from "@app/components/filesPage/pickerSelection";
-import MobileUploadModal from "@app/components/shared/MobileUploadModal";
 import { openFilesFromDisk } from "@app/services/openFilesFromDisk";
 import { readDiskFile } from "@app/services/localFolderContents";
 import { zipFileService } from "@app/services/zipFileService";
@@ -87,10 +84,8 @@ export function LibraryFilePicker({
     () => new Set<string>(activeFileIds),
     [activeFileIds],
   );
-  const { config } = useAppConfig();
   const { sharingEnabled } = useSharingEnabled();
   const drive = useGoogleDrivePicker();
-  const isPhone = useIsMobile();
   const compact = useMediaQuery("(max-width: 1000px)") ?? false;
   const {
     currentFolderId,
@@ -116,7 +111,6 @@ export function LibraryFilePicker({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const busyRef = useRef(false);
-  const [mobileUploadOpen, setMobileUploadOpen] = useState(false);
   const [showSelected, setShowSelected] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -609,16 +603,6 @@ export function LibraryFilePicker({
               Google Drive
             </Button>
           )}
-          {config?.enableMobileScanner && !isPhone && (
-            <Button
-              variant="tertiary"
-              disabled={busy}
-              leftSection={<Icon name="qr-code" />}
-              onClick={() => setMobileUploadOpen(true)}
-            >
-              {t("filePicker.fromPhone", "From your phone")}
-            </Button>
-          )}
           <input
             ref={fileInput}
             type="file"
@@ -957,14 +941,6 @@ export function LibraryFilePicker({
       >
         {details}
       </Drawer>
-      <MobileUploadModal
-        opened={mobileUploadOpen}
-        onClose={() => setMobileUploadOpen(false)}
-        onFilesReceived={(files) => {
-          stageFiles(files);
-          setMobileUploadOpen(false);
-        }}
-      />
     </div>
   );
 }

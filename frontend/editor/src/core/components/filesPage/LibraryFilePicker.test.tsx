@@ -125,9 +125,6 @@ vi.mock("@app/hooks/useLazyThumbnail", () => ({
   useLazyThumbnail: () => undefined,
   useDiskThumbnail: () => undefined,
 }));
-vi.mock("@app/components/shared/MobileUploadModal", () => ({
-  default: () => null,
-}));
 vi.mock("@app/components/toast", () => ({ alert: state.alert }));
 vi.mock("@app/services/localFolderContents", () => ({
   canListDirectory: true,
