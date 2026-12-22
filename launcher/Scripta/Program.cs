@@ -9,7 +9,7 @@ internal static class Program
     /// the print watcher. <c>--print-watch</c> runs <see cref="PrintWatcher"/>. <c>--selftest &lt;file&gt;</c>
     /// starts the engine without a window, writes the outcome to the file and exits; the build uses it
     /// to prove a packaged copy starts. <c>--build-startup-cache &lt;file&gt;</c> runs <see cref="StartupCache.Build"/>
-    /// the same way.
+    /// the same way. <c>--measure-open &lt;file&gt;</c> times a start with the window off-screen (see <see cref="OpenTimer"/>).
     /// </summary>
     [STAThread]
     private static int Main(string[] args)
@@ -22,6 +22,13 @@ internal static class Program
         if (selfTest >= 0) return SelfTest(selfTest + 1 < args.Length ? args[selfTest + 1] : "selftest.txt");
         var buildCache = Array.IndexOf(args, "--build-startup-cache");
         if (buildCache >= 0) return StartupCache.Build(buildCache + 1 < args.Length ? args[buildCache + 1] : "startup-cache.txt");
+        var measure = Array.IndexOf(args, "--measure-open");
+        if (measure >= 0)
+        {
+            ApplicationConfiguration.Initialize();
+            Application.Run(new MainForm(timer: new OpenTimer(measure + 1 < args.Length ? args[measure + 1] : "open-time.txt")));
+            return 0;
+        }
 
         AppIdentity.Claim();
         var files = FileRequest.FromArgs(args);

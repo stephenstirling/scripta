@@ -34,13 +34,15 @@ internal sealed class MainForm : Form
     private readonly WebView2 _web = new() { Dock = DockStyle.Fill };
     private readonly HostFiles _files;
     private readonly HostScanner _scanner;
+    private readonly OpenTimer? _timer;
     private bool _dark = TitleBar.SystemPrefersDark();
     private bool _closing;
 
-    public MainForm(FileRequest? request = null)
+    public MainForm(FileRequest? request = null, OpenTimer? timer = null)
     {
         // Java takes seconds to be ready, so it starts while the window is still being built rather than after.
         _engineStarted = Task.Run(() => _engine.Start());
+        _timer = timer;
         _files = new HostFiles(this);
         _scanner = new HostScanner(this, _files);
         Text = "Scripta";
@@ -48,7 +50,13 @@ internal sealed class MainForm : Form
         MinimumSize = new Size(900, 600);
         Size = new Size(1360, 880);
         StartPosition = FormStartPosition.CenterScreen;
-        WindowPlacement.Load(_engine.DataDir)?.ApplyTo(this);
+        if (timer is null) WindowPlacement.Load(_engine.DataDir)?.ApplyTo(this);
+        else
+        {
+            StartPosition = FormStartPosition.Manual;
+            Location = OpenTimer.OffScreen;
+            ShowInTaskbar = false;
+        }
         PaintStartupColours();
         Controls.Add(_web);
         Controls.Add(_loading);
@@ -59,6 +67,12 @@ internal sealed class MainForm : Form
         HandleCreated += (_, _) => TitleBar.SetDark(Handle, _dark);
         Shown += async (_, _) =>
         {
+            if (timer is not null)
+            {
+                timer.Mark("window");
+                await StartAsync();
+                return;
+            }
             if (request is not null) Perform(request);
             JumpList.Publish(new[]
             {
@@ -68,6 +82,7 @@ internal sealed class MainForm : Form
             await StartAsync();
         };
         FormClosing += OnFormClosing;
+        if (timer is not null) return;
         SingleInstance.Listen(this, incoming =>
         {
             if (IsHandleCreated) BeginInvoke(new Action(() => { ShowAndActivate(); Perform(incoming); }));
@@ -102,6 +117,8 @@ internal sealed class MainForm : Form
         _web.DefaultBackgroundColor = BackColor;
     }
 
+    protected override bool ShowWithoutActivation => _timer is not null;
+
     /// <summary>Brings the window forward when a second copy of the app is started.</summary>
     public void ShowAndActivate()
     {
@@ -131,7 +148,9 @@ internal sealed class MainForm : Form
                 Fail($"Scripta's engine did not start.\n\n{_engine.LogTail(12)}\n\nThe full log is at {_engine.LogPath}");
                 return;
             }
+            _timer?.Mark("engine");
             _web.CoreWebView2.Navigate(_engine.Url);
+            if (_timer is not null) await TimeHomeScreenAsync(_timer);
         }
         catch (WebView2RuntimeNotFoundException)
         {
@@ -142,6 +161,24 @@ internal sealed class MainForm : Form
         {
             Fail($"Scripta could not start: {e.Message}");
         }
+    }
+
+    private async Task TimeHomeScreenAsync(OpenTimer timer)
+    {
+        var drawn = $"document.querySelector('{OpenTimer.HomeSelector}') !== null";
+        while (!timer.TimedOut)
+        {
+            if (_web.CoreWebView2 is { } core && await core.ExecuteScriptAsync(drawn) == "true")
+            {
+                timer.Mark("home");
+                timer.Write();
+                Close();
+                return;
+            }
+            await Task.Delay(20);
+        }
+        timer.Write("the home screen never showed");
+        Close();
     }
 
     private async Task SaySlowStartAsync()
@@ -336,6 +373,12 @@ internal sealed class MainForm : Form
 
     private void Fail(string message)
     {
+        if (_timer is not null)
+        {
+            _timer.Write(message);
+            Close();
+            return;
+        }
         MessageBox.Show(this, message, "Scripta", MessageBoxButtons.OK, MessageBoxIcon.Error);
         Close();
     }
@@ -344,7 +387,7 @@ internal sealed class MainForm : Form
     {
         if (_closing) return;
         _closing = true;
-        WindowPlacement.Save(this, _engine.DataDir);
+        if (_timer is null) WindowPlacement.Save(this, _engine.DataDir);
         Hide();
         _engine.Dispose();
         _scanner.Dispose();

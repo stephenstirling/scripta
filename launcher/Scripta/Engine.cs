@@ -23,7 +23,13 @@ internal sealed class Engine : IDisposable
 
     public Engine()
     {
-        DataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Scripta");
+        // LOCALAPPDATA first because the engine finds the same folder through it (InstallationPathConfig.java), so
+        // pointing it elsewhere moves both together.
+        DataDir = Path.Combine(
+            Environment.GetEnvironmentVariable("LOCALAPPDATA") is { Length: > 0 } local
+                ? local
+                : Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "Scripta");
         Port = PortStore.Choose(DataDir);
         _logPath = Path.Combine(DataDir, "logs", "engine.log");
         _shutdownFile = Path.Combine(Path.GetTempPath(), $"scripta-stop-{Environment.ProcessId}");
