@@ -145,40 +145,6 @@ jobs:
           Copy-Item launcher-out/Scripta.exe packaged/Scripta/Scripta.exe
           Write-Host "Scripta.exe: $([math]::Round((Get-Item packaged/Scripta/Scripta.exe).Length / 1MB, 1)) MB"
 
-      # Windows 11's own right-click menu (launcher/ScriptaShell). The add-in is always built and installed;
-      # Windows only loads it through the signed identity package, made when the signing secrets exist. Without
-      # them the release still has the classic menu under "Show more options".
-      - name: Build the Windows 11 menu add-in
-        shell: pwsh
-        env:
-          PFX_BASE64: ${{ secrets.SCRIPTA_SIGNING_PFX_BASE64 }}
-          SCRIPTA_PFX_PASSWORD: ${{ secrets.SCRIPTA_SIGNING_PFX_PASSWORD }}
-        run: |
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -property installationPath
-          & "$vs\MSBuild\Current\Bin\MSBuild.exe" launcher/ScriptaShell/ScriptaShell.vcxproj /m /p:Configuration=Release /p:Platform=x64 "/p:OutDir=$PWD\shell-out\"
-          if ($LASTEXITCODE -ne 0) { throw "Building ScriptaShell.dll failed" }
-          Copy-Item shell-out/ScriptaShell.dll packaged/Scripta/ScriptaShell.dll
-          New-Item -ItemType Directory -Force packaged/Scripta/Assets | Out-Null
-          Copy-Item launcher/ScriptaShell/Identity/Scripta.png packaged/Scripta/Assets/Scripta.png
-          Copy-Item launcher/ScriptaShell/Register-ExplorerMenu.ps1 packaged/Scripta/Register-ExplorerMenu.ps1
-
-          if (-not $env:PFX_BASE64 -or -not $env:SCRIPTA_PFX_PASSWORD) {
-            Write-Host "No signing secrets: the Windows 11 menu stays under Show more options in this build."
-            exit 0
-          }
-          $pfx = Join-Path $env:RUNNER_TEMP 'scripta-signing.pfx'
-          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_BASE64))
-          try {
-            ./launcher/ScriptaShell/Build-IdentityPackage.ps1 -Version $env:APP_VERSION -ExternalRoot packaged/Scripta `
-              -PfxPath $pfx -OutPath packaged/Scripta/Scripta.Identity.msix
-            # The public half, which the installer trusts so Windows accepts the package (installer/Scripta.iss).
-            $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:SCRIPTA_PFX_PASSWORD)
-            [IO.File]::WriteAllBytes("packaged/Scripta/Scripta-signing.cer", $certificate.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
-            Write-Host "Signing certificate thumbprint: $($certificate.Thumbprint)"
-          } finally {
-            Remove-Item $pfx -Force
-          }
-
       # The window app cannot extend PATH, so the engine finds this copy through scripta.tools-path.
       - name: Bundle Tesseract
         shell: pwsh
@@ -439,6 +405,18 @@ jobs:
           Set-TimeZone -Id "AUS Eastern Standard Time"
           $setup = (Get-ChildItem release -Filter "Scripta-*-setup-x64.exe").FullName
           $dir = Join-Path $env:RUNNER_TEMP "Scripta install test"
+          # As if an earlier version had trusted Scripta's own certificate for Windows 11's shorter menu: setup must
+          # remove exactly that certificate from TrustedPeople, and leave any other alone.
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $oldCer = Join-Path $dir "Scripta-signing.cer"
+          $scriptaCert = New-SelfSignedCertificate -Subject "CN=Scripta install test" -CertStoreLocation Cert:\CurrentUser\My -Type CodeSigningCert
+          Export-Certificate -Cert $scriptaCert -FilePath $oldCer | Out-Null
+          Import-Certificate -FilePath $oldCer -CertStoreLocation Cert:\CurrentUser\TrustedPeople | Out-Null
+          $otherCert = New-SelfSignedCertificate -Subject "CN=Someone else" -CertStoreLocation Cert:\CurrentUser\My -Type CodeSigningCert
+          $otherCer = Join-Path $env:RUNNER_TEMP "other.cer"
+          Export-Certificate -Cert $otherCert -FilePath $otherCer | Out-Null
+          Import-Certificate -FilePath $otherCer -CertStoreLocation Cert:\CurrentUser\TrustedPeople | Out-Null
+
           $p = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"" -PassThru -Wait
           if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; throw "Setup failed with $($p.ExitCode)" }
           $exe = Join-Path $dir "Scripta.exe"
@@ -454,6 +432,22 @@ jobs:
           if (-not $entry) { throw "Scripta is not in Installed apps" }
           if ($entry.DisplayVersion -ne $env:APP_VERSION) { throw "Installed apps shows version $($entry.DisplayVersion)" }
           Write-Host "Installed apps: $($entry.DisplayName) $($entry.DisplayVersion) by $($entry.Publisher)"
+
+          Select-String -Path "$env:RUNNER_TEMP\setup.log" -Pattern "Explorer menu" | ForEach-Object { Write-Host $_.Line }
+          $menuLog = Join-Path $env:LOCALAPPDATA "Scripta\explorer-menu.log"
+          if (Test-Path $menuLog) { Get-Content $menuLog -Tail 5 }
+          $trustedNow = Get-ChildItem Cert:\CurrentUser\TrustedPeople
+          if ($trustedNow | Where-Object Thumbprint -eq $scriptaCert.Thumbprint) { throw "Setup left Scripta's certificate in TrustedPeople" }
+          if (-not ($trustedNow | Where-Object Thumbprint -eq $otherCert.Thumbprint)) { throw "Setup removed a certificate that isn't Scripta's" }
+          if (Test-Path $oldCer) { throw "Setup left the old Scripta-signing.cer behind" }
+          foreach ($leftover in "ScriptaShell.dll", "Scripta.Identity.msix", "Register-ExplorerMenu.ps1") {
+            if (Test-Path (Join-Path $dir $leftover)) { throw "The package still has $leftover" }
+          }
+          # The Appx module only loads in Windows PowerShell.
+          if (powershell.exe -NoProfile -Command "(Get-AppxPackage -Name StephenStirling.Scripta).Name") { throw "A Scripta package is registered" }
+          # The right-click commands are classic ones, under "Show more options" on Windows 11.
+          if (-not (Test-Path "HKCU:\Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCompress")) { throw "No right-click commands for PDFs" }
+          Write-Host "No certificate trusted, Scripta's old one removed, right-click commands registered"
 
           # Windows takes Scripta's icon from Scripta.exe everywhere: the taskbar (through the Start menu entry and its
           # app id), the Start menu, taskbar pins and the PDF file type. So the installed exe must carry the current
