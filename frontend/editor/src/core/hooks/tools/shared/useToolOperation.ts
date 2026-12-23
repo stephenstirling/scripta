@@ -38,6 +38,7 @@ import { useResolutionContinuation } from "@app/hooks/tools/shared/useResolution
 import { useNotificationsAvailable } from "@app/components/notifications/useNotificationsAvailable";
 import { zipFileService } from "@app/services/zipFileService";
 import { getFilenameWithoutExtension } from "@app/utils/fileUtils";
+import { nameResults } from "@app/utils/resultNames";
 import {
   createChildStub,
   generateProcessedFileMetadata,
@@ -519,6 +520,15 @@ export const useToolOperation = <TParams>(
         }
 
         if (processedFiles.length > 0) {
+          const namedFrom = successSourceIds
+            .map((id) => validFiles.find((f) => f.fileId === id)?.name)
+            .filter((name): name is string => Boolean(name));
+          processedFiles = nameResults(
+            processedFiles,
+            namedFrom.length > 0 ? namedFrom : validFiles.map((f) => f.name),
+            config.operationType,
+            (key, fallback) => t(key, fallback),
+          );
           assertFilesNotBlocked(policyIds);
           actions.setFiles(processedFiles);
 

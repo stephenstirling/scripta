@@ -131,9 +131,23 @@ internal sealed class HostSave
     {
         var folder = LastFolder() ?? FolderOf(currentPath) ??
                      Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        var chosen = _chooseSaveAs(new SaveAsQuestion(folder, Path.GetFileName(name)));
+        var chosen = _chooseSaveAs(new SaveAsQuestion(folder, FreeName(folder, Path.GetFileName(name))));
         if (chosen is not null) RememberFolder(chosen);
         return chosen;
+    }
+
+    /// <summary>
+    /// <paramref name="name"/>, or with a number added ("report compressed 2.pdf") when that's taken in
+    /// <paramref name="folder"/>, so the suggestion never replaces a file that's already there.
+    /// </summary>
+    internal static string FreeName(string folder, string name)
+    {
+        var stem = Path.GetFileNameWithoutExtension(name);
+        var extension = Path.GetExtension(name);
+        var candidate = name;
+        for (var number = 2; File.Exists(Path.Combine(folder, candidate)) && number < 1000; number++)
+            candidate = $"{stem} {number}{extension}";
+        return candidate;
     }
 
     private string? ShowSaveAsDialog(SaveAsQuestion question)
