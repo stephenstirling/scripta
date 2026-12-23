@@ -100,10 +100,10 @@ export function createUserStepsConfig({
       padding: 0,
     },
     [TourStep.FILES_BUTTON]: {
-      selector: '[data-tour="files-button"]',
+      selector: '[data-tour="add-files"]',
       content: t(
         "onboarding.filesButton",
-        "The <strong>Files</strong> button on the Quick Access bar allows you to upload PDFs to use the tools on.",
+        "<strong>Add files</strong> opens PDFs, pictures and Office files from your computer. You can also press Ctrl+O.",
       ),
       position: "right",
       padding: 10,
@@ -113,7 +113,7 @@ export function createUserStepsConfig({
       selector: '[data-tour="files-modal"]',
       content: t(
         "onboarding.fileSources",
-        "You can upload new files or access recent files from here. For the tour, we'll just use a sample file.",
+        "This window also lists the files you've used recently. For the tour, we'll use a sample file.",
       ),
       position: "right",
       padding: 0,
@@ -139,7 +139,7 @@ export function createUserStepsConfig({
       selector: '[data-tour="workbench"]',
       content: t(
         "onboarding.activeFiles",
-        "The <strong>Active Files</strong> view shows all of the PDFs you have loaded into the tool.",
+        "The <strong>Active Files</strong> view shows all the files you have open, and lets you choose which ones a tool works on.",
       ),
       position: "center",
       padding: 0,
@@ -149,7 +149,7 @@ export function createUserStepsConfig({
       selector: '[data-tour="file-card-checkbox"]',
       content: t(
         "onboarding.fileCheckbox",
-        "Files on the workbench are selected for processing. You can select multiple files for batch operations using the left files sidebar.",
+        "A ticked file is one the tool will work on. Tick several to work on them all at once.",
       ),
       position: "top",
       padding: 10,
@@ -158,7 +158,7 @@ export function createUserStepsConfig({
       selector: '[data-tour="crop-settings"]',
       content: t(
         "onboarding.cropSettings",
-        "Now that we've selected the file we want crop, we can configure the <strong>Crop</strong> tool to choose the area that we want to crop the PDF to.",
+        "Now that we've chosen the file to crop, we can set the area of the page to keep.",
       ),
       position: "left",
       padding: 10,
@@ -178,7 +178,7 @@ export function createUserStepsConfig({
       selector: '[data-tour="tool-panel"]',
       content: t(
         "onboarding.results",
-        "After the tool has finished running, the <strong>Review</strong> step will show a preview of the results in this panel, and allow you to undo the operation or download the file. ",
+        "When the tool has finished, the <strong>Review</strong> step shows the result in this panel. You can undo it, or keep it with <strong>Save as…</strong>.",
       ),
       position: "center",
       padding: 0,
@@ -187,7 +187,7 @@ export function createUserStepsConfig({
       selector: '[data-tour="file-card-checkbox"]',
       content: t(
         "onboarding.fileReplacement",
-        "The modified file will replace the original file in the Workbench automatically, allowing you to easily run it through more tools.",
+        "The result takes the original's place here, so you can run more tools on it. A tool never changes your file on disk; that happens only when you save.",
       ),
       position: "left",
       padding: 10,
@@ -207,7 +207,7 @@ export function createUserStepsConfig({
       selector: '[data-tour="settings-modal"]',
       content: t(
         "onboarding.wrapUp",
-        "You're all set! You can replay this tour anytime — just open <strong>Settings</strong> and find it here in the <strong>Tours</strong> section under Help.",
+        "You're all set! To take this tour again, open <strong>Settings</strong>, then <strong>About</strong>, and choose <strong>Start</strong> under <strong>Tours</strong>.",
       ),
       position: "center",
       padding: 0,

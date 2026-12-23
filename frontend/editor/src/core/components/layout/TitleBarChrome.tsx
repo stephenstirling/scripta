@@ -87,6 +87,7 @@ export function TitleBarChrome({ children }: { children: ReactNode }) {
               <button
                 type="button"
                 className="title-bar-button title-bar-button--outlined title-bar-add-files"
+                data-tour="add-files"
                 title={`${t("fileSidebar.addFiles", "Add files")} (${openFileShortcutLabel()})`}
                 onClick={() => openFromComputer()}
               >
