@@ -1,7 +1,7 @@
-/* Scripta mark: a sheet with a folded corner carrying an "S" stroke, coloured
-   from the --c-brand-mark tokens so it follows light/dark. The part classes are
-   global (not scoped to .sui-brandmark) so the Logo lockup, which renders the
-   same icon, is coloured too.
+/* Scripta mark: an indigo tile with three lines of text, one highlighted in
+   amber, and a caret. It keeps its own colours in light and dark, as the app
+   icon does. The part classes are global (not scoped to .sui-brandmark) so the
+   Logo lockup, which renders the same icon, is coloured too.
 
    An ancestor marked [data-brandmark-morph] that is hovered, focused or open
    (.is-open) cross-fades the mark into a downward chevron in the text colour:
@@ -12,14 +12,17 @@
   overflow: visible;
 }
 
-.sui-brandmark__sheet {
-  fill: var(--c-brand-mark-soft);
+.sui-brandmark__tile {
+  fill: #3f3a9e;
 }
-.sui-brandmark__fold {
-  fill: var(--c-brand-mark);
+.sui-brandmark__line {
+  fill: #ffffff;
 }
-.sui-brandmark__stroke {
-  stroke: var(--c-brand-mark);
+.sui-brandmark__line--soft {
+  fill: #c9c6f2;
+}
+.sui-brandmark__highlight {
+  fill: #ffb547;
 }
 .sui-brandmark__chevron {
   stroke: var(--c-text);
