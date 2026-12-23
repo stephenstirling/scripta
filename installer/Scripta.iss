@@ -74,6 +74,11 @@ Type: filesandordirs; Name: "{app}\app"
 Type: filesandordirs; Name: "{app}\runtime"
 Type: filesandordirs; Name: "{app}\tools"
 Type: filesandordirs; Name: "{app}\Assets"
+; Left by builds before 3.5.0, which had a package for Windows 11's shorter menu (see RemoveOldExplorerMenu).
+Type: files; Name: "{app}\ScriptaShell.dll"
+Type: files; Name: "{app}\Scripta.Identity.msix"
+Type: files; Name: "{app}\Scripta-signing.cer"
+Type: files; Name: "{app}\Register-ExplorerMenu.ps1"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -227,24 +232,41 @@ begin
     Exec(Exe, '--quit', '', SW_HIDE, ewWaitUntilTerminated, Code);
 end;
 
-// Windows 11's own right-click menu: Register-ExplorerMenu.ps1 registers the signed identity package over the
-// install folder, or removes it. It never fails the install; it logs to %LOCALAPPDATA%\Scripta\explorer-menu.log.
-procedure ExplorerMenu(const Arguments: String);
+// Scripta's right-click commands are classic ones ([Registry] above), which Windows 11 shows under "Show more options".
+// Nothing is trusted or registered for them. Builds before 3.5.0 could also register a signed package for Windows 11's
+// shorter menu, trusting Scripta's own certificate (Scripta-signing.cer) in the user's TrustedPeople store to do it;
+// this undoes that wherever it happened: the package goes, Explorer lets go of ScriptaShell.dll, and the certificate is
+// removed by its exact thumbprint, so no other certificate is touched. It never fails setup and logs to
+// %LOCALAPPDATA%\Scripta\explorer-menu.log. Run before files are replaced, while the old certificate is still there.
+procedure RemoveOldExplorerMenu();
 var
   Script: String;
   Code: Integer;
 begin
-  Script := ExpandConstant('{app}\Register-ExplorerMenu.ps1');
-  if FileExists(Script) then
-    Exec('powershell.exe', '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + Script + '" ' + Arguments,
-      '', SW_HIDE, ewWaitUntilTerminated, Code);
+  Script := ExpandConstant('{tmp}\remove-explorer-menu.ps1');
+  SaveStringToFile(Script,
+    '$folder = ''' + ExpandConstant('{app}') + '''' + #13#10 +
+    '$log = Join-Path $env:LOCALAPPDATA ''Scripta\explorer-menu.log''' + #13#10 +
+    'function Write-Log($m) { New-Item -ItemType Directory -Force (Split-Path $log) | Out-Null; Add-Content $log "[$(Get-Date -Format o)] $m" }' + #13#10 +
+    'if (Get-AppxPackage -Name ''StephenStirling.Scripta'') { Get-AppxPackage -Name ''StephenStirling.Scripta'' | Remove-AppxPackage; Write-Log ''Removed the old Windows 11 menu package.'' }' + #13#10 +
+    '$dll = Join-Path $folder ''ScriptaShell.dll''' + #13#10 +
+    'Get-Process dllhost -ErrorAction SilentlyContinue | Where-Object { try { $_.Modules.FileName -contains $dll } catch { $false } } | Stop-Process -Force -ErrorAction SilentlyContinue' + #13#10 +
+    '$cer = Join-Path $folder ''Scripta-signing.cer''' + #13#10 +
+    'if (Test-Path $cer) {' + #13#10 +
+    '  $thumbprint = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($cer).Thumbprint' + #13#10 +
+    '  $trusted = @(Get-ChildItem Cert:\CurrentUser\TrustedPeople | Where-Object Thumbprint -eq $thumbprint)' + #13#10 +
+    '  $trusted | Remove-Item' + #13#10 +
+    '  Write-Log "Removed Scripta''s certificate $thumbprint from TrustedPeople ($($trusted.Count) found)."' + #13#10 +
+    '}' + #13#10, False);
+  Exec('powershell.exe', '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + Script + '"',
+    '', SW_HIDE, ewWaitUntilTerminated, Code);
+  DeleteFile(Script);
 end;
 
-// An update first removes the old registration, which also frees the old ScriptaShell.dll for replacing.
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   QuitScripta(ExpandConstant('{app}\Scripta.exe'));
-  ExplorerMenu('-Unregister');
+  RemoveOldExplorerMenu();
   Result := '';
 end;
 
@@ -263,7 +285,7 @@ const
 procedure SHChangeNotify(EventId: Integer; Flags: Cardinal; Item1: String; Item2: Cardinal);
   external 'SHChangeNotify@shell32.dll stdcall';
 
-// Every Scripta icon is Scripta.exe's own (the shortcuts, the PDF file type, the Explorer menu items), and an update
+// Every Scripta icon is Scripta.exe's own (the shortcuts, the PDF file type, the right-click commands), and an update
 // keeps its path, so Windows would go on showing the icon it cached for that path. This tells Explorer the exe, the
 // Start menu entry and the taskbar pins changed, then has Windows rebuild its icon cache (ie4uinit -show, its own tool
 // for this) so nobody keeps the old logo after updating.
@@ -288,7 +310,6 @@ var
 begin
   if CurStep = ssPostInstall then
   begin
-    ExplorerMenu('');
     RefreshIcons();
     // Setup closed the print watcher (Scripta.exe --quit) to replace Scripta.exe; start it again if it was on.
     if RegQueryStringValue(HKCU, RunKey, PrinterRunValue, Command) then
@@ -319,7 +340,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then
   begin
-    ExplorerMenu('-Unregister');
+    RemoveOldExplorerMenu();
     RemovePrinter();
   end;
 end;
