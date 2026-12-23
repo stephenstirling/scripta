@@ -143,6 +143,8 @@ jobs:
             -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$version -o launcher-out
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
           Copy-Item launcher-out/Scripta.exe packaged/Scripta/Scripta.exe
+          # PDF files' own icon (installer/Scripta.iss gives it to the Scripta.PDF file type).
+          Copy-Item launcher/Scripta/ScriptaPdf.ico packaged/Scripta/ScriptaPdf.ico
           Write-Host "Scripta.exe: $([math]::Round((Get-Item packaged/Scripta/Scripta.exe).Length / 1MB, 1)) MB"
 
       # The window app cannot extend PATH, so the engine finds this copy through scripta.tools-path.
@@ -464,11 +466,14 @@ jobs:
           $shell = (New-Object -ComObject Shell.Application).Namespace((Split-Path $shortcut)).ParseName("Scripta.lnk")
           $appId = $shell.ExtendedProperty("System.AppUserModel.ID")
           if ($appId -ne "StephenStirling.Scripta") { throw "The Start menu entry has app id '$appId'" }
+          # PDF files have their own document icon, the file shipped from the repository.
           $fileIcon = (Get-ItemProperty "HKCU:\Software\Classes\Scripta.PDF\DefaultIcon")."(default)"
-          if ($fileIcon -ne "$exe,0") { throw "PDF files take their icon from $fileIcon" }
+          $pdfIcon = Join-Path $dir "ScriptaPdf.ico"
+          if ($fileIcon -ne $pdfIcon) { throw "PDF files take their icon from $fileIcon" }
+          if ((Get-FileHash $pdfIcon).Hash -ne (Get-FileHash launcher/Scripta/ScriptaPdf.ico).Hash) { throw "The installed ScriptaPdf.ico differs from the repository's" }
           $refresh = Select-String -Path "$env:RUNNER_TEMP\setup.log" -Pattern "Icon cache refreshed|Could not run ie4uinit" | Select-Object -First 1
           if (-not $refresh) { throw "Setup did not refresh the icon cache" }
-          Write-Host "Icons: exe, Start menu entry ($appId) and PDF file type all use the current logo; $($refresh.Line.Trim())"
+          Write-Host "Icons: exe and Start menu entry ($appId) use the current logo, PDF files their own icon; $($refresh.Line.Trim())"
 
           $result = Join-Path $env:RUNNER_TEMP "selftest-installed.txt"
           $test = Start-Process -FilePath $exe -ArgumentList "--selftest", "`"$result`"" -PassThru

@@ -89,7 +89,8 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 ; HKA is the current user's or the machine's registry, matching the install mode; uninstalling removes it all.
 Root: HKA; Subkey: "Software\Classes\Scripta.PDF"; ValueType: string; ValueData: "PDF Document"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Scripta.PDF"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "PDF Document"
-Root: HKA; Subkey: "Software\Classes\Scripta.PDF\DefaultIcon"; ValueType: string; ValueData: "{app}\Scripta.exe,0"
+; PDFs get a document icon of their own (launcher/Scripta/ScriptaPdf.ico); the app keeps logo C.
+Root: HKA; Subkey: "Software\Classes\Scripta.PDF\DefaultIcon"; ValueType: string; ValueData: "{app}\ScriptaPdf.ico"
 Root: HKA; Subkey: "Software\Classes\Scripta.PDF\shell\open\command"; ValueType: string; ValueData: """{app}\Scripta.exe"" ""%1"""
 Root: HKA; Subkey: "Software\Classes\.pdf\OpenWithProgids"; ValueType: string; ValueName: "Scripta.PDF"; ValueData: ""; Flags: uninsdeletevalue
 Root: HKA; Subkey: "Software\Classes\Applications\Scripta.exe"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "Scripta"; Flags: uninsdeletekey
@@ -287,16 +288,21 @@ const
 const
   SHCNE_UPDATEDIR = $00001000;
   SHCNE_UPDATEITEM = $00002000;
+  SHCNE_ASSOCCHANGED = $08000000;
+  SHCNF_IDLIST = $0000;
   SHCNF_PATHW = $0005;
   SHCNF_FLUSH = $1000;
 
 procedure SHChangeNotify(EventId: Integer; Flags: Cardinal; Item1: String; Item2: Cardinal);
   external 'SHChangeNotify@shell32.dll stdcall';
+procedure SHChangeNotifyNoItems(EventId: Integer; Flags: Cardinal; Item1: Cardinal; Item2: Cardinal);
+  external 'SHChangeNotify@shell32.dll stdcall';
 
-// Every Scripta icon is Scripta.exe's own (the shortcuts, the PDF file type, the right-click commands), and an update
-// keeps its path, so Windows would go on showing the icon it cached for that path. This tells Explorer the exe, the
-// Start menu entry and the taskbar pins changed, then has Windows rebuild its icon cache (ie4uinit -show, its own tool
-// for this) so nobody keeps the old logo after updating.
+// Scripta's icons keep their paths across an update (Scripta.exe for the shortcuts and the right-click commands,
+// ScriptaPdf.ico for PDF files), so Windows would go on showing the icons it cached for them. This tells Explorer the
+// exe, the Start menu entry and the taskbar pins changed, and that file types changed (which redraws PDFs already on
+// the desktop and in open folders), then has Windows rebuild its icon cache (ie4uinit -show, its own tool for this)
+// so nobody keeps an old icon after updating. Which app opens PDFs is the person's choice and isn't touched.
 procedure RefreshIcons();
 var
   Code: Integer;
@@ -305,6 +311,7 @@ begin
   SHChangeNotify(SHCNE_UPDATEITEM, SHCNF_PATHW or SHCNF_FLUSH, ExpandConstant('{autoprograms}\Scripta.lnk'), 0);
   SHChangeNotify(SHCNE_UPDATEDIR, SHCNF_PATHW or SHCNF_FLUSH,
     ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar'), 0);
+  SHChangeNotifyNoItems(SHCNE_ASSOCCHANGED, SHCNF_IDLIST or SHCNF_FLUSH, 0, 0);
   if Exec(ExpandConstant('{sys}\ie4uinit.exe'), '-show', '', SW_HIDE, ewWaitUntilTerminated, Code) then
     Log(Format('Icon cache refreshed (ie4uinit -show exited %d)', [Code]))
   else
