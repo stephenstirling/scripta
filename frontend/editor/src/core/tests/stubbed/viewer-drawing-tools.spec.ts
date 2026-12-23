@@ -130,6 +130,10 @@ test.describe("drawing tools draw instead of selecting text", () => {
 
     await page.getByRole("button", { name: "Use signature" }).click();
     await expect(dialog).toBeHidden();
+    // Placement arms a moment after the dialog closes; a click before then lands on nothing.
+    await expect(page.getByText(/Click the page to place/)).toBeVisible({
+      timeout: 10_000,
+    });
     const images = page.locator('[data-page-index="0"] img');
     const before = await images.count();
     const pageBox = await page
