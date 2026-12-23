@@ -7613,6 +7613,22 @@ title = "Sanitise PDF"
 [sanitizePdf]
 tags = "clean,secure,safe,remove-threats"
 
+[saving]
+open = "Open"
+savedTo = "Saved to {{folder}}"
+showInFolder = "Show in folder"
+
+[saving.problem]
+cancel = "Cancel"
+changed = "{{name}} was changed by another program after you opened it. Saving over it would lose those changes."
+failed = "Saving {{name}} didn't finish. The file on your computer wasn't changed."
+inUse = "{{name}} is open in another program, so Scripta can't save over it. Close it there, or save a copy somewhere else."
+missing = "{{name}} or its folder has been moved or deleted."
+noAccess = "Windows won't let Scripta save {{name}} in that folder."
+readOnly = "{{name}} is read-only, so Scripta can't save over it."
+saveAs = "Save as…"
+title = "Couldn't save"
+
 [scalePages]
 tags = "resize,adjust,scale,page size,resize page,scale page,change size,adjust size,enlarge,shrink page,fit to page,A4,letter size"
 title = "Adjust page-scale"
@@ -8014,7 +8030,16 @@ appearance = "Appearance"
 description = "How the editor looks and behaves for you, and your account."
 downloads = "Downloads"
 editorDefaults = "Editor defaults"
+saving = "Saving"
+savingDescription = "How Scripta saves, and what happens to ZIP files a tool gives back."
 title = "Preferences"
+
+[settings.saving]
+howItWorks = "Save (Ctrl+S) writes over the file you opened. Save as, new documents and a tool's results ask where to save, starting in the last folder you used."
+unpackLimit = "Unpack up to"
+unpackLimitDescription = "Only unpack a ZIP with this many files or fewer; a bigger one stays a ZIP."
+unpackZips = "Unpack ZIP files from tools"
+unpackZipsDescription = "When a tool gives back several files in a ZIP, open them as separate files. Turn off to keep the ZIP as it is. Automations are unaffected."
 
 [settings.security]
 description = "Update your password to keep your account secure."

@@ -83,15 +83,15 @@ export const SETTINGS_SEARCH_INDEX: SettingsSearchEntry[] = [
   {
     section: "downloads",
     anchor: "setting-auto-unzip",
-    labelKey: "settings.general.autoUnzip",
-    labelFallback: "Auto-unzip API responses",
+    labelKey: "settings.saving.unpackZips",
+    labelFallback: "Unpack ZIP files from tools",
     keywords: ["zip", "extract", "unzip", "archive"],
   },
   {
     section: "downloads",
     anchor: "setting-auto-unzip-file-limit",
-    labelKey: "settings.general.autoUnzipFileLimit",
-    labelFallback: "Auto-unzip file limit",
+    labelKey: "settings.saving.unpackLimit",
+    labelFallback: "Unpack up to",
     keywords: ["zip", "limit", "files", "extract"],
   },
   // --- Keyboard Shortcuts ---

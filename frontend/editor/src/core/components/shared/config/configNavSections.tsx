@@ -60,12 +60,12 @@ export function createPreferencesNavSection(
       },
       {
         key: "downloads",
-        label: t("settings.preferences.downloads", "Downloads"),
+        label: t("settings.preferences.saving", "Saving"),
         description: t(
-          "settings.preferences.downloadsDescription",
-          "What happens to ZIP files that a tool gives back.",
+          "settings.preferences.savingDescription",
+          "How Scripta saves, and what happens to ZIP files a tool gives back.",
         ),
-        icon: "download",
+        icon: "save",
         component: <PreferencesSection {...props} page="downloads" />,
       },
       {
