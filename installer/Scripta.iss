@@ -253,13 +253,21 @@ begin
     'Get-Process dllhost -ErrorAction SilentlyContinue | Where-Object { try { $_.Modules.FileName -contains $dll } catch { $false } } | Stop-Process -Force -ErrorAction SilentlyContinue' + #13#10 +
     '$cer = Join-Path $folder ''Scripta-signing.cer''' + #13#10 +
     'if (Test-Path $cer) {' + #13#10 +
-    '  $thumbprint = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($cer).Thumbprint' + #13#10 +
-    '  $trusted = @(Get-ChildItem Cert:\CurrentUser\TrustedPeople | Where-Object Thumbprint -eq $thumbprint)' + #13#10 +
-    '  $trusted | Remove-Item' + #13#10 +
-    '  Write-Log "Removed Scripta''s certificate $thumbprint from TrustedPeople ($($trusted.Count) found)."' + #13#10 +
+    '  try {' + #13#10 +
+    '    $thumbprint = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($cer).Thumbprint' + #13#10 +
+    '    $store = [System.Security.Cryptography.X509Certificates.X509Store]::new(''TrustedPeople'', ''CurrentUser'')' + #13#10 +
+    '    $store.Open(''ReadWrite'')' + #13#10 +
+    '    $found = @($store.Certificates.Find(''FindByThumbprint'', $thumbprint, $false))' + #13#10 +
+    '    foreach ($c in $found) { $store.Remove($c) }' + #13#10 +
+    '    $store.Close()' + #13#10 +
+    '    Write-Log "Removed Scripta''s certificate $thumbprint from TrustedPeople ($($found.Count) found)."' + #13#10 +
+    '  } catch { Write-Log "Could not remove Scripta''s certificate: $($_.Exception.Message)"; exit 1 }' + #13#10 +
     '}' + #13#10, False);
-  Exec('powershell.exe', '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + Script + '"',
-    '', SW_HIDE, ewWaitUntilTerminated, Code);
+  if Exec(ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe'),
+    '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + Script + '"', '', SW_HIDE, ewWaitUntilTerminated, Code) then
+    Log(Format('Old Explorer menu clean-up exited %d', [Code]))
+  else
+    Log('Could not run the old Explorer menu clean-up');
   DeleteFile(Script);
 end;
 

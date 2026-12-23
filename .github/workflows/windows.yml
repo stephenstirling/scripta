@@ -418,6 +418,9 @@ jobs:
           if ($entry.DisplayVersion -ne $env:APP_VERSION) { throw "Installed apps shows version $($entry.DisplayVersion)" }
           Write-Host "Installed apps: $($entry.DisplayName) $($entry.DisplayVersion) by $($entry.Publisher)"
 
+          Select-String -Path "$env:RUNNER_TEMP\setup.log" -Pattern "Explorer menu" | ForEach-Object { Write-Host $_.Line }
+          $menuLog = Join-Path $env:LOCALAPPDATA "Scripta\explorer-menu.log"
+          if (Test-Path $menuLog) { Get-Content $menuLog -Tail 5 }
           $trustedNow = Get-ChildItem Cert:\CurrentUser\TrustedPeople
           if ($trustedNow | Where-Object Thumbprint -eq $scriptaCert.Thumbprint) { throw "Setup left Scripta's certificate in TrustedPeople" }
           if (-not ($trustedNow | Where-Object Thumbprint -eq $otherCert.Thumbprint)) { throw "Setup removed a certificate that isn't Scripta's" }
