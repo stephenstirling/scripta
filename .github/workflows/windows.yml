@@ -310,23 +310,34 @@ jobs:
           Invoke-WebRequest "https://raw.githubusercontent.com/Kozea/WeasyPrint/$tag/LICENSE" -OutFile "$tools/weasyprint/LICENSE.txt"
 
       # The embeddable Python is relocatable; site-packages is switched on so pip can add the
-      # packages the scripts in app/core/src/main/resources/static/python and OCRmyPDF need.
+      # packages the scripts in app/core/src/main/resources/static/python and OCRmyPDF need. Python, pip and every
+      # package are pinned with their SHA-256 (installer/python-requirements.txt), so a release never takes a new
+      # version by itself.
       - name: Bundle Python with OpenCV and OCRmyPDF
         shell: pwsh
         env:
-          PYTHON_VERSION: "3.12.10"
+          PYTHON_VERSION: "3.14.11"
+          PYTHON_SHA256: "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
+          PIP_VERSION: "26.3.1"
+          PIP_SHA256: "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
         run: |
           $dest = "packaged/Scripta/tools/python"
           $zip = Join-Path $env:RUNNER_TEMP "python-embed.zip"
           Invoke-WebRequest "https://www.python.org/ftp/python/$env:PYTHON_VERSION/python-$env:PYTHON_VERSION-embed-amd64.zip" -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $env:PYTHON_SHA256) { throw "Python $env:PYTHON_VERSION doesn't match its pinned SHA-256" }
           Expand-Archive $zip -DestinationPath $dest -Force
           $pth = Get-ChildItem "$dest/python*._pth" | Select-Object -First 1
           (Get-Content $pth.FullName) -replace '^#\s*import site', 'import site' | Set-Content $pth.FullName -Encoding ascii
           Add-Content $pth.FullName "Lib\site-packages" -Encoding ascii
-          Invoke-WebRequest "https://bootstrap.pypa.io/get-pip.py" -OutFile "$env:RUNNER_TEMP/get-pip.py"
-          & "$dest/python.exe" "$env:RUNNER_TEMP/get-pip.py" --no-warn-script-location
+          # pip from its pinned wheel. The embeddable Python ignores the script's folder, so pip can't run from inside
+          # the wheel; it is pure Python, so unpacking it into site-packages installs it.
+          $pipWheel = Join-Path $env:RUNNER_TEMP "pip-$env:PIP_VERSION.zip"
+          Invoke-WebRequest "https://files.pythonhosted.org/packages/py3/p/pip/pip-$env:PIP_VERSION-py3-none-any.whl" -OutFile $pipWheel
+          if ((Get-FileHash $pipWheel -Algorithm SHA256).Hash -ne $env:PIP_SHA256) { throw "pip $env:PIP_VERSION doesn't match its pinned SHA-256" }
+          Expand-Archive $pipWheel -DestinationPath "$dest/Lib/site-packages" -Force
+          & "$dest/python.exe" -m pip --version
           if ($LASTEXITCODE -ne 0) { throw "pip could not be installed" }
-          & "$dest/python.exe" -m pip install --no-warn-script-location --disable-pip-version-check opencv-python-headless numpy pillow pdf2image ocrmypdf
+          & "$dest/python.exe" -m pip install --no-warn-script-location --disable-pip-version-check --require-hashes --only-binary=:all: -r installer/python-requirements.txt
           if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
 
           # pip's ocrmypdf.exe has this runner's path baked in, so Scripta calls this instead.
