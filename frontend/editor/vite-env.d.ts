@@ -37,3 +37,7 @@ interface ImportMeta {
  * concurrent worktrees are distinguishable.
  */
 declare const __DEV_WORKTREE_LABEL__: string;
+/** Short commit the frontend was built from; empty outside a git checkout. */
+declare const __BUILD_COMMIT__: string;
+/** Local build time, "YYYY-MM-DD HH:MM". */
+declare const __BUILD_TIME__: string;
