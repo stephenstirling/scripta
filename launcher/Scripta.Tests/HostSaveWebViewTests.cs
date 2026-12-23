@@ -125,6 +125,28 @@ public sealed class HostSaveWebViewTests : IDisposable
     }
 
     [Fact]
+    public void Save_as_suggests_a_name_that_isnt_taken()
+    {
+        var asked = new List<SaveAsQuestion>();
+        InWebView(async (page, _) =>
+        {
+            var original = Document();
+            File.WriteAllText(Path.Combine(_docs, "report compressed.pdf"), "%PDF-1.7 earlier");
+            File.WriteAllText(Path.Combine(_docs, "report compressed 2.pdf"), "%PDF-1.7 earlier");
+            var reply = await page.Save(new { mode = "saveAs", name = "report compressed.pdf", path = original },
+                "%PDF-1.7 smaller");
+            Assert.Equal(Path.Combine(_docs, "report compressed 3.pdf"), reply.GetProperty("path").GetString());
+        }, chooseSaveAs: question =>
+        {
+            asked.Add(question);
+            return Path.Combine(question.Folder, question.Name);
+        });
+
+        Assert.Equal("report compressed 3.pdf", Assert.Single(asked).Name);
+        Assert.Equal("%PDF-1.7 earlier", File.ReadAllText(Path.Combine(_docs, "report compressed.pdf")));
+    }
+
+    [Fact]
     public void A_file_opened_through_the_launcher_comes_with_its_path_and_time() => InWebView(async (page, files) =>
     {
         var path = Document();
