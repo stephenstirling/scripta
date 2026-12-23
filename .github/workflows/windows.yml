@@ -218,10 +218,17 @@ jobs:
             Write-Host "$dest <- $($src.FullName): $([math]::Round((Get-ChildItem $dest -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
           }
 
-          $p = Start-Process (./installer/Get-Pinned.ps1 -Id ghostscript) -ArgumentList "/S", "/D=$root\ghostscript" -Wait -PassThru
-          if ($p.ExitCode -ne 0) { throw "Installing Ghostscript failed ($($p.ExitCode))" }
-          Copy-Tool "$root\ghostscript" "gswin64c.exe" 1 "$tools/ghostscript"
+          # Unpacked with 7-Zip rather than run: its installer also installs the Visual C++ runtime, which never
+          # finishes on the runner. The program folders come out as they would be installed.
+          & "C:\Program Files\7-Zip\7z.exe" x (./installer/Get-Pinned.ps1 -Id ghostscript) "-o$root\ghostscript" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "Unpacking Ghostscript failed" }
+          New-Item -ItemType Directory -Force "$tools/ghostscript" | Out-Null
+          foreach ($part in "bin", "doc", "examples", "iccprofiles", "lib", "Resource") {
+            Copy-Item "$root\ghostscript\$part" "$tools/ghostscript/$part" -Recurse -Force
+          }
           Test-PinnedVersion ghostscript (& "$tools/ghostscript/bin/gswin64c.exe" --version)
+          # The AGPL asks for its text beside the program; taken from the same release's tag.
+          Invoke-WebRequest "https://raw.githubusercontent.com/ArtifexSoftware/ghostpdl/ghostpdl-$((Get-Content installer/bundled-programs.json -Raw | ConvertFrom-Json).programs.ghostscript.version)/LICENSE" -OutFile "$tools/ghostscript/LICENSE.txt"
 
           Expand-Archive (./installer/Get-Pinned.ps1 -Id qpdf) -DestinationPath "$root\qpdf"
           Copy-Tool "$root\qpdf" "qpdf.exe" 1 "$tools/qpdf"
