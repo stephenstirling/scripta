@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { SettingsCard } from "@app/components/shared/config/SettingsCard";
 import BuildInfoSection from "@app/components/shared/config/configSections/BuildInfoSection";
+import BundledProgramsSection from "@app/components/shared/config/configSections/BundledProgramsSection";
 import HelpSection from "@app/components/shared/config/configSections/HelpSection";
 import LegalSection from "@app/components/shared/config/configSections/LegalSection";
 import {
@@ -16,7 +17,7 @@ export interface AboutSectionProps {
 }
 
 /**
- * The reference material: which build this is, tours, legal links and bundled licences. Each card's
+ * The reference material: which build this is, the tour, licence and privacy, and what's bundled with its licences. Each card's
  * id is the `#slug` that deep links and search results address.
  *
  * Backend licences come last: it is the only card here that fetches, and the
@@ -35,7 +36,7 @@ export default function AboutSection({
           title={t("settings.build.label", "This copy of Scripta")}
           description={t(
             "settings.build.description",
-            "The version and the commit it was built from.",
+            "The version, the commit it was built from, and what's new.",
           )}
         >
           <BuildInfoSection />
@@ -46,7 +47,7 @@ export default function AboutSection({
           title={t("settings.help.label", "Tours")}
           description={t(
             "settings.help.description",
-            "Guided walkthroughs of the editor and the admin area.",
+            "A guided walkthrough of Scripta.",
           )}
         >
           <HelpSection isAdmin={isAdmin} onRequestClose={onRequestClose} />
@@ -54,21 +55,33 @@ export default function AboutSection({
 
         <SettingsCard
           id="legal"
-          title={t("settings.legal.label", "Legal")}
+          title={t("settings.legal.label", "Licence and privacy")}
           description={t(
             "settings.legal.description",
-            "Terms, privacy policy and your cookie preferences.",
+            "Scripta's licence, the project it's built on, and what it does with your data.",
           )}
         >
           <LegalSection />
         </SettingsCard>
 
         <SettingsCard
+          id="bundledPrograms"
+          title={t("settings.bundled.label", "Programs included")}
+          description={t(
+            "settings.bundled.description",
+            "LibreOffice, Tesseract, Ghostscript and the other programs installed with Scripta, with their licences.",
+          )}
+          defaultCollapsed
+        >
+          <BundledProgramsSection />
+        </SettingsCard>
+
+        <SettingsCard
           id="frontendThirdPartyLicenses"
-          title={t("settings.licenses.frontendLabel", "Frontend Licenses")}
+          title={t("settings.licenses.frontendLabel", "Window libraries")}
           description={t(
             "settings.licenses.frontendDescription",
-            "Licenses for frontend dependencies bundled into the release build.",
+            "Licences for the JavaScript libraries Scripta's window is built with.",
           )}
           defaultCollapsed
           lazy
@@ -78,10 +91,10 @@ export default function AboutSection({
 
         <SettingsCard
           id="backendThirdPartyLicenses"
-          title={t("settings.licenses.backendLabel", "Backend Licenses")}
+          title={t("settings.licenses.backendLabel", "Engine libraries")}
           description={t(
             "settings.licenses.backendDescription",
-            "Licenses for backend dependencies bundled with this server.",
+            "Licences for the Java libraries Scripta's engine is built with.",
           )}
           defaultCollapsed
           lazy

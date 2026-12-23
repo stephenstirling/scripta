@@ -142,7 +142,7 @@ export const useConfigNavSections = (
           label: t("settings.about.title", "About"),
           description: t(
             "settings.about.description",
-            "Tours, legal documents and the licences of everything bundled with this build.",
+            "Which copy this is and what's new, the tour, the licence and privacy, and the programs and libraries that come with Scripta.",
           ),
           icon: "circle-question-mark",
           component: (

@@ -115,14 +115,21 @@ export const SETTINGS_SEARCH_INDEX: SettingsSearchEntry[] = [
     section: "about",
     anchor: "legal",
     labelKey: "settings.legal.label",
-    labelFallback: "Legal",
-    keywords: ["terms", "privacy", "policy", "cookie", "consent", "gdpr"],
+    labelFallback: "Licence and privacy",
+    keywords: ["licence", "license", "mit", "privacy", "data", "credits", "stirling", "gdpr"],
+  },
+  {
+    section: "about",
+    anchor: "bundledPrograms",
+    labelKey: "settings.bundled.label",
+    labelFallback: "Programs included",
+    keywords: ["licence", "license", "libreoffice", "tesseract", "ghostscript", "java", "source code", "gpl"],
   },
   {
     section: "about",
     anchor: "frontendThirdPartyLicenses",
     labelKey: "settings.licenses.frontendLabel",
-    labelFallback: "Frontend Licenses",
+    labelFallback: "Window libraries",
     keywords: [
       "licence",
       "license",
@@ -135,7 +142,7 @@ export const SETTINGS_SEARCH_INDEX: SettingsSearchEntry[] = [
     section: "about",
     anchor: "backendThirdPartyLicenses",
     labelKey: "settings.licenses.backendLabel",
-    labelFallback: "Backend Licenses",
+    labelFallback: "Engine libraries",
     keywords: [
       "licence",
       "license",
