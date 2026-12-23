@@ -88,6 +88,10 @@ internal sealed class Engine : IDisposable
             $"-Dserver.port={Port}",
             // The bean setup worked out when the jar was built (Spring AOT), rather than at every start.
             "-Dspring.aot.enabled=true",
+            // While Scripta sits idle, Java hands unused memory back to Windows: about 300 MB instead of about 550 MB.
+            "-XX:G1PeriodicGCInterval=10000",
+            "-XX:MinHeapFreeRatio=10",
+            "-XX:MaxHeapFreeRatio=30",
         };
         if (recordCache) arguments.Add($"-XX:AOTCacheOutput={CachePath}");
         else if (File.Exists(CachePath)) arguments.Add($"-XX:AOTCache={CachePath}");
