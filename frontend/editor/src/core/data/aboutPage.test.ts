@@ -23,6 +23,18 @@ describe("Settings > About", () => {
     for (const folder of folders) expect(BUNDLED_PROGRAMS.map((program) => program.id)).toContain(folder);
   });
 
+  it("shows the exact version pinned for each bundled program", () => {
+    const pins = JSON.parse(fs.readFileSync(path.join(ROOT, "installer/bundled-programs.json"), "utf8")) as {
+      programs: Record<string, { version: string }>;
+    };
+    for (const program of BUNDLED_PROGRAMS) {
+      const pinned = pins.programs[program.id]?.version;
+      if (pinned) expect(program.version.split(" ")[0], program.id).toBe(pinned);
+    }
+    for (const id of Object.keys(pins.programs).filter((id) => id !== "tessdata"))
+      expect(BUNDLED_PROGRAMS.map((program) => program.id)).toContain(id);
+  });
+
   it.each(["en-GB", "en-US"])("uses no website wording in its %s text", (locale) => {
     const toml = parse(
       fs.readFileSync(path.join(ROOT, `frontend/editor/public/locales/${locale}/translation.toml`), "utf8"),
