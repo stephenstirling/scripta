@@ -1,0 +1,54 @@
+# Dependabot opens one pull request a month per ecosystem, grouping every update it finds there; it never merges by
+# itself (nothing in .github/workflows approves or merges its pull requests), so each one waits for a review and its
+# checks like any other change. Security updates for known advisories still come as soon as GitHub has them.
+# Patch and minor updates are grouped together, and each major update comes on its own, since those can break things.
+# The programs bundled in the Windows package are pinned by hand in installer/bundled-programs.json, not here.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories: ["/frontend", "/devTools"]
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      npm-fixes-and-features:
+        update-types: [patch, minor]
+
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      gradle-fixes-and-features:
+        update-types: [patch, minor]
+
+  - package-ecosystem: nuget
+    directories: ["/launcher/Scripta", "/launcher/Scripta.Tests"]
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      nuget-fixes-and-features:
+        update-types: [patch, minor]
+
+  - package-ecosystem: pip
+    directory: "/installer"
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      python-fixes-and-features:
+        update-types: [patch, minor]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories: ["/docker/backend", "/docker/base", "/docker/embedded", "/docker/frontend"]
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 5
+    groups:
+      docker-images:
+        patterns: ["*"]
