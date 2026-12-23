@@ -129,7 +129,7 @@ function alertExportFailure(error: unknown, t: TFunction) {
   console.error("[PageTracks] export failed", error);
   alert({
     alertType: "error",
-    title: t("pageTracks.exportFailed.title", "Couldn't download"),
+    title: t("pageTracks.exportFailed.title", "Couldn't save"),
     body: t(
       "pageTracks.exportFailed.body",
       "The edited files couldn't be prepared. Try again.",

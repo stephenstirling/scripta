@@ -14,6 +14,7 @@ import { saveOperationResults } from "@app/services/operationResultsSaveService"
 import { linkToSaved } from "@app/services/downloadService";
 import { useFileActions, useFileSelectors } from "@app/contexts/FileContext";
 import i18n from "@app/i18n";
+import { alert } from "@app/components/toast";
 
 /**
  * Nearest scrolling ancestor - in the right rail that is the tool panel's
@@ -94,7 +95,13 @@ function ReviewStepContent<TParams = unknown>({
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error("[ReviewToolStep] Failed to download file:", message);
-      alert(`Failed to download file: ${message}`);
+      alert({
+        alertType: "error",
+        title: i18n.t("saving.failedTitle", "Couldn't save the file"),
+        body: message,
+        expandable: false,
+        durationMs: 8000,
+      });
     }
   };
 

@@ -1,7 +1,7 @@
 import { Group, Text } from "@mantine/core";
 import { Button } from "@app/ui/Button";
 import { alert } from "@app/components/toast";
-import i18n from "@app/i18n";
+import i18n from "i18next";
 import { fileNameOf, folderOf, openSaved, showSaved } from "@app/services/hostSave";
 
 /** "Saved to <folder>", with Open and Show in folder: the confirmation in place of the browser's download bar. */

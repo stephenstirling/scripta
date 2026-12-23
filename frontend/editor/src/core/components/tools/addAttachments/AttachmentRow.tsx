@@ -247,14 +247,14 @@ export const AttachmentRow = memo(function AttachmentRow({
             <>
               {!isStaged && onExtractSingle && (
                 <Tooltip
-                  label={t("attachments.downloadSingle", "Download attachment")}
+                  label={t("attachments.downloadSingle", "Save attachment…")}
                 >
                   <ActionIcon
                     variant="tertiary"
                     size="sm"
                     aria-label={t(
                       "attachments.downloadSingle",
-                      "Download attachment",
+                      "Save attachment…",
                     )}
                     onClick={() => onExtractSingle(originalName)}
                     disabled={disabled || isSaving}

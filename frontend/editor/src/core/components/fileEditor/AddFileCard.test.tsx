@@ -48,7 +48,7 @@ function renderCard(onFilesSelected = vi.fn()) {
 
 async function openMoreOptions() {
   await userEvent.click(
-    screen.getByRole("button", { name: "More upload options" }),
+    screen.getByRole("button", { name: "More ways to open files" }),
   );
 }
 
@@ -66,14 +66,14 @@ describe("AddFileCard", () => {
     expect(mocks.openFilesFromDisk).not.toHaveBeenCalled();
   });
 
-  test("the computer upload hands picked files to the workbench", async () => {
+  test("opening from the computer hands picked files to the workbench", async () => {
     const picked = [new File(["%PDF"], "a.pdf")];
     mocks.openFilesFromDisk.mockResolvedValue(picked);
     const onFilesSelected = renderCard();
 
     await openMoreOptions();
     await userEvent.click(
-      await screen.findByRole("menuitem", { name: "Upload from computer" }),
+      await screen.findByRole("menuitem", { name: "Open from computer" }),
     );
 
     await waitFor(() => expect(onFilesSelected).toHaveBeenCalledWith(picked));
@@ -85,7 +85,7 @@ describe("AddFileCard", () => {
     await openMoreOptions();
     expect(
       screen
-        .getByRole("button", { name: "More upload options" })
+        .getByRole("button", { name: "More ways to open files" })
         .getAttribute("aria-expanded"),
     ).toBe("true");
   });

@@ -56,7 +56,7 @@ export function SignMenuPersonalSection({
         <SignToolButton
           icon="pen-tool"
           title={t("signMenu.personalTitle", "Personal signature")}
-          hint={t("signMenu.personalHint", "Draw, type or upload")}
+          hint={t("signMenu.personalHint", "Draw, type or choose an image")}
           unavailableReason={reasons.sign}
           onClick={() => onSelectTool("sign")}
         />
