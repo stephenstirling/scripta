@@ -33,6 +33,7 @@ import HoverActionMenu, {
   HoverAction,
 } from "@app/components/shared/HoverActionMenu";
 import { downloadFileWithPolicy as downloadFile } from "@app/services/exportWithPolicy";
+import { linkToSaved } from "@app/services/downloadService";
 import { CloseFilesConfirmModal } from "@app/components/shared/CloseFilesConfirmModal";
 import UploadToServerModal from "@app/components/shared/UploadToServerModal";
 import ShareFileModal from "@app/components/shared/ShareFileModal";
@@ -262,13 +263,12 @@ const FileEditorThumbnail = ({
           data: fileToSave,
           filename: file.name,
           localPath: file.localFilePath,
+          localModified: file.diskSyncedModifiedMs,
           fileId: file.id,
         });
-        if (!result.cancelled && result.savedPath) {
-          fileActions.updateScriptaFileStub(file.id, {
-            localFilePath: file.localFilePath ?? result.savedPath,
-            isDirty: false,
-          });
+        const link = linkToSaved(result);
+        if (link) {
+          fileActions.updateScriptaFileStub(file.id, link);
         } else if (result.cancelled) {
           setShowCloseModal(false);
           return;
