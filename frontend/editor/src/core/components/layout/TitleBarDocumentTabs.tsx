@@ -83,10 +83,10 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
     const reveal = () => {
       const active = list.querySelector<HTMLElement>(".title-bar-tab[data-active]");
       if (!active) return;
-      const left = active.offsetLeft - list.offsetLeft;
-      const right = left + active.offsetWidth;
-      if (left < list.scrollLeft) list.scrollLeft = left;
-      else if (right > list.scrollLeft + list.clientWidth) list.scrollLeft = right - list.clientWidth;
+      const box = list.getBoundingClientRect();
+      const tab = active.getBoundingClientRect();
+      if (tab.left < box.left) list.scrollLeft -= box.left - tab.left;
+      else if (tab.right > box.right) list.scrollLeft += tab.right - box.right;
     };
     reveal();
     const observer = new ResizeObserver(reveal);
