@@ -8165,7 +8165,7 @@ backToSections = "All settings"
 title = "Settings"
 
 [settings.about]
-description = "Tours, legal documents and the licences of everything bundled with this build."
+description = "Which copy this is and what's new, the tour, the licence and privacy, and the programs and libraries that come with Scripta."
 title = "About"
 
 [settings.ai]
@@ -8342,7 +8342,7 @@ fitPage = "Fit page"
 fitWidth = "Fit width"
 
 [settings.help]
-description = "Guided walkthroughs of the editor and the admin area."
+description = "A guided walkthrough of Scripta."
 label = "Tours"
 title = "Help"
 
@@ -8352,7 +8352,7 @@ start = "Start"
 title = "Admin Tour"
 
 [settings.help.toolsTour]
-description = "Walk through uploading files, picking a tool, and reviewing results."
+description = "Walk through opening a file, picking a tool and saving the result."
 start = "Start"
 title = "Tools Tour"
 
@@ -8375,27 +8375,44 @@ mac = "Include ⌘ (Command), ⌥ (Option), or another modifier in your shortcut
 windows = "Include Ctrl, Alt, or another modifier in your shortcut."
 
 [settings.legal]
-description = "Terms, privacy policy and your cookie preferences."
-label = "Legal"
-title = "Legal"
+description = "Scripta's license, the project it's built on, and what it does with your data."
+label = "License and privacy"
+title = "License and privacy"
 
 [settings.legal.documents]
-description = "Policies and legal information for this service."
-title = "Legal Documents"
+title = "Policies"
+
+[settings.legal.licence]
+body = "Scripta is free software under the MIT license: you may use, copy, change and share it, as long as the copyright notice and license go with it."
+hide = "Hide the license"
+show = "Read the license"
+title = "License"
+
+[settings.legal.credit]
+body = "Scripta is based on {{upstream}} by Stirling PDF Inc., which is also under the MIT license. Thank you to its authors and contributors."
+title = "Built on {{upstream}}"
+
+[settings.legal.privacy]
+local = "Your documents stay on this computer. Scripta and the programs it comes with work on them here, and never send them anywhere."
+noTracking = "Scripta collects no usage data, has no analytics and no account, and sets no tracking cookies."
+onRequest = "A few features go online only when you use them: timestamping a PDF sends a fingerprint of it (not the document) to the timestamp server you choose, sending for signature through DocuSign uses the account you connect, and signature checks can download trust lists if you switch that on."
+title = "Privacy"
+updates = "To tell you about new versions, Scripta asks GitHub for the latest release when it starts, unless Integra installed it. Like any web request, this shows GitHub your IP address; nothing else is sent."
+webView = "Scripta's window is Microsoft Edge WebView2, part of Windows, which follows your Windows privacy settings."
 
 [settings.licenses]
-backendDescription = "Licenses for backend dependencies bundled with this server."
-backendLabel = "Backend Licenses"
-backendTitle = "Backend 3rd Party Licenses"
-empty = "No dependencies found."
-frontendDescription = "Licenses for frontend dependencies bundled into the release build."
-frontendLabel = "Frontend Licenses"
-frontendTitle = "Frontend 3rd Party Licenses"
+backendDescription = "Licenses for the Java libraries Scripta's engine is built with."
+backendLabel = "Engine libraries"
+backendTitle = "Engine libraries"
+empty = "No libraries listed."
+frontendDescription = "Licenses for the JavaScript libraries Scripta's window is built with."
+frontendLabel = "Window libraries"
+frontendTitle = "Window libraries"
 license = "License"
-listDescription = "The list is shown directly in the UI from the release bundle or backend endpoint."
-listTitle = "Bundled dependencies"
-loadError = "Failed to load third-party licenses"
-module = "Module"
+listDescription = "Each library's name, version and license."
+listTitle = "Libraries"
+loadError = "Couldn't load the list of licenses"
+module = "Library"
 version = "Version"
 
 [settings.licensingAnalytics]
@@ -8529,6 +8546,30 @@ requiresEnterprise = "Requires Enterprise license"
 people = "People"
 teams = "Teams"
 title = "Workspace"
+
+[settings.build]
+description = "The version, the commit it was built from, and what's new."
+whatsNew = "What's new in this version"
+
+[settings.bundled]
+description = "LibreOffice, Tesseract, Ghostscript and the other programs installed with Scripta, with their licenses."
+label = "Programs included"
+note = "Each runs as a separate program under its own license. Their license texts are installed with them, in the runtime and tools folders inside Scripta's install folder."
+program = "Program"
+source = "Source"
+
+[settings.bundled.use]
+calibre = "Converts e-books"
+dotnet = "Runs Scripta's window"
+ghostscript = "Compresses and converts PDFs"
+imagemagick = "Converts images"
+java = "Runs Scripta's engine"
+libreoffice = "Converts to and from Office documents"
+poppler = "Converts PDFs to HTML and images"
+python = "Runs image and OCR helpers"
+qpdf = "Repairs and optimizes PDFs"
+tesseract = "Recognizes text in scans"
+weasyprint = "Converts web pages and Markdown to PDF"
 
 [sharedSign]
 disabledBody = "Collaborative signing isn't enabled on this server."

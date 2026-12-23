@@ -282,6 +282,10 @@ jobs:
           $share = Join-Path $bin.Parent.FullName "share"
           if (Test-Path $share) { Copy-Item $share "$tools/poppler/share" -Recurse -Force }
           & "$tools/poppler/bin/pdftohtml.exe" -v
+          # The Windows build ships no licence text; the GPL asks for one beside the program.
+          foreach ($name in "COPYING", "COPYING3") {
+            Invoke-WebRequest "https://gitlab.freedesktop.org/poppler/poppler/-/raw/master/$name" -OutFile "$tools/poppler/$name.txt"
+          }
           Write-Host "Bundled Poppler"
 
           $assets = gh release view --repo Kozea/WeasyPrint --json assets --jq '.assets[].name'
@@ -301,6 +305,9 @@ jobs:
           }
           & "$tools/weasyprint/weasyprint.exe" --version
           if ($LASTEXITCODE -ne 0) { throw "bundled WeasyPrint does not run" }
+          # Nor does WeasyPrint's; its BSD licence asks for the text with the program.
+          $tag = gh release view --repo Kozea/WeasyPrint --json tagName --jq .tagName
+          Invoke-WebRequest "https://raw.githubusercontent.com/Kozea/WeasyPrint/$tag/LICENSE" -OutFile "$tools/weasyprint/LICENSE.txt"
 
       # The embeddable Python is relocatable; site-packages is switched on so pip can add the
       # packages the scripts in app/core/src/main/resources/static/python and OCRmyPDF need.

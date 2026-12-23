@@ -12,6 +12,7 @@ import type { NavKey } from "@app/components/shared/config/types";
 export const BASE_SECTION_ALIASES: Partial<Record<string, NavKey>> = {
   help: "about",
   legal: "about",
+  bundledPrograms: "about",
   backendThirdPartyLicenses: "about",
   frontendThirdPartyLicenses: "about",
   adminAiGeneral: "adminAi",
