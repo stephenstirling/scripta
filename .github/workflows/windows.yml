@@ -63,9 +63,10 @@ jobs:
         with:
           node-version: "24"
 
+      # The exact SDK, since it decides which .NET runtime Scripta.exe carries (installer/bundled-programs.json).
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: "10.0.405"
 
       # The frontend build is driven through Task, which the Gradle build calls.
       - name: Install Task
@@ -131,6 +132,8 @@ jobs:
 
           # The window app. Self-contained, so the PC needs no .NET; WebView2 ships with Windows 11
           # and current Windows 10.
+          $pinnedSdk = (Get-Content installer/bundled-programs.json -Raw | ConvertFrom-Json).programs.dotnet.sdk
+          if ((dotnet --version) -ne $pinnedSdk) { throw ".NET SDK $(dotnet --version) is not the pinned $pinnedSdk" }
           dotnet publish launcher/Scripta/Scripta.csproj -c Release -r win-x64 --self-contained true `
             -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$version -o launcher-out
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
@@ -304,30 +307,26 @@ jobs:
       # version by itself.
       - name: Bundle Python with OpenCV and OCRmyPDF
         shell: pwsh
-        env:
-          PYTHON_VERSION: "3.14.11"
-          PYTHON_SHA256: "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
-          PIP_VERSION: "26.3.1"
-          PIP_SHA256: "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
         run: |
+          . ./installer/Test-PinnedVersion.ps1
           $dest = "packaged/Scripta/tools/python"
-          $zip = Join-Path $env:RUNNER_TEMP "python-embed.zip"
-          Invoke-WebRequest "https://www.python.org/ftp/python/$env:PYTHON_VERSION/python-$env:PYTHON_VERSION-embed-amd64.zip" -OutFile $zip
-          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $env:PYTHON_SHA256) { throw "Python $env:PYTHON_VERSION doesn't match its pinned SHA-256" }
-          Expand-Archive $zip -DestinationPath $dest -Force
+          Expand-Archive (./installer/Get-Pinned.ps1 -Id python) -DestinationPath $dest -Force
+          Test-PinnedVersion python (& "$dest/python.exe" --version)
           $pth = Get-ChildItem "$dest/python*._pth" | Select-Object -First 1
           (Get-Content $pth.FullName) -replace '^#\s*import site', 'import site' | Set-Content $pth.FullName -Encoding ascii
           Add-Content $pth.FullName "Lib\site-packages" -Encoding ascii
           # pip from its pinned wheel. The embeddable Python ignores the script's folder, so pip can't run from inside
           # the wheel; it is pure Python, so unpacking it into site-packages installs it.
-          $pipWheel = Join-Path $env:RUNNER_TEMP "pip-$env:PIP_VERSION.zip"
-          Invoke-WebRequest "https://files.pythonhosted.org/packages/py3/p/pip/pip-$env:PIP_VERSION-py3-none-any.whl" -OutFile $pipWheel
-          if ((Get-FileHash $pipWheel -Algorithm SHA256).Hash -ne $env:PIP_SHA256) { throw "pip $env:PIP_VERSION doesn't match its pinned SHA-256" }
+          # Expand-Archive only takes .zip, which a wheel is.
+          $pipWheel = Join-Path $env:RUNNER_TEMP "pip.zip"
+          Copy-Item (./installer/Get-Pinned.ps1 -Id pip -Group build_tools) $pipWheel -Force
           Expand-Archive $pipWheel -DestinationPath "$dest/Lib/site-packages" -Force
           & "$dest/python.exe" -m pip --version
           if ($LASTEXITCODE -ne 0) { throw "pip could not be installed" }
           & "$dest/python.exe" -m pip install --no-warn-script-location --disable-pip-version-check --require-hashes --only-binary=:all: -r installer/python-requirements.txt
           if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
+          # The exact versions, for anyone who wants to check them (tools\README.txt points here).
+          Copy-Item installer/python-requirements.txt "$dest/requirements.txt"
 
           # pip's ocrmypdf.exe has this runner's path baked in, so Scripta calls this instead.
           Set-Content -Path "$dest/ocrmypdf.cmd" -Value '@"%~dp0python.exe" -m ocrmypdf %*' -Encoding ascii

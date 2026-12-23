@@ -26,8 +26,8 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "dotnet",
-    version: "8",
-    name: ".NET 8 runtime and WebView2 loader",
+    version: "10.0.16",
+    name: ".NET 10 runtime and WebView2 loader",
     use: "Runs Scripta's window",
     licence: "MIT; BSD-3-Clause",
     source: "https://github.com/dotnet/runtime",
@@ -98,7 +98,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "python",
-    version: "3.12.10",
+    version: "3.14.11",
     name: "Python, OpenCV, NumPy, Pillow, pdf2image, OCRmyPDF",
     use: "Runs image and OCR helpers",
     licence: "PSF, Apache-2.0, BSD, HPND, MIT, MPL-2.0",

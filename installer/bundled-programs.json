@@ -7,6 +7,12 @@
       "url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jdk25.0.5.1-win_x64.zip",
       "sha256": "01c1c4cfe8c0e04a22a46d3cd1ddd18b9db9fb2a1b0a88ffd90e0aa57420845e"
     },
+    "dotnet": {
+      "version": "10.0.16",
+      "label": ".NET 10.0.16 (SDK 10.0.405), WebView2 SDK 1.0.4402.50",
+      "sdk": "10.0.405",
+      "note": "Built into Scripta.exe by the pinned SDK; NuGet checks the runtime packs' signatures."
+    },
     "tesseract": {
       "version": "5.5.6",
       "label": "5.5.6 (Windows build 5.5.6.20261219)",
@@ -64,6 +70,12 @@
       "version": "70.0",
       "url": "https://github.com/Kozea/WeasyPrint/releases/download/v70.0/weasyprint-windows-onedir.zip",
       "sha256": "ab1151f210b4e6bb7aa7a79e91a67e8ddb760094c107bfda55241b6aaefe7d53"
+    },
+    "python": {
+      "version": "3.14.11",
+      "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+      "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964",
+      "packages": "installer/python-requirements.txt, each pinned with its SHA-256"
     }
   },
   "build_tools": {
@@ -76,6 +88,11 @@
       "version": "6.7.4",
       "url": "https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe",
       "sha256": "a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c"
+    },
+    "pip": {
+      "version": "26.3.1",
+      "url": "https://files.pythonhosted.org/packages/py3/p/pip/pip-26.3.1-py3-none-any.whl",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
     }
   }
 }
