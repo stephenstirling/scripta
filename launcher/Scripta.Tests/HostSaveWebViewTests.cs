@@ -9,7 +9,7 @@ namespace Scripta.Tests;
 /// <summary>
 /// The page's side of saving, through a real WebView2: a page POSTs a document to the launcher, which writes it with
 /// <see cref="SafeSave"/>. The window is off-screen and never takes focus, and everything lives in a temporary folder.
-/// The dialog paths (Save as, Open) need a person and aren't covered here.
+/// Save as is answered by the test in place of a person; Windows' dialog itself isn't shown.
 /// </summary>
 public sealed class HostSaveWebViewTests : IDisposable
 {
@@ -76,6 +76,55 @@ public sealed class HostSaveWebViewTests : IDisposable
     });
 
     [Fact]
+    public void Cancelling_Save_as_writes_nothing() => InWebView(async (page, _) =>
+    {
+        var path = Document();
+        var reply = await page.Save(new { mode = "saveAs", name = "report compressed.pdf", path }, "%PDF-1.7 smaller");
+
+        Assert.Equal("cancelled", reply.GetProperty("status").GetString());
+        Assert.Equal(new[] { path }, Directory.GetFiles(_docs));
+        Assert.Equal("%PDF-1.7 original", File.ReadAllText(path));
+        Assert.False(File.Exists(Path.Combine(_root, "last-folder.txt")));
+    }, chooseSaveAs: _ => null);
+
+    [Fact]
+    public void Save_as_onto_a_read_only_file_is_refused_and_leaves_it_alone()
+    {
+        var path = Document();
+        File.SetAttributes(path, FileAttributes.ReadOnly);
+        InWebView(async (page, _) =>
+        {
+            var reply = await page.Save(new { mode = "saveAs", name = "report.pdf" }, "%PDF-1.7 edited");
+
+            Assert.Equal("refused", reply.GetProperty("status").GetString());
+            Assert.Equal("readOnly", reply.GetProperty("reason").GetString());
+            Assert.Equal("%PDF-1.7 original", File.ReadAllText(path));
+            Assert.Equal(new[] { path }, Directory.GetFiles(_docs));
+        }, chooseSaveAs: _ => path);
+    }
+
+    [Fact]
+    public void Save_as_starts_in_the_last_folder_used()
+    {
+        var asked = new List<SaveAsQuestion>();
+        var elsewhere = Directory.CreateDirectory(Path.Combine(_root, "elsewhere")).FullName;
+        InWebView(async (page, _) =>
+        {
+            var original = Document();
+            await page.Save(new { mode = "saveAs", name = "first.pdf", path = original }, "%PDF-1.7 one");
+            await page.Save(new { mode = "saveAs", name = "second.pdf" }, "%PDF-1.7 two");
+        }, chooseSaveAs: question =>
+        {
+            asked.Add(question);
+            return Path.Combine(elsewhere, question.Name);
+        });
+
+        Assert.Equal(new[] { _docs, elsewhere }, asked.Select(question => question.Folder));
+        Assert.Equal(new[] { "first.pdf", "second.pdf" }, asked.Select(question => question.Name));
+        Assert.Equal("%PDF-1.7 two", File.ReadAllText(Path.Combine(elsewhere, "second.pdf")));
+    }
+
+    [Fact]
     public void A_file_opened_through_the_launcher_comes_with_its_path_and_time() => InWebView(async (page, files) =>
     {
         var path = Document();
@@ -95,7 +144,7 @@ public sealed class HostSaveWebViewTests : IDisposable
     });
 
     /// <summary>Runs <paramref name="test"/> against a page on its own origin, with the launcher's saving attached.</summary>
-    private void InWebView(Func<Page, HostFiles, Task> test)
+    private void InWebView(Func<Page, HostFiles, Task> test, Func<SaveAsQuestion, string?>? chooseSaveAs = null)
     {
         Exception? failure = null;
         var thread = new Thread(() =>
@@ -112,7 +161,8 @@ public sealed class HostSaveWebViewTests : IDisposable
                     var core = web.CoreWebView2;
                     var files = new HostFiles(form);
                     files.Attach(core, _ => true);
-                    new HostSave(form, files, _root, addRecent: _ => { }).Attach(core, _ => true);
+                    new HostSave(form, files, _root, addRecent: _ => { },
+                        chooseSaveAs: chooseSaveAs ?? (_ => throw new InvalidOperationException("Save as wasn't expected"))).Attach(core, _ => true);
                     core.SetVirtualHostNameToFolderMapping("harness.test", _root, CoreWebView2HostResourceAccessKind.Allow);
                     var loaded = new TaskCompletionSource();
                     core.NavigationCompleted += (_, _) => loaded.TrySetResult();

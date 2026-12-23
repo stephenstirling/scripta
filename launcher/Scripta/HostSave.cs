@@ -32,15 +32,20 @@ internal sealed class HostSave
     private readonly string _folderFile;
     private readonly HashSet<string> _saved = new(StringComparer.OrdinalIgnoreCase);
     private readonly Action<string> _addRecent;
+    private readonly Func<SaveAsQuestion, string?> _chooseSaveAs;
     private CoreWebView2? _core;
 
     /// <param name="addRecent">Lists a saved or opened file in Windows' recent documents; tests pass one that doesn't.</param>
-    public HostSave(Form owner, HostFiles files, string dataDir, Action<string>? addRecent = null)
+    /// <param name="chooseSaveAs">Answers Save as with a path, or null for Cancel; Windows' dialog unless a test
+    /// stands in for the person.</param>
+    public HostSave(Form owner, HostFiles files, string dataDir, Action<string>? addRecent = null,
+        Func<SaveAsQuestion, string?>? chooseSaveAs = null)
     {
         _owner = owner;
         _files = files;
         _folderFile = Path.Combine(dataDir, "last-folder.txt");
         _addRecent = addRecent ?? RecentDocuments.Add;
+        _chooseSaveAs = chooseSaveAs ?? ShowSaveAsDialog;
     }
 
     public void Attach(CoreWebView2 core, Func<string, bool> isPageAddress)
@@ -121,23 +126,29 @@ internal sealed class HostSave
         return new { status = "saved", path, modified = outcome.Modified };
     }
 
-    /// <summary>Windows' Save as dialog, starting in the last folder used. Null when cancelled.</summary>
+    /// <summary>Save as, starting in the last folder used. Null when cancelled.</summary>
     private string? AskSaveAs(string name, string? currentPath)
     {
-        var extension = Path.GetExtension(name);
+        var folder = LastFolder() ?? FolderOf(currentPath) ??
+                     Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+        var chosen = _chooseSaveAs(new SaveAsQuestion(folder, Path.GetFileName(name)));
+        if (chosen is not null) RememberFolder(chosen);
+        return chosen;
+    }
+
+    private string? ShowSaveAsDialog(SaveAsQuestion question)
+    {
+        var extension = Path.GetExtension(question.Name);
         using var dialog = new SaveFileDialog
         {
-            FileName = Path.GetFileName(name),
-            InitialDirectory = LastFolder() ?? FolderOf(currentPath) ??
-                               Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+            FileName = question.Name,
+            InitialDirectory = question.Folder,
             Filter = FilterFor(extension) + "|All files (*.*)|*.*",
             DefaultExt = extension.TrimStart('.'),
             AddExtension = true,
             OverwritePrompt = true,
         };
-        if (dialog.ShowDialog(_owner) != DialogResult.OK) return null;
-        RememberFolder(dialog.FileName);
-        return dialog.FileName;
+        return dialog.ShowDialog(_owner) == DialogResult.OK ? dialog.FileName : null;
     }
 
     private void OnMessage(string json)
@@ -323,3 +334,6 @@ internal sealed record SaveRequest(string Mode, string Name, string? Path, long?
         }
     }
 }
+
+/// <summary>What Save as offers: the folder it opens in and the name it suggests.</summary>
+internal sealed record SaveAsQuestion(string Folder, string Name);

@@ -197,3 +197,22 @@ test("cancelling a refused save writes nothing", async ({ page }) => {
   expect(launcher.saves).toHaveLength(1);
   await expect(page.getByText(/^Saved to/)).toHaveCount(0);
 });
+
+test("cancelling Save as writes nothing, and the next Ctrl+S asks again", async ({ page }) => {
+  const launcher = await fakeLauncher(page);
+  await home(page);
+  await page.locator('input[type="file"]').first().setInputFiles(SAMPLE_PDF);
+  await viewerShows(page);
+
+  launcher.replies.push({ status: "cancelled" });
+  await page.keyboard.press("Control+s");
+  await expect.poll(() => launcher.saves.length).toBe(1);
+  await page.waitForTimeout(500);
+  await expect(page.getByText(/^Saved to/)).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Couldn't save" })).toHaveCount(0);
+
+  await page.keyboard.press("Control+s");
+  await expect.poll(() => launcher.saves.length).toBe(2);
+  expect(launcher.saves[1]).toMatchObject({ mode: "saveAs", name: "sample.pdf" });
+  expect(launcher.downloads).toEqual([]);
+});
