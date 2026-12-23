@@ -1,6 +1,6 @@
 // Renders every bitmap copy of Scripta's logo from the one drawing, src/core/assets/brand/scripta-logo.svg: the
 // app's icon (launcher/Scripta/Scripta.ico, which the installer, shortcuts and file types use too), the Explorer
-// menu's package logo, the favicons, web-app icons and Windows tiles, the picture stamped on certificate signatures,
+// the favicons, web-app icons and Windows tiles, the picture stamped on certificate signatures,
 // and the lockup on link previews, including the mark already drawn into each tool's preview card. SVG copies of the
 // mark are edited by hand; this only makes the bitmaps.
 //
@@ -139,7 +139,7 @@ const write = (file, bytes) => {
 };
 
 write(at("launcher/Scripta/Scripta.ico"), await icoOf([16, 20, 24, 32, 40, 48, 64, 96, 128, 256]));
-write(at("launcher/ScriptaShell/Identity/Scripta.png"), await png(150));
+write(at("launcher/Scripta/Scripta.png"), await png(150));
 
 const engineStatic = "app/core/src/main/resources/static";
 write(at(engineStatic, "favicon.ico"), await icoOf([16, 32, 48]));
