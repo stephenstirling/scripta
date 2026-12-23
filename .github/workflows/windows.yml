@@ -30,7 +30,6 @@ concurrency:
 
 env:
   SCRIPTA_FLAVOR: core
-  TASK_VERSION: "3.54.0"
 
 jobs:
   build:
@@ -43,27 +42,38 @@ jobs:
 
       - uses: actions/checkout@v5
 
+      # Every program the package ships, the JDK its runtime is cut from included, is pinned to one exact file in
+      # installer/bundled-programs.json; Get-Pinned.ps1 refuses a download whose SHA-256 differs.
+      - name: Get the pinned JDK
+        id: jdk
+        shell: pwsh
+        run: |
+          $zip = ./installer/Get-Pinned.ps1 -Id java
+          "file=$zip" | Out-File -Append -Encoding utf8 $env:GITHUB_OUTPUT
+
       - uses: actions/setup-java@v5
         with:
           # Zulu ships the jmods that jlink needs to build a trimmed runtime; Temurin 25 does not.
-          distribution: zulu
-          java-version: "25"
+          distribution: jdkfile
+          jdkFile: ${{ steps.jdk.outputs.file }}
+          java-version: "25.0.5"
+          architecture: x64
 
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
 
+      # The exact SDK, since it decides which .NET runtime Scripta.exe carries (installer/bundled-programs.json).
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "10.0.x"
+          dotnet-version: "10.0.405"
 
       # The frontend build is driven through Task, which the Gradle build calls.
       - name: Install Task
         shell: pwsh
         run: |
-          $zip = Join-Path $env:RUNNER_TEMP "task.zip"
+          $zip = ./installer/Get-Pinned.ps1 -Id task -Group build_tools
           $dir = Join-Path $env:RUNNER_TEMP "task"
-          Invoke-WebRequest "https://github.com/go-task/task/releases/download/v$env:TASK_VERSION/task_windows_amd64.zip" -OutFile $zip
           Expand-Archive $zip -DestinationPath $dir
           $dir | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
 
@@ -116,10 +126,19 @@ jobs:
             Copy-Item $env:JAVA_HOME runtime -Recurse
           }
           Write-Host "Runtime: $([math]::Round((Get-ChildItem runtime -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
+          . ./installer/Test-PinnedVersion.ps1
+          Test-PinnedVersion java ((& runtime/bin/java.exe -version 2>&1) -join " ")
           Move-Item runtime packaged/Scripta/runtime
 
           # The window app. Self-contained, so the PC needs no .NET; WebView2 ships with Windows 11
           # and current Windows 10.
+          $pinnedSdk = (Get-Content installer/bundled-programs.json -Raw | ConvertFrom-Json).programs.dotnet.sdk
+          # The runner has newer SDKs too, and dotnet picks the newest unless global.json names one. Only this build
+          # pins it, so a developer's newer SDK still works.
+          $global = Get-Content global.json -Raw | ConvertFrom-Json
+          $global | Add-Member -NotePropertyName sdk -NotePropertyValue @{ version = $pinnedSdk; rollForward = "disable" } -Force
+          $global | ConvertTo-Json -Depth 5 | Set-Content global.json -Encoding utf8
+          if ((dotnet --version) -ne $pinnedSdk) { throw ".NET SDK $(dotnet --version) is not the pinned $pinnedSdk" }
           dotnet publish launcher/Scripta/Scripta.csproj -c Release -r win-x64 --self-contained true `
             -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$version -o launcher-out
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
@@ -128,76 +147,43 @@ jobs:
           Copy-Item launcher/Scripta/ScriptaPdf.ico packaged/Scripta/ScriptaPdf.ico
           Write-Host "Scripta.exe: $([math]::Round((Get-Item packaged/Scripta/Scripta.exe).Length / 1MB, 1)) MB"
 
-      # Windows 11's own right-click menu (launcher/ScriptaShell). The add-in is always built and installed;
-      # Windows only loads it through the signed identity package, made when the signing secrets exist. Without
-      # them the release still has the classic menu under "Show more options".
-      - name: Build the Windows 11 menu add-in
-        shell: pwsh
-        env:
-          PFX_BASE64: ${{ secrets.SCRIPTA_SIGNING_PFX_BASE64 }}
-          SCRIPTA_PFX_PASSWORD: ${{ secrets.SCRIPTA_SIGNING_PFX_PASSWORD }}
-        run: |
-          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -property installationPath
-          & "$vs\MSBuild\Current\Bin\MSBuild.exe" launcher/ScriptaShell/ScriptaShell.vcxproj /m /p:Configuration=Release /p:Platform=x64 "/p:OutDir=$PWD\shell-out\"
-          if ($LASTEXITCODE -ne 0) { throw "Building ScriptaShell.dll failed" }
-          Copy-Item shell-out/ScriptaShell.dll packaged/Scripta/ScriptaShell.dll
-          New-Item -ItemType Directory -Force packaged/Scripta/Assets | Out-Null
-          Copy-Item launcher/ScriptaShell/Identity/Scripta.png packaged/Scripta/Assets/Scripta.png
-          Copy-Item launcher/ScriptaShell/Register-ExplorerMenu.ps1 packaged/Scripta/Register-ExplorerMenu.ps1
-
-          if (-not $env:PFX_BASE64 -or -not $env:SCRIPTA_PFX_PASSWORD) {
-            Write-Host "No signing secrets: the Windows 11 menu stays under Show more options in this build."
-            exit 0
-          }
-          $pfx = Join-Path $env:RUNNER_TEMP 'scripta-signing.pfx'
-          [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_BASE64))
-          try {
-            ./launcher/ScriptaShell/Build-IdentityPackage.ps1 -Version $env:APP_VERSION -ExternalRoot packaged/Scripta `
-              -PfxPath $pfx -OutPath packaged/Scripta/Scripta.Identity.msix
-            # The public half, which the installer trusts so Windows accepts the package (installer/Scripta.iss).
-            $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($pfx, $env:SCRIPTA_PFX_PASSWORD)
-            [IO.File]::WriteAllBytes("packaged/Scripta/Scripta-signing.cer", $certificate.Export([System.Security.Cryptography.X509Certificates.X509ContentType]::Cert))
-            Write-Host "Signing certificate thumbprint: $($certificate.Thumbprint)"
-          } finally {
-            Remove-Item $pfx -Force
-          }
-
       # The window app cannot extend PATH, so the engine finds this copy through scripta.tools-path.
       - name: Bundle Tesseract
         shell: pwsh
         run: |
-          choco install tesseract -y --no-progress
-          $src = "C:\Program Files\Tesseract-OCR"
-          if (-not (Test-Path "$src\tesseract.exe")) { throw "tesseract.exe not found in $src" }
+          . ./installer/Test-PinnedVersion.ps1
+          $setup = ./installer/Get-Pinned.ps1 -Id tesseract
+          $src = Join-Path $env:RUNNER_TEMP "tesseract-install"
+          # NSIS wants /D last and unquoted.
+          $p = Start-Process $setup -ArgumentList "/S", "/D=$src" -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or -not (Test-Path "$src\tesseract.exe")) { throw "Installing Tesseract failed ($($p.ExitCode))" }
           $dest = "packaged/Scripta/tools/tesseract"
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
           Copy-Item "$src\*" $dest -Recurse -Force -Exclude "unins*","*.url"
           $tessdata = Join-Path $dest "tessdata"
           New-Item -ItemType Directory -Force -Path $tessdata | Out-Null
           foreach ($lang in "eng","osd","deu","fra","spa","ita","por","nld") {
-            Invoke-WebRequest "https://github.com/tesseract-ocr/tessdata_fast/raw/main/$lang.traineddata" -OutFile (Join-Path $tessdata "$lang.traineddata")
+            Copy-Item (./installer/Get-Pinned.ps1 -Id tessdata -Name $lang) (Join-Path $tessdata "$lang.traineddata")
           }
-          & "$dest/tesseract.exe" --version
-          if ($LASTEXITCODE -ne 0) { throw "bundled tesseract does not run" }
+          Test-PinnedVersion tesseract (& "$dest/tesseract.exe" --version 2>&1 | Select-Object -First 1)
           & "$dest/tesseract.exe" --list-langs
           Write-Host "Bundled Tesseract: $([math]::Round((Get-ChildItem $dest -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
 
-      # Installed with Chocolatey on the runner, then copied into the package, which runs them
-      # from there. Each copy is run once from its new place, so a broken copy fails the build.
+      # Each is installed or unpacked into a scratch folder on the runner from its pinned file, then copied into the
+      # package, which runs them from there. Each copy is run once from its new place and must report the pinned
+      # version, so a broken or different copy fails the build.
       - name: Bundle Ghostscript, qpdf, ImageMagick and Calibre
         shell: pwsh
         run: |
-          choco install ghostscript qpdf imagemagick.app calibre -y --no-progress
-          if ($LASTEXITCODE -ne 0) { throw "choco install failed" }
+          . ./installer/Test-PinnedVersion.ps1
           $tools = "packaged/Scripta/tools"
+          $root = Join-Path $env:RUNNER_TEMP "tool-installs"
 
-          # Finds $exe under $roots (newest first), skipping Chocolatey's shims, and copies the
-          # whole install: $levelsUp 1 when the exe sits in a bin folder, 0 when at the top.
-          function Copy-Tool($roots, $exe, $levelsUp, $dest) {
-            $found = Get-ChildItem $roots -Recurse -Filter $exe -ErrorAction SilentlyContinue |
-              Where-Object { $_.FullName -notmatch '\\chocolatey\\bin\\' } |
-              Sort-Object FullName -Descending | Select-Object -First 1
-            if (-not $found) { throw "$exe not found after install" }
+          # Finds $exe under $from and copies the whole install: $levelsUp 1 when the exe sits in a bin folder, 0
+          # when at the top.
+          function Copy-Tool($from, $exe, $levelsUp, $dest) {
+            $found = Get-ChildItem $from -Recurse -Filter $exe -ErrorAction SilentlyContinue | Select-Object -First 1
+            if (-not $found) { throw "$exe not found in $from" }
             $src = $found.Directory
             for ($i = 0; $i -lt $levelsUp; $i++) { $src = $src.Parent }
             New-Item -ItemType Directory -Force -Path $dest | Out-Null
@@ -205,43 +191,41 @@ jobs:
             Write-Host "$dest <- $($src.FullName): $([math]::Round((Get-ChildItem $dest -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
           }
 
-          Copy-Tool "C:\Program Files\gs" "gswin64c.exe" 1 "$tools/ghostscript"
-          & "$tools/ghostscript/bin/gswin64c.exe" -v
-          if ($LASTEXITCODE -ne 0) { throw "bundled Ghostscript does not run" }
+          # Unpacked with 7-Zip rather than run: its installer also installs the Visual C++ runtime, which never
+          # finishes on the runner. The program folders come out as they would be installed.
+          & "C:\Program Files\7-Zip\7z.exe" x (./installer/Get-Pinned.ps1 -Id ghostscript) "-o$root\ghostscript" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "Unpacking Ghostscript failed" }
+          New-Item -ItemType Directory -Force "$tools/ghostscript" | Out-Null
+          foreach ($part in "bin", "doc", "examples", "iccprofiles", "lib", "Resource") {
+            Copy-Item "$root\ghostscript\$part" "$tools/ghostscript/$part" -Recurse -Force
+          }
+          Test-PinnedVersion ghostscript (& "$tools/ghostscript/bin/gswin64c.exe" --version)
+          # The AGPL asks for its text beside the program; taken from the same release's tag.
+          Invoke-WebRequest "https://raw.githubusercontent.com/ArtifexSoftware/ghostpdl/ghostpdl-$((Get-Content installer/bundled-programs.json -Raw | ConvertFrom-Json).programs.ghostscript.version)/LICENSE" -OutFile "$tools/ghostscript/LICENSE.txt"
 
-          Copy-Tool "C:\ProgramData\chocolatey\lib\qpdf", "C:\Program Files\qpdf*" "qpdf.exe" 1 "$tools/qpdf"
-          & "$tools/qpdf/bin/qpdf.exe" --version
-          if ($LASTEXITCODE -ne 0) { throw "bundled qpdf does not run" }
+          Expand-Archive (./installer/Get-Pinned.ps1 -Id qpdf) -DestinationPath "$root\qpdf"
+          Copy-Tool "$root\qpdf" "qpdf.exe" 1 "$tools/qpdf"
+          Test-PinnedVersion qpdf (& "$tools/qpdf/bin/qpdf.exe" --version | Select-Object -First 1)
 
-          Copy-Tool "C:\Program Files\ImageMagick*" "magick.exe" 0 "$tools/imagemagick"
-          & "$tools/imagemagick/magick.exe" -version
-          if ($LASTEXITCODE -ne 0) { throw "bundled ImageMagick does not run" }
+          $p = Start-Process (./installer/Get-Pinned.ps1 -Id imagemagick) -Wait -PassThru `
+            -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/NOICONS", "/DIR=`"$root\imagemagick`""
+          if ($p.ExitCode -ne 0) { throw "Installing ImageMagick failed ($($p.ExitCode))" }
+          Copy-Tool "$root\imagemagick" "magick.exe" 0 "$tools/imagemagick"
+          Test-PinnedVersion imagemagick (& "$tools/imagemagick/magick.exe" -version | Select-Object -First 1)
 
-          Copy-Tool "C:\Program Files\Calibre2" "ebook-convert.exe" 0 "$tools/calibre"
-          & "$tools/calibre/ebook-convert.exe" --version
-          if ($LASTEXITCODE -ne 0) { throw "bundled Calibre does not run" }
+          # An administrative install only unpacks the files, which is all a bundled copy needs.
+          $msi = ./installer/Get-Pinned.ps1 -Id calibre
+          $p = Start-Process msiexec.exe -ArgumentList "/a", "`"$msi`"", "/qn", "TARGETDIR=`"$root\calibre`"" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Unpacking calibre failed ($($p.ExitCode))" }
+          Copy-Tool "$root\calibre" "ebook-convert.exe" 0 "$tools/calibre"
+          Test-PinnedVersion calibre (& "$tools/calibre/ebook-convert.exe" --version | Select-Object -First 1)
 
       - name: Bundle LibreOffice
         shell: pwsh
         run: |
-          # Straight from The Document Foundation's "stable" folder, newest version first. Chocolatey's package
-          # names one exact version, and the download site drops old versions, so it breaks without warning.
-          $base = "https://download.documentfoundation.org/libreoffice/stable"
-          $index = Invoke-WebRequest "$base/" -UseBasicParsing -MaximumRetryCount 5 -RetryIntervalSec 15
-          $versions = [regex]::Matches($index.Content, 'href="(\d+\.\d+\.\d+)/"') |
-            ForEach-Object { [version]$_.Groups[1].Value } | Sort-Object -Descending -Unique
-          if (-not $versions) { throw "No LibreOffice versions listed at $base" }
-          $msi = Join-Path $env:RUNNER_TEMP "libreoffice.msi"
-          $got = $null
-          foreach ($v in $versions) {
-            $url = "$base/$v/win/x86_64/LibreOffice_${v}_Win_x86-64.msi"
-            try {
-              Invoke-WebRequest $url -OutFile $msi -UseBasicParsing -MaximumRetryCount 5 -RetryIntervalSec 15
-              $got = $v; break
-            } catch { Write-Host "LibreOffice $v not downloadable: $($_.Exception.Message)" }
-          }
-          if (-not $got) { throw "Could not download any LibreOffice from $base" }
-          Write-Host "LibreOffice $got"
+          . ./installer/Test-PinnedVersion.ps1
+          # From The Document Foundation's archive, which keeps every version (the "stable" folder drops old ones).
+          $msi = ./installer/Get-Pinned.ps1 -Id libreoffice
 
           # An administrative install only unpacks the files, which is all a bundled copy needs.
           $unpacked = Join-Path $env:RUNNER_TEMP "libreoffice-unpacked"
@@ -252,6 +236,7 @@ jobs:
           $dest = "packaged/Scripta/tools/libreoffice"
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
           Copy-Item "$($soffice.Directory.Parent.FullName)\*" $dest -Recurse -Force
+          Test-PinnedVersion libreoffice (Get-Item "$dest/program/soffice.exe").VersionInfo.ProductVersion
           Write-Host "LibreOffice: $([math]::Round((Get-ChildItem $dest -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
 
           # A real conversion from the bundled copy, with a throwaway profile as Scripta uses.
@@ -264,52 +249,37 @@ jobs:
           if (-not (Test-Path "$work/check.pdf")) { throw "bundled LibreOffice did not convert a file (exit $($p.ExitCode))" }
           Write-Host "Bundled LibreOffice converted a file"
 
-      # Poppler and WeasyPrint publish Windows builds on GitHub; the latest release is used.
       - name: Bundle Poppler and WeasyPrint
         shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
+          . ./installer/Test-PinnedVersion.ps1
+          $pins = (Get-Content installer/bundled-programs.json -Raw | ConvertFrom-Json).programs
           $tools = "packaged/Scripta/tools"
           $dl = Join-Path $env:RUNNER_TEMP "downloads"
           New-Item -ItemType Directory -Force -Path $dl | Out-Null
 
-          gh release download --repo oschwartz10612/poppler-windows --pattern "Release-*.zip" --dir "$dl/poppler" --clobber
-          if ($LASTEXITCODE -ne 0) { throw "Poppler download failed" }
-          Expand-Archive (Get-ChildItem "$dl/poppler/*.zip" | Select-Object -First 1).FullName -DestinationPath "$dl/poppler/x" -Force
-          $bin = (Get-ChildItem "$dl/poppler/x" -Recurse -Filter pdftohtml.exe | Select-Object -First 1).Directory
+          Expand-Archive (./installer/Get-Pinned.ps1 -Id poppler) -DestinationPath "$dl/poppler" -Force
+          $bin = (Get-ChildItem "$dl/poppler" -Recurse -Filter pdftohtml.exe | Select-Object -First 1).Directory
           if (-not $bin) { throw "pdftohtml.exe not in the Poppler download" }
           New-Item -ItemType Directory -Force -Path "$tools/poppler/bin" | Out-Null
           Copy-Item "$($bin.FullName)\*" "$tools/poppler/bin" -Recurse -Force
           $share = Join-Path $bin.Parent.FullName "share"
           if (Test-Path $share) { Copy-Item $share "$tools/poppler/share" -Recurse -Force }
-          & "$tools/poppler/bin/pdftohtml.exe" -v
-          # The Windows build ships no licence text; the GPL asks for one beside the program.
+          Test-PinnedVersion poppler (& "$tools/poppler/bin/pdftohtml.exe" -v 2>&1 | Select-Object -First 1)
+          # The Windows build ships no licence text; the GPL asks for one beside the program. Taken from the same
+          # release's tag.
           foreach ($name in "COPYING", "COPYING3") {
-            Invoke-WebRequest "https://gitlab.freedesktop.org/poppler/poppler/-/raw/master/$name" -OutFile "$tools/poppler/$name.txt"
+            Invoke-WebRequest "https://gitlab.freedesktop.org/poppler/poppler/-/raw/$($pins.poppler.licence_tag)/$name" -OutFile "$tools/poppler/$name.txt"
           }
-          Write-Host "Bundled Poppler"
 
-          $assets = gh release view --repo Kozea/WeasyPrint --json assets --jq '.assets[].name'
-          Write-Host "WeasyPrint release files: $($assets -join ', ')"
-          $asset = $assets | Where-Object { $_ -match '(?i)win' -and $_ -match '(?i)\.(zip|exe)$' } | Select-Object -First 1
-          if (-not $asset) { throw "No Windows build in the latest WeasyPrint release" }
-          gh release download --repo Kozea/WeasyPrint --pattern $asset --dir "$dl/weasyprint" --clobber
-          if ($LASTEXITCODE -ne 0) { throw "WeasyPrint download failed" }
+          Expand-Archive (./installer/Get-Pinned.ps1 -Id weasyprint) -DestinationPath "$dl/weasyprint" -Force
+          $exe = Get-ChildItem "$dl/weasyprint" -Recurse -Filter weasyprint.exe | Select-Object -First 1
+          if (-not $exe) { throw "weasyprint.exe not in the WeasyPrint download" }
           New-Item -ItemType Directory -Force -Path "$tools/weasyprint" | Out-Null
-          if ($asset -match '(?i)\.zip$') {
-            Expand-Archive "$dl/weasyprint/$asset" -DestinationPath "$dl/weasyprint/x" -Force
-            $exe = Get-ChildItem "$dl/weasyprint/x" -Recurse -Filter weasyprint.exe | Select-Object -First 1
-            if (-not $exe) { throw "weasyprint.exe not in $asset" }
-            Copy-Item "$($exe.Directory.FullName)\*" "$tools/weasyprint" -Recurse -Force
-          } else {
-            Copy-Item "$dl/weasyprint/$asset" "$tools/weasyprint/weasyprint.exe" -Force
-          }
-          & "$tools/weasyprint/weasyprint.exe" --version
-          if ($LASTEXITCODE -ne 0) { throw "bundled WeasyPrint does not run" }
+          Copy-Item "$($exe.Directory.FullName)\*" "$tools/weasyprint" -Recurse -Force
+          Test-PinnedVersion weasyprint (& "$tools/weasyprint/weasyprint.exe" --version | Select-Object -First 1)
           # Nor does WeasyPrint's; its BSD licence asks for the text with the program.
-          $tag = gh release view --repo Kozea/WeasyPrint --json tagName --jq .tagName
-          Invoke-WebRequest "https://raw.githubusercontent.com/Kozea/WeasyPrint/$tag/LICENSE" -OutFile "$tools/weasyprint/LICENSE.txt"
+          Invoke-WebRequest "https://raw.githubusercontent.com/Kozea/WeasyPrint/v$($pins.weasyprint.version)/LICENSE" -OutFile "$tools/weasyprint/LICENSE.txt"
 
       # The embeddable Python is relocatable; site-packages is switched on so pip can add the
       # packages the scripts in app/core/src/main/resources/static/python and OCRmyPDF need. Python, pip and every
@@ -317,30 +287,26 @@ jobs:
       # version by itself.
       - name: Bundle Python with OpenCV and OCRmyPDF
         shell: pwsh
-        env:
-          PYTHON_VERSION: "3.14.11"
-          PYTHON_SHA256: "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964"
-          PIP_VERSION: "26.3.1"
-          PIP_SHA256: "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
         run: |
+          . ./installer/Test-PinnedVersion.ps1
           $dest = "packaged/Scripta/tools/python"
-          $zip = Join-Path $env:RUNNER_TEMP "python-embed.zip"
-          Invoke-WebRequest "https://www.python.org/ftp/python/$env:PYTHON_VERSION/python-$env:PYTHON_VERSION-embed-amd64.zip" -OutFile $zip
-          if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne $env:PYTHON_SHA256) { throw "Python $env:PYTHON_VERSION doesn't match its pinned SHA-256" }
-          Expand-Archive $zip -DestinationPath $dest -Force
+          Expand-Archive (./installer/Get-Pinned.ps1 -Id python) -DestinationPath $dest -Force
+          Test-PinnedVersion python (& "$dest/python.exe" --version)
           $pth = Get-ChildItem "$dest/python*._pth" | Select-Object -First 1
           (Get-Content $pth.FullName) -replace '^#\s*import site', 'import site' | Set-Content $pth.FullName -Encoding ascii
           Add-Content $pth.FullName "Lib\site-packages" -Encoding ascii
           # pip from its pinned wheel. The embeddable Python ignores the script's folder, so pip can't run from inside
           # the wheel; it is pure Python, so unpacking it into site-packages installs it.
-          $pipWheel = Join-Path $env:RUNNER_TEMP "pip-$env:PIP_VERSION.zip"
-          Invoke-WebRequest "https://files.pythonhosted.org/packages/py3/p/pip/pip-$env:PIP_VERSION-py3-none-any.whl" -OutFile $pipWheel
-          if ((Get-FileHash $pipWheel -Algorithm SHA256).Hash -ne $env:PIP_SHA256) { throw "pip $env:PIP_VERSION doesn't match its pinned SHA-256" }
+          # Expand-Archive only takes .zip, which a wheel is.
+          $pipWheel = Join-Path $env:RUNNER_TEMP "pip.zip"
+          Copy-Item (./installer/Get-Pinned.ps1 -Id pip -Group build_tools) $pipWheel -Force
           Expand-Archive $pipWheel -DestinationPath "$dest/Lib/site-packages" -Force
           & "$dest/python.exe" -m pip --version
           if ($LASTEXITCODE -ne 0) { throw "pip could not be installed" }
           & "$dest/python.exe" -m pip install --no-warn-script-location --disable-pip-version-check --require-hashes --only-binary=:all: -r installer/python-requirements.txt
           if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
+          # The exact versions, for anyone who wants to check them (tools\README.txt points here).
+          Copy-Item installer/python-requirements.txt "$dest/requirements.txt"
 
           # pip's ocrmypdf.exe has this runner's path baked in, so Scripta calls this instead.
           Set-Content -Path "$dest/ocrmypdf.cmd" -Value '@"%~dp0python.exe" -m ocrmypdf %*' -Encoding ascii
@@ -355,20 +321,23 @@ jobs:
         shell: pwsh
         run: |
           $tools = "packaged/Scripta/tools"
+          $pins = (Get-Content installer/bundled-programs.json -Raw | ConvertFrom-Json).programs
+          function V($id) { $pins.$id.version }
           @"
           Programs bundled with Scripta for Windows. Each is a separate program that Scripta runs; each keeps
           its own licence, found in its folder here. Their source code is available from their projects.
 
-            tesseract    Tesseract OCR          Apache-2.0      https://github.com/tesseract-ocr/tesseract
-            libreoffice  LibreOffice            MPL-2.0         https://www.libreoffice.org/download/source-code/
-            ghostscript  Ghostscript            AGPL-3.0        https://ghostscript.com/releases/gsdnld.html
-            qpdf         qpdf                   Apache-2.0      https://github.com/qpdf/qpdf
-            poppler      Poppler                GPL-2.0/3.0     https://poppler.freedesktop.org/
-            imagemagick  ImageMagick            ImageMagick     https://imagemagick.org/script/license.php
-            calibre      calibre                GPL-3.0         https://github.com/kovidgoyal/calibre
-            weasyprint   WeasyPrint             BSD-3-Clause    https://github.com/Kozea/WeasyPrint
+            tesseract    Tesseract OCR $(V tesseract)    Apache-2.0      https://github.com/tesseract-ocr/tesseract
+            libreoffice  LibreOffice $(V libreoffice)     MPL-2.0         https://www.libreoffice.org/download/source-code/
+            ghostscript  Ghostscript $(V ghostscript)      AGPL-3.0        https://ghostscript.com/releases/gsdnld.html
+            qpdf         qpdf $(V qpdf)              Apache-2.0      https://github.com/qpdf/qpdf
+            poppler      Poppler $(V poppler)          GPL-2.0/3.0     https://poppler.freedesktop.org/
+            imagemagick  ImageMagick $(V imagemagick)     ImageMagick     https://imagemagick.org/script/license.php
+            calibre      calibre $(V calibre)           GPL-3.0         https://github.com/kovidgoyal/calibre
+            weasyprint   WeasyPrint $(V weasyprint)         BSD-3-Clause    https://github.com/Kozea/WeasyPrint
             python       Python, OpenCV, NumPy, Pillow, pdf2image, OCRmyPDF and their dependencies
                          (PSF, Apache-2.0, BSD, HPND, MIT, MPL-2.0)  https://pypi.org/
+                         Exact versions: python\requirements.txt
           "@ | Set-Content "$tools/README.txt" -Encoding utf8
           Get-ChildItem $tools -Directory | ForEach-Object {
             Write-Host ("{0,-12} {1,8} MB" -f $_.Name, [math]::Round((Get-ChildItem $_.FullName -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1))
@@ -416,11 +385,12 @@ jobs:
       - name: Make the installer
         shell: pwsh
         run: |
-          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-          if (-not (Test-Path $iscc)) {
-            choco install innosetup -y --no-progress
-            if ($LASTEXITCODE -ne 0) { throw "Installing Inno Setup failed" }
-          }
+          # The pinned Inno Setup, not whichever the runner image has, so the same setup program comes out every time.
+          $inno = Join-Path $env:RUNNER_TEMP "innosetup"
+          $p = Start-Process (./installer/Get-Pinned.ps1 -Id innosetup -Group build_tools) -Wait -PassThru `
+            -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/NOICONS", "/DIR=`"$inno`""
+          $iscc = Join-Path $inno "ISCC.exe"
+          if ($p.ExitCode -ne 0 -or -not (Test-Path $iscc)) { throw "Installing Inno Setup failed ($($p.ExitCode))" }
           New-Item -ItemType Directory -Force -Path release | Out-Null
           $source = (Resolve-Path "packaged/Scripta").Path
           & $iscc "/DAppVersion=$env:APP_VERSION" "/DSourceDir=$source" installer/Scripta.iss
@@ -437,6 +407,18 @@ jobs:
           Set-TimeZone -Id "AUS Eastern Standard Time"
           $setup = (Get-ChildItem release -Filter "Scripta-*-setup-x64.exe").FullName
           $dir = Join-Path $env:RUNNER_TEMP "Scripta install test"
+          # As if an earlier version had trusted Scripta's own certificate for Windows 11's shorter menu: setup must
+          # remove exactly that certificate from TrustedPeople, and leave any other alone.
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          $oldCer = Join-Path $dir "Scripta-signing.cer"
+          $scriptaCert = New-SelfSignedCertificate -Subject "CN=Scripta install test" -CertStoreLocation Cert:\CurrentUser\My -Type CodeSigningCert
+          Export-Certificate -Cert $scriptaCert -FilePath $oldCer | Out-Null
+          Import-Certificate -FilePath $oldCer -CertStoreLocation Cert:\CurrentUser\TrustedPeople | Out-Null
+          $otherCert = New-SelfSignedCertificate -Subject "CN=Someone else" -CertStoreLocation Cert:\CurrentUser\My -Type CodeSigningCert
+          $otherCer = Join-Path $env:RUNNER_TEMP "other.cer"
+          Export-Certificate -Cert $otherCert -FilePath $otherCer | Out-Null
+          Import-Certificate -FilePath $otherCer -CertStoreLocation Cert:\CurrentUser\TrustedPeople | Out-Null
+
           $p = Start-Process -FilePath $setup -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`"" -PassThru -Wait
           if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; throw "Setup failed with $($p.ExitCode)" }
           $exe = Join-Path $dir "Scripta.exe"
@@ -452,6 +434,22 @@ jobs:
           if (-not $entry) { throw "Scripta is not in Installed apps" }
           if ($entry.DisplayVersion -ne $env:APP_VERSION) { throw "Installed apps shows version $($entry.DisplayVersion)" }
           Write-Host "Installed apps: $($entry.DisplayName) $($entry.DisplayVersion) by $($entry.Publisher)"
+
+          Select-String -Path "$env:RUNNER_TEMP\setup.log" -Pattern "Explorer menu" | ForEach-Object { Write-Host $_.Line }
+          $menuLog = Join-Path $env:LOCALAPPDATA "Scripta\explorer-menu.log"
+          if (Test-Path $menuLog) { Get-Content $menuLog -Tail 5 }
+          $trustedNow = Get-ChildItem Cert:\CurrentUser\TrustedPeople
+          if ($trustedNow | Where-Object Thumbprint -eq $scriptaCert.Thumbprint) { throw "Setup left Scripta's certificate in TrustedPeople" }
+          if (-not ($trustedNow | Where-Object Thumbprint -eq $otherCert.Thumbprint)) { throw "Setup removed a certificate that isn't Scripta's" }
+          if (Test-Path $oldCer) { throw "Setup left the old Scripta-signing.cer behind" }
+          foreach ($leftover in "ScriptaShell.dll", "Scripta.Identity.msix", "Register-ExplorerMenu.ps1") {
+            if (Test-Path (Join-Path $dir $leftover)) { throw "The package still has $leftover" }
+          }
+          # The Appx module only loads in Windows PowerShell.
+          if (powershell.exe -NoProfile -Command "(Get-AppxPackage -Name StephenStirling.Scripta).Name") { throw "A Scripta package is registered" }
+          # The right-click commands are classic ones, under "Show more options" on Windows 11.
+          if (-not (Test-Path "HKCU:\Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCompress")) { throw "No right-click commands for PDFs" }
+          Write-Host "No certificate trusted, Scripta's old one removed, right-click commands registered"
 
           # Windows takes Scripta's icon from Scripta.exe everywhere: the taskbar (through the Start menu entry and its
           # app id), the Start menu, taskbar pins and the PDF file type. So the installed exe must carry the current
@@ -509,6 +507,16 @@ jobs:
         with:
           name: scripta-windows-x64
           path: release/*
+          if-no-files-found: error
+
+      # A build started by hand also keeps the unpacked program for a few days, so it can be tried side by side with
+      # an installed copy, without installing over it.
+      - if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scripta-windows-x64-folder
+          path: packaged/Scripta
+          retention-days: 3
           if-no-files-found: error
 
   release:

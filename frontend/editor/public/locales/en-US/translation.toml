@@ -8560,6 +8560,7 @@ label = "Programs included"
 note = "Each runs as a separate program under its own license. Their license texts are installed with them, in the runtime and tools folders inside Scripta's install folder."
 program = "Program"
 source = "Source"
+version = "Version"
 
 [settings.bundled.use]
 calibre = "Converts e-books"

@@ -1,0 +1,98 @@
+{
+  "_comment": "Every program the Windows package ships, at one exact version. The release build (.github/workflows/windows.yml) downloads each file with installer/Get-Pinned.ps1, which refuses it unless its SHA-256 matches, and checks the version the program reports. Settings > About lists these versions (frontend/editor/src/core/data/bundledPrograms.ts; a unit test keeps the two in step). To update one, change its version, url and sha256 together, taking the SHA-256 from the publisher.",
+  "programs": {
+    "java": {
+      "version": "25.0.5.1",
+      "label": "Azul Zulu 25.38.201 (OpenJDK 25.0.5.1)",
+      "url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jdk25.0.5.1-win_x64.zip",
+      "sha256": "01c1c4cfe8c0e04a22a46d3cd1ddd18b9db9fb2a1b0a88ffd90e0aa57420845e"
+    },
+    "dotnet": {
+      "version": "10.0.16",
+      "label": ".NET 10.0.16 (SDK 10.0.405), WebView2 SDK 1.0.4402.50",
+      "sdk": "10.0.405",
+      "note": "Built into Scripta.exe by the pinned SDK; NuGet checks the runtime packs' signatures."
+    },
+    "tesseract": {
+      "version": "5.5.6",
+      "label": "5.5.6 (Windows build 5.5.6.20261219)",
+      "url": "https://github.com/tesseract-ocr/tesseract/releases/download/5.5.6/tesseract-ocr-w64-setup-5.5.6.20261219.exe",
+      "sha256": "094084a2c183be3b2d834ae5e15a942ebb85695ea164b1364e50d650c931d7e8"
+    },
+    "tessdata": {
+      "version": "87416418657359cb625c412a48b6e1d6d41c29bd",
+      "label": "tessdata_fast, 1 August 2024",
+      "url": "https://github.com/tesseract-ocr/tessdata_fast/raw/87416418657359cb625c412a48b6e1d6d41c29bd/{name}.traineddata",
+      "files": {
+        "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+        "osd": "9cf5d576fcc47564f11265841e5ca839001e7e6f38ff7f7aacf46d15a96b00ff",
+        "deu": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+        "fra": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+        "spa": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+        "ita": "b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827",
+        "por": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb",
+        "nld": "ced0e5e046a84c908a6aa7accbef9a232c4a5d9a8276691b81c6ee64d02963f6"
+      }
+    },
+    "libreoffice": {
+      "version": "26.8.4.1",
+      "url": "https://downloadarchive.documentfoundation.org/libreoffice/old/26.8.4.1/win/x86_64/LibreOffice_26.8.4.1_Win_x86-64.msi",
+      "sha256": "ee44cbdb322e78eb730ccc4f6a3363443f71918b8ac7970dd3297a44da4588db"
+    },
+    "ghostscript": {
+      "version": "10.08.1",
+      "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/gs10081w64.exe",
+      "sha256": "e661bfbbbbbd3935a5b6f26dd5e5856e3b1434288178a1132be1cdd5fc28adb8"
+    },
+    "qpdf": {
+      "version": "12.4.4",
+      "url": "https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4-mingw64.zip",
+      "sha256": "d169daa7986b9da34e336e6f8be10b873f65ae39cf280658f16e168230c00f7f"
+    },
+    "poppler": {
+      "version": "26.09.0",
+      "label": "26.09.0 (Windows build 26.09.0-0)",
+      "url": "https://github.com/oschwartz10612/poppler-windows/releases/download/v26.09.0-0/Release-26.09.0-0.zip",
+      "sha256": "7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0",
+      "licence_tag": "poppler-26.09.0"
+    },
+    "imagemagick": {
+      "version": "7.1.2-38",
+      "url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-38/ImageMagick-7.1.2-38-Q16-HDRI-x64-dll.exe",
+      "sha256": "5bf7381ed9966ea7d2b130e51137a476943bae8f14c13acbfaf0d91726f47d30"
+    },
+    "calibre": {
+      "version": "9.20.0",
+      "url": "https://download.calibre-ebook.com/9.20.0/calibre-64bit-9.20.0.msi",
+      "sha256": "bfc1e32611813f39241e297ad90c174cf80b27cda0003cbde904dbd19e20ca3b"
+    },
+    "weasyprint": {
+      "version": "70.0",
+      "url": "https://github.com/Kozea/WeasyPrint/releases/download/v70.0/weasyprint-windows-onedir.zip",
+      "sha256": "ab1151f210b4e6bb7aa7a79e91a67e8ddb760094c107bfda55241b6aaefe7d53"
+    },
+    "python": {
+      "version": "3.14.11",
+      "url": "https://www.python.org/ftp/python/3.14.11/python-3.14.11-embed-amd64.zip",
+      "sha256": "52b9775fe08eb7344068fb2ea161482cd78fdccbbe921603271cd60aaaec5964",
+      "packages": "installer/python-requirements.txt, each pinned with its SHA-256"
+    }
+  },
+  "build_tools": {
+    "task": {
+      "version": "3.54.0",
+      "url": "https://github.com/go-task/task/releases/download/v3.54.0/task_windows_amd64.zip",
+      "sha256": "837f42f71899ea41d07a47acc81d4d6ea80cb41c68292345f915c656473efcb7"
+    },
+    "innosetup": {
+      "version": "6.7.4",
+      "url": "https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe",
+      "sha256": "a549929319f9120716677c685535ca4671e4b937b5fdc87e2585f32d8eb30e8c"
+    },
+    "pip": {
+      "version": "26.3.1",
+      "url": "https://files.pythonhosted.org/packages/py3/p/pip/pip-26.3.1-py3-none-any.whl",
+      "sha256": "5a08f47025d7d2502ca1434017098ba9ad26ab253cbfde8065aa4accc0d22afb"
+    }
+  }
+}
