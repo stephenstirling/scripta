@@ -87,11 +87,11 @@ export default function WorkbenchBarDesktopActions({
             className="workbench-bar-action-icon"
             onClick={() => onExport(true)}
             disabled={exportDisabled}
-            aria-label={t("workbenchBar.saveAs", "Save As")}
+            aria-label={t("workbenchBar.saveAs", "Save as…")}
           >
             <Icon name={saveAsIconName} size="1rem" />
           </ActionIcon>,
-          tooltipFor(t("workbenchBar.saveAs", "Save As")),
+          tooltipFor(t("workbenchBar.saveAs", "Save as…")),
         )}
 
       {/* Separator: export group | close */}

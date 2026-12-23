@@ -76,7 +76,7 @@ jobs:
       - run: npx vite build editor --mode core
       - run: npx playwright install --with-deps chromium-headless-shell
       # Drags a real pointer in the viewer with each drawing tool, against the build above.
-      - run: npx playwright test --config editor/playwright.config.ts --project=stubbed viewer-drawing-tools viewer-saving
+      - run: npx playwright test --config editor/playwright.config.ts --project=stubbed viewer-drawing-tools viewer-saving tool-results
 
   launcher:
     runs-on: windows-latest

@@ -409,7 +409,7 @@ export default function WorkbenchBar({
   ]);
 
   const downloadTooltip = useMemo(() => {
-    if (currentView === "viewer") return terminology.download;
+    if (currentView === "viewer") return t("workbenchBar.save", "Save");
     if (selectedCount > 0) return terminology.downloadSelected;
     return terminology.downloadAll;
   }, [currentView, selectedCount, t, terminology]);

@@ -5,6 +5,7 @@ import {
   ThumbnailWithMetadata,
 } from "@app/utils/thumbnailUtils";
 import { zipFileService } from "@app/services/zipFileService";
+import { zipNameFor } from "@app/utils/resultNames";
 import { usePreferences } from "@app/contexts/PreferencesContext";
 
 export const useToolResources = () => {
@@ -148,7 +149,7 @@ export const useToolResources = () => {
       // Multiple files - create zip using shared service
       const { zipFile } = await zipFileService.createZipFromFiles(
         files,
-        `${operationType}_results.zip`,
+        zipNameFor(files, operationType),
       );
       const url = URL.createObjectURL(zipFile);
       addBlobUrl(url);
