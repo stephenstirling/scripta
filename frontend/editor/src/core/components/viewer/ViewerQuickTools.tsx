@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ActionIcon } from "@app/ui/ActionIcon";
 import { Icon, type IconName } from "@app/ui/Icon";
 import { Tooltip } from "@app/components/shared/Tooltip";
-import { useAnnotation } from "@app/contexts/AnnotationContext";
+import { useSignature } from "@app/contexts/SignatureContext";
 import { useToolWorkflow } from "@app/contexts/ToolWorkflowContext";
 import type { AnnotationToolId } from "@app/components/viewer/viewerTypes";
 import "@app/components/viewer/ViewerQuickTools.css";
@@ -25,7 +25,8 @@ interface QuickTool {
  */
 export function ViewerQuickTools() {
   const { t } = useTranslation();
-  const { annotationApiRef } = useAnnotation();
+  // The viewer attaches its annotation bridge to this ref (EmbedPdfViewer), as the Annotate tool uses.
+  const { annotationApiRef } = useSignature();
   const { handleToolSelect } = useToolWorkflow();
   const [activeId, setActiveId] = useState<AnnotationToolId>("select");
   const [color, setColor] = useState(SWATCHES[0]);
