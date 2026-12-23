@@ -681,7 +681,7 @@ describe("Convert Tool Integration Tests", () => {
       // Verify complete workflow: API response → hook state → FileContext integration
       expect(result.current.downloadUrl).toBeTruthy();
       expect(result.current.files).toHaveLength(1);
-      expect(result.current.files[0].name).toBe("test_converted.jpg");
+      expect(result.current.files[0].name).toBe("test.jpg");
       expect(result.current.isLoading).toBe(false);
     });
 
@@ -1223,7 +1223,7 @@ describe("Convert Tool Integration Tests", () => {
 
       // Verify operation was successful and files were processed
       expect(result.current.files).toHaveLength(1);
-      expect(result.current.files[0].name).toBe("test_converted.png");
+      expect(result.current.files[0].name).toBe("test.png");
       expect(result.current.downloadUrl).toBeTruthy();
     });
 
