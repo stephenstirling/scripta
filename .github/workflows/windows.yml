@@ -523,8 +523,10 @@ jobs:
           # The person's data, as the last release left it, with a setting changed and a file in the library's store.
           $data = Join-Path $env:LOCALAPPDATA "Scripta"
           $settings = Join-Path $data "configs\settings.yml"
-          (Get-Content $settings -Raw) -replace '(?m)^(\s+defaultLocale:)\s*"[^"]*"', '$1 "de-DE"' | Set-Content $settings -Encoding utf8
-          if ((Get-Content $settings -Raw) -notmatch 'defaultLocale: "de-DE"') { throw "Could not change a setting for the test" }
+          # However the release wrote the value (quoted or not, with a comment or not).
+          $changed = 'defaultLocale:\s*["'']?de-DE'
+          (Get-Content $settings -Raw) -replace '(?m)^(\s+defaultLocale:)[^\r\n]*', '$1 "de-DE"' | Set-Content $settings -Encoding utf8
+          if ((Get-Content $settings -Raw) -notmatch $changed) { throw "Could not change a setting for the test: $((Select-String $settings -Pattern 'defaultLocale').Line)" }
           $port = (Get-Content (Join-Path $data "launcher.json") -Raw | ConvertFrom-Json)
           $library = Join-Path $data "WebView2"
           New-Item -ItemType Directory -Force $library | Out-Null
@@ -557,7 +559,7 @@ jobs:
           $t = Start-Process $exe -ArgumentList "--selftest", "`"$result`"" -PassThru
           if (-not $t.WaitForExit(300000)) { $t.Kill($true) }
           if (-not ((Get-Content $result -Raw) -match "^READY")) { throw "The updated copy did not start: $(Get-Content $result -Raw)" }
-          if ((Get-Content $settings -Raw) -notmatch 'defaultLocale: "de-DE"') { throw "Updating lost a setting" }
+          if ((Get-Content $settings -Raw) -notmatch $changed) { throw "Updating lost a setting: $((Select-String $settings -Pattern 'defaultLocale').Line)" }
           $portAfter = (Get-Content (Join-Path $data "launcher.json") -Raw | ConvertFrom-Json)
           if (($portAfter | ConvertTo-Json -Compress) -ne ($port | ConvertTo-Json -Compress)) { throw "Updating changed the engine's address, which would hide the file library" }
           if (-not (Test-Path (Join-Path $library "update-test-marker.txt")) -or -not (Test-Path $customFile)) { throw "Updating removed the person's data" }
