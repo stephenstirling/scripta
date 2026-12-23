@@ -440,6 +440,27 @@ jobs:
           if ($entry.DisplayVersion -ne $env:APP_VERSION) { throw "Installed apps shows version $($entry.DisplayVersion)" }
           Write-Host "Installed apps: $($entry.DisplayName) $($entry.DisplayVersion) by $($entry.Publisher)"
 
+          # Windows takes Scripta's icon from Scripta.exe everywhere: the taskbar (through the Start menu entry and its
+          # app id), the Start menu, taskbar pins and the PDF file type. So the installed exe must carry the current
+          # logo, those places must point at it, and setup must have refreshed Windows' icon cache.
+          Add-Type -AssemblyName System.Drawing
+          $want = [System.Drawing.Icon]::new((Resolve-Path launcher/Scripta/Scripta.ico).Path, 32, 32).ToBitmap()
+          $got = [System.Drawing.Icon]::ExtractAssociatedIcon($exe).ToBitmap()
+          foreach ($y in 0..31) { foreach ($x in 0..31) {
+            if ($want.GetPixel($x, $y).ToArgb() -ne $got.GetPixel($x, $y).ToArgb()) { throw "The installed Scripta.exe has a different icon from launcher/Scripta/Scripta.ico" }
+          } }
+          $link = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcut)
+          if ($link.TargetPath -ne $exe) { throw "The Start menu entry points at $($link.TargetPath)" }
+          if ($link.IconLocation -notmatch '^(|.*\\Scripta\.exe),0$') { throw "The Start menu entry takes its icon from $($link.IconLocation)" }
+          $shell = (New-Object -ComObject Shell.Application).Namespace((Split-Path $shortcut)).ParseName("Scripta.lnk")
+          $appId = $shell.ExtendedProperty("System.AppUserModel.ID")
+          if ($appId -ne "StephenStirling.Scripta") { throw "The Start menu entry has app id '$appId'" }
+          $fileIcon = (Get-ItemProperty "HKCU:\Software\Classes\Scripta.PDF\DefaultIcon")."(default)"
+          if ($fileIcon -ne "$exe,0") { throw "PDF files take their icon from $fileIcon" }
+          $refresh = Select-String -Path "$env:RUNNER_TEMP\setup.log" -Pattern "Icon cache refreshed|Could not run ie4uinit" | Select-Object -First 1
+          if (-not $refresh) { throw "Setup did not refresh the icon cache" }
+          Write-Host "Icons: exe, Start menu entry ($appId) and PDF file type all use the current logo; $($refresh.Line.Trim())"
+
           $result = Join-Path $env:RUNNER_TEMP "selftest-installed.txt"
           $test = Start-Process -FilePath $exe -ArgumentList "--selftest", "`"$result`"" -PassThru
           if (-not $test.WaitForExit(300000)) { $test.Kill($true) }
