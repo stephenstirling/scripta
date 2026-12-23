@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "@app/ui/Icon";
 import { useAllFiles, useFileActions } from "@app/contexts/FileContext";
 import { useViewer } from "@app/contexts/ViewerContext";
-import { useNavigationActions } from "@app/contexts/NavigationContext";
+import { useNavigationActions, useNavigationState } from "@app/contexts/NavigationContext";
 import { useTitleBarStrip } from "@app/contexts/TitleBarStripContext";
 import { truncateCenter } from "@app/utils/textUtils";
 import { moveTab, stepTab, tabShortcut } from "@app/components/layout/documentTabs";
+import { canSaveThroughHost } from "@app/services/hostSave";
 import type { FileId } from "@app/types/file";
 
 // A drag type of its own: the workbench takes drags carrying "Files", so a tab drag passes it by.
@@ -32,6 +33,8 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
   const { actions: fileActions } = useFileActions();
   const { activeFileId, setActiveFileId } = useViewer();
   const { actions } = useNavigationActions();
+  const { hasUnsavedChanges: viewerHasEdits } = useNavigationState();
+  const tablist = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState<FileId | null>(null);
   const [dropAt, setDropAt] = useState<{ id: FileId; place: "before" | "after" } | null>(null);
 
@@ -73,7 +76,31 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
     return () => window.removeEventListener("keydown", onKeyDown, true);
   }, []);
 
+  // The active tab is always in view: when it changes, when tabs come or go, and when the window narrows.
+  useEffect(() => {
+    const list = tablist.current;
+    if (!list) return;
+    const reveal = () => {
+      const active = list.querySelector<HTMLElement>(".title-bar-tab[data-active]");
+      if (!active) return;
+      const left = active.offsetLeft - list.offsetLeft;
+      const right = left + active.offsetWidth;
+      if (left < list.scrollLeft) list.scrollLeft = left;
+      else if (right > list.scrollLeft + list.clientWidth) list.scrollLeft = right - list.clientWidth;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [currentId, ids.length]);
+
   if (fileStubs.length === 0) return null;
+
+  // Unsaved: changed since the last save, edits in the viewer not yet written into the file, or, in the Windows app,
+  // a document that was never saved to disk (a new PDF, a tool's result).
+  const desktop = canSaveThroughHost();
+  const unsaved = (stub: (typeof fileStubs)[number], selected: boolean) =>
+    stub.isDirty === true || (selected && viewerHasEdits) || (desktop && !stub.localFilePath);
 
   const placeFor = (event: DragEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -95,14 +122,26 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
   };
 
   return createPortal(
-    <div className="title-bar-tabs" role="tablist" aria-label={t("titleBar.documents", "Open documents")}>
+    <div
+      ref={tablist}
+      className="title-bar-tabs"
+      role="tablist"
+      aria-label={t("titleBar.documents", "Open documents")}
+      // The row has no scroll bar; a mouse wheel scrolls it sideways.
+      onWheel={(event) => {
+        if (event.deltaY === 0 || event.currentTarget.scrollWidth <= event.currentTarget.clientWidth) return;
+        event.currentTarget.scrollLeft += event.deltaY;
+      }}
+    >
       {fileStubs.map((stub) => {
         const selected = stub.id === currentId;
+        const changed = unsaved(stub, selected);
         return (
           <div
             key={stub.id}
             className="title-bar-tab"
             data-active={selected || undefined}
+            data-unsaved={changed || undefined}
             data-dragging={dragging === stub.id || undefined}
             data-drop={dropAt?.id === stub.id ? dropAt.place : undefined}
             draggable={fileStubs.length > 1}
@@ -139,6 +178,7 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
               aria-selected={selected}
               className="title-bar-tab__label"
               title={stub.name}
+              aria-description={changed ? t("titleBar.unsaved", "Unsaved changes") : undefined}
               onClick={() => show(stub.id)}
             >
               <Icon name="file" size="0.875rem" />
@@ -162,7 +202,9 @@ function DocumentTabs({ slot }: { slot: HTMLElement }) {
               })}
               onClick={() => void close(stub.id)}
             >
-              <Icon name="x" size="0.75rem" />
+              {/* An unsaved tab shows a dot here; hovering the tab, or focusing the button, shows the close cross. */}
+              {changed && <span className="title-bar-tab__unsaved" aria-hidden="true" />}
+              <Icon name="x" size="0.75rem" className="title-bar-tab__cross" />
             </button>
           </div>
         );
