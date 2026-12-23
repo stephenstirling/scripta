@@ -6,13 +6,9 @@ import React, {
   useState,
   useCallback,
 } from "react";
-import type {
-  AnnotationAPI,
-  AnnotationToolId,
-} from "@app/components/viewer/viewerTypes";
+import type { AnnotationToolId } from "@app/components/viewer/viewerTypes";
 
 interface AnnotationContextValue {
-  annotationApiRef: React.RefObject<AnnotationAPI | null>;
   /** Ref to the panel-level activateAnnotationTool function — updates React state so buttons highlight correctly. Populated by Annotate.tsx. */
   activateAnnotationToolRef: React.RefObject<
     ((toolId: AnnotationToolId) => void) | null
@@ -36,7 +32,6 @@ const AnnotationContext = createContext<AnnotationContextValue | undefined>(
 export const AnnotationProvider: React.FC<{ children: ReactNode }> = ({
   children,
 }) => {
-  const annotationApiRef = useRef<AnnotationAPI>(null);
   const activateAnnotationToolRef = useRef<
     ((toolId: AnnotationToolId) => void) | null
   >(null);
@@ -50,7 +45,6 @@ export const AnnotationProvider: React.FC<{ children: ReactNode }> = ({
   );
 
   const value: AnnotationContextValue = {
-    annotationApiRef,
     activateAnnotationToolRef,
     activeAnnotationToolId,
     setActiveAnnotationToolId,
