@@ -150,7 +150,11 @@ internal sealed class HostSave
             var type = Field(root, "type");
             var path = Field(root, "path");
             if (type == "scripta.openDialog" && Field(root, "requestId") is { } requestId)
-                AnswerOpenDialog(requestId, !root.TryGetProperty("multiple", out var m) || m.ValueKind != JsonValueKind.False);
+            {
+                var multiple = !root.TryGetProperty("multiple", out var m) || m.ValueKind != JsonValueKind.False;
+                // After this callback returns: a modal dialog inside a WebView2 event can re-enter it.
+                _owner.BeginInvoke(new Action(() => AnswerOpenDialog(requestId, multiple)));
+            }
             else if (type == "scripta.openSaved" && path is not null && _saved.Contains(path) && File.Exists(path))
                 Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
             else if (type == "scripta.showSaved" && path is not null && _saved.Contains(path) && File.Exists(path))
