@@ -133,6 +133,11 @@ jobs:
           # The window app. Self-contained, so the PC needs no .NET; WebView2 ships with Windows 11
           # and current Windows 10.
           $pinnedSdk = (Get-Content installer/bundled-programs.json -Raw | ConvertFrom-Json).programs.dotnet.sdk
+          # The runner has newer SDKs too, and dotnet picks the newest unless global.json names one. Only this build
+          # pins it, so a developer's newer SDK still works.
+          $global = Get-Content global.json -Raw | ConvertFrom-Json
+          $global | Add-Member -NotePropertyName sdk -NotePropertyValue @{ version = $pinnedSdk; rollForward = "disable" } -Force
+          $global | ConvertTo-Json -Depth 5 | Set-Content global.json -Encoding utf8
           if ((dotnet --version) -ne $pinnedSdk) { throw ".NET SDK $(dotnet --version) is not the pinned $pinnedSdk" }
           dotnet publish launcher/Scripta/Scripta.csproj -c Release -r win-x64 --self-contained true `
             -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$version -o launcher-out
