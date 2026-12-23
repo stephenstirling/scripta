@@ -428,7 +428,8 @@ jobs:
           foreach ($leftover in "ScriptaShell.dll", "Scripta.Identity.msix", "Register-ExplorerMenu.ps1") {
             if (Test-Path (Join-Path $dir $leftover)) { throw "The package still has $leftover" }
           }
-          if (Get-AppxPackage -Name "StephenStirling.Scripta") { throw "A Scripta package is registered" }
+          # The Appx module only loads in Windows PowerShell.
+          if (powershell.exe -NoProfile -Command "(Get-AppxPackage -Name StephenStirling.Scripta).Name") { throw "A Scripta package is registered" }
           # The right-click commands are classic ones, under "Show more options" on Windows 11.
           if (-not (Test-Path "HKCU:\Software\Classes\SystemFileAssociations\.pdf\shell\ScriptaCompress")) { throw "No right-click commands for PDFs" }
           Write-Host "No certificate trusted, Scripta's old one removed, right-click commands registered"
