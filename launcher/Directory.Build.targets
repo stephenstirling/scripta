@@ -1,0 +1,9 @@
+<Project>
+  <!-- The WebView2 package also references its WPF control, which Scripta (a WinForms app) never uses and whose
+       WindowsBase clashes with .NET 10's. Every project here gets the package, the tests through the app. -->
+  <Target Name="DropWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+</Project>
