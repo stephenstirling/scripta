@@ -9,7 +9,7 @@ namespace Scripta.Launcher;
 /// message whose urls serve each file's bytes from a made-up host that only this window answers.
 ///
 /// Contract with frontend/editor/src/core/hooks/useOpenFilesFromHost.ts, which must stay in step: the page posts
-/// <c>{"type":"scripta.ready"}</c>; this sends <c>{"type":"scripta.openFiles","mode":&lt;a file action&gt;,"files":[{"name","url"}]}</c>
+/// <c>{"type":"scripta.ready"}</c>; this sends <c>{"type":"scripta.openFiles","mode":&lt;a file action&gt;,"files":[{"name","url","path","modified"}]}</c>
 /// for <see cref="FileRequest.Actions"/> that take files, and <c>{"type":"scripta.hostAction","action":"scan"}</c>.
 /// UI thread only, except <see cref="Add"/> and <see cref="Publish"/>.
 /// </summary>
@@ -116,10 +116,19 @@ internal sealed class HostFiles
         while (_outbox.TryDequeue(out var json)) _core.PostWebMessageAsJson(json);
     }
 
-    private string Message(string mode, string[] paths)
+    private string Message(string mode, string[] paths) =>
+        JsonSerializer.Serialize(new { type = "scripta.openFiles", mode, files = paths.Select(Describe).ToArray() });
+
+    /// <summary>
+    /// What the page needs to open <paramref name="path"/> and later save it back: a url serving its bytes, and the
+    /// path and last-write time (Unix milliseconds) that <see cref="SafeSave"/> checks at the next save.
+    /// </summary>
+    public object Describe(string path)
     {
-        var files = paths.Select(path => new { name = Path.GetFileName(path), url = Publish(path) }).ToArray();
-        return JsonSerializer.Serialize(new { type = "scripta.openFiles", mode, files });
+        long modified = 0;
+        try { modified = SafeSave.ModifiedOf(path); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        return new { name = Path.GetFileName(path), url = Publish(path), path, modified };
     }
 
     private CoreWebView2WebResourceResponse Serve(CoreWebView2 core, string uri)
