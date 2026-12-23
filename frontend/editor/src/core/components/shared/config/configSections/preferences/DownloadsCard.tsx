@@ -1,12 +1,12 @@
 import { useEffect, useId, useState } from "react";
-import { NumberInput, Switch } from "@mantine/core";
+import { NumberInput, Switch, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { usePreferences } from "@app/contexts/PreferencesContext";
 import { SettingsRow } from "@app/components/shared/config/SettingsRow";
 
 const DEFAULT_AUTO_UNZIP_FILE_LIMIT = 4;
 
-/** What happens to ZIPs the API hands back. Automations are unaffected. */
+/** How saving works, and what happens to ZIPs a tool gives back. Automations are unaffected. */
 export function DownloadsCard() {
   const { t } = useTranslation();
   const labelIds = useId();
@@ -23,13 +23,19 @@ export function DownloadsCard() {
 
   return (
     <div className="settings-group">
+      <Text size="sm" c="dimmed" mb="sm">
+        {t(
+          "settings.saving.howItWorks",
+          "Save (Ctrl+S) writes over the file you opened. Save as, new documents and a tool's results ask where to save, starting in the last folder you used.",
+        )}
+      </Text>
       <SettingsRow
         id="setting-auto-unzip"
         labelId={autoUnzipLabelId}
-        label={t("settings.general.autoUnzip", "Auto-unzip API responses")}
+        label={t("settings.saving.unpackZips", "Unpack ZIP files from tools")}
         description={t(
-          "settings.general.autoUnzipTooltip",
-          "Automatically extract ZIP files returned from API operations. Disable to keep ZIP files intact. This does not affect automation workflows.",
+          "settings.saving.unpackZipsDescription",
+          "When a tool gives back several files in a ZIP, open them as separate files. Turn off to keep the ZIP as it is. Automations are unaffected.",
         )}
       >
         <Switch
@@ -43,13 +49,10 @@ export function DownloadsCard() {
       <SettingsRow
         id="setting-auto-unzip-file-limit"
         labelId={autoUnzipLimitLabelId}
-        label={t(
-          "settings.general.autoUnzipFileLimit",
-          "Auto-unzip file limit",
-        )}
+        label={t("settings.saving.unpackLimit", "Unpack up to")}
         description={t(
-          "settings.general.autoUnzipFileLimitTooltip",
-          "Only unzip if the ZIP contains this many files or fewer. Set higher to extract larger ZIPs.",
+          "settings.saving.unpackLimitDescription",
+          "Only unpack a ZIP with this many files or fewer; a bigger one stays a ZIP.",
         )}
       >
         <NumberInput

@@ -45,7 +45,10 @@ import {
 } from "@app/components/policies/policyRunStore";
 import { downloadFileWithPolicy as downloadFile } from "@app/services/exportWithPolicy";
 import { enforceExportPolicies } from "@app/services/policyExport";
-import { downloadFile as downloadRaw } from "@app/services/downloadService";
+import {
+  downloadFile as downloadRaw,
+  linkToSaved,
+} from "@app/services/downloadService";
 import { alert as showAlert } from "@app/components/toast";
 import {
   WorkbenchBarButtonConfig,
@@ -281,14 +284,11 @@ export default function WorkbenchBar({
             // Stub name, not File.name: a rename only writes the stub.
             filename: stub?.name ?? fileToExport.name,
             localPath: forceNewFile ? undefined : stub?.localFilePath,
+            localModified: stub?.diskSyncedModifiedMs,
             fileId: stub?.id,
           });
-          if (!forceNewFile && !result.cancelled && stub && result.savedPath) {
-            fileActions.updateScriptaFileStub(stub.id, {
-              localFilePath: stub.localFilePath ?? result.savedPath,
-              isDirty: false,
-            });
-          }
+          const link = linkToSaved(result);
+          if (stub && link) fileActions.updateScriptaFileStub(stub.id, link);
         } catch (error) {
           console.error("[WorkbenchBar] Failed to export viewer file:", error);
         }
@@ -340,15 +340,11 @@ export default function WorkbenchBar({
             // Stub name, not File.name: a rename only writes the stub.
             filename: stub?.name ?? file.name,
             localPath: forceNewFile ? undefined : stub?.localFilePath,
+            localModified: stub?.diskSyncedModifiedMs,
             fileId: stub?.id,
           });
-          if (result.cancelled) continue;
-          if (!forceNewFile && stub && result.savedPath) {
-            fileActions.updateScriptaFileStub(stub.id, {
-              localFilePath: stub.localFilePath ?? result.savedPath,
-              isDirty: false,
-            });
-          }
+          const link = linkToSaved(result);
+          if (stub && link) fileActions.updateScriptaFileStub(stub.id, link);
         } catch (error) {
           console.error(
             "[WorkbenchBar] Failed to export file:",

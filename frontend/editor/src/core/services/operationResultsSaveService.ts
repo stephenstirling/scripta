@@ -8,7 +8,8 @@ export interface OperationSaveContext {
   outputFileIds?: string[] | null;
   getFile: (fileId: FileId) => File | undefined;
   getStub: (fileId: FileId) => ScriptaFileStub | undefined;
-  markSaved: (fileId: FileId, savedPath?: string) => void;
+  /** Called for each output once saved, to link its record to the saved file. */
+  markSaved: (fileId: FileId, result: DownloadResult) => void;
 }
 
 export async function saveOperationResults(
@@ -24,7 +25,7 @@ export async function saveOperationResults(
 
   if (context.outputFileIds && result.savedPath) {
     for (const fileId of context.outputFileIds) {
-      context.markSaved(fileId as FileId, result.savedPath);
+      context.markSaved(fileId as FileId, result);
     }
   }
 

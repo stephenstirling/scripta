@@ -10,7 +10,7 @@ namespace Scripta.Launcher;
 /// control, shown before the engine is up (see <see cref="PageFiles"/>). The window never navigates away from the
 /// engine's own address; links to other sites open in the browser.
 ///
-/// Besides <see cref="HostFiles"/> and <see cref="HostScanner"/>, the page may post
+/// Besides <see cref="HostFiles"/>, <see cref="HostScanner"/> and <see cref="HostSave"/>, the page may post
 /// <c>{"type":"scripta.theme","dark":bool}</c> (the title bar follows it) and
 /// <c>{"type":"scripta.notify","title","body"}</c> (a Windows notification, shown only while the window isn't in use)
 /// and <c>{"type":"scripta.printer","requestId","action":"status"|"add"|"remove"}</c>, answered with
@@ -36,6 +36,7 @@ internal sealed class MainForm : Form
     private readonly PageFiles _pages = new(Engine.JarPath);
     private readonly HostFiles _files;
     private readonly HostScanner _scanner;
+    private readonly HostSave _save;
     private readonly OpenTimer? _timer;
     private bool _dark = TitleBar.SystemPrefersDark();
     private bool _closing;
@@ -47,6 +48,7 @@ internal sealed class MainForm : Form
         _timer = timer;
         _files = new HostFiles(this);
         _scanner = new HostScanner(this, _files);
+        _save = new HostSave(this, _files, _engine.DataDir);
         Text = "Scripta";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         MinimumSize = new Size(900, 600);
@@ -140,6 +142,7 @@ internal sealed class MainForm : Form
             ConfigureWebView(_web.CoreWebView2);
             _files.Attach(_web.CoreWebView2, IsEngineAddress);
             _scanner.Attach(_web.CoreWebView2, IsEngineAddress);
+            _save.Attach(_web.CoreWebView2, IsEngineAddress);
             _web.CoreWebView2.WebMessageReceived += (_, e) =>
             {
                 if (IsEngineAddress(e.Source)) OnPageMessage(e.WebMessageAsJson);

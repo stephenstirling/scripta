@@ -76,7 +76,17 @@ jobs:
       - run: npx vite build editor --mode core
       - run: npx playwright install --with-deps chromium-headless-shell
       # Drags a real pointer in the viewer with each drawing tool, against the build above.
-      - run: npx playwright test --config editor/playwright.config.ts --project=stubbed viewer-drawing-tools
+      - run: npx playwright test --config editor/playwright.config.ts --project=stubbed viewer-drawing-tools viewer-saving
+
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      # Saving: the original survives every failed save, and refusals are reported.
+      - run: dotnet test launcher/Scripta.Tests --nologo
 
   windows-pdfx:
     runs-on: windows-latest

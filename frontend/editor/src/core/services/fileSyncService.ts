@@ -291,7 +291,7 @@ export async function reconcileServerFiles(
             ),
       body: i18n.t(
         "fileSync.pullFailed.body",
-        "Showing only files cached in this browser. Refresh to retry once the connection is back.",
+        "Showing only the files kept on this computer. Try again once the connection is back.",
       ),
       expandable: false,
       durationMs: 5000,

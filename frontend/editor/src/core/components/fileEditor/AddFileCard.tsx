@@ -34,7 +34,7 @@ const AddFileCard = ({ onFilesSelected }: AddFileCardProps) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const moreOptionsLabel = t(
     "fileEditor.addCard.moreOptions",
-    "More upload options",
+    "More ways to open files",
   );
 
   const openComputerFiles = async () => {
@@ -79,7 +79,7 @@ const AddFileCard = ({ onFilesSelected }: AddFileCardProps) => {
                 leftSection={<Icon name="upload" size="1rem" />}
                 onClick={() => void openComputerFiles()}
               >
-                {t("fileEditor.addCard.fromComputer", "Upload from computer")}
+                {t("fileEditor.addCard.fromComputer", "Open from computer")}
               </Menu.Item>
             </Menu.Dropdown>
           </Menu>

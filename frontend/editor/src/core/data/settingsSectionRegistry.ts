@@ -72,9 +72,9 @@ export const SETTINGS_SECTION_REGISTRY: SettingsSectionEntry[] = [
   },
   {
     key: "downloads",
-    labelKey: "settings.preferences.downloads",
-    labelFallback: "Downloads",
-    keywords: ["download", "zip", "unzip", "extract"],
+    labelKey: "settings.preferences.saving",
+    labelFallback: "Saving",
+    keywords: ["save", "save as", "folder", "download", "zip", "unzip", "extract"],
     groupLabelKey: "settings.preferences.title",
     groupLabelFallback: "Preferences",
   },

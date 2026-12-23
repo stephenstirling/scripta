@@ -82,7 +82,7 @@ const DocuSignSentList = ({ refreshKey, connected }: DocuSignSentListProps) => {
             e,
             t(
               "docuSign.sent.downloadFailed",
-              "Could not download the signed copy.",
+              "Couldn't save the signed copy.",
             ),
           ),
         );

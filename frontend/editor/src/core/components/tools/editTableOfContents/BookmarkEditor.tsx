@@ -4,6 +4,7 @@ import {
   Badge,
   Flex,
   Group,
+  Modal,
   NumberInput,
   Paper,
   Stack,
@@ -170,14 +171,12 @@ export default function BookmarkEditor({
     );
   };
 
-  const handleRemove = (id: string) => {
-    const confirmation = t(
-      "editTableOfContents.editor.confirmRemove",
-      "Remove this bookmark and all of its children?",
-    );
-    if (window.confirm(confirmation)) {
-      onChange(removeFromTree(getLatestTree(), id));
-    }
+  // Asked in Scripta's own dialog: a browser confirm() is titled with the page's address.
+  const [removingId, setRemovingId] = useState<string | null>(null);
+  const handleRemove = (id: string) => setRemovingId(id);
+  const confirmRemove = () => {
+    if (removingId) onChange(removeFromTree(getLatestTree(), removingId));
+    setRemovingId(null);
   };
 
   const handleAddChild = (parentId: string) => {
@@ -457,6 +456,30 @@ export default function BookmarkEditor({
           {bookmarks.map((bookmark) => renderBookmark(bookmark))}
         </Stack>
       )}
+      <Modal
+        opened={removingId !== null}
+        onClose={() => setRemovingId(null)}
+        title={t("editTableOfContents.editor.actions.remove", "Remove bookmark")}
+        centered
+        size="auto"
+      >
+        <Stack gap="md">
+          <Text size="md">
+            {t(
+              "editTableOfContents.editor.confirmRemove",
+              "Remove this bookmark and all of its children?",
+            )}
+          </Text>
+          <Group justify="flex-end" gap="sm">
+            <Button variant="secondary" onClick={() => setRemovingId(null)}>
+              {t("cancel", "Cancel")}
+            </Button>
+            <Button accent="danger" onClick={confirmRemove}>
+              {t("editTableOfContents.editor.actions.removeConfirm", "Remove")}
+            </Button>
+          </Group>
+        </Stack>
+      </Modal>
     </Stack>
   );
 }

@@ -72,6 +72,18 @@ import {
   ResponseHandler,
 } from "@app/hooks/tools/shared/toolOperationTypes";
 
+/** A tool's output keeps its version history but not the original's file: Save goes through Save as. */
+function unlinkFromOriginal(stub: ScriptaFileStub): ScriptaFileStub {
+  const {
+    localFilePath: _path,
+    diskSyncedModifiedMs: _modified,
+    diskSyncedSize: _size,
+    isDirty: _dirty,
+    ...rest
+  } = stub;
+  return rest;
+}
+
 export {
   ToolType,
   defineSingleFileTool,
@@ -558,9 +570,8 @@ export const useToolOperation = <TParams>(
           if (isVersionOp) {
             // Output is a modified version of the input — link it to the input's version chain.
             // The input is removed from the workbench and replaced in-place by the output.
-            const downloadLocalPath =
-              selectors.getScriptaFileStub(validFiles[0].fileId)
-                ?.localFilePath ?? null;
+            // A tool's result is a new document: saving it asks where, and never writes over the original.
+            const downloadLocalPath = null;
 
             const newToolOperation: ToolOperation = {
               toolId: config.operationType,
@@ -587,14 +598,16 @@ export const useToolOperation = <TParams>(
                 thumbnails,
                 processedFileMetadataArray,
                 (file, thumbnail, metadata, index) =>
-                  createChildStub(
-                    successInputStubs[index] ||
-                      inputScriptaFileStubs[index] ||
-                      inputScriptaFileStubs[0],
-                    newToolOperation,
-                    file,
-                    metadata?.thumbnailUrl || thumbnail,
-                    metadata,
+                  unlinkFromOriginal(
+                    createChildStub(
+                      successInputStubs[index] ||
+                        inputScriptaFileStubs[index] ||
+                        inputScriptaFileStubs[0],
+                      newToolOperation,
+                      file,
+                      metadata?.thumbnailUrl || thumbnail,
+                      metadata,
+                    ),
                   ),
               );
 
@@ -620,18 +633,6 @@ export const useToolOperation = <TParams>(
 
             // Notify on desktop when processing completes
             await notifyPdfProcessingComplete(outputFileIds.length);
-
-            // Carry the desktop save path forward so the output can be saved back to the same file
-            if (toConsumeInputIds.length === 1 && outputFileIds.length === 1) {
-              const inputStub = selectors.getScriptaFileStub(
-                toConsumeInputIds[0],
-              );
-              if (inputStub?.localFilePath) {
-                fileActions.updateScriptaFileStub(outputFileIds[0], {
-                  localFilePath: inputStub.localFilePath,
-                });
-              }
-            }
 
             actions.setDownloadInfo(
               downloadInfo.url,

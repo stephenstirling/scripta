@@ -11,8 +11,10 @@ import { Tooltip } from "@app/components/shared/Tooltip";
 import { useFileActionTerminology } from "@app/hooks/useFileActionTerminology";
 import { useFileActionIcons } from "@app/hooks/useFileActionIcons";
 import { saveOperationResults } from "@app/services/operationResultsSaveService";
+import { linkToSaved } from "@app/services/downloadService";
 import { useFileActions, useFileSelectors } from "@app/contexts/FileContext";
 import i18n from "@app/i18n";
+import { alert } from "@app/components/toast";
 
 /**
  * Nearest scrolling ancestor - in the right rail that is the tool panel's
@@ -84,18 +86,22 @@ function ReviewStepContent<TParams = unknown>({
         outputFileIds: operation.outputFileIds,
         getFile: (fileId) => selectors.getFile(fileId),
         getStub: (fileId) => selectors.getScriptaFileStub(fileId),
-        markSaved: (fileId, savedPath) => {
-          const stub = selectors.getScriptaFileStub(fileId);
-          fileActions.updateScriptaFileStub(fileId, {
-            localFilePath: stub?.localFilePath ?? savedPath,
-            isDirty: false,
-          });
+        markSaved: (fileId, result) => {
+          // One saved file can only stand for one output; a ZIP of several links none of them.
+          const link = operation.outputFileIds?.length === 1 ? linkToSaved(result) : null;
+          if (link) fileActions.updateScriptaFileStub(fileId, link);
         },
       });
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       console.error("[ReviewToolStep] Failed to download file:", message);
-      alert(`Failed to download file: ${message}`);
+      alert({
+        alertType: "error",
+        title: i18n.t("saving.failedTitle", "Couldn't save the file"),
+        body: message,
+        expandable: false,
+        durationMs: 8000,
+      });
     }
   };
 

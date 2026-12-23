@@ -1,10 +1,11 @@
 import { FileId, ScriptaFileStub } from "@app/types/fileContext";
+import { hostOriginOf } from "@app/services/hostFileOrigins";
 
 // Seam for settling a stored record against wherever it came from. Core owns
 // when a record is reconciled - on open, and when a source reports a change -
-// and nothing about what "current" means. The no-ops here are the answer
-// wherever IndexedDB is the only truth, which is every build but the desktop
-// app.
+// and nothing about what "current" means. Records are never reconciled here:
+// the stored copy is what opens. A file the Windows launcher opened does keep
+// its path and last-write time, which is all Save needs to write back to it.
 
 /** The workbench access a reconciler needs to settle a record in place. */
 export interface ReconcilePort {
@@ -39,9 +40,13 @@ export interface OpenDecision {
  *  describe the record's source rather than its content. Null where a record
  *  has no source and the stored copy is written whole. */
 export function persistedSourceFields(
-  _updates: Partial<ScriptaFileStub>,
+  updates: Partial<ScriptaFileStub>,
 ): Partial<ScriptaFileStub> | null {
-  return null;
+  const fields: Partial<ScriptaFileStub> = {};
+  if ("localFilePath" in updates) fields.localFilePath = updates.localFilePath;
+  if ("diskSyncedModifiedMs" in updates)
+    fields.diskSyncedModifiedMs = updates.diskSyncedModifiedMs;
+  return Object.keys(fields).length > 0 ? fields : null;
 }
 
 /** Source-link fields a derived file inherits from the file it was made from,
@@ -53,11 +58,14 @@ export function inheritedSourceLink(
 }
 
 /** Fields recording the source a newly added file was read from.
- * Empty where files have no source outside the app. */
+ * Empty for a file that didn't come from the launcher (dropped, pasted, made). */
 export async function sourceLinkForNewFile(
-  _file: File,
+  file: File,
 ): Promise<Partial<ScriptaFileStub>> {
-  return {};
+  const origin = hostOriginOf(file);
+  return origin
+    ? { localFilePath: origin.path, diskSyncedModifiedMs: origin.modified }
+    : {};
 }
 
 /** Settle one stored record against its source before the workbench serves it. */

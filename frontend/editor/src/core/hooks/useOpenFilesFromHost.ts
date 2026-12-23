@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
 import { alert } from "@app/components/toast";
 import { webViewHost } from "@app/services/webViewHost";
+import { readHostFile, type HostFile } from "@app/services/hostFileOrigins";
 import { isOpenFilesMode, useOpenFiles, type OpenFilesMode } from "@app/hooks/useOpenFiles";
 import { stripBasePath } from "@app/constants/app";
 import { DOCS_PATH } from "@app/routes/docsRoute";
@@ -14,13 +15,10 @@ import { EDITOR_BASENAME } from "@app/routes/editorBasename";
  * never send one.
  *
  * Contract with launcher/Scripta/HostFiles.cs, which must stay in step with it: once listening, the page posts
- * `{ type: "scripta.ready" }`; the host then sends `{ type: "scripta.openFiles", mode, files: [{ name, url }] }`,
- * where each url serves that file's bytes to this page only, or `{ type: "scripta.hostAction", action: "scan" }`.
+ * `{ type: "scripta.ready" }`; the host then sends `{ type: "scripta.openFiles", mode, files: [{ name, url, path, modified }] }`,
+ * where each url serves that file's bytes to this page only and path and modified let Save write back to it, or `{ type: "scripta.hostAction", action: "scan" }`.
  */
-export interface HostFile {
-  name: string;
-  url: string;
-}
+export type { HostFile } from "@app/services/hostFileOrigins";
 
 export interface OpenFilesRequest {
   type: "scripta.openFiles";
@@ -43,15 +41,6 @@ export function isOpenFilesRequest(data: unknown): data is OpenFilesRequest {
     Array.isArray(request.files) &&
     request.files.every((file) => typeof file?.name === "string" && typeof file?.url === "string")
   );
-}
-
-async function download(file: HostFile): Promise<File> {
-  const response = await fetch(file.url);
-  if (!response.ok) throw new Error(`${file.name}: ${response.status}`);
-  const blob = await response.blob();
-  // The host labels only PDFs and pictures; anything else is recognised by its name.
-  const type = blob.type === "application/octet-stream" ? "" : blob.type;
-  return new File([blob], file.name, { type });
 }
 
 /**
@@ -77,7 +66,7 @@ export function useOpenFilesFromHost(): { scanRequested: boolean; closeScan: () 
 
   const openRef = useRef<(request: OpenFilesRequest) => Promise<void>>(async () => {});
   openRef.current = async (request) => {
-    const results = await Promise.allSettled(request.files.map(download));
+    const results = await Promise.allSettled(request.files.map(readHostFile));
     const files = results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : []));
     const failed = results.length - files.length;
     if (failed > 0) {

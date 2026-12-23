@@ -32,7 +32,7 @@ export async function downloadFileFromStorage(
   await downloadFileWithPolicy({
     data: scriptaFile,
     filename: scriptaFile.name,
-    localPath: file.localFilePath,
+    // A copy from the library or the version history: Save as asks where, so the original is never written over.
     fileId: file.id,
   });
 }

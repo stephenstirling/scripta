@@ -437,7 +437,7 @@ export function FilesPageProvider({ children }: { children: React.ReactNode }) {
           folders.setError(
             t(
               "filesPage.moveIntoVirtualCloudSkipped",
-              "{{count}} server file(s) were left in place. Server files can't live in browser-only folders.",
+              "{{count}} server file(s) were left in place. Server files can't live in folders kept only in Scripta.",
               { count: cloudFiles.length },
             ),
           );

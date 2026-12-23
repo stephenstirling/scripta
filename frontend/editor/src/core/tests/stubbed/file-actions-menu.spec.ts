@@ -35,18 +35,18 @@ test("the kebab lists the file's actions under its full name", async ({
   await expect(
     menu.getByRole("menuitem", { name: "Close viewer" }),
   ).toBeVisible();
-  await expect(menu.getByRole("menuitem", { name: "Download" })).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Save a copy…" })).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Rename" })).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Duplicate" })).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Delete" })).toBeVisible();
 });
 
-test("Download saves the file under its current name", async ({ page }) => {
+test("Save a copy saves the file under its current name", async ({ page }) => {
   await uploadFiles(page, SAMPLE);
   await openKebab(page);
 
   const download = page.waitForEvent("download");
-  await page.getByRole("menuitem", { name: "Download" }).click();
+  await page.getByRole("menuitem", { name: "Save a copy…" }).click();
   expect((await download).suggestedFilename()).toBe("sample.pdf");
 });
 
@@ -128,7 +128,7 @@ test("Recents offers file actions and adds browser files to the library", async 
     menu.getByRole("menuitem", { name: /Add to Scripta library/ }),
   ).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Move to…" })).toHaveCount(0);
-  await expect(menu.getByRole("menuitem", { name: "Download" })).toBeVisible();
+  await expect(menu.getByRole("menuitem", { name: "Save a copy…" })).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Rename" })).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Duplicate" })).toBeVisible();
   await expect(menu.getByRole("menuitem", { name: "Delete" })).toBeVisible();
@@ -140,7 +140,7 @@ test("Recents Download saves the file under its current name", async ({
   await openCardKebab(page);
 
   const download = page.waitForEvent("download");
-  await page.getByRole("menuitem", { name: "Download" }).click();
+  await page.getByRole("menuitem", { name: "Save a copy…" }).click();
   expect((await download).suggestedFilename()).toBe("sample.pdf");
 });
 
