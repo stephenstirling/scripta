@@ -53,9 +53,9 @@ jobs:
         with:
           node-version: "24"
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: "8.0.x"
+          dotnet-version: "10.0.x"
 
       # The frontend build is driven through Task, which the Gradle build calls.
       - name: Install Task

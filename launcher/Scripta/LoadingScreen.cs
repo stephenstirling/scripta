@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace Scripta.Launcher;
 
 /// <summary>
@@ -32,6 +34,7 @@ internal sealed class LoadingScreen : Control
         Dark = false;
     }
 
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public bool Dark
     {
         get => _dark;
@@ -43,6 +46,7 @@ internal sealed class LoadingScreen : Control
         }
     }
 
+    [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
     public string Status
     {
         get => _status;
