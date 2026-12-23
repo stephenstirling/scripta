@@ -108,6 +108,29 @@
   border-color: var(--c-border-strong);
 }
 
+/* Document tabs. The active tab has the toolbar row's colour and joins it; the row behind the other tabs is darker, so
+   the active one reads as the front sheet. It is also marked without colour: a line in the accent colour along its
+   top, and bolder text. Inactive text stays at 4.5:1 or more against the darker row (tab-strip.spec.ts checks both
+   themes). */
+.title-bar-strip {
+  --tab-row-bg: color-mix(in srgb, var(--c-chrome) 88%, var(--p-black, #000));
+  --tab-hover-bg: color-mix(in srgb, var(--c-chrome) 94%, var(--p-black, #000));
+  --tab-text: color-mix(in srgb, var(--c-text) 78%, var(--tab-row-bg));
+  --tab-accent: var(--c-accent-fg, var(--c-primary));
+}
+
+[data-mantine-color-scheme="dark"] .title-bar-strip,
+[data-theme="dark"] .title-bar-strip,
+html[data-app-theme="midnight"] .title-bar-strip {
+  --tab-row-bg: color-mix(in srgb, var(--c-chrome) 55%, var(--p-black, #000));
+  --tab-hover-bg: color-mix(in srgb, var(--c-chrome) 78%, var(--p-black, #000));
+  --tab-text: color-mix(in srgb, var(--c-text) 72%, var(--tab-row-bg));
+}
+
+.title-bar-row--tabs {
+  background: var(--tab-row-bg);
+}
+
 .title-bar-tabs {
   display: flex;
   align-items: flex-end;
@@ -119,21 +142,35 @@
 }
 
 .title-bar-tab {
+  position: relative;
   display: flex;
   align-items: center;
   flex-shrink: 0;
   height: 2rem;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
-  color: var(--c-text-muted);
+  color: var(--tab-text);
 }
 
 .title-bar-tab:hover {
-  background: var(--c-hover);
+  background: var(--tab-hover-bg);
+  color: var(--c-text);
 }
 
 .title-bar-tab[data-active] {
-  background: var(--c-surface-raised);
+  background: var(--c-chrome);
   color: var(--c-text);
+  font-weight: 600;
+}
+
+/* The accent line along the active tab's top edge. */
+.title-bar-tab[data-active]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--tab-accent);
+  pointer-events: none;
 }
 
 .title-bar-tab[data-dragging] {
@@ -160,7 +197,14 @@
   color: inherit;
   font: inherit;
   font-size: 0.8125rem;
+  white-space: nowrap;
   cursor: pointer;
+}
+
+.title-bar-tab__label:focus-visible,
+.title-bar-tab__close:focus-visible {
+  outline: 2px solid var(--tab-accent);
+  outline-offset: -2px;
 }
 
 .title-bar-tab__close {
@@ -179,6 +223,28 @@
 
 .title-bar-tab__close:hover {
   background: var(--c-active);
+}
+
+/* Unsaved changes: a dot where the close button is, until the tab is hovered or the button focused. */
+.title-bar-tab__unsaved {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.title-bar-tab[data-unsaved] .title-bar-tab__cross {
+  display: none;
+}
+
+.title-bar-tab[data-unsaved]:hover .title-bar-tab__unsaved,
+.title-bar-tab[data-unsaved] .title-bar-tab__close:focus-visible .title-bar-tab__unsaved {
+  display: none;
+}
+
+.title-bar-tab[data-unsaved]:hover .title-bar-tab__cross,
+.title-bar-tab[data-unsaved] .title-bar-tab__close:focus-visible .title-bar-tab__cross {
+  display: inline-block;
 }
 
 .title-bar-tool-tabs {

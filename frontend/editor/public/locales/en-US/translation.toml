@@ -9425,8 +9425,9 @@ menu = "Menu"
 scanFromScanner = "Scan from a scanner…"
 switchToDark = "Switch to dark mode"
 switchToLight = "Switch to light mode"
-textRecognised = "Text recognised"
+textRecognised = "Text recognized"
 toolTabs = "Tools"
+unsaved = "Unsaved changes"
 
 [titleBar.fileMenu]
 blankPdf = "Blank PDF"
