@@ -75,6 +75,8 @@ export interface ReviewStepConfig<TParams = unknown> {
   title: string;
   onFileClick?: (file: File) => void;
   onUndo?: () => void;
+  /** Show each result's size beside the size of the document it came from (Compress). */
+  showSizeChange?: boolean;
   testId?: string;
 }
 
@@ -200,6 +202,7 @@ export function createToolFlow<TParams = unknown>(
           title: config.review.title,
           onFileClick: config.review.onFileClick,
           onUndo: config.review.onUndo,
+          showSizeChange: config.review.showSizeChange,
         })}
       </ToolStepProvider>
     </Stack>

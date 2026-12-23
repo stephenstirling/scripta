@@ -1,17 +1,14 @@
 import type { IconName } from "@app/ui/Icon";
 
-/** File action icons for web builds. Desktop overrides this file to swap in
- * Save/Save As instead of Download. */
+/** File action icons: a desktop program's Open, Save and Save as, not a website's upload and download arrows. */
 export function useFileActionIcons(): {
   upload: IconName;
   download: IconName;
   saveAs: IconName | undefined;
 } {
   return {
-    upload: "upload",
-    download: "download",
-    // Web builds do not expose a Save As action - the button is hidden when
-    // this is undefined. Desktop builds override this file.
-    saveAs: undefined,
+    upload: "folder-open",
+    download: "save",
+    saveAs: "file-pen",
   };
 }

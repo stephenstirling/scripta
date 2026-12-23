@@ -54,6 +54,7 @@ const Compress = (props: BaseToolProps) => {
       title: t("compress.title", "Compression Results"),
       onFileClick: base.handleThumbnailClick,
       onUndo: base.handleUndo,
+      showSizeChange: true,
     },
   });
 };

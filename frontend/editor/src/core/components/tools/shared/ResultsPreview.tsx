@@ -7,6 +7,8 @@ import NavigationControls from "@app/components/tools/shared/NavigationControls"
 export interface ReviewFile {
   file: File;
   thumbnail?: string;
+  /** The size of the document this result was made from, when the tool shows what it saved. */
+  sizeBefore?: number;
 }
 
 export interface ResultsPreviewProps {
@@ -104,7 +106,10 @@ const ResultsPreview = ({
             }
           />
         </Box>
-        <FileMetadata file={currentFile.file} />
+        <FileMetadata
+          file={currentFile.file}
+          sizeBefore={currentFile.sizeBefore}
+        />
       </Flex>
 
       {/* Navigation controls */}

@@ -67,7 +67,7 @@ export default function WorkbenchBarMobileActions({
             disabled={exportDisabled}
             onClick={() => void onExport(true)}
           >
-            {t("workbenchBar.saveAs", "Save As")}
+            {t("workbenchBar.saveAs", "Save as…")}
           </Menu.Item>
         )}
         {showFileActions && (

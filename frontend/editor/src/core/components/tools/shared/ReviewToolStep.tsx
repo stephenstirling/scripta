@@ -8,7 +8,6 @@ import ResultsPreview from "@app/components/tools/shared/ResultsPreview";
 import { SuggestedToolsSection } from "@app/components/tools/shared/SuggestedToolsSection";
 import { ToolOperationHook } from "@app/hooks/tools/shared/useToolOperation";
 import { Tooltip } from "@app/components/shared/Tooltip";
-import { useFileActionTerminology } from "@app/hooks/useFileActionTerminology";
 import { useFileActionIcons } from "@app/hooks/useFileActionIcons";
 import { saveOperationResults } from "@app/services/operationResultsSaveService";
 import { linkToSaved } from "@app/services/downloadService";
@@ -41,6 +40,8 @@ export interface ReviewToolStepProps<TParams = unknown> {
   title?: string;
   onFileClick?: (file: File) => void;
   onUndo?: () => void;
+  /** Show each result's size beside the size of the document it came from. */
+  showSizeChange?: boolean;
   isCollapsed?: boolean;
   onCollapsedClick?: () => void;
 }
@@ -49,13 +50,14 @@ function ReviewStepContent<TParams = unknown>({
   operation,
   onFileClick,
   onUndo,
+  showSizeChange,
 }: {
   operation: ToolOperationHook<TParams>;
   onFileClick?: (file: File) => void;
   onUndo?: () => void;
+  showSizeChange?: boolean;
 }) {
   const { t } = useTranslation();
-  const terminology = useFileActionTerminology();
   const icons = useFileActionIcons();
   const stepRef = useRef<HTMLDivElement>(null);
   const { actions: fileActions } = useFileActions();
@@ -74,6 +76,9 @@ function ReviewStepContent<TParams = unknown>({
     operation.files?.map((file, index) => ({
       file,
       thumbnail: operation.thumbnails[index],
+      sizeBefore: showSizeChange
+        ? operation.sourceSizes?.[index]
+        : undefined,
     })) || [];
 
   const handleDownload = async () => {
@@ -180,7 +185,7 @@ function ReviewStepContent<TParams = unknown>({
           style={{ marginBottom: "1rem" }}
           onClick={handleDownload}
         >
-          {terminology.download}
+          {t("saving.saveAs", "Save as…")}
         </Button>
       )}
 
@@ -216,6 +221,7 @@ export function createReviewToolStep<TParams = unknown>(
       operation={props.operation}
       onFileClick={props.onFileClick}
       onUndo={props.onUndo}
+      showSizeChange={props.showSizeChange}
     />,
   );
 }

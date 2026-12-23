@@ -377,6 +377,8 @@ export interface ToolOperationHook<TParams = void> {
   downloadFilename: string;
   downloadLocalPath?: string | null;
   outputFileIds?: string[] | null;
+  /** The size of the document each of `files` was made from, index for index; null when they don't pair up. */
+  sourceSizes?: number[] | null;
   isLoading: boolean;
   status: string;
   errorMessage: string | null;

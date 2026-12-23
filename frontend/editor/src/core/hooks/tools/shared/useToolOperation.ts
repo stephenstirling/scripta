@@ -1,4 +1,4 @@
-import { useCallback, useRef, useEffect, useContext } from "react";
+import { useCallback, useRef, useEffect, useContext, useState } from "react";
 import apiClient from "@app/services/apiClient";
 import {
   assertFilesNotBlocked,
@@ -121,6 +121,8 @@ export const useToolOperation = <TParams>(
   config: ToolOperationConfig<TParams>,
 ): ToolOperationHook<TParams> => {
   const { t } = useTranslation();
+  // The size of the document each result was made from, index for index; null when they don't pair up.
+  const [sourceSizes, setSourceSizes] = useState<number[] | null>(null);
   const { addFiles, consumeFiles, undoConsumeFiles, selectors } =
     useFileContext();
   const { actions: navActions } = useNavigationActions();
@@ -520,17 +522,23 @@ export const useToolOperation = <TParams>(
         }
 
         if (processedFiles.length > 0) {
-          const namedFrom = successSourceIds
-            .map((id) => validFiles.find((f) => f.fileId === id)?.name)
-            .filter((name): name is string => Boolean(name));
+          const succeeded = successSourceIds
+            .map((id) => validFiles.find((f) => f.fileId === id))
+            .filter((f): f is (typeof validFiles)[number] => Boolean(f));
+          const sources = succeeded.length > 0 ? succeeded : validFiles;
           processedFiles = nameResults(
             processedFiles,
-            namedFrom.length > 0 ? namedFrom : validFiles.map((f) => f.name),
+            sources.map((f) => f.name),
             config.operationType,
             (key, fallback) => t(key, fallback),
           );
           assertFilesNotBlocked(policyIds);
           actions.setFiles(processedFiles);
+          setSourceSizes(
+            sources.length === processedFiles.length
+              ? sources.map((f) => f.size)
+              : null,
+          );
 
           // Generate thumbnails and download URL concurrently
           actions.setGeneratingThumbnails(true);
@@ -823,6 +831,7 @@ export const useToolOperation = <TParams>(
   const resetResults = useCallback(() => {
     cleanupBlobUrls();
     actions.resetResults();
+    setSourceSizes(null);
     // Clear undo data when results are reset to prevent memory leaks
     lastOperationRef.current = null;
   }, [cleanupBlobUrls, actions]);
@@ -910,6 +919,7 @@ export const useToolOperation = <TParams>(
     downloadFilename: state.downloadFilename,
     downloadLocalPath: state.downloadLocalPath,
     outputFileIds: state.outputFileIds,
+    sourceSizes,
     isLoading: state.isLoading,
     status: state.status,
     errorMessage: state.errorMessage,

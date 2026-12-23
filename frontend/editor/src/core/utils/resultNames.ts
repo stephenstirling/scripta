@@ -98,3 +98,9 @@ export function nameResults(
   if (inputNames.length === 1) return outputs.map((output, i) => rename(output, inputNames[0], i + 1));
   return outputs;
 }
+
+/** A ZIP of several results, named after the first without its number: "report split 1.pdf" gives "report split.zip". */
+export function zipNameFor(files: File[], operationType: string): string {
+  const stem = splitFileName(files[0]?.name ?? "")[0].replace(/ \d+$/, "").trim();
+  return `${stem || operationType}.zip`;
+}
