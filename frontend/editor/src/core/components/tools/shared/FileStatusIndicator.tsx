@@ -83,7 +83,7 @@ const FileStatusIndicator = ({
               gap: "0.25rem",
             }}
           >
-            <Icon name="upload" size={"0.875rem"} />
+            <Icon name="folder-open" size={"0.875rem"} />
             {t("files.upload", "Upload")}
           </Anchor>
         </Text>
@@ -127,7 +127,7 @@ const FileStatusIndicator = ({
               gap: "0.25rem",
             }}
           >
-            <Icon name="upload" size={"0.875rem"} />
+            <Icon name="folder-open" size={"0.875rem"} />
             {t("files.uploadFiles", "Upload Files")}
           </Anchor>
         </Text>
