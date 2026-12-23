@@ -1,13 +1,16 @@
 /**
  * The programs the Windows package ships beside Scripta, each run as a separate program under its own licence. Keep
  * in step with the "Bundled tools and licences" step of .github/workflows/windows.yml, which writes the same list to
- * tools\README.txt, and with the runtimes the package and launcher are built with.
+ * tools\README.txt, and with the runtimes the package and launcher are built with. Each version is the one pinned in
+ * installer/bundled-programs.json (aboutPage.test.ts checks this).
  */
 export interface BundledProgram {
   name: string;
   /** What Scripta uses it for, in English; the translation key is `settings.bundled.use.<id>`. */
   use: string;
   id: string;
+  /** The exact version the package ships. */
+  version: string;
   licence: string;
   source: string;
 }
@@ -15,6 +18,7 @@ export interface BundledProgram {
 export const BUNDLED_PROGRAMS: BundledProgram[] = [
   {
     id: "java",
+    version: "25.0.5.1 (Azul Zulu 25.38.201)",
     name: "Java runtime (Azul Zulu OpenJDK 25)",
     use: "Runs Scripta's engine",
     licence: "GPL-2.0 with Classpath Exception",
@@ -22,6 +26,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "dotnet",
+    version: "8",
     name: ".NET 8 runtime and WebView2 loader",
     use: "Runs Scripta's window",
     licence: "MIT; BSD-3-Clause",
@@ -29,6 +34,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "libreoffice",
+    version: "26.8.4.1",
     name: "LibreOffice",
     use: "Converts to and from Office documents",
     licence: "MPL-2.0",
@@ -36,6 +42,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "tesseract",
+    version: "5.5.6",
     name: "Tesseract OCR",
     use: "Recognises text in scans",
     licence: "Apache-2.0",
@@ -43,6 +50,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "ghostscript",
+    version: "10.08.1",
     name: "Ghostscript",
     use: "Compresses and converts PDFs",
     licence: "AGPL-3.0",
@@ -50,6 +58,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "qpdf",
+    version: "12.4.4",
     name: "qpdf",
     use: "Repairs and optimises PDFs",
     licence: "Apache-2.0",
@@ -57,6 +66,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "poppler",
+    version: "26.09.0",
     name: "Poppler",
     use: "Converts PDFs to HTML and images",
     licence: "GPL-2.0 / GPL-3.0",
@@ -64,6 +74,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "imagemagick",
+    version: "7.1.2-38",
     name: "ImageMagick",
     use: "Converts images",
     licence: "ImageMagick",
@@ -71,6 +82,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "calibre",
+    version: "9.20.0",
     name: "calibre",
     use: "Converts e-books",
     licence: "GPL-3.0",
@@ -78,6 +90,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "weasyprint",
+    version: "70.0",
     name: "WeasyPrint",
     use: "Converts web pages and Markdown to PDF",
     licence: "BSD-3-Clause",
@@ -85,6 +98,7 @@ export const BUNDLED_PROGRAMS: BundledProgram[] = [
   },
   {
     id: "python",
+    version: "3.12.10",
     name: "Python, OpenCV, NumPy, Pillow, pdf2image, OCRmyPDF",
     use: "Runs image and OCR helpers",
     licence: "PSF, Apache-2.0, BSD, HPND, MIT, MPL-2.0",

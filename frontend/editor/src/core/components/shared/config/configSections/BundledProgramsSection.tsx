@@ -17,6 +17,7 @@ export default function BundledProgramsSection() {
         <Table.Thead>
           <Table.Tr>
             <Table.Th>{t("settings.bundled.program", "Program")}</Table.Th>
+            <Table.Th>{t("settings.bundled.version", "Version")}</Table.Th>
             <Table.Th>{t("settings.licenses.license", "Licence")}</Table.Th>
             <Table.Th>{t("settings.bundled.source", "Source")}</Table.Th>
           </Table.Tr>
@@ -30,6 +31,7 @@ export default function BundledProgramsSection() {
                   {t(`settings.bundled.use.${program.id}`, program.use)}
                 </Text>
               </Table.Td>
+              <Table.Td style={{ whiteSpace: "nowrap" }}>{program.version}</Table.Td>
               <Table.Td>{program.licence}</Table.Td>
               <Table.Td>
                 <Anchor href={program.source} target="_blank" rel="noopener noreferrer" size="sm">
