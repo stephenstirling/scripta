@@ -161,7 +161,7 @@ export default defineConfig({
           // blew the 30s navigationTimeout under --workers=3 - see
           // all-tool-pages-load.spec.ts). Locally, keep `vite` dev for HMR.
           command: process.env.CI
-            ? `npx vite preview --port ${DEV_PORT} --strictPort`
+            ? `npx vite preview --mode core --port ${DEV_PORT} --strictPort`
             : `npx vite --mode core --port ${DEV_PORT} --strictPort`,
           url:
             process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${DEV_PORT}`,
