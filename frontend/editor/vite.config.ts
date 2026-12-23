@@ -1,5 +1,6 @@
 import react from "@vitejs/plugin-react-swc";
 import { compression, defineAlgorithm } from "vite-plugin-compression2";
+import { execSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path, { resolve } from "node:path";
 import { constants, brotliCompress, gzip } from "node:zlib";
@@ -223,6 +224,20 @@ const TSCONFIG_MAP: Record<BuildMode, string> = {
   desktop: "./tsconfig.desktop.vite.json",
 };
 
+/** The checked-out commit, or "" outside a git checkout (a source tarball). */
+function gitCommit(): string {
+  try {
+    return execSync("git rev-parse --short HEAD", {
+      cwd: import.meta.dirname,
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .toString()
+      .trim();
+  } catch {
+    return "";
+  }
+}
+
 export default defineConfig(async ({ mode, command }) => {
   // Dev-only browser-tab label (worktree folder basename) surfaced by the
   // top-level dev tasks so concurrent worktrees have distinguishable tabs.
@@ -230,6 +245,9 @@ export default defineConfig(async ({ mode, command }) => {
   // build — and carries only the folder name, no path/host/user info.
   const devWorktreeLabel =
     command === "serve" ? (process.env.SCRIPTA_DEV_LABEL ?? "") : "";
+  // Settings > About shows these, so two installed copies can be told apart.
+  const buildCommit = gitCommit();
+  const buildTime = new Date().toLocaleString("sv-SE").slice(0, 16);
   // Load env files relative to this config (frontend/editor/), regardless of
   // where the build was invoked from. The previous `process.cwd()` worked when
   // this file lived at frontend/, but after the editor was moved under
@@ -313,6 +331,8 @@ export default defineConfig(async ({ mode, command }) => {
     },
     define: {
       __DEV_WORKTREE_LABEL__: JSON.stringify(devWorktreeLabel),
+      __BUILD_COMMIT__: JSON.stringify(buildCommit),
+      __BUILD_TIME__: JSON.stringify(buildTime),
     },
     plugins: [
       iconSvgr(),

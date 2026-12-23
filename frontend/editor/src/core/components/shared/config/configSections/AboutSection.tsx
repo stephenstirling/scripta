@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { SettingsCard } from "@app/components/shared/config/SettingsCard";
+import BuildInfoSection from "@app/components/shared/config/configSections/BuildInfoSection";
 import HelpSection from "@app/components/shared/config/configSections/HelpSection";
 import LegalSection from "@app/components/shared/config/configSections/LegalSection";
 import {
@@ -15,7 +16,7 @@ export interface AboutSectionProps {
 }
 
 /**
- * The reference material: tours, legal links and bundled licences. Each card's
+ * The reference material: which build this is, tours, legal links and bundled licences. Each card's
  * id is the `#slug` that deep links and search results address.
  *
  * Backend licences come last: it is the only card here that fetches, and the
@@ -29,6 +30,17 @@ export default function AboutSection({
   return (
     <div className="settings-section-container">
       <div className="about-section">
+        <SettingsCard
+          id="build"
+          title={t("settings.build.label", "This copy of Scripta")}
+          description={t(
+            "settings.build.description",
+            "The version and the commit it was built from.",
+          )}
+        >
+          <BuildInfoSection />
+        </SettingsCard>
+
         <SettingsCard
           id="help"
           title={t("settings.help.label", "Tours")}

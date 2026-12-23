@@ -7704,7 +7704,7 @@ backToSections = "All settings"
 title = "Settings"
 
 [settings.about]
-description = "Tours, legal documents and the licences of everything bundled with this build."
+description = "The version, tours, legal documents and the licences of everything bundled with this build."
 title = "About"
 
 [settings.ai]
@@ -7716,6 +7716,14 @@ title = "AI"
 
 [settings.billing]
 title = "Billing"
+
+[settings.build]
+built = "Built"
+commit = "Commit"
+description = "The version and the commit it was built from."
+label = "This copy of Scripta"
+unknown = "Not known"
+version = "Version"
 
 [settings.configuration]
 advanced = "Advanced"
