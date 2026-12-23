@@ -112,9 +112,9 @@ sourceSets {
 // The bean setup is worked out here for the desktop app, which runs it with -Dspring.aot.enabled=true. Settings that
 // switch beans on or off are fixed at their desktop values; a server starts without it and reads them as usual.
 tasks.named('processAot') {
-    jvmArgs = ['-DSCRIPTA_TAURI_MODE=true', '-Djava.awt.headless=true']
-    // It runs the app's startup, which writes settings beside it; never in a real profile.
+    // It runs the app's startup, which writes settings and logs; they go in the build folder, never a real profile.
     def scratch = layout.buildDirectory.dir('aot-run').get().asFile
+    jvmArgs = ['-DSCRIPTA_TAURI_MODE=true', '-Djava.awt.headless=true', "-Dscripta.base-path=${scratch.absolutePath}"]
     workingDir = scratch
     environment 'LOCALAPPDATA', scratch.absolutePath
     doFirst { scratch.mkdirs() }
