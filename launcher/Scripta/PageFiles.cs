@@ -29,7 +29,8 @@ internal sealed partial class PageFiles
         core.AddWebResourceRequestedFilter(filter, CoreWebView2WebResourceContext.All);
         core.WebResourceRequested += async (_, e) =>
         {
-            if (engineReady.IsCompleted) return;
+            // Every handler sees every filtered request; the files and scans HostFiles serves aren't this one's to hold.
+            if (engineReady.IsCompleted || !e.Request.Uri.StartsWith(origin, StringComparison.OrdinalIgnoreCase)) return;
             var deferral = e.GetDeferral();
             try
             {
@@ -83,10 +84,9 @@ internal sealed partial class PageFiles
         }
     }
 
-    /// <summary>The request's path under the site root, or null when it is not on the engine's address.</summary>
+    /// <summary>The request's path under the site root, or null when it is outside the page folder.</summary>
     private static string? PathOf(string uri, string origin)
     {
-        if (!uri.StartsWith(origin, StringComparison.OrdinalIgnoreCase)) return null;
         var path = uri[origin.Length..];
         var end = path.IndexOfAny(new[] { '?', '#' });
         if (end >= 0) path = path[..end];
