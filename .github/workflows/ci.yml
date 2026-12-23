@@ -74,6 +74,9 @@ jobs:
       - run: npx oxlint --config oxlint.config.ts --max-warnings=0
       - run: npx vitest run --root editor --project core
       - run: npx vite build editor --mode core
+      - run: npx playwright install --with-deps chromium-headless-shell
+      # Drags a real pointer in the viewer with each drawing tool, against the build above.
+      - run: npx playwright test --config editor/playwright.config.ts --project=stubbed viewer-drawing-tools
 
   windows-pdfx:
     runs-on: windows-latest
