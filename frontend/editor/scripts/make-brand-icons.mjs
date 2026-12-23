@@ -1,7 +1,8 @@
 // Renders every bitmap copy of Scripta's logo from the one drawing, src/core/assets/brand/scripta-logo.svg: the
 // app's icon (launcher/Scripta/Scripta.ico, which the installer, shortcuts and file types use too), the Explorer
-// menu's package logo, the favicons and web-app icons, and the lockup on link previews. SVG copies of the mark are
-// edited by hand; this only makes the bitmaps.
+// menu's package logo, the favicons, web-app icons and Windows tiles, the picture stamped on certificate signatures,
+// and the lockup on link previews, including the mark already drawn into each tool's preview card. SVG copies of the
+// mark are edited by hand; this only makes the bitmaps.
 //
 // Usage (from frontend/): node editor/scripts/make-brand-icons.mjs [--integra <path to the integra repo>]
 // --integra also writes the icons Integra's catalogue shows for Scripta.
@@ -157,6 +158,51 @@ write(at(modernLogo, "logo512.png"), await png(512));
 
 // The lockup keeps the old picture's 295 x 130 canvas, the mark and name 78 px high.
 write(at("frontend/editor/scripts/og-assets/scripta-lockup.png"), await render(LOCKUP, 295, 130, [255, 78]));
+
+// Windows tiles: the logo centred, as large as the tile's shorter side allows.
+for (const [w, h] of [[70, 70], [144, 144], [150, 150], [310, 150], [310, 310]]) {
+  const side = Math.min(w, h);
+  write(at(`frontend/editor/public/mstile-${w}x${h}.png`), await render(LOGO, w, h, [side, side]));
+}
+
+// The visible stamp CertSignController puts on a certificate signature when the signer picks Scripta's logo.
+write(at(engineStatic, "images/signature.png"), await png(512));
+
+// Each tool's link-preview card (public/og_images) was drawn once from its own title, description and icon; only its
+// corner mark changes here. The old mark sat in a 43 x 55 box at (925, 59) on white, with the name starting at x 991,
+// so a white patch over that box and the new tile centred on it leave the name and the tagline untouched.
+const cardMark = await png(64);
+const cards = fs
+  .readdirSync(at("frontend/editor/public/og_images"), { recursive: true })
+  .filter((name) => name.endsWith(".png"))
+  .map((name) => at("frontend/editor/public/og_images", name));
+for (const card of cards) {
+  const bytes = await page.evaluate(
+    async ({ card, mark }) => {
+      const load = async (src) => {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        return image;
+      };
+      const [cardImage, markImage] = await Promise.all([load(card), load(mark)]);
+      const canvas = document.createElement("canvas");
+      canvas.width = cardImage.width;
+      canvas.height = cardImage.height;
+      const context = canvas.getContext("2d");
+      context.drawImage(cardImage, 0, 0);
+      context.fillStyle = "#ffffff";
+      context.fillRect(918, 52, 58, 70);
+      context.drawImage(markImage, 915, 55, 64, 64);
+      return canvas.toDataURL("image/png");
+    },
+    {
+      card: `data:image/png;base64,${fs.readFileSync(card).toString("base64")}`,
+      mark: `data:image/png;base64,${cardMark.toString("base64")}`,
+    },
+  );
+  write(card, Buffer.from(bytes.split(",")[1], "base64"));
+}
 
 if (integra) {
   write(path.join(integra, "src/Integra/Assets/Apps/scripta.png"), await png(256));

@@ -73,6 +73,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Type: filesandordirs; Name: "{app}\app"
 Type: filesandordirs; Name: "{app}\runtime"
 Type: filesandordirs; Name: "{app}\tools"
+Type: filesandordirs; Name: "{app}\Assets"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -253,6 +254,33 @@ const
   PrinterRunValue = 'ScriptaPrinter';
   PrinterKey = 'SYSTEM\CurrentControlSet\Control\Print\Printers\Scripta';
 
+const
+  SHCNE_UPDATEDIR = $00001000;
+  SHCNE_UPDATEITEM = $00002000;
+  SHCNF_PATHW = $0005;
+  SHCNF_FLUSH = $1000;
+
+procedure SHChangeNotify(EventId: Integer; Flags: Cardinal; Item1: String; Item2: Cardinal);
+  external 'SHChangeNotify@shell32.dll stdcall';
+
+// Every Scripta icon is Scripta.exe's own (the shortcuts, the PDF file type, the Explorer menu items), and an update
+// keeps its path, so Windows would go on showing the icon it cached for that path. This tells Explorer the exe, the
+// Start menu entry and the taskbar pins changed, then has Windows rebuild its icon cache (ie4uinit -show, its own tool
+// for this) so nobody keeps the old logo after updating.
+procedure RefreshIcons();
+var
+  Code: Integer;
+begin
+  SHChangeNotify(SHCNE_UPDATEITEM, SHCNF_PATHW or SHCNF_FLUSH, ExpandConstant('{app}\Scripta.exe'), 0);
+  SHChangeNotify(SHCNE_UPDATEITEM, SHCNF_PATHW or SHCNF_FLUSH, ExpandConstant('{autoprograms}\Scripta.lnk'), 0);
+  SHChangeNotify(SHCNE_UPDATEDIR, SHCNF_PATHW or SHCNF_FLUSH,
+    ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar'), 0);
+  if Exec(ExpandConstant('{sys}\ie4uinit.exe'), '-show', '', SW_HIDE, ewWaitUntilTerminated, Code) then
+    Log(Format('Icon cache refreshed (ie4uinit -show exited %d)', [Code]))
+  else
+    Log('Could not run ie4uinit -show; Windows refreshes its icon cache on its own later');
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 var
   Command: String;
@@ -261,6 +289,7 @@ begin
   if CurStep = ssPostInstall then
   begin
     ExplorerMenu('');
+    RefreshIcons();
     // Setup closed the print watcher (Scripta.exe --quit) to replace Scripta.exe; start it again if it was on.
     if RegQueryStringValue(HKCU, RunKey, PrinterRunValue, Command) then
       Exec(ExpandConstant('{app}\Scripta.exe'), '--print-watch', '', SW_HIDE, ewNoWait, Code);
