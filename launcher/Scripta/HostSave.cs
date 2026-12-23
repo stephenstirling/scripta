@@ -31,13 +31,16 @@ internal sealed class HostSave
     private readonly HostFiles _files;
     private readonly string _folderFile;
     private readonly HashSet<string> _saved = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Action<string> _addRecent;
     private CoreWebView2? _core;
 
-    public HostSave(Form owner, HostFiles files, string dataDir)
+    /// <param name="addRecent">Lists a saved or opened file in Windows' recent documents; tests pass one that doesn't.</param>
+    public HostSave(Form owner, HostFiles files, string dataDir, Action<string>? addRecent = null)
     {
         _owner = owner;
         _files = files;
         _folderFile = Path.Combine(dataDir, "last-folder.txt");
+        _addRecent = addRecent ?? RecentDocuments.Add;
     }
 
     public void Attach(CoreWebView2 core, Func<string, bool> isPageAddress)
@@ -114,7 +117,7 @@ internal sealed class HostSave
         if (!outcome.Saved)
             return new { status = "refused", reason = ReasonOf(outcome.Problem), path };
         _saved.Add(path);
-        RecentDocuments.Add(path);
+        _addRecent(path);
         return new { status = "saved", path, modified = outcome.Modified };
     }
 
@@ -180,7 +183,7 @@ internal sealed class HostSave
                 if (paths.Length > 0) RememberFolder(paths[0]);
             }
         }
-        foreach (var path in paths) RecentDocuments.Add(path);
+        foreach (var path in paths) _addRecent(path);
         _core?.PostWebMessageAsJson(JsonSerializer.Serialize(new
         {
             type = "scripta.openDialog.reply",
