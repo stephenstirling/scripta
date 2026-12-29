@@ -8,6 +8,10 @@ import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.languagetool.AnalyzedSentence;
+import org.languagetool.AnalyzedTokenReadings;
+import org.languagetool.JLanguageTool;
+import org.languagetool.Languages;
 
 import scripta.software.core.service.proofreading.ProofreadingService.Issue;
 import scripta.software.core.service.proofreading.ProofreadingService.Kind;
@@ -64,5 +68,41 @@ class ProofreadingServiceTest {
     void plainMessages() {
         assertThat(ProofreadingService.plainMessage("Did you mean <suggestion>goes</suggestion>?"))
                 .isEqualTo("Did you mean “goes”?");
+    }
+
+    @Test
+    @DisplayName("a style issue is found, with its fix")
+    void findsStyle() throws IOException {
+        String text = "Please return back the signed form.";
+        Issue style = service.check("en-GB", List.of(text)).get(0).get(0);
+        assertThat(style.kind()).isEqualTo(Kind.STYLE);
+        assertThat(text.substring(style.offset(), style.offset() + style.length()))
+                .isEqualTo("return back");
+        assertThat(style.replacements()).contains("return");
+    }
+
+    // LanguageTool's English chunker runs OpenNLP's 1.5 models on the opennlp-tools version
+    // build.gradle forces; a version that can't read them would quietly weaken the grammar rules.
+    @Test
+    @DisplayName("OpenNLP's English chunker loads and marks noun and verb phrases")
+    void chunkerWorks() throws IOException {
+        JLanguageTool checker = new JLanguageTool(Languages.getLanguageForShortCode("en-GB"));
+        AnalyzedSentence sentence = checker.getAnalyzedSentence("The tall man reads a long book.");
+        List<String> tags =
+                java.util.Arrays.stream(sentence.getTokensWithoutWhitespace())
+                        .map(AnalyzedTokenReadings::getChunkTags)
+                        .flatMap(List::stream)
+                        .map(Object::toString)
+                        .toList();
+        assertThat(tags).anyMatch(tag -> tag.contains("NP")).anyMatch(tag -> tag.contains("VP"));
+    }
+
+    @Test
+    @DisplayName("a pronoun agreement mistake is found")
+    void findsPronounAgreement() throws IOException {
+        Issue issue =
+                service.check("en-GB", List.of("They was late for the meeting.")).get(0).get(0);
+        assertThat(issue.kind()).isEqualTo(Kind.GRAMMAR);
+        assertThat(issue.replacements()).contains("were");
     }
 }
