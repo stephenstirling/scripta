@@ -14,11 +14,13 @@ import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import scripta.software.common.model.ApplicationProperties;
 import scripta.software.common.model.ApplicationProperties.CustomPaths.Operations;
 import scripta.software.common.model.ApplicationProperties.CustomPaths.Pipeline;
 import scripta.software.common.model.ApplicationProperties.ProcessExecutor.UnoServerEndpoint;
+import scripta.software.common.util.BundledTools;
 import scripta.software.common.util.UnoServerPool;
 
 /**
@@ -204,6 +206,19 @@ class RuntimePathConfigTest {
             assertEquals(1, endpoints.size());
             assertEquals("127.0.0.1", endpoints.get(0).getHost());
             assertEquals(2003, endpoints.get(0).getPort());
+        }
+
+        @Test
+        @DisplayName("Auto mode uses no endpoint in the desktop package, which starts no unoserver")
+        void autoNoEndpointWithBundledTools(@TempDir Path tools) {
+            String previous = System.getProperty(BundledTools.TOOLS_PATH_PROPERTY);
+            System.setProperty(BundledTools.TOOLS_PATH_PROPERTY, tools.toString());
+            try {
+                assertTrue(build(newProperties()).getUnoServerEndpoints().isEmpty());
+            } finally {
+                if (previous == null) System.clearProperty(BundledTools.TOOLS_PATH_PROPERTY);
+                else System.setProperty(BundledTools.TOOLS_PATH_PROPERTY, previous);
+            }
         }
 
         @Test

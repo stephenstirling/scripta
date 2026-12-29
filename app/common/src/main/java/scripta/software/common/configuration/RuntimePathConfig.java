@@ -19,6 +19,7 @@ import scripta.software.common.model.ApplicationProperties.CustomPaths;
 import scripta.software.common.model.ApplicationProperties.CustomPaths.Operations;
 import scripta.software.common.model.ApplicationProperties.CustomPaths.Pipeline;
 import scripta.software.common.model.ApplicationProperties.System;
+import scripta.software.common.util.BundledTools;
 import scripta.software.common.util.ProcessExecutor;
 import scripta.software.common.util.UnoServerPool;
 
@@ -197,6 +198,12 @@ public class RuntimePathConfig {
                     "autoUnoServer disabled but no unoServerEndpoints configured; defaulting to 127.0.0.1:2003.");
             return Collections.singletonList(
                     new ApplicationProperties.ProcessExecutor.UnoServerEndpoint());
+        }
+        // Only the Docker image starts local unoservers. The desktop package bundles none, so
+        // pointing at 127.0.0.1:2003 made every Office conversion wait 15 s before LibreOffice ran.
+        if (BundledTools.root() != null) {
+            log.info("Bundled tools in use, which start no unoserver; LibreOffice runs directly.");
+            return Collections.emptyList();
         }
         int count = sessionLimit > 0 ? sessionLimit : 1;
         return buildAutoUnoServerEndpoints(count);
