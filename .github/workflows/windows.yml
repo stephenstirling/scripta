@@ -493,6 +493,81 @@ jobs:
           if (Test-Path $shortcut) { throw "Uninstalling left the Start menu entry behind" }
           Write-Host "Install, start and uninstall all work"
 
+      # Updating a PC that has the last release: the release's own installer first (checked against its SHA256SUMS),
+      # as if that release had also trusted Scripta's certificate for Windows 11's menu, then this build over it. The
+      # person's settings, file library and port must survive, PDFs must get their own icon, and the old certificate
+      # and menu files must be gone.
+      - name: Test updating from the last release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LAST_RELEASE: v3.4.4
+        run: |
+          $old = Join-Path $env:RUNNER_TEMP "last-release"
+          gh release download $env:LAST_RELEASE --repo $env:GITHUB_REPOSITORY --pattern "Scripta-*-setup-x64.exe" --pattern "SHA256SUMS.txt" --dir $old
+          if ($LASTEXITCODE -ne 0) { throw "Could not download $env:LAST_RELEASE" }
+          $oldSetup = Get-ChildItem $old -Filter "Scripta-*-setup-x64.exe" | Select-Object -First 1
+          $listed = (Get-Content "$old/SHA256SUMS.txt" | Where-Object { $_ -match [regex]::Escape($oldSetup.Name) }) -split '\s+' | Select-Object -First 1
+          if ((Get-FileHash $oldSetup.FullName).Hash -ne $listed.ToUpperInvariant()) { throw "$($oldSetup.Name) doesn't match its SHA256SUMS.txt" }
+
+          $dir = Join-Path $env:RUNNER_TEMP "Scripta update test"
+          $setupArgs = "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/CURRENTUSER", "/DIR=`"$dir`""
+          $p = Start-Process $oldSetup.FullName -ArgumentList ($setupArgs + "/LOG=`"$env:RUNNER_TEMP\update-old.log`"") -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "Installing $env:LAST_RELEASE failed ($($p.ExitCode))" }
+          $exe = Join-Path $dir "Scripta.exe"
+          $result = Join-Path $env:RUNNER_TEMP "update-old.txt"
+          $t = Start-Process $exe -ArgumentList "--selftest", "`"$result`"" -PassThru
+          if (-not $t.WaitForExit(300000)) { $t.Kill($true) }
+          if (-not ((Get-Content $result -Raw) -match "^READY")) { throw "$env:LAST_RELEASE did not start: $(Get-Content $result -Raw)" }
+
+          # The person's data, as the last release left it, with a setting changed and a file in the library's store.
+          $data = Join-Path $env:LOCALAPPDATA "Scripta"
+          $settings = Join-Path $data "configs\settings.yml"
+          # However the release wrote the value (quoted or not, with a comment or not).
+          $changed = 'defaultLocale:\s*["'']?de-DE'
+          (Get-Content $settings -Raw) -replace '(?m)^(\s+defaultLocale:)[^\r\n]*', '$1 "de-DE"' | Set-Content $settings -Encoding utf8
+          if ((Get-Content $settings -Raw) -notmatch $changed) { throw "Could not change a setting for the test: $((Select-String $settings -Pattern 'defaultLocale').Line)" }
+          $port = (Get-Content (Join-Path $data "launcher.json") -Raw | ConvertFrom-Json)
+          $library = Join-Path $data "WebView2"
+          New-Item -ItemType Directory -Force $library | Out-Null
+          Set-Content (Join-Path $library "update-test-marker.txt") "kept"
+          $customFile = Join-Path $data "customFiles\update-test.txt"
+          New-Item -ItemType Directory -Force (Split-Path $customFile) | Out-Null
+          Set-Content $customFile "kept"
+
+          # As if that release had trusted its certificate and registered the menu add-in.
+          $cert = New-SelfSignedCertificate -Subject "CN=Scripta update test" -CertStoreLocation Cert:\CurrentUser\My -Type CodeSigningCert
+          Export-Certificate -Cert $cert -FilePath (Join-Path $dir "Scripta-signing.cer") | Out-Null
+          Import-Certificate -FilePath (Join-Path $dir "Scripta-signing.cer") -CertStoreLocation Cert:\CurrentUser\TrustedPeople | Out-Null
+
+          $setup = (Get-ChildItem release -Filter "Scripta-*-setup-x64.exe").FullName
+          $p = Start-Process $setup -ArgumentList ($setupArgs + "/LOG=`"$env:RUNNER_TEMP\update-new.log`"") -PassThru -Wait
+          if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\update-new.log" -Tail 40; throw "Updating failed ($($p.ExitCode))" }
+
+          $entries = @(Get-ChildItem "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall" | Get-ItemProperty | Where-Object DisplayName -eq "Scripta")
+          if ($entries.Count -ne 1) { throw "Installed apps lists Scripta $($entries.Count) times" }
+          if ($entries[0].DisplayVersion -ne $env:APP_VERSION) { throw "Installed apps shows $($entries[0].DisplayVersion) after updating" }
+          $fileIcon = (Get-ItemProperty "HKCU:\Software\Classes\Scripta.PDF\DefaultIcon")."(default)"
+          if ($fileIcon -ne (Join-Path $dir "ScriptaPdf.ico")) { throw "After updating, PDF files take their icon from $fileIcon" }
+          if (Get-ChildItem Cert:\CurrentUser\TrustedPeople | Where-Object Thumbprint -eq $cert.Thumbprint) { throw "Updating left Scripta's certificate in TrustedPeople" }
+          foreach ($leftover in "ScriptaShell.dll", "Scripta-signing.cer", "Register-ExplorerMenu.ps1") {
+            if (Test-Path (Join-Path $dir $leftover)) { throw "Updating left $leftover behind" }
+          }
+          if (-not (Select-String -Path "$env:RUNNER_TEMP\update-new.log" -Pattern "Icon cache refreshed" -Quiet)) { throw "Updating did not refresh the icon cache" }
+
+          $result = Join-Path $env:RUNNER_TEMP "update-new.txt"
+          $t = Start-Process $exe -ArgumentList "--selftest", "`"$result`"" -PassThru
+          if (-not $t.WaitForExit(300000)) { $t.Kill($true) }
+          if (-not ((Get-Content $result -Raw) -match "^READY")) { throw "The updated copy did not start: $(Get-Content $result -Raw)" }
+          if ((Get-Content $settings -Raw) -notmatch $changed) { throw "Updating lost a setting: $((Select-String $settings -Pattern 'defaultLocale').Line)" }
+          $portAfter = (Get-Content (Join-Path $data "launcher.json") -Raw | ConvertFrom-Json)
+          if (($portAfter | ConvertTo-Json -Compress) -ne ($port | ConvertTo-Json -Compress)) { throw "Updating changed the engine's address, which would hide the file library" }
+          if (-not (Test-Path (Join-Path $library "update-test-marker.txt")) -or -not (Test-Path $customFile)) { throw "Updating removed the person's data" }
+          Write-Host "Updated $env:LAST_RELEASE to ${env:APP_VERSION}: one Installed apps entry, settings, address and data kept, PDF icon set, old certificate and menu files removed"
+
+          $u = Start-Process (Join-Path $dir "unins000.exe") -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART" -PassThru -Wait
+          if ($u.ExitCode -ne 0) { throw "Uninstalling the updated copy failed ($($u.ExitCode))" }
+
       - name: Write checksums
         shell: pwsh
         run: |
