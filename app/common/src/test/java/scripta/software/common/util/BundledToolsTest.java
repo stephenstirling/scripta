@@ -111,4 +111,19 @@ class BundledToolsTest {
                         + "C:\\Windows";
         assertEquals(expected, env.get("PATH"));
     }
+
+    // As Windows hands the environment to a program started from Explorer.
+    @Test
+    void addsToPathWhateverItsCase() throws IOException {
+        place("tesseract/tesseract.exe");
+        System.setProperty(BundledTools.TOOLS_PATH_PROPERTY, tools.toString());
+        Map<String, String> env = new HashMap<>(Map.of("Path", "C:\\Windows"));
+
+        BundledTools.addToPath(env);
+
+        assertEquals(1, env.keySet().stream().filter(k -> k.equalsIgnoreCase("PATH")).count());
+        assertEquals(
+                tools.resolve("tesseract").normalize() + File.pathSeparator + "C:\\Windows",
+                env.get("Path"));
+    }
 }
