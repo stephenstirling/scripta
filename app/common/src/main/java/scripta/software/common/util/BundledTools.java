@@ -134,10 +134,18 @@ public final class BundledTools {
         if (folders.isEmpty()) {
             return;
         }
-        String existing = environment.get("PATH");
+        // Windows passes the variable on as "Path" when Scripta is started from Explorer, and a
+        // ProcessBuilder's map is case-sensitive: adding a second "PATH" beside it leaves child
+        // processes (OCRmyPDF looking up tesseract and gswin64c) with the original one only.
+        String key =
+                environment.keySet().stream()
+                        .filter(name -> name.equalsIgnoreCase("PATH"))
+                        .findFirst()
+                        .orElse("PATH");
+        String existing = environment.remove(key);
         String joined = String.join(File.pathSeparator, folders);
         environment.put(
-                "PATH",
+                key,
                 existing == null || existing.isBlank()
                         ? joined
                         : joined + File.pathSeparator + existing);
