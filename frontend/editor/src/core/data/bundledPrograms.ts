@@ -18,11 +18,11 @@ export interface BundledProgram {
 export const BUNDLED_PROGRAMS: BundledProgram[] = [
   {
     id: "java",
-    version: "25.0.5.1 (Azul Zulu 25.38.201)",
-    name: "Java runtime (Azul Zulu OpenJDK 25)",
+    version: "25.0.5.1 (Temurin build 25.0.5.1+2)",
+    name: "Java runtime (Eclipse Temurin OpenJDK 25)",
     use: "Runs Scripta's engine",
     licence: "GPL-2.0 with Classpath Exception",
-    source: "https://openjdk.org/",
+    source: "https://adoptium.net/",
   },
   {
     id: "dotnet",
