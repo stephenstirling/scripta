@@ -1,0 +1,77 @@
+name: Source archives
+
+# Builds the set of exact source archives that installer/bundled-sources.json pins, for the bundled programs whose
+# licences ask for their source, and with "publish" ticked publishes it as its own release (its "set" name, such as
+# sources-1). That release is a prerelease, so it is never the latest Scripta release and Integra ignores it. Run it
+# by hand, once per set: only when pin_sources.py names a new set. A Scripta release stops unless the set it links to
+# is published and complete (windows.yml, "Check the source set").
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the set as its own release (otherwise only build and check it)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: source-archives
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the pins
+        run: |
+          python3 installer/sources/get_sources.py --check
+          echo "SOURCE_SET=$(python3 installer/sources/get_sources.py --set-name)" >> "$GITHUB_ENV"
+      - name: Is the set already published?
+        id: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python3 installer/sources/get_sources.py --check-set "$GITHUB_REPOSITORY"; then
+            echo "done=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$SOURCE_SET is already published and complete; nothing to do."
+          elif gh release view "$SOURCE_SET" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::$SOURCE_SET exists but is incomplete or different. A published set is never changed: check it by hand, or pin a new set."
+            exit 1
+          fi
+      # Every archive is downloaded from its publisher and kept only if its SHA-256 matches the pin.
+      - name: Build the set
+        if: steps.published.outputs.done != 'true'
+        run: python3 installer/sources/get_sources.py --build-set "$RUNNER_TEMP/set" --cache "$RUNNER_TEMP"
+      - name: Check the built set
+        if: steps.published.outputs.done != 'true'
+        run: |
+          python3 installer/sources/get_sources.py --verify-set "$RUNNER_TEMP/set"
+          ls -l "$RUNNER_TEMP/set"
+          du -sh "$RUNNER_TEMP/set"
+      - name: Publish
+        if: steps.published.outputs.done != 'true' && inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<NOTES
+          The exact source code of the programs included in Scripta whose licences ask for it, and of the libraries they carry, at the versions that [installer/bundled-sources.json](https://github.com/${GITHUB_REPOSITORY}/blob/${GITHUB_SHA}/installer/bundled-sources.json) pins. Every Scripta release that includes these versions links here.
+
+          There is one download per program (very large ones in parts). Each holds the publishers' archives unchanged, and a \`SOURCES.txt\` that lists every archive's SHA-256 and where it came from. \`SHA256SUMS.txt\` lists the downloads' checksums.
+
+          You don't need any of this to install or use Scripta. To install Scripta, use the [latest release](https://github.com/${GITHUB_REPOSITORY}/releases/latest).
+          NOTES
+          # A draft first, so the set is only visible once every file is uploaded.
+          gh release create "$SOURCE_SET" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --latest=false \
+            --title "Source archives ($SOURCE_SET)" --notes-file notes.md
+          for f in "$RUNNER_TEMP"/set/*; do
+            gh release upload "$SOURCE_SET" "$f" --repo "$GITHUB_REPOSITORY"
+          done
+          gh release edit "$SOURCE_SET" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+      - name: Check the published set
+        if: steps.published.outputs.done != 'true' && inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 installer/sources/get_sources.py --check-set "$GITHUB_REPOSITORY"
