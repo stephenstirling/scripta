@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "scripta",
+  "name": "Scripta",
+  "publisher": "Stephen Stirling",
+  "repo": "stephenstirling/scripta",
+  "assetPattern": "Scripta-*-setup-x64.exe",
+  "checksumAsset": "SHA256SUMS.txt",
+  "signerThumbprint": "",
+  "exe": "Scripta.exe",
+  "minWindows": "10.0.17763",
+  "arch": "x64",
+  "installDir": "%LocalAppData%\\Programs\\Scripta",
+  "dataDir": "%LocalAppData%\\Scripta",
+  "stopCommand": "Scripta.exe --quit"
+}
