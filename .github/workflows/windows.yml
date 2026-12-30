@@ -237,7 +237,9 @@ jobs:
           if (-not $soffice) { throw "soffice.exe not in the unpacked LibreOffice" }
           $dest = "packaged/Scripta/tools/libreoffice"
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
-          Copy-Item "$($soffice.Directory.Parent.FullName)\*" $dest -Recurse -Force
+          # Everything but the copy of the .msi itself, which the administrative install leaves beside the files.
+          Get-ChildItem $soffice.Directory.Parent.FullName | Where-Object { $_.Extension -ne ".msi" } | Copy-Item -Destination $dest -Recurse -Force
+          if (Get-ChildItem $dest -Filter *.msi) { throw "LibreOffice's installer was copied into the package" }
           Test-PinnedVersion libreoffice (Get-Item "$dest/program/soffice.exe").VersionInfo.ProductVersion
           Write-Host "LibreOffice: $([math]::Round((Get-ChildItem $dest -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
 
