@@ -1,0 +1,2526 @@
+{
+  "_comment": "The exact source archives of the bundled programs whose licences ask for their source. They are published once, as the GitHub release named by 'set' (a prerelease, so it is never the latest release and Integra ignores it), and every Scripta release links to that set and stops unless it is there and complete (installer/sources/get_sources.py --check-set). Written by installer/sources/pin_sources.py, which names a new set only when an archive changes; don't edit by hand.",
+  "set": "sources-1",
+  "groups": [
+    {
+      "id": "java",
+      "title": "Java runtime (OpenJDK 25.0.5.1+2)",
+      "program": "java",
+      "version": "25.0.5.1",
+      "licence": "GPL-2.0 with the Classpath Exception",
+      "note": "The OpenJDK source of build jdk-25.0.5.1+2, which the bundled Azul Zulu runtime is built from, as the Eclipse Temurin project publishes it. Azul doesn't publish the source of its own build.",
+      "files": [
+        {
+          "name": "OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz",
+          "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz",
+          "sha256": "3fb4af3a690f6c0f47462f3f813a8f09dc4a237f0c6ab462a764f15bc15313a7",
+          "size": 120729473
+        }
+      ],
+      "openjdk_build": "25.0.5.1+2"
+    },
+    {
+      "id": "ghostscript",
+      "title": "Ghostscript 10.08.1",
+      "program": "ghostscript",
+      "version": "10.08.1",
+      "licence": "AGPL-3.0-or-later",
+      "note": "",
+      "files": [
+        {
+          "name": "ghostscript-10.08.1.tar.xz",
+          "url": "https://github.com/ArtifexSoftware/ghostpdl-downloads/releases/download/gs10081/ghostscript-10.08.1.tar.xz",
+          "sha256": "d0fd005b1c4bdefdc7f4810c944854475579cd0d64dfdb4aca45203d8744eca8",
+          "size": 69742752
+        }
+      ]
+    },
+    {
+      "id": "poppler",
+      "title": "Poppler 26.09.0 and its libraries",
+      "program": "poppler",
+      "version": "26.09.0",
+      "licence": "GPL-2.0-or-later; LGPL for GLib, gettext, libiconv, Cairo and graphite2",
+      "note": "Each library comes as its upstream source and the conda-forge package it was taken from, whose info/recipe folder holds the exact recipe and patches.",
+      "files": [
+        {
+          "name": "glib-2.90.0.tar.xz",
+          "url": "https://download.gnome.org/sources/glib/2.90/glib-2.90.0.tar.xz",
+          "sha256": "17d15cac2af80a33271127408e0abc2748eb297c595c2a26409e81e14e7d1b8f",
+          "size": 5830480
+        },
+        {
+          "name": "libglib-2.90.0-ha564072_0.conda",
+          "url": "https://conda.anaconda.org/conda-forge/win-64/libglib-2.90.0-ha564072_0.conda",
+          "sha256": "55d9fad9d0884111826500629285dbd35c827e3f2b5fe04b50e3d7d67c71425e",
+          "size": 4572716
+        },
+        {
+          "name": "gettext-0.22.5.tar.xz",
+          "url": "https://ftp.gnu.org/pub/gnu/gettext/gettext-0.22.5.tar.xz",
+          "sha256": "fe10c37353213d78a5b83d48af231e005c4da84db5ce88037d88355938259640",
+          "size": 10270724
+        },
+        {
+          "name": "libintl-0.22.5-h5728263_4.conda",
+          "url": "https://conda.anaconda.org/conda-forge/win-64/libintl-0.22.5-h5728263_4.conda",
+          "sha256": "85b50be2209f3b8a873830ec9894477d260f4c7ba9540e65959f5812bf7219f8",
+          "size": 96669
+        },
+        {
+          "name": "libiconv-1.18.tar.gz",
+          "url": "https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.18.tar.gz",
+          "sha256": "3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8",
+          "size": 5822590
+        },
+        {
+          "name": "libiconv-1.18-hc1393d2_3.conda",
+          "url": "https://conda.anaconda.org/conda-forge/win-64/libiconv-1.18-hc1393d2_3.conda",
+          "sha256": "35e04e3ddac7720fc7c550a1c9f998604299d6a7bd1f3ec9b2825d825061daa2",
+          "size": 694899
+        },
+        {
+          "name": "cairo-1.18.4.tar.xz",
+          "url": "https://cairographics.org/releases/cairo-1.18.4.tar.xz",
+          "sha256": "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb",
+          "size": 32578804
+        },
+        {
+          "name": "cairo-1.18.4-h477c42c_3.conda",
+          "url": "https://conda.anaconda.org/conda-forge/win-64/cairo-1.18.4-h477c42c_3.conda",
+          "sha256": "167be08bde10daeefc505673966c470e8e236195c4edc2000a8d2441bc72a28b",
+          "size": 1535591
+        },
+        {
+          "name": "graphite2-1.3.15.tgz",
+          "url": "https://github.com/silnrsi/graphite/releases/download/1.3.15/graphite2-1.3.15.tgz",
+          "sha256": "c6bc8b4252724665297f7cad0c55897285c673f9b8e6db3522ace833593fe0b1",
+          "size": 13674849
+        },
+        {
+          "name": "graphite2-1.3.15-h5112557_1.conda",
+          "url": "https://conda.anaconda.org/conda-forge/win-64/graphite2-1.3.15-h5112557_1.conda",
+          "sha256": "93a59bdf944fb6f947bd7ad2f293d5d80db3a90f8ff8dfabc591e3752141e46f",
+          "size": 98064
+        },
+        {
+          "name": "poppler-26.09.0.tar.xz",
+          "url": "https://poppler.freedesktop.org/poppler-26.09.0.tar.xz",
+          "sha256": "8059eadb6805340768f138c465b57f8164c92b4a0773c37ef031ea6c0d987b2e",
+          "size": 2041828
+        },
+        {
+          "name": "poppler-26.09.0-h924501e_0.conda",
+          "url": "https://conda.anaconda.org/conda-forge/win-64/poppler-26.09.0-h924501e_0.conda",
+          "sha256": "bb319f6881d91e175f90a9d33a25313e4cfddc15dd234521519985baf92fefcd",
+          "size": 2803695
+        },
+        {
+          "name": "poppler-data-0.4.12.tar.gz",
+          "url": "https://poppler.freedesktop.org/poppler-data-0.4.12.tar.gz",
+          "sha256": "c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74",
+          "size": 4504754
+        },
+        {
+          "name": "poppler-windows-v26.09.0-0.tar.gz",
+          "url": "https://github.com/oschwartz10612/poppler-windows/archive/refs/tags/v26.09.0-0.tar.gz",
+          "sha256": "6dee4abc16b41f441a7d50219fc3092bc5696fc83041f8e44c15fe3e73502dbe",
+          "size": 5576
+        }
+      ],
+      "package_checks": {
+        "tools/poppler/bin/glib-2.0-0.dll": "8a8f3c366a6aed62e4cfb84d4e3dc3ca1d590c7542f053d9a8ff0be4da98cea4",
+        "tools/poppler/bin/gio-2.0-0.dll": "da9046029102dd10af350971550a286574b1a271f5dcadd1c1f4bd7444ff374f",
+        "tools/poppler/bin/gobject-2.0-0.dll": "4ddb7a512d3fe164e0c4cd785ba158fb634cc617bfd517772009a6d6ecf8acc7",
+        "tools/poppler/bin/gmodule-2.0-0.dll": "d25b6b0e7f8e0672766b6c65d148b818029d9660ee74feeb7f6722c93c2af519",
+        "tools/poppler/bin/gthread-2.0-0.dll": "18bc6e9cf9696616f45dc785d882e60c742af0a5719767bd79c1143a50e23c54",
+        "tools/poppler/bin/girepository-2.0-0.dll": "540bab885f42f2fc1dea6627744aefc55297ac7d661e474d76fe65efca9c1eb4",
+        "tools/poppler/bin/intl-8.dll": "19b198c14e5d54f3dd7b966f09458cc31566d9f2406c64ffc13b4386ce92ee6e",
+        "tools/poppler/bin/iconv.dll": "4fe67a10b7455892ac546d79bc0b2ab2e3483135495255ea2c31d2c794c28e38",
+        "tools/poppler/bin/charset.dll": "4983c202d0424ad6e271741fb9453b7a833bb1697854bc37046db39618234f14",
+        "tools/poppler/bin/cairo.dll": "cc0a1a102163cc2e310cd12fac3cdc85d1092635bf6ee6df50f778ecc45afd58",
+        "tools/poppler/bin/graphite2.dll": "e477faad350b1641f08d4d20acd92dc5568a9b8edb34400d5fe436d3bf26b044",
+        "tools/poppler/bin/poppler.dll": "333805d80f0a301e1626a72ecc7d2b4b149350b44f971927f2a08eb9cb29bb28",
+        "tools/poppler/bin/poppler-cpp.dll": "b4938c8d05a7dda442d14cf861ad0ee03b9c46371e1180dfe0edc39461ea3c42",
+        "tools/poppler/bin/poppler-glib.dll": "041240fd91a6e089b042de30af4230d03c9414e992db491c6b2625d6c8c35153"
+      }
+    },
+    {
+      "id": "libreoffice",
+      "title": "LibreOffice 26.8.4.1",
+      "program": "libreoffice",
+      "version": "26.8.4.1",
+      "licence": "MPL-2.0, with LGPL-3.0, GPL and others for parts and libraries",
+      "note": "LibreOffice's own source, dictionaries, help and translations, and every external library source its download.lst names for this version.",
+      "files": [
+        {
+          "name": "libreoffice-26.8.4.1.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.4/libreoffice-26.8.4.1.tar.xz",
+          "sha256": "3414c0f38fe853f91bf69a4cbf6266bf3f70af7067b6de2ab4eebb0f2f723cac",
+          "size": 303380600
+        },
+        {
+          "name": "libreoffice-dictionaries-26.8.4.1.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.4/libreoffice-dictionaries-26.8.4.1.tar.xz",
+          "sha256": "9c440a85871a97467c42694a40e9fa52b53262169220ee4b55181ca6f21cdbee",
+          "size": 62485020
+        },
+        {
+          "name": "libreoffice-help-26.8.4.1.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.4/libreoffice-help-26.8.4.1.tar.xz",
+          "sha256": "4c0d2a9c0b50e82dc0bb5ae3ba719d614df5048417fb20f561d193365ff05964",
+          "size": 53513856
+        },
+        {
+          "name": "libreoffice-translations-26.8.4.1.tar.xz",
+          "url": "https://download.documentfoundation.org/libreoffice/src/26.8.4/libreoffice-translations-26.8.4.1.tar.xz",
+          "sha256": "8cecfc5476ef87f26becec853ee6825715b56daf7f85d5743c922e11a53acbc6",
+          "size": 236666328
+        },
+        {
+          "name": "libabw-0.1.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libabw-0.1.4.tar.xz",
+          "sha256": "fa2685a3440da6e03a66a778480d93cb95f6064e4541e58e37397680760fd6a0",
+          "size": 333348
+        },
+        {
+          "name": "afdko-4.0.3.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/afdko-4.0.3.tar.gz",
+          "sha256": "5feed7c2468e25b25fce0479c04af07f4ed2680bc9251bb4c4aef9ec2fba5720",
+          "size": 17922308
+        },
+        {
+          "name": "antlr4-cpp-runtime-4.13.2-source.zip",
+          "url": "https://dev-www.libreoffice.org/src/antlr4-cpp-runtime-4.13.2-source.zip",
+          "sha256": "0ed13668906e86dbc0dcddf30fdee68c10203dea4e83852b4edb810821bee3c4",
+          "size": 3182150
+        },
+        {
+          "name": "phc-winner-argon2-20190702.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/phc-winner-argon2-20190702.tar.gz",
+          "sha256": "daf972a89577f8772602bf2eb38b6a3dd3d922bf5724d45e7f9589b5e830442c",
+          "size": 1505307
+        },
+        {
+          "name": "boost_1_91_0.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/boost_1_91_0.tar.xz",
+          "sha256": "2f975c10da79511c2f218189fc8a12eef1a92e3bd18206e9841d406296d065eb",
+          "size": 21664068
+        },
+        {
+          "name": "box2d-3.1.1.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/box2d-3.1.1.tar.gz",
+          "sha256": "fb6ef914b50f4312d7d921a600eabc12318bb3c55a0b8c0b90608fa4488ef2e4",
+          "size": 780115
+        },
+        {
+          "name": "breakpad-b324760c7f53667af128a6b77b790323da04fcb9.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/breakpad-b324760c7f53667af128a6b77b790323da04fcb9.tar.xz",
+          "sha256": "c44a2e898895cfc13b42d2371ba4b88b0777d7782214d6cdc91c33720f3b0d91",
+          "size": 5000956
+        },
+        {
+          "name": "bsh-2.1.1-src.zip",
+          "url": "https://dev-www.libreoffice.org/src/bsh-2.1.1-src.zip",
+          "sha256": "2248387ceaa319840434a3547a8b2fec12f95a8418ee039ce5ff5726053a139c",
+          "size": 2208737
+        },
+        {
+          "name": "bzip2-1.0.8.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/bzip2-1.0.8.tar.gz",
+          "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+          "size": 810029
+        },
+        {
+          "name": "cairo-1.18.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/cairo-1.18.4.tar.xz",
+          "sha256": "445ed8208a6e4823de1226a74ca319d3600e83f6369f99b14265006599c32ccb",
+          "size": 32578804
+        },
+        {
+          "name": "libcdr-0.1.11.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libcdr-0.1.11.tar.xz",
+          "sha256": "63943c9777deab7c67cb82d117e7d68f712239469bedf053e1baea96fd484b2d",
+          "size": 676104
+        },
+        {
+          "name": "48d647fbd8ef8889e5a7f422c1bfda94-clucene-core-2.3.3.4.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/48d647fbd8ef8889e5a7f422c1bfda94-clucene-core-2.3.3.4.tar.gz",
+          "sha256": "ddfdc433dd8ad31b5c5819cc4404a8d2127472a3b720d3e744e8c51d79732eab",
+          "size": 2241498
+        },
+        {
+          "name": "CoinMP-1.8.4.tgz",
+          "url": "https://dev-www.libreoffice.org/src/CoinMP-1.8.4.tgz",
+          "sha256": "3459fb0ccbdd39342744684338984ac4cc153fb0434f4cae8cf74bd67490a38d",
+          "size": 10778373
+        },
+        {
+          "name": "cppunit-1.15.1.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/cppunit-1.15.1.tar.gz",
+          "sha256": "89c5c6665337f56fd2db36bc3805a5619709d51fb136e51937072f63fcc717a7",
+          "size": 814363
+        },
+        {
+          "name": "curl-8.24.0.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/curl-8.24.0.tar.xz",
+          "sha256": "fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174",
+          "size": 3043492
+        },
+        {
+          "name": "dragonbox-1.1.3.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/dragonbox-1.1.3.tar.gz",
+          "sha256": "09d63b05e9c594ec423778ab59b7a5aa1d76fdd71d25c7048b0258c4ec9c3384",
+          "size": 4337233
+        },
+        {
+          "name": "libe-book-0.1.5.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libe-book-0.1.5.tar.xz",
+          "sha256": "ca91df988c43a6742f0f5bd5c70b293b54d570f5b9b7eca7fa0d3bc76308f6f8",
+          "size": 435516
+        },
+        {
+          "name": "3ade8cfe7e59ca8e65052644fed9fca4-epm-3.7.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/3ade8cfe7e59ca8e65052644fed9fca4-epm-3.7.tar.gz",
+          "sha256": "b3fc4c5445de6c9a801504a3ea3efb2d4ea9d5a622c9427e716736e7713ddb91",
+          "size": 463264
+        },
+        {
+          "name": "libepoxy-1.5.10.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/libepoxy-1.5.10.tar.gz",
+          "sha256": "a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15",
+          "size": 332078
+        },
+        {
+          "name": "libepubgen-0.1.2.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libepubgen-0.1.2.tar.xz",
+          "sha256": "196c4bf9380463a3b40eb82c7dbf8a8b6a954987b4abbefe55467c215996eb7e",
+          "size": 364836
+        },
+        {
+          "name": "libetonyek-0.1.15.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libetonyek-0.1.15.tar.xz",
+          "sha256": "ba81a37e1be25dcaf73035c4a3cc4787a1e053b3272b2383ed3dec899c6a884f",
+          "size": 1524280
+        },
+        {
+          "name": "expat-2.11.0.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/expat-2.11.0.tar.xz",
+          "sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+          "size": 559812
+        },
+        {
+          "name": "fast_float-8.2.10.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/fast_float-8.2.10.tar.gz",
+          "sha256": "76f958dd97b1cf4d8862d1f0986a47d4bdfa8845252bae15ef0f40de3b95961f",
+          "size": 140070
+        },
+        {
+          "name": "Firebird-3.0.14.33856-0.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/Firebird-3.0.14.33856-0.tar.bz2",
+          "sha256": "dce3f26c0f015b3c40f36085f8cc21de58dd568e0f347fdd0fcc7942deda8cff",
+          "size": 13343169
+        },
+        {
+          "name": "fontconfig-2.18.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/fontconfig-2.18.4.tar.xz",
+          "sha256": "95013637eff5f81d4871dd16cd098c273264c16d0f9f0b27cc43b81b2794bee3",
+          "size": 1178564
+        },
+        {
+          "name": "Agdasima-2.002.zip",
+          "url": "https://dev-www.libreoffice.org/src/Agdasima-2.002.zip",
+          "sha256": "b4c17499f8bc183320ffdcf1f8491c778dd68a237adc056dc08e1fcb2da488f3",
+          "size": 51020
+        },
+        {
+          "name": "alef-1.001.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/alef-1.001.tar.gz",
+          "sha256": "b98b67602a2c8880a1770f0b9e37c190f29a7e2ade5616784f0b89fbdb75bf52",
+          "size": 93498
+        },
+        {
+          "name": "Amiri-1.001.zip",
+          "url": "https://dev-www.libreoffice.org/src/Amiri-1.001.zip",
+          "sha256": "cae999a9fc5638cb69cf0812e8bca1437ef1ebbf094f8b3c5b3f0a3ea2ef8c3a",
+          "size": 1027892
+        },
+        {
+          "name": "Bacasime_Antique-2.000.zip",
+          "url": "https://dev-www.libreoffice.org/src/Bacasime_Antique-2.000.zip",
+          "sha256": "81127cebc97d4ee0b950c2bc2d6be0ed29abfe0d5988435eb9a39e382557250a",
+          "size": 35088
+        },
+        {
+          "name": "Belanosima-2.000.zip",
+          "url": "https://dev-www.libreoffice.org/src/Belanosima-2.000.zip",
+          "sha256": "9c30e9e7cdb0797b651113a77f6b789659b8d8598a466b2ba92754e9dec30449",
+          "size": 121362
+        },
+        {
+          "name": "368f114c078f94214a308a74c7e991bc-crosextrafonts-20130214.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/368f114c078f94214a308a74c7e991bc-crosextrafonts-20130214.tar.gz",
+          "sha256": "c48d1c2fd613c9c06c959c34da7b8388059e2408d2bb19845dc3ed35f76e4d09",
+          "size": 112756
+        },
+        {
+          "name": "Caprasimo-1.001.zip",
+          "url": "https://dev-www.libreoffice.org/src/Caprasimo-1.001.zip",
+          "sha256": "f066d27cfc99b6601083be102d08b4039da8d2834e2795aabd890f16c6fd1b9b",
+          "size": 46398
+        },
+        {
+          "name": "c74b7223abe75949b4af367942d96c7a-crosextrafonts-carlito-20130920.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/c74b7223abe75949b4af367942d96c7a-crosextrafonts-carlito-20130920.tar.gz",
+          "sha256": "4bd12b6cbc321c1cf16da76e2c585c925ce956a08067ae6f6c64eff6ccfdaf5a",
+          "size": 1169488
+        },
+        {
+          "name": "culmus-0.140.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/culmus-0.140.tar.gz",
+          "sha256": "6daed104481007752a76905000e71c0093c591c8ef3017d1b18222c277fc52e3",
+          "size": 1958577
+        },
+        {
+          "name": "33e1e61fab06a547851ed308b4ffef42-dejavu-fonts-ttf-2.37.zip",
+          "url": "https://dev-www.libreoffice.org/src/33e1e61fab06a547851ed308b4ffef42-dejavu-fonts-ttf-2.37.zip",
+          "sha256": "7576310b219e04159d35ff61dd4a4ec4cdba4f35c00e002a136f00e96a908b0a",
+          "size": 5522795
+        },
+        {
+          "name": "liberation-narrow-fonts-ttf-1.07.6.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/liberation-narrow-fonts-ttf-1.07.6.tar.gz",
+          "sha256": "8879d89b5ff7b506c9fc28efc31a5c0b954bbe9333e66e5283d27d20a8519ea3",
+          "size": 300832
+        },
+        {
+          "name": "liberation-fonts-ttf-2.1.5.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/liberation-fonts-ttf-2.1.5.tar.gz",
+          "sha256": "7191c669bf38899f73a2094ed00f7b800553364f90e2637010a69c0e268f25d0",
+          "size": 2385008
+        },
+        {
+          "name": "libre-hebrew-1.0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/libre-hebrew-1.0.tar.gz",
+          "sha256": "f596257c1db706ce35795b18d7f66a4db99d427725f20e9384914b534142579a",
+          "size": 531276
+        },
+        {
+          "name": "e7a384790b13c29113e22e596ade9687-LinLibertineG-20120116.zip",
+          "url": "https://dev-www.libreoffice.org/src/e7a384790b13c29113e22e596ade9687-LinLibertineG-20120116.zip",
+          "sha256": "54adcb2bc8cac0927a647fbd9362f45eff48130ce6e2379dc3867643019e08c5",
+          "size": 6651982
+        },
+        {
+          "name": "Lugrasimo-1.001.zip",
+          "url": "https://dev-www.libreoffice.org/src/Lugrasimo-1.001.zip",
+          "sha256": "db24dff31e8ddf6a113556c947a219f9534b072852e9ce2079a08c94854a7503",
+          "size": 37242
+        },
+        {
+          "name": "Lumanosimo-1.010.zip",
+          "url": "https://dev-www.libreoffice.org/src/Lumanosimo-1.010.zip",
+          "sha256": "d4545ad6afded9a55d9a7728cfc7453cf5637861db87aafe0a730676a0cb960f",
+          "size": 43490
+        },
+        {
+          "name": "Lunasima-2.009.zip",
+          "url": "https://dev-www.libreoffice.org/src/Lunasima-2.009.zip",
+          "sha256": "4302809cf4b95b481bec53de87484d919b391c90a518d065f6c775fd435a5393",
+          "size": 394416
+        },
+        {
+          "name": "NotoKufiArabic-v2.110.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoKufiArabic-v2.110.zip",
+          "sha256": "34390882c196f032811f2a3db8982c1e839f69aae3e4c2c1fdd63203150690df",
+          "size": 4810990
+        },
+        {
+          "name": "NotoNaskhArabic-v2.021.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoNaskhArabic-v2.021.zip",
+          "sha256": "6c050ab9bd087d69b733c505a7576e60c528c2f33cd7b91005a5bd7da4514032",
+          "size": 2922060
+        },
+        {
+          "name": "NotoSansArabic-v2.010.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSansArabic-v2.010.zip",
+          "sha256": "a5a34ac1ea01d0d71c083f99440ebfb1f64224474a0d88bb7ef0e2f8d9a996d2",
+          "size": 21788671
+        },
+        {
+          "name": "NotoSansArmenian-v2.008.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSansArmenian-v2.008.zip",
+          "sha256": "eab89b99e134177ca6a3f9f0412a7cb812aafceb13175d686b4c45cb237f64ac",
+          "size": 4472441
+        },
+        {
+          "name": "NotoSansGeorgian-v2.005.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSansGeorgian-v2.005.zip",
+          "sha256": "10e85011008108308e6feab0408242acb07804da61ede3d3ff236461ae07ab1b",
+          "size": 6705397
+        },
+        {
+          "name": "NotoSansHebrew-v3.001.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSansHebrew-v3.001.zip",
+          "sha256": "df0a71814b4e63644cf40fcc4529111b61266b7a2dafbe95068b29a7520cc3cb",
+          "size": 3734185
+        },
+        {
+          "name": "NotoSansLao-v2.003.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSansLao-v2.003.zip",
+          "sha256": "5a87c31b1a40ef8147c1e84437e5f0ceba2d4dbbfc0b56a65821ad29870da8c0",
+          "size": 4825278
+        },
+        {
+          "name": "NotoSansLisu-v2.102.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSansLisu-v2.102.zip",
+          "sha256": "b12a1ff762680681b7ce4d98dd29a7f54d90f5bcadd10c955afc640a27b3a268",
+          "size": 513379
+        },
+        {
+          "name": "NotoSans-v2.015.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSans-v2.015.zip",
+          "sha256": "0c34df072a3fa7efbb7cbf34950e1f971a4447cffe365d3a359e2d4089b958f5",
+          "size": 117491253
+        },
+        {
+          "name": "NotoSerifArmenian-v2.008.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSerifArmenian-v2.008.zip",
+          "sha256": "b21c198a4c76ae598a304decefb3b5c2a4c2d4c3ae226728eff359185f291c6f",
+          "size": 4889280
+        },
+        {
+          "name": "NotoSerifGeorgian-v2.003.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSerifGeorgian-v2.003.zip",
+          "sha256": "cfb41a264b97d463bab6807a5be937ba4a6ddcfa93d519a21b98b0ba73ca27d4",
+          "size": 8400489
+        },
+        {
+          "name": "NotoSerifHebrew-v2.004.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSerifHebrew-v2.004.zip",
+          "sha256": "99523f4f21051495f18cbd5169ed0d1e9b395eefe770fece1844a4a7a00c46da",
+          "size": 4622961
+        },
+        {
+          "name": "NotoSerifLao-v2.003.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSerifLao-v2.003.zip",
+          "sha256": "e96a303d3347790b0ef3db274971a989a736ce766ec9ea1bea0e1458568a80b2",
+          "size": 5587972
+        },
+        {
+          "name": "NotoSerif-v2.015.zip",
+          "url": "https://dev-www.libreoffice.org/src/NotoSerif-v2.015.zip",
+          "sha256": "0e9a43c8a4b94ac76f55069ed1d7385bbcaf6b99527a94deb5619e032b7e76c1",
+          "size": 70637713
+        },
+        {
+          "name": "ReemKufi-2.0.zip",
+          "url": "https://dev-www.libreoffice.org/src/ReemKufi-2.0.zip",
+          "sha256": "94ae468fd88f37011607f03466bfc3a03fb617682b7bac6419b70de94cac22f0",
+          "size": 226574
+        },
+        {
+          "name": "Scheherazade-2.100.zip",
+          "url": "https://dev-www.libreoffice.org/src/Scheherazade-2.100.zip",
+          "sha256": "251c8817ceb87d9b661ce1d5b49e732a0116add10abc046be4b8ba5196e149b5",
+          "size": 1114645
+        },
+        {
+          "name": "libfreehand-0.1.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libfreehand-0.1.4.tar.xz",
+          "sha256": "350b10d24a76d7e8c8ae98b74c2d432a2c8ddec08935d09856d20b695a35e600",
+          "size": 535240
+        },
+        {
+          "name": "freetype-2.15.0.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/freetype-2.15.0.tar.xz",
+          "sha256": "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
+          "size": 2716928
+        },
+        {
+          "name": "frozen-1.2.0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/frozen-1.2.0.tar.gz",
+          "sha256": "ed8339c017d7c5fe019ac2c642477f435278f0dc643c1d69d3f3b1e95915e823",
+          "size": 187169
+        },
+        {
+          "name": "glm-1.0.3.zip",
+          "url": "https://dev-www.libreoffice.org/src/glm-1.0.3.zip",
+          "sha256": "3aa4347b8f13cba882df1c7b61a6ca910c75a875c56ec3d75d7dc9ae8eac34df",
+          "size": 6243522
+        },
+        {
+          "name": "gpgme-1.24.3.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/gpgme-1.24.3.tar.bz2",
+          "sha256": "bfc17f5bd1b178c8649fdd918956d277080f33df006a2dc40acdecdce68c50dd",
+          "size": 1892862
+        },
+        {
+          "name": "graphite2-minimal-1.3.15.tgz",
+          "url": "https://dev-www.libreoffice.org/src/graphite2-minimal-1.3.15.tgz",
+          "sha256": "10cfc69a6f859ce875b9708d170b8222eba76cdb89b6dbb4ee1e375bc7242409",
+          "size": 147635
+        },
+        {
+          "name": "harfbuzz-14.2.1.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/harfbuzz-14.2.1.tar.xz",
+          "sha256": "a54a5d8e9380a41fbb762ce367bcbf7704792dfca0d93f1bbca86c5a57902e0e",
+          "size": 19559952
+        },
+        {
+          "name": "17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip",
+          "url": "https://dev-www.libreoffice.org/src/17410483b5b5f267aa18b7e00b65e6e0-hsqldb_1_8_0.zip",
+          "sha256": "d30b13f4ba2e3b6a2d4f020c0dee0a9fb9fc6fbcc2d561f36b78da4bf3802370",
+          "size": 3519470
+        },
+        {
+          "name": "hunspell-1.7.6.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/hunspell-1.7.6.tar.gz",
+          "sha256": "9c650ace31d4d8cc1da925a9507c3de1d50f1a54857af2f72429f517d5d53467",
+          "size": 1167432
+        },
+        {
+          "name": "442b985e604f8143a5a0e7bacd6b2e40-hyphen-2.8.9.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/442b985e604f8143a5a0e7bacd6b2e40-hyphen-2.8.9.tar.gz",
+          "sha256": "783743daf477de8c4d16e3c74b4d2827377017718d8e17e2d9440210246f6abe",
+          "size": 692993
+        },
+        {
+          "name": "IAccessible2-1.3+git20231013.3d8c7f0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/IAccessible2-1.3+git20231013.3d8c7f0.tar.gz",
+          "sha256": "0e279003f5199f80031c6dcd08f79d6f65a0505139160e7df0d09b226bff4023",
+          "size": 58317
+        },
+        {
+          "name": "icu4c-78.3-data.zip",
+          "url": "https://dev-www.libreoffice.org/src/icu4c-78.3-data.zip",
+          "sha256": "9d8b3899096aeb83e4e21ef8a40fec9e03b28db18c48452efac882ce25a91e27",
+          "size": 20187983
+        },
+        {
+          "name": "icu4c-78.3-sources.tgz",
+          "url": "https://dev-www.libreoffice.org/src/icu4c-78.3-sources.tgz",
+          "sha256": "3a2e7a47604ba702f345878308e6fefeca612ee895cf4a5f222e7955fabfe0c0",
+          "size": 27977255
+        },
+        {
+          "name": "Java-WebSocket-1.6.0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/Java-WebSocket-1.6.0.tar.gz",
+          "sha256": "f3ce29efde338707241d47ab4784b19a1e3658bfa0564b5bc5f80c27e5118728",
+          "size": 190202
+        },
+        {
+          "name": "ba2930200c9f019c2d93a8c88c651a0f-flow-engine-0.9.4.zip",
+          "url": "https://dev-www.libreoffice.org/src/ba2930200c9f019c2d93a8c88c651a0f-flow-engine-0.9.4.zip",
+          "sha256": "233f66e8d25c5dd971716d4200203a612a407649686ef3b52075d04b4c9df0dd",
+          "size": 743031
+        },
+        {
+          "name": "d8bd5eed178db6e2b18eeed243f85aa8-flute-1.1.6.zip",
+          "url": "https://dev-www.libreoffice.org/src/d8bd5eed178db6e2b18eeed243f85aa8-flute-1.1.6.zip",
+          "sha256": "1b5b24f7bc543c0362b667692f78db8bab4ed6dafc6172f104d0bd3757d8a133",
+          "size": 207563
+        },
+        {
+          "name": "eeb2c7ddf0d302fba4bfc6e97eac9624-libbase-1.1.6.zip",
+          "url": "https://dev-www.libreoffice.org/src/eeb2c7ddf0d302fba4bfc6e97eac9624-libbase-1.1.6.zip",
+          "sha256": "75c80359c9ce343c20aab8a36a45cb3b9ee7c61cf92c13ae45399d854423a9ba",
+          "size": 427800
+        },
+        {
+          "name": "3bdf40c0d199af31923e900d082ca2dd-libfonts-1.1.6.zip",
+          "url": "https://dev-www.libreoffice.org/src/3bdf40c0d199af31923e900d082ca2dd-libfonts-1.1.6.zip",
+          "sha256": "e0531091787c0f16c83965fdcbc49162c059d7f0c64669e7f119699321549743",
+          "size": 5750610
+        },
+        {
+          "name": "3404ab6b1792ae5f16bbd603bd1e1d03-libformula-1.1.7.zip",
+          "url": "https://dev-www.libreoffice.org/src/3404ab6b1792ae5f16bbd603bd1e1d03-libformula-1.1.7.zip",
+          "sha256": "5826d1551bf599b85742545f6e01a0079b93c1b2c8434bf409eddb3a29e4726b",
+          "size": 1180582
+        },
+        {
+          "name": "db60e4fde8dd6d6807523deb71ee34dc-liblayout-0.2.10.zip",
+          "url": "https://dev-www.libreoffice.org/src/db60e4fde8dd6d6807523deb71ee34dc-liblayout-0.2.10.zip",
+          "sha256": "e1fb87f3f7b980d33414473279615c4644027e013012d156efa538bc2b031772",
+          "size": 1396007
+        },
+        {
+          "name": "97b2d4dba862397f446b217e2b623e71-libloader-1.1.6.zip",
+          "url": "https://dev-www.libreoffice.org/src/97b2d4dba862397f446b217e2b623e71-libloader-1.1.6.zip",
+          "sha256": "3d853b19b1d94a6efa69e7af90f7f2b09ecf302913bee3da796c15ecfebcfac8",
+          "size": 2938721
+        },
+        {
+          "name": "8ce2fcd72becf06c41f7201d15373ed9-librepository-1.1.6.zip",
+          "url": "https://dev-www.libreoffice.org/src/8ce2fcd72becf06c41f7201d15373ed9-librepository-1.1.6.zip",
+          "sha256": "abe2c57ac12ba45d83563b02e240fa95d973376de2f720aab8fe11f2e621c095",
+          "size": 762419
+        },
+        {
+          "name": "f94d9870737518e3b597f9265f4e9803-libserializer-1.1.6.zip",
+          "url": "https://dev-www.libreoffice.org/src/f94d9870737518e3b597f9265f4e9803-libserializer-1.1.6.zip",
+          "sha256": "05640a1f6805b2b2d7e2cb9c50db9a5cb084e3c52ab1a71ce015239b4a1d4343",
+          "size": 211919
+        },
+        {
+          "name": "ace6ab49184e329db254e454a010f56d-libxml-1.1.7.zip",
+          "url": "https://dev-www.libreoffice.org/src/ace6ab49184e329db254e454a010f56d-libxml-1.1.7.zip",
+          "sha256": "7d2797fe9f79a77009721e3f14fa4a1dec17a6d706bdc93f85f1f01d124fab66",
+          "size": 2929311
+        },
+        {
+          "name": "39bb3fcea1514f1369fcfc87542390fd-sacjava-1.3.zip",
+          "url": "https://dev-www.libreoffice.org/src/39bb3fcea1514f1369fcfc87542390fd-sacjava-1.3.zip",
+          "sha256": "085f2112c51fa8c1783fac12fbd452650596415121348393bb51f0f7e85a9045",
+          "size": 153157
+        },
+        {
+          "name": "language-subtag-registry-2026-11-30.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/language-subtag-registry-2026-11-30.tar.bz2",
+          "sha256": "4811ab0400770e6e845c974f73da496bb7bc7682b6dfa26935fa94008d93b2ac",
+          "size": 80087
+        },
+        {
+          "name": "lcms2-2.20.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/lcms2-2.20.tar.gz",
+          "sha256": "18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9",
+          "size": 5477898
+        },
+        {
+          "name": "libassuan-3.0.2.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/libassuan-3.0.2.tar.bz2",
+          "sha256": "d2931cdad266e633510f9970e1a2f346055e351bb19f9b78912475b8074c36f6",
+          "size": 593917
+        },
+        {
+          "name": "libatomic_ops-7.10.0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/libatomic_ops-7.10.0.tar.gz",
+          "sha256": "0db3ebff755db170f65e74a64ec4511812e9ee3185c232eeffeacd274190dfb0",
+          "size": 543312
+        },
+        {
+          "name": "libcmis-0.6.3.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libcmis-0.6.3.tar.xz",
+          "sha256": "5adb3781f374adf491103b2cb2dc290085150c9b7d097baf56d8ac35df84e792",
+          "size": 504964
+        },
+        {
+          "name": "libeot-0.0.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libeot-0.0.4.tar.xz",
+          "sha256": "38e99b743aa45f2ecf510154a936b77ed5f44b144e8aed3005dc444fd55d514e",
+          "size": 263504
+        },
+        {
+          "name": "libexttextcat-3.4.9.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libexttextcat-3.4.9.tar.xz",
+          "sha256": "71e9a3cc6c4a270efd61d76281664341e1fb0412b591f1939516413a992d1e87",
+          "size": 1190484
+        },
+        {
+          "name": "libffi-3.8.3.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/libffi-3.8.3.tar.gz",
+          "sha256": "ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2",
+          "size": 1773474
+        },
+        {
+          "name": "libgpg-error-1.62.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/libgpg-error-1.62.tar.bz2",
+          "sha256": "d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7",
+          "size": 1144881
+        },
+        {
+          "name": "libjpeg-turbo-3.1.4.1.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/libjpeg-turbo-3.1.4.1.tar.gz",
+          "sha256": "ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022",
+          "size": 2528617
+        },
+        {
+          "name": "liblangtag-0.6.8.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/liblangtag-0.6.8.tar.bz2",
+          "sha256": "a96975b79ddd8fef6d9295c083fe3f1afa1a8898a57235d4069255ade44e5cf2",
+          "size": 768482
+        },
+        {
+          "name": "libnumbertext-1.0.11.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libnumbertext-1.0.11.tar.xz",
+          "sha256": "5dcb4db3b2340f81f601ce86d8d76b69e34d70f84f804192c901e4b7f84d5fb0",
+          "size": 302676
+        },
+        {
+          "name": "libpng-1.6.59.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libpng-1.6.59.tar.xz",
+          "sha256": "d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389",
+          "size": 1074540
+        },
+        {
+          "name": "tiff-4.7.2.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/tiff-4.7.2.tar.xz",
+          "sha256": "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88",
+          "size": 2409652
+        },
+        {
+          "name": "ltm-1.3.0.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/ltm-1.3.0.tar.xz",
+          "sha256": "296272d93435991308eb73607600c034b558807a07e829e751142e65ccfa9d08",
+          "size": 642776
+        },
+        {
+          "name": "libwebp-1.6.0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/libwebp-1.6.0.tar.gz",
+          "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+          "size": 4296070
+        },
+        {
+          "name": "libxml2-2.15.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libxml2-2.15.4.tar.xz",
+          "sha256": "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821",
+          "size": 3177444
+        },
+        {
+          "name": "libxslt-1.1.45.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libxslt-1.1.45.tar.xz",
+          "sha256": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e",
+          "size": 1519992
+        },
+        {
+          "name": "26b3e95ddf3d9c077c480ea45874b3b8-lp_solve_5.5.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/26b3e95ddf3d9c077c480ea45874b3b8-lp_solve_5.5.tar.gz",
+          "sha256": "171816288f14215c69e730f7a4f1c325739873e21f946ff83884b350574e6695",
+          "size": 769268
+        },
+        {
+          "name": "lxml-6.2.1.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/lxml-6.2.1.tar.gz",
+          "sha256": "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6",
+          "size": 4483231
+        },
+        {
+          "name": "xz-5.8.5.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/xz-5.8.5.tar.gz",
+          "sha256": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
+          "size": 3086994
+        },
+        {
+          "name": "mariadb-connector-c-3.4.12.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/mariadb-connector-c-3.4.12.tar.gz",
+          "sha256": "afcd5365edf3e50cf008bc83ad75e16f414229636560d963d5bbbe08a6bf5a65",
+          "size": 1442652
+        },
+        {
+          "name": "md4c-0.6.0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/md4c-0.6.0.tar.gz",
+          "sha256": "4d151298125a81da3b2efa2e0eed8bdb7a9318569804e4fa4d7a2375ab83ef70",
+          "size": 268862
+        },
+        {
+          "name": "mdds-3.2.1.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/mdds-3.2.1.tar.xz",
+          "sha256": "673f5bb94612dbba581fc92b99b5e5dd1a53e29496a5dbc936432f6b0687c112",
+          "size": 648256
+        },
+        {
+          "name": "mDNSResponder-878.200.35.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/mDNSResponder-878.200.35.tar.gz",
+          "sha256": "e777b4d7dbf5eb1552cb80090ad1ede319067ab6e45e3990d68aabf6e8b3f5a0",
+          "size": 2537410
+        },
+        {
+          "name": "meson-1.8.3.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/meson-1.8.3.tar.gz",
+          "sha256": "f118aa910fc0a137cc2dd0122232dbf82153d9a12fb5b0f5bb64896f6a157abf",
+          "size": 2335924
+        },
+        {
+          "name": "libmspub-0.1.6.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libmspub-0.1.6.tar.xz",
+          "sha256": "408eb742b172a0ccbd128a0ff6402eee495839cd905198ce2b3f2607bba617f4",
+          "size": 406924
+        },
+        {
+          "name": "libmwaw-0.3.23.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libmwaw-0.3.23.tar.xz",
+          "sha256": "ac3590f691a2904eb8c7dc8b757b8a29f125f592449e421459ae8fa928b399eb",
+          "size": 1435752
+        },
+        {
+          "name": "mythes-1.2.7.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/mythes-1.2.7.tar.xz",
+          "sha256": "861af73ad57ee240647a79a64e31f214de6d63ea53e406d2d4c1f730706dd921",
+          "size": 2920452
+        },
+        {
+          "name": "nss-3.133-with-nspr-4.39.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/nss-3.133-with-nspr-4.39.tar.gz",
+          "sha256": "21a9fa95043631db5331ad9202d8c7e7475f7d8d94fdf92c01624563c88502b4",
+          "size": 89290417
+        },
+        {
+          "name": "libodfgen-0.1.9.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libodfgen-0.1.9.tar.xz",
+          "sha256": "b68ec10c23b8ac7abed8dfeb181b8592714c1e5bd33997ced0ee8bd6c4612bc5",
+          "size": 402764
+        },
+        {
+          "name": "onlineupdate-c003be8b9727672e7d30972983b375f4c200233f-2.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/onlineupdate-c003be8b9727672e7d30972983b375f4c200233f-2.tar.xz",
+          "sha256": "37206cf981e8409d048b59ac5839621ea107ff49af72beb9d7769a2f41da8d90",
+          "size": 358092
+        },
+        {
+          "name": "openldap-2.7.2.tgz",
+          "url": "https://dev-www.libreoffice.org/src/openldap-2.7.2.tgz",
+          "sha256": "aad731aa22118ff327b9b4ddfc4b6f18ef9476586205da88a532e90940b523d2",
+          "size": 6513229
+        },
+        {
+          "name": "openssl-3.5.10.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/openssl-3.5.10.tar.gz",
+          "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+          "size": 53337293
+        },
+        {
+          "name": "liborcus-0.21.0.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/liborcus-0.21.0.tar.xz",
+          "sha256": "1c6e473d6b8a63d61d0e6874a1762d6f0e0e78338d763e48ac93126ecde19b37",
+          "size": 2267752
+        },
+        {
+          "name": "libpagemaker-0.0.5.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libpagemaker-0.0.5.tar.xz",
+          "sha256": "6411553abd9fc717a2ef3c62ac2e44b53eb3de59d2e86cd76fe1fea1185e7d84",
+          "size": 324048
+        },
+        {
+          "name": "pdfium-8073.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/pdfium-8073.tar.bz2",
+          "sha256": "a3624f6f0ac46a7e190969d405aa7a07dbc342baf69f81192487575bf64055a5",
+          "size": 16575038
+        },
+        {
+          "name": "pixman-0.46.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/pixman-0.46.4.tar.xz",
+          "sha256": "a098c33924754ad43f981b740f6d576c70f9ed1006e12221b1845431ebce1239",
+          "size": 660536
+        },
+        {
+          "name": "poppler-data-0.4.12.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/poppler-data-0.4.12.tar.gz",
+          "sha256": "c835b640a40ce357e1b83666aabd95edffa24ddddd49b8daff63adb851cdab74",
+          "size": 4504754
+        },
+        {
+          "name": "poppler-26.12.0.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/poppler-26.12.0.tar.xz",
+          "sha256": "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024",
+          "size": 2064244
+        },
+        {
+          "name": "postgresql-15.20.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/postgresql-15.20.tar.bz2",
+          "sha256": "30e65cbbb771a39b553ed2df7e65622e65647aed55dbc19bd0fe853ff0a08442",
+          "size": 23930664
+        },
+        {
+          "name": "python.3.12.8.nupkg",
+          "url": "https://dev-www.libreoffice.org/src/python.3.12.8.nupkg",
+          "sha256": "406856be971d957e0bee7a5cefe20a5ec78d70a495e9e33cd0e53d31faec049d",
+          "size": 14465481
+        },
+        {
+          "name": "Python-3.13.18.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/Python-3.13.18.tar.xz",
+          "sha256": "abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+          "size": 23243936
+        },
+        {
+          "name": "quickjs-0.18.0-amalgam.zip",
+          "url": "https://dev-www.libreoffice.org/src/quickjs-0.18.0-amalgam.zip",
+          "sha256": "6c05066a6b62b483e2ba0f83d7a16688c6958182b214bfd693529434cef84a9e",
+          "size": 571908
+        },
+        {
+          "name": "libqxp-0.0.3.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libqxp-0.0.3.tar.xz",
+          "sha256": "4687a9cc96c32d7406e5072c4da150fca696c563e5cde62b024f82fa53d32332",
+          "size": 356004
+        },
+        {
+          "name": "raptor2-2.0.16.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/raptor2-2.0.16.tar.gz",
+          "sha256": "089db78d7ac982354bdbf39d973baf09581e6904ac4c92a98c5caadb3de44680",
+          "size": 1750726
+        },
+        {
+          "name": "1f5def51ca0026cd192958ef07228b52-rasqal-0.9.33.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/1f5def51ca0026cd192958ef07228b52-rasqal-0.9.33.tar.gz",
+          "sha256": "6924c9ac6570bd241a9669f83b467c728a322470bf34f4b2da4f69492ccfd97c",
+          "size": 1595647
+        },
+        {
+          "name": "e5be03eda13ef68aabab6e42aa67715e-redland-1.0.17.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/e5be03eda13ef68aabab6e42aa67715e-redland-1.0.17.tar.gz",
+          "sha256": "de1847f7b59021c16bdc72abb4d8e2d9187cd6124d69156f3326dd34ee043681",
+          "size": 1621566
+        },
+        {
+          "name": "librevenge-0.0.7.tar.bz2",
+          "url": "https://dev-www.libreoffice.org/src/librevenge-0.0.7.tar.bz2",
+          "sha256": "53b8a75d40f3161d912406d5f43db3ee0324f8563b1bc37d108c7700e46faaee",
+          "size": 504034
+        },
+        {
+          "name": "rhino-1.7.15.1.zip",
+          "url": "https://dev-www.libreoffice.org/src/rhino-1.7.15.1.zip",
+          "sha256": "65599965d82c0e60332601d511dacb0241e796cabfa5550c72bb80c4bf89e8ad",
+          "size": 5878840
+        },
+        {
+          "name": "skia-m147-ad8ecedbfdef9f4ae4b1e73347b6dd56e6637d38.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/skia-m147-ad8ecedbfdef9f4ae4b1e73347b6dd56e6637d38.tar.xz",
+          "sha256": "92f613b60126f9068af02c5eb29abef6931e343888f027d87da100ddf2a003a1",
+          "size": 12137628
+        },
+        {
+          "name": "sqlite-amalgamation-3550000.zip",
+          "url": "https://dev-www.libreoffice.org/src/sqlite-amalgamation-3550000.zip",
+          "sha256": "c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782",
+          "size": 3076745
+        },
+        {
+          "name": "libstaroffice-0.0.8.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libstaroffice-0.0.8.tar.xz",
+          "sha256": "bbca92882e96c55bd1527670866d6bc7529ccb12786da55a2398b60a063378da",
+          "size": 716420
+        },
+        {
+          "name": "twaindsm_2.4.1.orig.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/twaindsm_2.4.1.orig.tar.gz",
+          "sha256": "82c818be771f242388457aa8c807e4b52aa84dc22b21c6c56184a6b4cbb085e6",
+          "size": 690151
+        },
+        {
+          "name": "libvisio-0.1.12.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libvisio-0.1.12.tar.xz",
+          "sha256": "f59fa2e3baf95475256fe84ea0aa1214f43940bae94424f4026b2d633933df01",
+          "size": 2054148
+        },
+        {
+          "name": "libwpd-0.10.3.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libwpd-0.10.3.tar.xz",
+          "sha256": "2465b0b662fdc5d4e3bebcdc9a79027713fb629ca2bff04a3c9251fdec42dd09",
+          "size": 534712
+        },
+        {
+          "name": "libwpg-0.3.5.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libwpg-0.3.5.tar.xz",
+          "sha256": "c877a89043fd8b7683e16debc78f53bf6bb0a8995575ac0d9e59cd134de44ddb",
+          "size": 347456
+        },
+        {
+          "name": "libwps-0.4.15.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libwps-0.4.15.tar.xz",
+          "sha256": "5b29f1ccd5a0f0737d0f8ff49a1f1c01f5988833c028e7882525136c40674ccc",
+          "size": 751036
+        },
+        {
+          "name": "xmlsec1-1.3.12.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/xmlsec1-1.3.12.tar.gz",
+          "sha256": "24045199af12d93fe5fdbbbf7e386e823e4842071e9432e2b90ac108b889a923",
+          "size": 3090747
+        },
+        {
+          "name": "a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip",
+          "url": "https://dev-www.libreoffice.org/src/a7983f859eafb2677d7ff386a023bc40-xsltml_2.1.2.zip",
+          "sha256": "75823776fb51a9c526af904f1503a7afaaab900fba83eda64f8a41073724c870",
+          "size": 23150
+        },
+        {
+          "name": "y-crdt-0.23.5.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/y-crdt-0.23.5.tar.gz",
+          "sha256": "67c02f1b74fda33bcc824a310028c100ce2a84b6e63ade46ae1a3258e867a225",
+          "size": 12355140
+        },
+        {
+          "name": "zlib-1.4.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/zlib-1.4.tar.xz",
+          "sha256": "4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c",
+          "size": 1320316
+        },
+        {
+          "name": "libzmf-0.0.3.tar.xz",
+          "url": "https://dev-www.libreoffice.org/src/libzmf-0.0.3.tar.xz",
+          "sha256": "bc1c07fc8187676717e5921134e266c8871165f42b0bb2c6c6e9e605a2f56d09",
+          "size": 339640
+        },
+        {
+          "name": "zstd-1.6.0.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/zstd-1.6.0.tar.gz",
+          "sha256": "2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8",
+          "size": 2564432
+        },
+        {
+          "name": "zxcvbn-c-2.6.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/zxcvbn-c-2.6.tar.gz",
+          "sha256": "11e39f6776f9c82c68b2acb94336e32697d4ab6cdb4ac16f9583ccbdd735113a",
+          "size": 1405136
+        },
+        {
+          "name": "zxing-cpp-3.1.1.tar.gz",
+          "url": "https://dev-www.libreoffice.org/src/zxing-cpp-3.1.1.tar.gz",
+          "sha256": "c3c02c29c0b519de7bd4e25b376e606e87f0761befd1282815642a2246613d14",
+          "size": 1628322
+        }
+      ]
+    },
+    {
+      "id": "calibre",
+      "title": "calibre 9.20.0 and the libraries its Windows build bundles",
+      "program": "calibre",
+      "version": "9.20.0",
+      "licence": "GPL-3.0; LGPL-3.0 for Qt and FFmpeg; others per library",
+      "note": "calibre's own source and every library and Python package that its build files (bypy/sources.json and pyproject.toml) pin for this version.",
+      "files": [
+        {
+          "name": "calibre-9.20.0.tar.xz",
+          "url": "https://download.calibre-ebook.com/9.20.0/calibre-9.20.0.tar.xz",
+          "sha256": "bfa1ebfb39e8c3fdd041d996119cc5d31e53d13dcd35f2343d4717a2e6868f5d",
+          "size": 50430672
+        },
+        {
+          "name": "libhighway-1.4.0.tar.gz",
+          "url": "https://github.com/google/highway/archive/1.4.0/highway-1.4.0.tar.gz",
+          "sha256": "e72241ac9524bb653ae52ced768b508045d4438726a303f10181a38f764a453c",
+          "size": 3691240
+        },
+        {
+          "name": "zlib-1.4.tar.xz",
+          "url": "https://zlib.net/zlib-1.4.tar.xz",
+          "sha256": "4f11c512053d7bab8d9e9b89bde3575add3e4c50a383b42ef6cb837035fc5a7c",
+          "size": 1320316
+        },
+        {
+          "name": "unrar-7.3.2.tar.gz",
+          "url": "https://www.rarlab.com/rar/unrarsrc-7.3.2.tar.gz",
+          "sha256": "f61a1160d6e2ebbda2ad353c8e82f62ab4312f97fde23c6c2c982d25e0014f99",
+          "size": 281897
+        },
+        {
+          "name": "libbrotli-1.2.1.tar.gz",
+          "url": "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz",
+          "sha256": "98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f",
+          "size": 646598
+        },
+        {
+          "name": "zstd-1.5.7.tar.gz",
+          "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+          "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3",
+          "size": 2434947
+        },
+        {
+          "name": "expat-2.10.0.tar.bz2",
+          "url": "https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.bz2",
+          "sha256": "44e0139015f1c9908d0876b5516235136f16b14932d8f6634a16737a12742f53",
+          "size": 695706
+        },
+        {
+          "name": "sqlite-3.54.1.tar.gz",
+          "url": "https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz",
+          "sha256": "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e",
+          "size": 3332984
+        },
+        {
+          "name": "hyphen-2.8.10.tar.gz",
+          "url": "https://github.com/hunspell/hyphen/releases/download/v2.8.10/hyphen-2.8.10.tar.gz",
+          "sha256": "a51c876e588108695e88450310d9b3ea9d94d30bcd455c9a2bad2ffed09c1160",
+          "size": 711421
+        },
+        {
+          "name": "openssl-3.5.10.tar.gz",
+          "url": "https://www.openssl.org/source/openssl-3.5.10.tar.gz",
+          "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+          "size": 53337293
+        },
+        {
+          "name": "python-3.14.10.tar.xz",
+          "url": "https://www.python.org/ftp/python/3.14.10/Python-3.14.10.tar.xz",
+          "sha256": "de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032",
+          "size": 24240392
+        },
+        {
+          "name": "uchardet-0.0.8.tar.xz",
+          "url": "https://www.freedesktop.org/software/uchardet/releases/uchardet-0.0.8.tar.xz",
+          "sha256": "e97a60cfc00a1c147a674b097bb1422abd9fa78a2d9ce3f3fdcc2e78a34ac5f0",
+          "size": 222648
+        },
+        {
+          "name": "icu-79.1.zip",
+          "url": "https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.zip",
+          "sha256": "86fed675c2270afd2faa4ec0c3f37342bd38740feb101432e131758292ae72e7",
+          "size": 29605234
+        },
+        {
+          "name": "libstemmer-3.2.0.tar.gz",
+          "url": "https://snowballstem.org/dist/libstemmer_c-3.2.0.tar.gz",
+          "sha256": "561a8864a7dd6a366c0faca88d76b516d844a8b4505949a1dc43cd21bb76eea2",
+          "size": 259052
+        },
+        {
+          "name": "libjpeg-3.2.1.tar.gz",
+          "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.2.1/libjpeg-turbo-3.2.1.tar.gz",
+          "sha256": "c27ad72a68da151177929aa969ae773a2da5ac2af9ce946079314fdac8cece7f",
+          "size": 2549854
+        },
+        {
+          "name": "libpng-1.6.59.tar.xz",
+          "url": "https://downloads.sourceforge.net/sourceforge/libpng/libpng-1.6.59.tar.xz",
+          "sha256": "d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389",
+          "size": 1074540
+        },
+        {
+          "name": "libjbig-2.2.tar.gz",
+          "url": "https://www.cl.cam.ac.uk/~mgk25/jbigkit/download/jbigkit-2.2.tar.gz",
+          "sha256": "3302109c93b7befbffa3cfe8bceb4355f19dea0ee7dcb5f33710b1648bf6645c",
+          "size": 441594
+        },
+        {
+          "name": "libtiff-4.7.2.tar.xz",
+          "url": "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.xz",
+          "sha256": "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88",
+          "size": 2409652
+        },
+        {
+          "name": "libwebp-1.6.0.tar.gz",
+          "url": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz",
+          "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+          "size": 4296070
+        },
+        {
+          "name": "jxrlib-0.2.4.tar.gz",
+          "url": "https://github.com/glencoesoftware/jxrlib/archive/v0.2.4.tar.gz",
+          "sha256": "324af02e341bcb9e3b31a6d6892f47231f95f9f87ab4fe7645be619dcaf965a7",
+          "size": 7646008
+        },
+        {
+          "name": "libyuv-0.0.1974.20261008.tar.xz",
+          "url": "https://mirror.aarnet.edu.au/ubuntu/pool/main/liby/libyuv/libyuv_0.0.1974.20261008.orig.tar.xz",
+          "sha256": "9a2e5c3e450ee5fec02276c38bf2190a93b09d3cf977e2913e1430c84ad66ad8",
+          "size": 467788
+        },
+        {
+          "name": "dav1d-1.5.5.tar.gz",
+          "url": "https://code.videolan.org/videolan/dav1d/-/archive/1.5.5/dav1d-1.5.5.tar.gz",
+          "sha256": "76ad07ab121d68407b64a6f50f540c90ca0b066d178bdc9adbea14acf4ce25a9",
+          "size": 1770880
+        },
+        {
+          "name": "libavif-1.4.2.tar.gz",
+          "url": "https://github.com/AOMediaCodec/libavif/archive/v1.4.2/libavif-1.4.2.tar.gz",
+          "sha256": "2b645287340ba5a631d268b551dc2d72bd73ac33335962dd36dcdb6d8366921d",
+          "size": 14665927
+        },
+        {
+          "name": "freetype-2.15.0.tar.xz",
+          "url": "https://download.savannah.gnu.org/releases/freetype/freetype-2.15.0.tar.xz",
+          "sha256": "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
+          "size": 2716928
+        },
+        {
+          "name": "iconv-1.19.1.zip",
+          "url": "https://github.com/pffang/libiconv-for-Windows/archive/1353455a6c4e15c9db6865fd9c2bf7203b59c0ec.zip",
+          "sha256": "61b4445e67a3855945f88908c3c86801ef328feac15ef558b7e471269eca49fb",
+          "size": 6129998
+        },
+        {
+          "name": "libxml2-2.15.4.tar.xz",
+          "url": "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz",
+          "sha256": "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821",
+          "size": 3177444
+        },
+        {
+          "name": "libxslt-1.1.45.tar.xz",
+          "url": "https://download.gnome.org/sources/libxslt/1.1/libxslt-1.1.45.tar.xz",
+          "sha256": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e",
+          "size": 1519992
+        },
+        {
+          "name": "chmlib-0.40.tar.bz2",
+          "url": "https://web.archive.org/web/2019id_/http://www.jedrea.com/chmlib/chmlib-0.40.tar.bz2",
+          "sha256": "3449d64b0cf71578b2c7e3ddc048d4af3661f44a83941ea074a7813f3a59ffa3",
+          "size": 252036
+        },
+        {
+          "name": "optipng-7.9.1.tar.gz",
+          "url": "https://downloads.sourceforge.net/sourceforge/optipng/optipng-7.9.1.tar.gz",
+          "sha256": "c2579be58c2c66dae9d63154edcb3d427fef64cb00ec0aff079c9d156ec46f29",
+          "size": 3334056
+        },
+        {
+          "name": "mozjpeg-4.1.5.tar.gz",
+          "url": "https://github.com/mozilla/mozjpeg/archive/v4.1.5.tar.gz",
+          "sha256": "9fcbb7171f6ac383f5b391175d6fb3acde5e64c4c4727274eade84ed0998fcc1",
+          "size": 2313651
+        },
+        {
+          "name": "openjpeg-2.5.4.tar.gz",
+          "url": "https://github.com/uclouvain/openjpeg/archive/v2.5.4/openjpeg-2.5.4.tar.gz",
+          "sha256": "a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a",
+          "size": 2157028
+        },
+        {
+          "name": "lcms2-2.20.tar.gz",
+          "url": "https://github.com/mm2/Little-CMS/releases/download/lcms2.20/lcms2-2.20.tar.gz",
+          "sha256": "18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9",
+          "size": 5477898
+        },
+        {
+          "name": "libjxl-0.13.0.tar.gz",
+          "url": "https://github.com/libjxl/libjxl/archive/v0.13.0/libjxl-0.13.0.tar.gz",
+          "sha256": "24d18c9af2d1f5a17730b3f8d3f70a5c16e5ac303f5d9d5fe9dc00cf7ca82af2",
+          "size": 1734982
+        },
+        {
+          "name": "poppler-26.11.0.tar.xz",
+          "url": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
+          "sha256": "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb",
+          "size": 2059960
+        },
+        {
+          "name": "podofo-1.1.3.tar.gz",
+          "url": "https://github.com/podofo/podofo/archive/refs/tags/1.1.3.tar.gz",
+          "sha256": "9fe13b87148cd9691dc7f5b40dca9ce789576c131fe65e90a09e163a4fb25c31",
+          "size": 4476637
+        },
+        {
+          "name": "hunspell-1.7.6.zip",
+          "url": "https://github.com/hunspell/hunspell/archive/refs/tags/v1.7.6.zip",
+          "sha256": "9e5f90bd7cb528b8c8bc6939c6cb783eb86cf8f2d087b8a9d63c7cbc39f055f8",
+          "size": 1074546
+        },
+        {
+          "name": "ffmpeg-9.0.2.tar.xz",
+          "url": "https://www.ffmpeg.org/releases/ffmpeg-9.0.2.tar.xz",
+          "sha256": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+          "size": 12040788
+        },
+        {
+          "name": "qtbase-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtbase-everywhere-src-6.12.1.tar.xz",
+          "sha256": "cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53",
+          "size": 51507200
+        },
+        {
+          "name": "qtsvg-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsvg-everywhere-src-6.12.1.tar.xz",
+          "sha256": "6a7157a9a0556a129ae6582c7fbe57a0d6c0b83083cfcbd38d5d4a93b30c46e1",
+          "size": 2342960
+        },
+        {
+          "name": "qtshadertools-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtshadertools-everywhere-src-6.12.1.tar.xz",
+          "sha256": "f8c5b9c91eca0927198918c537d1b4d515f96dc9a3b178a88a1ff1d2f85c7877",
+          "size": 1244764
+        },
+        {
+          "name": "qtdeclarative-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtdeclarative-everywhere-src-6.12.1.tar.xz",
+          "sha256": "91853e52d7ba958bfd85ea46b5efcf4a3b28b02e7bcd0e7c97a7b797ed6d1ecc",
+          "size": 39178196
+        },
+        {
+          "name": "qtimageformats-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtimageformats-everywhere-src-6.12.1.tar.xz",
+          "sha256": "20a40732228cf0734c5b2335d4a816c1cab97dcdcc6d13073c0b1065e1c6c608",
+          "size": 1847108
+        },
+        {
+          "name": "qtwebchannel-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtwebchannel-everywhere-src-6.12.1.tar.xz",
+          "sha256": "1bbaf9a23f807f3d1dd749b85bd9c145e8ee9ca9361e00b2321897904209d09e",
+          "size": 197356
+        },
+        {
+          "name": "qtpositioning-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtpositioning-everywhere-src-6.12.1.tar.xz",
+          "sha256": "8d8a27660c52c45ad71ab552968c1b073912cd09a4eb864ef67b7d6133e74fef",
+          "size": 662572
+        },
+        {
+          "name": "qtsensors-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtsensors-everywhere-src-6.12.1.tar.xz",
+          "sha256": "68965b9ad073c4f535cb6028858f0217cca320a7fca087005d85d7750caaf7fb",
+          "size": 1491800
+        },
+        {
+          "name": "qtmultimedia-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtmultimedia-everywhere-src-6.12.1.tar.xz",
+          "sha256": "5a125bc2bede8c6512296e0f3204a9922741fd144fcae7d4a66b3c007bb125e3",
+          "size": 10652900
+        },
+        {
+          "name": "qtspeech-everywhere-src-6.12.1.tar.xz",
+          "url": "https://download.qt.io/official_releases/qt/6.12/6.12.1/submodules/qtspeech-everywhere-src-6.12.1.tar.xz",
+          "sha256": "9df7bab664597abf09d5f3a012a487545125e2a2f8b585681ccfd184d9eacdbd",
+          "size": 255724
+        },
+        {
+          "name": "qtwebengine-everywhere-src-6.140.0.tar.xz",
+          "url": "https://download.qt.io/official_releases/qtwebengine/6.140/6.140.0/src/qtwebengine-everywhere-src-6.140.0.tar.xz",
+          "sha256": "82352854a1d01dfe6abeefaf023554e4722c1d7df48ba3ce0078f6c0a9c7e1a3",
+          "size": 582133608
+        },
+        {
+          "name": "onnx-1.30.0.tar.gz",
+          "url": "https://github.com/microsoft/onnxruntime/archive/refs/tags/v1.30.0.tar.gz",
+          "sha256": "f6681ecbddf53898adf0cc9e8e9e84657485b84d2eca3c8aa353de6d7dd417ef",
+          "size": 278619110
+        },
+        {
+          "name": "espeak-a4ca101c99de35345f89df58195b2159748b7092.zip",
+          "url": "https://github.com/espeak-ng/espeak-ng/archive/a4ca101c99de35345f89df58195b2159748b7092.zip",
+          "sha256": "3cbbd7bb84bc9b4391c3f3bb86750094a38f4bd6fcdc4fda7e2516d2955d3366",
+          "size": 20199229
+        },
+        {
+          "name": "six-1.17.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz",
+          "sha256": "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81",
+          "size": 34031
+        },
+        {
+          "name": "unrardll-0.1.7.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/ec/dc/31ee02a6e01c65cd03cdbcdf385abbaf9a7c99e9e7092399a01aadc35db7/unrardll-0.1.7.tar.gz",
+          "sha256": "e1067fe27bb4de204ef8f3692f23d93c5d3b4292f78b292c6fc7dc4f75749f76",
+          "size": 10780032
+        },
+        {
+          "name": "lxml-6.1.3.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz",
+          "sha256": "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21",
+          "size": 4211198
+        },
+        {
+          "name": "pychm-0.8.6.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/89/3d/2272705cfac544288fdcda172e25f4399c57371780943ad2d1b4acb67092/pychm-0.8.6.tar.gz",
+          "sha256": "26606fec1e30cf7506c7afa943460c31e8dac87f35b7f178f437574d654cf672",
+          "size": 19562
+        },
+        {
+          "name": "html5_parser-0.5.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/bd/8f/1102064b4c20c2f42e9c9c34a59bfb0dde42ddb311f25de20684018d6ae0/html5_parser-0.5.0.tar.gz",
+          "sha256": "8b32ed047a99c855c8a3c57d19df1fe8384dc16fc847b42847cbe202fd91cfde",
+          "size": 275010
+        },
+        {
+          "name": "kgcss-1.4.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/50/ef/1eec50f4a27f86d47897cd68fe6c2edee7b7192625cc935c6a8c1f90a12f/kgcss-1.4.1.tar.gz",
+          "sha256": "aa8eefcf430edd1c8915224fb3f9d33de965c9184da589f337856e708a092de5",
+          "size": 594025
+        },
+        {
+          "name": "python_dateutil-4.0.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/18/39/b3927f3616f6223832f9b760e4208e8a7c7e1dea2b4d9ad7d32a5d214c3a/python_dateutil-4.0.0.tar.gz",
+          "sha256": "d7295ff14fdc0f92f662100bfb6c551d160ca090f2939f1ec5b9794265c03f06",
+          "size": 250419
+        },
+        {
+          "name": "jeepney-0.9.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/7b/6f/357efd7602486741aa73ffc0617fb310a29b588ed0fd69c2399acbb85b0c/jeepney-0.9.0.tar.gz",
+          "sha256": "cf0e9e845622b81e4a28df94c40345400256ec608d0e55bb8a3feaa9163f5732",
+          "size": 106758
+        },
+        {
+          "name": "dnspython-2.9.2.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz",
+          "sha256": "8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9",
+          "size": 455484
+        },
+        {
+          "name": "mechanize-0.4.11.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/be/68/1cf35b16ee3006e22b6aaf997434d7a204a6c29b2d0a6840c58a2db88d9e/mechanize-0.4.11.tar.gz",
+          "sha256": "544d1e5c97a03f20e726551fea80b5fe46db720491746923e89c9c6960c4b7e8",
+          "size": 220977
+        },
+        {
+          "name": "feedparser_sgmllib-2.1.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/da/df/38596299216e5c22d60ed7f97902bb2bc72cfb95f732400f4fa976fd2e62/feedparser_sgmllib-2.1.0.tar.gz",
+          "sha256": "61facf2918c4389b5b00714f76c5e03431ffcd94cd1f51d657edd6cd7c396579",
+          "size": 26845
+        },
+        {
+          "name": "feedparser-6.0.14.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/37/8a/a53da4a77352045d277978a2df322d5379369f9deb1707178899ff7e1121/feedparser-6.0.14.tar.gz",
+          "sha256": "088679b0c4b543ee211a820dd544698c76a402122eae7473c04a43425f283d06",
+          "size": 286108
+        },
+        {
+          "name": "markdown-3.11.3.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/ca/eb/dc0fd6eff604bfb870b7fb68b90985a32caaf3c76f67736bbf7f438acd59/markdown-3.11.3.tar.gz",
+          "sha256": "81eb91631dc97ad1efbc76019ef0f80fe90ca49ddf81546752d79989c3bfff3e",
+          "size": 498810
+        },
+        {
+          "name": "html2text-2025.4.15.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/f8/27/e158d86ba1e82967cc2f790b0cb02030d4a8bef58e0c79a8590e9678107f/html2text-2025.4.15.tar.gz",
+          "sha256": "948a645f8f0bc3abe7fd587019a2197a12436cd73d0d4908af95bfc8da337588",
+          "size": 64316
+        },
+        {
+          "name": "soupsieve-4.1.3.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/82/77/d59ca6aa338bdd8d880234d15b7c466cb176e44502899a9df81ba2e13cd0/soupsieve-4.1.3.tar.gz",
+          "sha256": "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08",
+          "size": 181564
+        },
+        {
+          "name": "typing_extensions-4.16.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz",
+          "sha256": "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5",
+          "size": 113555
+        },
+        {
+          "name": "beautifulsoup4-4.15.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz",
+          "sha256": "288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7",
+          "size": 632571
+        },
+        {
+          "name": "regex-2026.11.19.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/b8/17/ef8c46a9e7cf2304968eb260f594bbd4220fab6281e64c090cdd85884511/regex-2026.11.19.tar.gz",
+          "sha256": "2826a006b68acfd3ed5074433caafe21d7f9d026eb82cb856724a4a893a70915",
+          "size": 420762
+        },
+        {
+          "name": "kovidgoyal_langtool-1.3.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/33/b0/7300b97413f0e24804b6becdea2168869bd814647907e6d949d3b70b8755/kovidgoyal_langtool-1.3.0.tar.gz",
+          "sha256": "21598710c803533eb619192c0363387a07cdd091698323101dc7b0a1b2448e45",
+          "size": 18167915
+        },
+        {
+          "name": "chardet-7.7.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/47/92/3d893ac5d338b9a9af34c5b517d77492dcea8a10254254eead4215a96f3f/chardet-7.7.0.tar.gz",
+          "sha256": "0ba38a05201b0abf7570c12d8af45c30b2af835bd5cc52bfc7105082eda82c1e",
+          "size": 1008480
+        },
+        {
+          "name": "msgpack-1.2.4.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/cc/52/1ec7ead2c7528bf3d1db73e886fa4df10f9e6f0eb7854a448b7090cfcef7/msgpack-1.2.4.tar.gz",
+          "sha256": "475c44e12f2a5de766a8448783f149c9b33f3f49b88953c6cd739a77d93c732c",
+          "size": 197764
+        },
+        {
+          "name": "pygments-2.21.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz",
+          "sha256": "610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c",
+          "size": 5005329
+        },
+        {
+          "name": "pycryptodome-4.6.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/e2/13/0ad2965295054c711bfed90f2b983480fe9d1eb71d1e999d6fbbfcf097f7/pycryptodome-4.6.0.tar.gz",
+          "sha256": "b1c813476d8977edc91a57f5e9ef7611367d5c5361054fe2de152e3e47dd423d",
+          "size": 1976136
+        },
+        {
+          "name": "apsw-3.54.1.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/84/75/be84a7237ea1af8374c67ff7468053bff538e1591526805c6574b2efef4d/apsw-3.54.1.0.tar.gz",
+          "sha256": "d9fd64ed76dc0f3d2265d4aeedb74d678c2ac7dffbd4e8ba05bf9a87aa7c34d3",
+          "size": 1268272
+        },
+        {
+          "name": "webencodings-0.6.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/d5/a0/8fd707bcb776a7be556bad06a2ea5fb9bd519df78ef8e26f70ccf0f38bff/webencodings-0.6.1.tar.gz",
+          "sha256": "565f9ad031c702dae404e27a099e3e09186a3ab1b9520f06d215502b651fd910",
+          "size": 15001
+        },
+        {
+          "name": "html5lib-1.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/ac/b6/b55c3f49042f1df3dcd422b7f224f939892ee94f22abcf503a9b7339eaf2/html5lib-1.1.tar.gz",
+          "sha256": "b2e5b40261e20f354d198eae92afc10d750afb487ed5e50f9c4eaf07c184146f",
+          "size": 272215
+        },
+        {
+          "name": "pillow-13.0.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/ce/a4/9cc30690a394a8305e8be4c9036aa16d0dfddadd09079860b582f562496d/pillow-13.0.0.tar.gz",
+          "sha256": "cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510",
+          "size": 47058631
+        },
+        {
+          "name": "netifaces-0.11.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/a6/91/86a6eac449ddfae239e93ffc1918cf33fd9bab35c04d1e963b311e347a73/netifaces-0.11.0.tar.gz",
+          "sha256": "043a79146eb2907edf439899f262b3dfe41717d34124298ed281139a8b93ca32",
+          "size": 30106
+        },
+        {
+          "name": "psutil-7.2.2.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/aa/c6/d1ddf4abb55e93cebc4f2ed8b5d6dbad109ecb8d63748dd2b20ab5e57ebe/psutil-7.2.2.tar.gz",
+          "sha256": "0746f5f8d406af344fd547f1c8daa5f5c33dbc293bb8d6a16d80b4bb88f59372",
+          "size": 493740
+        },
+        {
+          "name": "ifaddr-0.2.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/e8/ac/fb4c578f4a3256561548cd825646680edcadb9440f3f68add95ade1eb791/ifaddr-0.2.0.tar.gz",
+          "sha256": "cc0cbfcaabf765d44595825fb96a99bb12c79716b73b44330ea38ee2b0c4aed4",
+          "size": 10485
+        },
+        {
+          "name": "texttable-1.7.3.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/92/f2/2d43e9505895dc66929a26a46d89c7e96835aff72a28ec5ef54d6e96ee24/texttable-1.7.3.tar.gz",
+          "sha256": "ff99aa7562c6cbcd0982cb6fae9145126b19878182496cdc46b8d6816721c5da",
+          "size": 15694
+        },
+        {
+          "name": "multivolumefile-0.2.3.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/50/f0/a7786212b5a4cb9ba05ae84a2bbd11d1d0279523aea0424b6d981d652a14/multivolumefile-0.2.3.tar.gz",
+          "sha256": "a0648d0aafbc96e59198d5c17e9acad7eb531abea51035d08ce8060dcad709d6",
+          "size": 77984
+        },
+        {
+          "name": "brotli-1.2.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/cf/81/1546c983678a9b4e77cb4718eaedd1b2caf24a6cdbf1eb8775938d22aff7/brotli-1.2.1.tar.gz",
+          "sha256": "02b2f7b5a83485efe448a44ddf7983def05c3bb1dcf917d4f7154070260e13de",
+          "size": 7389447
+        },
+        {
+          "name": "pyppmd-1.3.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/81/d7/803232913cab9163a1a97ecf2236cd7135903c46ac8d49613448d88e8759/pyppmd-1.3.1.tar.gz",
+          "sha256": "ced527f08ade4408c1bfc5264e9f97ffac8d221c9d13eca4f35ec1ec0c7b6b2e",
+          "size": 1351815
+        },
+        {
+          "name": "pybcj-1.0.8.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/14/c9/e2de4f98c21f2ff9e58047395b6a8e17701a0f2977f0e63f80948f61647f/pybcj-1.0.8.tar.gz",
+          "sha256": "6818270692912d47e81ccd777b7d0ed2ad3a19ef7aaead3735b38048c80bf368",
+          "size": 31763
+        },
+        {
+          "name": "inflate64-1.0.4.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/3e/f3/41bb2901543abe7aad0b0b0284ae5854bb75f848cf406bf8a046bf525f67/inflate64-1.0.4.tar.gz",
+          "sha256": "b398c686960c029777afc0ed281a86f66adb956cfc3fbf6667cc6453f7b407ce",
+          "size": 902542
+        },
+        {
+          "name": "py7zr-1.1.4.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/d6/31/d5469ec310b57c730785068c227caf2263391be846ae5e99488f69b394eb/py7zr-1.1.4.tar.gz",
+          "sha256": "7674697559bd06b697bf6e8249985cee6dc704a4b07b8e11f24d0b1695707c3e",
+          "size": 76503
+        },
+        {
+          "name": "jaconv-0.5.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/91/0e/9fffaacda59bdfa479372c71d18d72968d2af5a36a5a2086b02a60124b98/jaconv-0.5.0.tar.gz",
+          "sha256": "53f6f968276846716f0f37100a6d5c7308cfa1e0c714eb41287d5bb09345c40f",
+          "size": 21816
+        },
+        {
+          "name": "wrapt-2.5.2.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/9c/b0/f752d19e1e83ab8bd64aeccfde32ff086aee3ef08520f7340b69a8d0a4d2/wrapt-2.5.2.tar.gz",
+          "sha256": "551cb49e88b3722faad780303833bc4fa70685fb1773270fb98b40d39d9fddbf",
+          "size": 186066
+        },
+        {
+          "name": "deprecated-3.0.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/61/46/f6958cdfa8a801fc845e981a8a958dba2e74a386b026a8fd5cae58423f1f/deprecated-3.0.1.tar.gz",
+          "sha256": "2f5a9fecc9961e26462846cf1e57f73a612b1d0b79c27dceeed8de647beadcee",
+          "size": 1074378
+        },
+        {
+          "name": "pykakasi-2.3.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/ad/32/2a8e213fd744459a03864af7cf4c6142ee061fc915757c8152d147b16015/pykakasi-2.3.0.tar.gz",
+          "sha256": "fa052a8e63f59fb8d6569abbe719a8c9f9daf15ed27a67a56ab1705f0f67b0a1",
+          "size": 21752447
+        },
+        {
+          "name": "zeroconf-0.154.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/d6/dd/b1eb6a87dc0376289fb78c13231c4702797da49dd0da062c5d46a4cff865/zeroconf-0.154.0.tar.gz",
+          "sha256": "830315497af9bbd75924c2218cd3b64f0bde0e808ee316aabb5d9288836c0c43",
+          "size": 226489
+        },
+        {
+          "name": "fonttools-4.68.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/0c/b5/672312ae80ce8b8eb9779c56052a24c8f36652aa7293a1a420553bcf03e5/fonttools-4.68.0.tar.gz",
+          "sha256": "73294e233070f71e2b3653b6bd8564af676d57f26d075761fb06d1ab2e4a7a5d",
+          "size": 3848583
+        },
+        {
+          "name": "lxml_html_clean-0.4.6.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/ac/7e/2b7118b28d5bb69dfc4f349e1ca92334cf986601d3c809caa62cfa3bfab6/lxml_html_clean-0.4.6.tar.gz",
+          "sha256": "ea9db067c3053854fd87f8d5a1cf01221dc893b54dbf6019c689052e05c64f22",
+          "size": 26385
+        },
+        {
+          "name": "pyqt6_sip-13.13.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/03/da/164fe6759acbd04c4523a9471c4d11f4b3c744182cb7bbd87faf249ce172/pyqt6_sip-13.13.1.tar.gz",
+          "sha256": "83c3c9cb93b6c631af7048084fb0f234b610a01edbf9b2b44c4ee4bda4197efe",
+          "size": 95283
+        },
+        {
+          "name": "pyqt6-6.12.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/61/5f/39d2cf3eabc36006a5c87df6e1ed34928025b4a1768d752859bf404ec341/pyqt6-6.12.1.tar.gz",
+          "sha256": "17bb18b3ae953ab54b23026291ecea2579b028597b56c281a752c8ed66dd1a58",
+          "size": 1108330
+        },
+        {
+          "name": "pyqt6_webengine-6.140.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/9b/e3/f527f46fdbdaac9c3e4947e7426552f16ad0a1f53b1417176198b296c72c/pyqt6_webengine-6.140.1.tar.gz",
+          "sha256": "7e8b228d2f35806b50135b8fdc7572f3deea09263d2fe878d2fcae8c47c30f72",
+          "size": 37990
+        },
+        {
+          "name": "xxhash-4.1.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/c9/b5/3d11d3830ace56d67ea83136c24385c3b07da5a9bc62b73b0b94ac096da3/xxhash-4.1.0.tar.gz",
+          "sha256": "c9b288e4c1f5dae54417bc8a05e6f6daf505783d916b4783f4dd2f2e7d5db486",
+          "size": 114122
+        },
+        {
+          "name": "tzdata-2026.6.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/7a/29/6a1391d31cd00ff9e927215a224a880e1e84e826b64ba80a499e51c074d8/tzdata-2026.6.tar.gz",
+          "sha256": "85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d",
+          "size": 201017
+        },
+        {
+          "name": "tzlocal-5.4.5.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/d8/89/2bd035df331499589fc92e59375c17c6cea6a500453b2c5f6a6ec9572825/tzlocal-5.4.5.tar.gz",
+          "sha256": "ba976898bad27945178c9ca25c222c19e322b30c10342b9f40b46714f70d2d5f",
+          "size": 31483
+        },
+        {
+          "name": "pystache-0.6.8.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/85/89/0a712ca22930b8c71bced8703e5bb45669c31690ea81afe15f6cb284550c/pystache-0.6.8.tar.gz",
+          "sha256": "3707518e6a4d26dd189b07c10c669b1fc17df72684617c327bd3550e7075c72c",
+          "size": 101892
+        },
+        {
+          "name": "apify_fingerprint_datapoints-0.16.0.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/e8/2e/393ec6fae8adddbb5e850dca689708d2050ca8863bcbf39819ea8693ca25/apify_fingerprint_datapoints-0.16.0.tar.gz",
+          "sha256": "0d187bf8d24566a517f915ad8e168208e4ab47fea5e900b08e9d0e7e9ba71da8",
+          "size": 912269
+        },
+        {
+          "name": "click-8.5.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/45/37/edbf1b0707709013c0cf2e8317e03d97ed29bf4cac709fe328904ae92a38/click-8.5.1.tar.gz",
+          "sha256": "9bbfada76703fd1d784b83eea012e3e8c6a001a876543ef104fa56aaaeb072b4",
+          "size": 399151
+        },
+        {
+          "name": "browserforge-1.2.4.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/78/6f/8975af88d203efd70cc69477ebac702babef38201d04621c9583f2508f25/browserforge-1.2.4.tar.gz",
+          "sha256": "05686473793769856ebd3528c69071f5be0e511260993e8b2ba839863711a0c4",
+          "size": 36700
+        }
+      ]
+    },
+    {
+      "id": "weasyprint",
+      "title": "WeasyPrint 70.0's libraries",
+      "program": "weasyprint",
+      "version": "70.0",
+      "licence": "LGPL-2.1-or-later (GLib, Pango, FriBidi, libthai, libdatrie, gettext, libiconv); graphite2 LGPL/MPL/GPL",
+      "note": "The MSYS2 source packages (upstream source, patches and build recipe) of the exact builds in WeasyPrint's Windows bundle: fribidi 1.0.16-1, gettext-runtime 1.0-1, glib2 2.88.3-1, graphite2 1.3.15-1, libdatrie 0.2.14-1, libiconv 1.19-1, libthai 0.1.30-1, pango 1.58.2-1.",
+      "files": [
+        {
+          "name": "mingw-w64-fribidi-1.0.16-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-fribidi-1.0.16-1.src.tar.zst",
+          "sha256": "a496fd3c7973d443e741626e1be7af58d8adcbc1d4a1c056d07a011f0edc6d0b",
+          "size": 1099723
+        },
+        {
+          "name": "mingw-w64-gettext-1.0-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst",
+          "sha256": "cca0d0c8f60353faccc5ad40405240014e4a7ccc8b1c6ca9f4626aef3097d26e",
+          "size": 10267655
+        },
+        {
+          "name": "mingw-w64-glib2-2.88.3-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-glib2-2.88.3-1.src.tar.zst",
+          "sha256": "9e0662759cf5412c2a2da94a69f7bdc04380a77819999401b20800baa6cae539",
+          "size": 5799324
+        },
+        {
+          "name": "mingw-w64-graphite2-1.3.15-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-graphite2-1.3.15-1.src.tar.zst",
+          "sha256": "eb76ce274c68ea6bad0883144c21e44a803ec94fed9dc0f6584feb0a8415a1d6",
+          "size": 13317053
+        },
+        {
+          "name": "mingw-w64-libdatrie-0.2.14-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libdatrie-0.2.14-1.src.tar.zst",
+          "sha256": "da58ca439051a8cfb1d7f15cdd82af104e1ea1eeefdb090e608d2305a747df7d",
+          "size": 327473
+        },
+        {
+          "name": "mingw-w64-libiconv-1.19-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libiconv-1.19-1.src.tar.zst",
+          "sha256": "74428280c17094da5b702c29b2e1a0abae59556ea5dfdd65705cc8ccc1e000fb",
+          "size": 5131029
+        },
+        {
+          "name": "mingw-w64-libthai-0.1.30-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libthai-0.1.30-1.src.tar.zst",
+          "sha256": "e4f8d840fca132eb47aed311fc2c36dc59604b9ecd0aa310161b9d1e2cee4d03",
+          "size": 438909
+        },
+        {
+          "name": "mingw-w64-pango-1.58.2-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-pango-1.58.2-1.src.tar.zst",
+          "sha256": "df981b2c47d9344f3a4869645a8f2392916dac3e470634778453410ec813e390",
+          "size": 1920389
+        }
+      ],
+      "package_checks": {
+        "tools/weasyprint/_internal/libdatrie-1.dll": "40aee3ae9a62a77454dfe8419fe21b54c54d969e0471c9e817b65d4502a9949f",
+        "tools/weasyprint/_internal/libfribidi-0.dll": "73a712fd51fa0085e8660084743a821ae7388de138069cd6cd8c171d4487da84",
+        "tools/weasyprint/_internal/libgio-2.0-0.dll": "da8abbcbe4ea8ce650c6cb5953f775699a6cd2126d3291faa35b83cc0659cc12",
+        "tools/weasyprint/_internal/libglib-2.0-0.dll": "052e1d5e9cb072c7d2fb9db3ea6c29c1889b05110b1228e4fb846884eed387dd",
+        "tools/weasyprint/_internal/libgmodule-2.0-0.dll": "702e4c3a331d116cf96ac4fb4f04dec64aea7f8236220a639e123ec033b7d4b7",
+        "tools/weasyprint/_internal/libgobject-2.0-0.dll": "469d2e3b60f5307d00809f1efc0ab494f7c230e58a93cd2cbf75fb64aa2aa786",
+        "tools/weasyprint/_internal/libgraphite2.dll": "93953e4744bcfce9a7bc439b956544bc213095cb1349c3602a58370f32b25c18",
+        "tools/weasyprint/_internal/libiconv-2.dll": "94ec68fb8d342b6c91b6b48a8d95092819cdcd006a7166e0b68062f946afd08a",
+        "tools/weasyprint/_internal/libintl-8.dll": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582",
+        "tools/weasyprint/_internal/libpango-1.0-0.dll": "fd92503a3fcab12fcf555cf8a47610f23b203cf888b48b5628629987d68215b8",
+        "tools/weasyprint/_internal/libpangoft2-1.0-0.dll": "27620f9c842109690616393b3616c29d5dfda8f8a0a980c0a5e869d4f75be925",
+        "tools/weasyprint/_internal/libthai-0.dll": "d8d8b87e9089a811e088f6a01da57c19ed54d2b6613bb85697f1958473f63666"
+      }
+    },
+    {
+      "id": "tesseract",
+      "title": "Tesseract 5.5.6's libraries",
+      "program": "tesseract",
+      "version": "5.5.6",
+      "licence": "LGPL (Cairo, GLib, Pango, FriBidi, libthai, libdatrie, gettext, libiconv, libidn2, libunistring); graphite2 LGPL/MPL/GPL",
+      "note": "The MSYS2 source packages of the exact builds in Tesseract's Windows installer: cairo 1.18.6-2, fribidi 1.0.18-1, gettext-runtime 1.0-1, glib2 2.90.3-1, graphite2 1.3.15-1, libdatrie 0.2.14-1, libiconv 1.19.1-1, libidn2 2.3.8-5, libthai 0.1.30-1, libunistring 1.5-1, pango 1.59.0-1.",
+      "files": [
+        {
+          "name": "mingw-w64-cairo-1.18.6-2.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-cairo-1.18.6-2.src.tar.zst",
+          "sha256": "ff7124c2155b1169fe102a1dcba1cd7a21f69dace3adf88f1dd8f85ef7ad1e19",
+          "size": 32721088
+        },
+        {
+          "name": "mingw-w64-fribidi-1.0.18-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-fribidi-1.0.18-1.src.tar.zst",
+          "sha256": "7cd0b6290516a7d61b1508d79c18d2661170a0e3189582ded99bd9879cc159b2",
+          "size": 1224214
+        },
+        {
+          "name": "mingw-w64-gettext-1.0-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst",
+          "sha256": "cca0d0c8f60353faccc5ad40405240014e4a7ccc8b1c6ca9f4626aef3097d26e",
+          "size": 10267655
+        },
+        {
+          "name": "mingw-w64-glib2-2.90.3-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-glib2-2.90.3-1.src.tar.zst",
+          "sha256": "36e77695c1eae8ea6c507b4121004e040c1adc754f5965e3a051b6da84dd86b4",
+          "size": 5883056
+        },
+        {
+          "name": "mingw-w64-graphite2-1.3.15-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-graphite2-1.3.15-1.src.tar.zst",
+          "sha256": "eb76ce274c68ea6bad0883144c21e44a803ec94fed9dc0f6584feb0a8415a1d6",
+          "size": 13317053
+        },
+        {
+          "name": "mingw-w64-libdatrie-0.2.14-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libdatrie-0.2.14-1.src.tar.zst",
+          "sha256": "da58ca439051a8cfb1d7f15cdd82af104e1ea1eeefdb090e608d2305a747df7d",
+          "size": 327473
+        },
+        {
+          "name": "mingw-w64-libiconv-1.19.1-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libiconv-1.19.1-1.src.tar.zst",
+          "sha256": "ed46bb1b524ad9bd9d843091bf7b18ab23e5cd21fef6de743c8c943bdc11dabe",
+          "size": 5104269
+        },
+        {
+          "name": "mingw-w64-libidn2-2.3.8-5.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libidn2-2.3.8-5.src.tar.zst",
+          "sha256": "0d8c964fc0a203bd982070c736e0fad9ca53db409c95e215b907f8a384d2e3ec",
+          "size": 2147264
+        },
+        {
+          "name": "mingw-w64-libthai-0.1.30-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libthai-0.1.30-1.src.tar.zst",
+          "sha256": "e4f8d840fca132eb47aed311fc2c36dc59604b9ecd0aa310161b9d1e2cee4d03",
+          "size": 438909
+        },
+        {
+          "name": "mingw-w64-libunistring-1.5-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-libunistring-1.5-1.src.tar.zst",
+          "sha256": "fb3b29814966cc85ae2e44a4e66f59336d38fa597f3262de960d20e3984756ea",
+          "size": 4869845
+        },
+        {
+          "name": "mingw-w64-pango-1.59.0-1.src.tar.zst",
+          "url": "https://repo.msys2.org/mingw/sources/mingw-w64-pango-1.59.0-1.src.tar.zst",
+          "sha256": "99421bcb6c201325352833da83685fb94ffcab52073646ba9fcdb060ef808e31",
+          "size": 1937704
+        }
+      ],
+      "package_checks": {
+        "tools/tesseract/libcairo-2.dll": "4940a13b5095abb457ed67c597d1470b26c56519d678ee827279838c00a3ed00",
+        "tools/tesseract/libdatrie-1.dll": "f2f133c99ce5eedfd7785e66d45d7ced2e01481d49678f7d1ecd27927b4cd561",
+        "tools/tesseract/libfribidi-0.dll": "736b33828a56a7ac29e382c7849ee8feb9bab23c92c45f8e18b2d59855bd8ee8",
+        "tools/tesseract/libgio-2.0-0.dll": "75a2ebe24637fdef629421fbe9edb9eb9580f01a02bc7c2aa214312019b14adb",
+        "tools/tesseract/libglib-2.0-0.dll": "e79232dc51d82db0f24b89b32c158e54d0344e95a991f03a32e10b004660b09a",
+        "tools/tesseract/libgmodule-2.0-0.dll": "7c4ede038b6f0a115554ca4f667eaa00143c49e63d39bcb7c36cef0490988e5e",
+        "tools/tesseract/libgobject-2.0-0.dll": "c36755f319c189589bf53f02bdf0919d6ea50334805f46638e4a1de9faf91336",
+        "tools/tesseract/libgraphite2.dll": "40401e99734dc7f7887dbf7859d499d72c6bf1ff2a9ee4a94cc7d535e42ecf91",
+        "tools/tesseract/libiconv-2.dll": "de91a00fc21d31a7a672ab04f44cd86db05d8711e07c873a8d5c57cd4a093d7a",
+        "tools/tesseract/libidn2-0.dll": "8e92dfa1a0cc08cc509f5c2136c9d379da5d29207827233ab3e28d5d1bdbab74",
+        "tools/tesseract/libintl-8.dll": "b648dfd190711371bedd58f36cf7bf80cc60be0ff78e574e57f3bd81135eeff5",
+        "tools/tesseract/libpango-1.0-0.dll": "8cdfa416a394127c4f5fcc0ccbca06ac2f3f952318717c0fad01039d83dabf4c",
+        "tools/tesseract/libpangocairo-1.0-0.dll": "9359b8d6ed1a579ce283b35adbdfc58ff8172bab31a95838331405bb9f5081e7",
+        "tools/tesseract/libpangoft2-1.0-0.dll": "4099a9a9431c53f8f2bcc5f4ed1d3d9d60d03eb3939f2c6ff75f9b6ebb24ff48",
+        "tools/tesseract/libpangowin32-1.0-0.dll": "f47b548b0781080e877eb81bfd41f1949f98a02f3a298afe0694990974647910",
+        "tools/tesseract/libthai-0.dll": "b5477a13983dbc2bd867ca63b48ff64d5b2eb5ac39c462340ac6a687d05a16ce",
+        "tools/tesseract/libunistring-5.dll": "2b6310e0635b3b8b6f00994420d609bf7bea08ad31caf15741e2ba8d0cdf6a93"
+      }
+    },
+    {
+      "id": "imagemagick",
+      "title": "ImageMagick 7.1.2-38's libraries",
+      "program": "imagemagick",
+      "version": "7.1.2-38",
+      "licence": "LGPL (and MPL for Cairo) for the libraries listed",
+      "note": "ImageMagick's own copies of its LGPL libraries, at the exact commits its Windows build 2026.12.12.1700 used (cairo 1.18.6, libcroco 0.6.13, libde265 1.1.3, fribidi 1.0.18, gdk-pixbuf 2.44.8, glib 2.64.3, libheif 1.23.7, liblqr 0.4.2, liblzma 5.8.5, pango 1.45.3, libraw 0.22.3, librsvg 2.40.21), and that build's scripts.",
+      "files": [
+        {
+          "name": "ImageMagick-cairo-4334da83d8f4.tar.gz",
+          "url": "https://github.com/ImageMagick/cairo/archive/4334da83d8f44abe5aab1a11956e3f8e6e58eac7.tar.gz",
+          "sha256": "276b1e39fb456125839003feefb9b8ebcb4f63660cc3edde68f77e3a208b43f7",
+          "size": 47854479
+        },
+        {
+          "name": "ImageMagick-croco-178785cdc6fa.tar.gz",
+          "url": "https://github.com/ImageMagick/croco/archive/178785cdc6faecad555a4e6fe4fda2b625046e8e.tar.gz",
+          "sha256": "b51c0bbe1bca5445065ab9dd3bb139cbe53da23590abb30fbbfdb1882d7db83f",
+          "size": 226609
+        },
+        {
+          "name": "ImageMagick-de265-5a0bf9f624d8.tar.gz",
+          "url": "https://github.com/ImageMagick/de265/archive/5a0bf9f624d810de6af20e41ac3cfd92bf7de508.tar.gz",
+          "sha256": "a6c6f0ba717bb2d317e44e055615f89cbe6a19102c49b7f1477076eaa97661ac",
+          "size": 326375
+        },
+        {
+          "name": "ImageMagick-fribidi-a51f6765d9bf.tar.gz",
+          "url": "https://github.com/ImageMagick/fribidi/archive/a51f6765d9bfafab1f7bd3f5f507ccf1eac6be6b.tar.gz",
+          "sha256": "a9fb5e6dd9ef4106ec80c68ebab7ad76dc349c2c4564890f7e8e42f26cbac848",
+          "size": 2733329
+        },
+        {
+          "name": "ImageMagick-gdk-pixbuf-92a234886a03.tar.gz",
+          "url": "https://github.com/ImageMagick/gdk-pixbuf/archive/92a234886a0337480770ef93dc74ea920bf39ab3.tar.gz",
+          "sha256": "048edde4fad3e6bfcea990832e31a66209caf562e2939b7dbb3bf55a9ef606d6",
+          "size": 6698819
+        },
+        {
+          "name": "ImageMagick-glib-a6e492895951.tar.gz",
+          "url": "https://github.com/ImageMagick/glib/archive/a6e49289595163c1fad25af24f58e0fd6a05cc2c.tar.gz",
+          "sha256": "f9e8aa9829775bdf36ee6cfc44f90678980edae9aee0d7621b9624e5d76b0397",
+          "size": 8322264
+        },
+        {
+          "name": "ImageMagick-heif-498042a72e80.tar.gz",
+          "url": "https://github.com/ImageMagick/heif/archive/498042a72e805c50e5e84b57e15327f3cfdf6a63.tar.gz",
+          "sha256": "3c4febbbe877b732c794a001c5966d1dd517af90d5330a54d14b16f8348170ef",
+          "size": 2372635
+        },
+        {
+          "name": "ImageMagick-lqr-a2e9e8b5b41b.tar.gz",
+          "url": "https://github.com/ImageMagick/lqr/archive/a2e9e8b5b41bf0569f51482707a12d354a086f3a.tar.gz",
+          "sha256": "a543255184370596adff8522e585df53d3f9088c0fc351073fc1c4b8a2df54d2",
+          "size": 550036
+        },
+        {
+          "name": "ImageMagick-lzma-68bc9245a921.tar.gz",
+          "url": "https://github.com/ImageMagick/lzma/archive/68bc9245a921422c7000be4d2fa8f1b949773efc.tar.gz",
+          "sha256": "e84132e2495ab2b75075f40863009832a3488bf39e9c0c85e41ab5ea1a081b25",
+          "size": 3288413
+        },
+        {
+          "name": "ImageMagick-pango-0b1e4536e000.tar.gz",
+          "url": "https://github.com/ImageMagick/pango/archive/0b1e4536e0005f3c36b523c17ea12322490efd45.tar.gz",
+          "sha256": "6fa31ce353abd9999edfa23bd7502c98bb75f7f95faa22dfd809ac8ed27c162b",
+          "size": 713759
+        },
+        {
+          "name": "ImageMagick-raw-71399d76efc3.tar.gz",
+          "url": "https://github.com/ImageMagick/raw/archive/71399d76efc3fa915bf3fb01ddede994b549a80a.tar.gz",
+          "sha256": "78244d0dfb43d46399763b89efe4b24483d85b43f3b79b83712e3322432c76b0",
+          "size": 613192
+        },
+        {
+          "name": "ImageMagick-rsvg-3184faabd9ab.tar.gz",
+          "url": "https://github.com/ImageMagick/rsvg/archive/3184faabd9aba9de966bd9b685aceddd25b1b9e5.tar.gz",
+          "sha256": "24cf94f550624fb0b9cc27d679d555a340fef851b8f965d7dcc10cedeb277847",
+          "size": 1979601
+        },
+        {
+          "name": "ImageMagick-Dependencies-2026.12.12.1700.tar.gz",
+          "url": "https://github.com/ImageMagick/Dependencies/archive/450ac752327edfd00a6e2586bfce42949dd362dd.tar.gz",
+          "sha256": "cf9ffd7078692f3f6d1f97ae01f01fde11eac2cca29dc17ffa692208a0f88b83",
+          "size": 23531
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "title": "Python packages with compiled parts",
+      "program": "python",
+      "version": "3.14.11",
+      "licence": "MPL-2.0 (pikepdf); LGPL-2.1-or-later (GNU libiconv in lxml)",
+      "note": "pikepdf 10.18.6's source, and lxml 6.2.1's source with the GNU libiconv 1.19 source and build scripts (libxml2-win-binaries 2026.11.23) its Windows wheel links in. The other LGPL and MPL Python packages (OCRmyPDF, img2pdf, fpdf2) are installed as their source files.",
+      "files": [
+        {
+          "name": "pikepdf-10.18.6.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/9f/64/9846e27565fff8b60a6629db0b8211037d8f0319937ae94f47c61e44a2e6/pikepdf-10.18.6.tar.gz",
+          "sha256": "e7a26433b81d78918864da525d5fada8d53f3dc564cdfa0f39b3acafa42fd821",
+          "size": 10120760
+        },
+        {
+          "name": "lxml-6.2.1.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz",
+          "sha256": "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6",
+          "size": 4483231
+        },
+        {
+          "name": "libxml2-win-binaries-2026.11.23.tar.gz",
+          "url": "https://github.com/lxml/libxml2-win-binaries/archive/refs/tags/2026.11.23.tar.gz",
+          "sha256": "9125c269f42cec41fd4df73e2086bbd1b40b954574d7862682391d463ba2afd6",
+          "size": 6442
+        },
+        {
+          "name": "winlibs-libiconv-accac417318a.tar.gz",
+          "url": "https://github.com/winlibs/libiconv/archive/accac417318a3eef7402685a268cab8037e62ba1.tar.gz",
+          "sha256": "431cc47e65488b929bdeb3688b773209eeb9dfd39584b4eb21fb39172398b839",
+          "size": 5812337
+        }
+      ],
+      "packages": {
+        "pikepdf": "10.18.6",
+        "lxml": "6.2.1"
+      }
+    },
+    {
+      "id": "java-libraries",
+      "title": "Java libraries with copyleft licences",
+      "program": null,
+      "version": "",
+      "licence": "EPL, MPL, LGPL, CDDL or GPL with the Classpath Exception, per library",
+      "note": "The Maven Central source jars of the engine's libraries whose licences ask for their source; each library's licence is in SOURCES.txt.",
+      "files": [
+        {
+          "name": "net.sf.saxon_Saxon-HE-12.8-sources.jar",
+          "url": "https://repo1.maven.org/maven2/net/sf/saxon/Saxon-HE/12.8/Saxon-HE-12.8-sources.jar",
+          "sha256": "995a335a4615132012516122cdfbc4f43db8d50bf5bee20df8a9c5c785fffad5",
+          "size": 4754350,
+          "library": "net.sf.saxon_Saxon-HE-12.8-sources.jar",
+          "licence": "Mozilla Public License Version 2.0"
+        },
+        {
+          "name": "org.eclipse.angus_angus-mail-2.0.5-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/angus/angus-mail/2.0.5/angus-mail-2.0.5-sources.jar",
+          "sha256": "1b5608273dfc8dd94b2d6b6e8e07c0724987b2544267cd092a51155b2575dd33",
+          "size": 490630,
+          "library": "org.eclipse.angus_angus-mail-2.0.5-sources.jar",
+          "licence": "EPL 2.0; GPL2 w/ CPE; EDL 1.0"
+        },
+        {
+          "name": "org.aspectj_aspectjweaver-1.9.27-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/aspectj/aspectjweaver/1.9.27/aspectjweaver-1.9.27-sources.jar",
+          "sha256": "bc95352f2fe0267e59946ab3db42406cea8995693d291709d93ec74af29b77ac",
+          "size": 1785501,
+          "library": "org.aspectj_aspectjweaver-1.9.27-sources.jar",
+          "licence": "Eclipse Public License - v 2.0"
+        },
+        {
+          "name": "org.verapdf_core-1.30.2-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/verapdf/core/1.30.2/core-1.30.2-sources.jar",
+          "sha256": "f7f44a9886e9d5c78489db02f1dac2776832326c088253e19f56268cfd294582",
+          "size": 807393,
+          "library": "org.verapdf_core-1.30.2-sources.jar",
+          "licence": "GNU General Public License, version 3 (GPL-3.0); Mozilla Public License 2.0 (MPL-2.0)"
+        },
+        {
+          "name": "english-pos-dict-0.6-2c68994.tar.gz",
+          "url": "https://github.com/languagetool-org/english-pos-dict/archive/2c68994244eba9f54a0b561b9213c60c6cbf9c6c.tar.gz",
+          "sha256": "cf2ea1d0d4c3832c3636fb760368979e01601ac21666ffc6c15b5685907f05fd",
+          "size": 21255743,
+          "library": "org.languagetool_english-pos-dict-0.6-sources.jar",
+          "licence": "GNU Lesser General Public License, Version 2.1, February 1999"
+        },
+        {
+          "name": "org.verapdf_feature-reporting-1.30.2-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/verapdf/feature-reporting/1.30.2/feature-reporting-1.30.2-sources.jar",
+          "sha256": "45301d09989bb363aae733b09809500d3fd22305955f1b724e859ed63c0ea6ed",
+          "size": 48826,
+          "library": "org.verapdf_feature-reporting-1.30.2-sources.jar",
+          "licence": "GNU General Public License, version 3 (GPL-3.0); Mozilla Public License 2.0 (MPL-2.0)"
+        },
+        {
+          "name": "jakarta.annotation_jakarta.annotation-api-3.0.0-sources.jar",
+          "url": "https://repo1.maven.org/maven2/jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0-sources.jar",
+          "sha256": "142dfd2343429df2aac3e1cfacfacc21c8393112c0e0280d3628648d9b612470",
+          "size": 36220,
+          "library": "jakarta.annotation_jakarta.annotation-api-3.0.0-sources.jar",
+          "licence": "EPL 2.0; GPL2 w/ CPE"
+        },
+        {
+          "name": "jakarta.interceptor_jakarta.interceptor-api-2.2.0-sources.jar",
+          "url": "https://repo1.maven.org/maven2/jakarta/interceptor/jakarta.interceptor-api/2.2.0/jakarta.interceptor-api-2.2.0-sources.jar",
+          "sha256": "5a62d1258baef7887617391feda9b4de709136a30b706d7bf23d970fb6895052",
+          "size": 31436,
+          "library": "jakarta.interceptor_jakarta.interceptor-api-2.2.0-sources.jar",
+          "licence": "EPL 2.0; GPL2 w/ CPE"
+        },
+        {
+          "name": "jakarta.mail_jakarta.mail-api-2.1.5-sources.jar",
+          "url": "https://repo1.maven.org/maven2/jakarta/mail/jakarta.mail-api/2.1.5/jakarta.mail-api-2.1.5-sources.jar",
+          "sha256": "1deda3bda890b39c96f8c6af3d144fb71d45a103db749091bc725679336c4107",
+          "size": 300999,
+          "library": "jakarta.mail_jakarta.mail-api-2.1.5-sources.jar",
+          "licence": "EPL 2.0; GPL2 w/ CPE; EDL 1.0"
+        },
+        {
+          "name": "jakarta.servlet_jakarta.servlet-api-6.1.0-sources.jar",
+          "url": "https://repo1.maven.org/maven2/jakarta/servlet/jakarta.servlet-api/6.1.0/jakarta.servlet-api-6.1.0-sources.jar",
+          "sha256": "6eb958543e0548bb93d2519e40224d13c8003b10cc615b5652bfd9899350bfb4",
+          "size": 487123,
+          "library": "jakarta.servlet_jakarta.servlet-api-6.1.0-sources.jar",
+          "licence": "EPL 2.0; GPL2 w/ CPE"
+        },
+        {
+          "name": "jakarta.transaction_jakarta.transaction-api-2.0.1-sources.jar",
+          "url": "https://repo1.maven.org/maven2/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1-sources.jar",
+          "sha256": "fef60299cebc6f83d6ac0d7feb025ba23a0b85cc5908769869cd741f4e482614",
+          "size": 39731,
+          "library": "jakarta.transaction_jakarta.transaction-api-2.0.1-sources.jar",
+          "licence": "EPL 2.0; GPL2 w/ CPE"
+        },
+        {
+          "name": "jakarta.websocket_jakarta.websocket-api-2.2.0-sources.jar",
+          "url": "https://repo1.maven.org/maven2/jakarta/websocket/jakarta.websocket-api/2.2.0/jakarta.websocket-api-2.2.0-sources.jar",
+          "sha256": "4b1c9ba111176e0b7681f9e624fac3e1129a1e9cdc1c78ccba7e4162dee46e20",
+          "size": 31134,
+          "library": "jakarta.websocket_jakarta.websocket-api-2.2.0-sources.jar",
+          "licence": "Eclipse Public License v. 2.0; GNU General Public License, version 2 with the GNU Classpath Exception"
+        },
+        {
+          "name": "jakarta.websocket_jakarta.websocket-client-api-2.2.0-sources.jar",
+          "url": "https://repo1.maven.org/maven2/jakarta/websocket/jakarta.websocket-client-api/2.2.0/jakarta.websocket-client-api-2.2.0-sources.jar",
+          "sha256": "7a0dd4fc82e3ab216526b4f3633335b7c83e6321d809a2ce6a97db0638d805b3",
+          "size": 61120,
+          "library": "jakarta.websocket_jakarta.websocket-client-api-2.2.0-sources.jar",
+          "licence": "Eclipse Public License v. 2.0; GNU General Public License, version 2 with the GNU Classpath Exception"
+        },
+        {
+          "name": "javax.activation_javax.activation-api-1.2.0-sources.jar",
+          "url": "https://repo1.maven.org/maven2/javax/activation/javax.activation-api/1.2.0/javax.activation-api-1.2.0-sources.jar",
+          "sha256": "d7411fb29089cafa4b77493f10bfb52832cd1976948903d0b039e12b0bd70334",
+          "size": 78896,
+          "library": "javax.activation_javax.activation-api-1.2.0-sources.jar",
+          "licence": "CDDL/GPLv2+CE"
+        },
+        {
+          "name": "javax.annotation_javax.annotation-api-1.3.2-sources.jar",
+          "url": "https://repo1.maven.org/maven2/javax/annotation/javax.annotation-api/1.3.2/javax.annotation-api-1.3.2-sources.jar",
+          "sha256": "128971e52e0d84a66e3b6e049dab8ad7b2c58b7e1ad37fa2debd3d40c2947b95",
+          "size": 42279,
+          "library": "javax.annotation_javax.annotation-api-1.3.2-sources.jar",
+          "licence": "CDDL + GPLv2 with classpath exception"
+        },
+        {
+          "name": "javax.xml.bind_jaxb-api-2.3.1-sources.jar",
+          "url": "https://repo1.maven.org/maven2/javax/xml/bind/jaxb-api/2.3.1/jaxb-api-2.3.1-sources.jar",
+          "sha256": "d69dc2c28833df5fb6e916efae01477ae936326b342d479a43539b0131c96b9d",
+          "size": 271123,
+          "library": "javax.xml.bind_jaxb-api-2.3.1-sources.jar",
+          "licence": "CDDL 1.1; GPL2 w/ CPE"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-alpn-client-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-alpn-client/12.1.16/jetty-alpn-client-12.1.16-sources.jar",
+          "sha256": "c96d4807da9f2da8f488095ff573575758b2666035357a2d8a7abf225536ef32",
+          "size": 5273,
+          "library": "org.eclipse.jetty_jetty-alpn-client-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-alpn-java-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-alpn-java-server/12.1.16/jetty-alpn-java-server-12.1.16-sources.jar",
+          "sha256": "656b5ee959e9d9bd6b36c3f4d3b10fb7f9007e2523c1371d0b6e9cae35b327c3",
+          "size": 5039,
+          "library": "org.eclipse.jetty_jetty-alpn-java-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-alpn-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-alpn-server/12.1.16/jetty-alpn-server-12.1.16-sources.jar",
+          "sha256": "2f9989494f0ff54aa972664d06951d7f2bcd46d1dd57b39b14a6c6273e3df754",
+          "size": 5715,
+          "library": "org.eclipse.jetty_jetty-alpn-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-annotations-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-annotations/12.1.16/jetty-annotations-12.1.16-sources.jar",
+          "sha256": "2f861c5cd00872b9e66a0b79c2e08d6727b6e0ab96b5e391de5bd35bff0ceb96",
+          "size": 8962,
+          "library": "org.eclipse.jetty_jetty-annotations-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-client-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-client/12.1.16/jetty-client-12.1.16-sources.jar",
+          "sha256": "ea35e9ebe9aa4ea7c8915ea5eb70bc8da9807f1150f2e480c6e8b2a1ddb4b227",
+          "size": 192014,
+          "library": "org.eclipse.jetty_jetty-client-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.compression_jetty-compression-common-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/compression/jetty-compression-common/12.1.16/jetty-compression-common-12.1.16-sources.jar",
+          "sha256": "d0bee5d3ae74d4654351508c25251795e2f39246e61f216ccf716637115f36b2",
+          "size": 8945,
+          "library": "org.eclipse.jetty.compression_jetty-compression-common-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.compression_jetty-compression-gzip-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/compression/jetty-compression-gzip/12.1.16/jetty-compression-gzip-12.1.16-sources.jar",
+          "sha256": "ea03e3bac7b3847c674de0547527adf588cc9bd36e6ca8a9d1c18171868baa09",
+          "size": 14079,
+          "library": "org.eclipse.jetty.compression_jetty-compression-gzip-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.compression_jetty-compression-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/compression/jetty-compression-server/12.1.16/jetty-compression-server-12.1.16-sources.jar",
+          "sha256": "e0e64679e32b4e9cdb79dfe8e688871d81de19206ce4820d202865da0655372e",
+          "size": 15047,
+          "library": "org.eclipse.jetty.compression_jetty-compression-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee_jetty-ee-webapp-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee/jetty-ee-webapp/12.1.16/jetty-ee-webapp-12.1.16-sources.jar",
+          "sha256": "002fb71da22458e0d0e1792181b57dee0e3b7a7093cbbdde946f926068976cb2",
+          "size": 12596,
+          "library": "org.eclipse.jetty.ee_jetty-ee-webapp-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11_jetty-ee11-annotations-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/jetty-ee11-annotations/12.1.16/jetty-ee11-annotations-12.1.16-sources.jar",
+          "sha256": "33dfce6f70f7e54cc08830aa0d927f66495af5fa43e68720a0431fc74bbe7a71",
+          "size": 42942,
+          "library": "org.eclipse.jetty.ee11_jetty-ee11-annotations-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11_jetty-ee11-plus-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/jetty-ee11-plus/12.1.16/jetty-ee11-plus-12.1.16-sources.jar",
+          "sha256": "0029bdfaaefffdaac9d7cd3193c329670fc595f0c3300fb2b0467091ff10e534",
+          "size": 17935,
+          "library": "org.eclipse.jetty.ee11_jetty-ee11-plus-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11_jetty-ee11-servlet-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/jetty-ee11-servlet/12.1.16/jetty-ee11-servlet-12.1.16-sources.jar",
+          "sha256": "a37ee8f934d68f9942535facbea2ad4614cdb94058f2156bbbe01171eebbe3c1",
+          "size": 214311,
+          "library": "org.eclipse.jetty.ee11_jetty-ee11-servlet-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11_jetty-ee11-webapp-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/jetty-ee11-webapp/12.1.16/jetty-ee11-webapp-12.1.16-sources.jar",
+          "sha256": "06021a22c39da2f873939ffaa60e5b0065d50f3903516fe1e230280d1ec4d520",
+          "size": 82963,
+          "library": "org.eclipse.jetty.ee11_jetty-ee11-webapp-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jakarta-client-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/websocket/jetty-ee11-websocket-jakarta-client/12.1.16/jetty-ee11-websocket-jakarta-client-12.1.16-sources.jar",
+          "sha256": "a0679a9268d0cb5c0cc7c5ca2379f911500156ed5c677e6a082bdbeea7f26aa9",
+          "size": 14490,
+          "library": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jakarta-client-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jakarta-common-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/websocket/jetty-ee11-websocket-jakarta-common/12.1.16/jetty-ee11-websocket-jakarta-common-12.1.16-sources.jar",
+          "sha256": "67f4fd0228c8832024aff2ff671d175267cd5c2d5b178bb7be8ce1562c414339",
+          "size": 77938,
+          "library": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jakarta-common-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jakarta-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/websocket/jetty-ee11-websocket-jakarta-server/12.1.16/jetty-ee11-websocket-jakarta-server-12.1.16-sources.jar",
+          "sha256": "ff873165a4ccd22cbed1f3e6842bb7f005ae4cf5d93fea8fa19bdc4da799adf5",
+          "size": 26989,
+          "library": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jakarta-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jetty-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/websocket/jetty-ee11-websocket-jetty-server/12.1.16/jetty-ee11-websocket-jetty-server-12.1.16-sources.jar",
+          "sha256": "ac321c8bee7e90517b4b58ebd6a954a56fd336e6db1628c4a1a04a748183ec2a",
+          "size": 23400,
+          "library": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-jetty-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-servlet-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/ee11/websocket/jetty-ee11-websocket-servlet/12.1.16/jetty-ee11-websocket-servlet-12.1.16-sources.jar",
+          "sha256": "07073c7f8c36e30fd7090d45a3d187a37990413066e724ddc8323a1821eb2281",
+          "size": 6271,
+          "library": "org.eclipse.jetty.ee11.websocket_jetty-ee11-websocket-servlet-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-http-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-http/12.1.16/jetty-http-12.1.16-sources.jar",
+          "sha256": "34b27aa1d12733210c3aef9f42bb999c25bb7a11c52cf1ed25c602ccdbd6f450",
+          "size": 256055,
+          "library": "org.eclipse.jetty_jetty-http-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.http2_jetty-http2-common-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/http2/jetty-http2-common/12.1.16/jetty-http2-common-12.1.16-sources.jar",
+          "sha256": "53ff1168cf593529599a85d2106563ed25594110c480a73f71169003e144be1a",
+          "size": 122028,
+          "library": "org.eclipse.jetty.http2_jetty-http2-common-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.http2_jetty-http2-hpack-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/http2/jetty-http2-hpack/12.1.16/jetty-http2-hpack-12.1.16-sources.jar",
+          "sha256": "05017785d1377787c6f54660266df8d9ad25de0069640ce6d8aa109a7f277a56",
+          "size": 23393,
+          "library": "org.eclipse.jetty.http2_jetty-http2-hpack-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.http2_jetty-http2-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/http2/jetty-http2-server/12.1.16/jetty-http2-server-12.1.16-sources.jar",
+          "sha256": "0b78913db4c2823315fe96a3d1c6ab5cfa0377c4080a960cbe49457c833c340d",
+          "size": 25865,
+          "library": "org.eclipse.jetty.http2_jetty-http2-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-io-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-io/12.1.16/jetty-io-12.1.16-sources.jar",
+          "sha256": "efdad12238841badf3e2038f473c08a0e75e929a0070e5b1c7bf9acab17dfbd6",
+          "size": 189074,
+          "library": "org.eclipse.jetty_jetty-io-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-plus-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-plus/12.1.16/jetty-plus-12.1.16-sources.jar",
+          "sha256": "20b8ae6be51577b48451ae4603e6e769fbf8f1e60c38df615329240063e1028e",
+          "size": 26151,
+          "library": "org.eclipse.jetty_jetty-plus-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-security-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-security/12.1.16/jetty-security-12.1.16-sources.jar",
+          "sha256": "b10cca29106182e15190e8bfe3baf3be111f8b59e0a96e79be2d0d7c594562fb",
+          "size": 101086,
+          "library": "org.eclipse.jetty_jetty-security-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-server/12.1.16/jetty-server-12.1.16-sources.jar",
+          "sha256": "af5da3b180fb961397182d1ee1517bda9eb119d9ea76ed63e5360c617faf983d",
+          "size": 355350,
+          "library": "org.eclipse.jetty_jetty-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-session-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-session/12.1.16/jetty-session-12.1.16-sources.jar",
+          "sha256": "9ead1dbe5d0f6919c270a66d5c683a1e15b81ce79c8e6aa1624b4a51228f08ed",
+          "size": 85571,
+          "library": "org.eclipse.jetty_jetty-session-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-util-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-util/12.1.16/jetty-util-12.1.16-sources.jar",
+          "sha256": "f6ae3c2415445b9a478e540ebdcb1fb7e5ae80352556281c23c19f723a748197",
+          "size": 433293,
+          "library": "org.eclipse.jetty_jetty-util-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.websocket_jetty-websocket-core-client-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/websocket/jetty-websocket-core-client/12.1.16/jetty-websocket-core-client-12.1.16-sources.jar",
+          "sha256": "3b54efc81e1a786d3ad09e86b90df921cfe05b03612a78ec20ad1f380d4105e6",
+          "size": 14905,
+          "library": "org.eclipse.jetty.websocket_jetty-websocket-core-client-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.websocket_jetty-websocket-core-common-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/websocket/jetty-websocket-core-common/12.1.16/jetty-websocket-core-common-12.1.16-sources.jar",
+          "sha256": "1ee2e557b2a3140f737207c1c772d0a20b24c4aacd3e7120654b861dd7f49c44",
+          "size": 123244,
+          "library": "org.eclipse.jetty.websocket_jetty-websocket-core-common-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.websocket_jetty-websocket-core-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/websocket/jetty-websocket-core-server/12.1.16/jetty-websocket-core-server-12.1.16-sources.jar",
+          "sha256": "f6c2ed902182ebaaaf27c77d78b27cf2bfd96cd5df0ae3c4f7815a778063479a",
+          "size": 29986,
+          "library": "org.eclipse.jetty.websocket_jetty-websocket-core-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.websocket_jetty-websocket-jetty-api-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/websocket/jetty-websocket-jetty-api/12.1.16/jetty-websocket-jetty-api-12.1.16-sources.jar",
+          "sha256": "80945b53d4100d6055774d355530f43a7d7f1eed651e3f7fcbb745023861d091",
+          "size": 34432,
+          "library": "org.eclipse.jetty.websocket_jetty-websocket-jetty-api-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.websocket_jetty-websocket-jetty-common-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/websocket/jetty-websocket-jetty-common/12.1.16/jetty-websocket-jetty-common-12.1.16-sources.jar",
+          "sha256": "c362aba3b01a3afb38b2d1c8456117f27b3b9f976f3a5006dfdb986f8bf1bf2e",
+          "size": 21542,
+          "library": "org.eclipse.jetty.websocket_jetty-websocket-jetty-common-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty.websocket_jetty-websocket-jetty-server-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/websocket/jetty-websocket-jetty-server/12.1.16/jetty-websocket-jetty-server-12.1.16-sources.jar",
+          "sha256": "ba816a887615ad7d2c1603e30a41721eb51f6f8e9edb01f317c6fae40acfff2e",
+          "size": 17349,
+          "library": "org.eclipse.jetty.websocket_jetty-websocket-jetty-server-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "org.eclipse.jetty_jetty-xml-12.1.16-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/eclipse/jetty/jetty-xml/12.1.16/jetty-xml-12.1.16-sources.jar",
+          "sha256": "ef0928b3cf9f3285dce146404b6ff7ff0c64f1cdaa436ab2093da0103281cb8f",
+          "size": 55648,
+          "library": "org.eclipse.jetty_jetty-xml-12.1.16-sources.jar",
+          "licence": "EPL-2.0; Apache-2.0"
+        },
+        {
+          "name": "net.java.dev.jna_jna-5.12.1-sources.jar",
+          "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna/5.12.1/jna-5.12.1-sources.jar",
+          "sha256": "28f933201a478ff5882fb151cc2a79db68d961934f1d73d35ab8991bf0ed188a",
+          "size": 162650,
+          "library": "net.java.dev.jna_jna-5.12.1-sources.jar",
+          "licence": "LGPL-2.1-or-later; Apache-2.0"
+        },
+        {
+          "name": "net.java.dev.jna_jna-platform-5.12.1-sources.jar",
+          "url": "https://repo1.maven.org/maven2/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1-sources.jar",
+          "sha256": "7e476c950332a6f21c31533325d21f28b290fcbfef82b5c30cac1db53db29f6e",
+          "size": 1076178,
+          "library": "net.java.dev.jna_jna-platform-5.12.1-sources.jar",
+          "licence": "LGPL-2.1-or-later; Apache-2.0"
+        },
+        {
+          "name": "org.locationtech.jts_jts-core-1.18.1-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/locationtech/jts/jts-core/1.18.1/jts-core-1.18.1-sources.jar",
+          "sha256": "94261a3a1c8e0d01c207fa6ce187693a101c2b28cadb46f27337dee7a7624f1b",
+          "size": 976345,
+          "library": "org.locationtech.jts_jts-core-1.18.1-sources.jar",
+          "licence": "Eclipse Public License, Version 2.0; Eclipse Distribution License - v 1.0"
+        },
+        {
+          "name": "org.languagetool_language-en-6.6-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/languagetool/language-en/6.6/language-en-6.6-sources.jar",
+          "sha256": "7317abf083bf3f8bde2f5950e2f3928c45c4e71563b7066a33663d86c0460370",
+          "size": 2801583,
+          "library": "org.languagetool_language-en-6.6-sources.jar",
+          "licence": "GNU Lesser General Public License"
+        },
+        {
+          "name": "org.languagetool_languagetool-core-6.6-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/languagetool/languagetool-core/6.6/languagetool-core-6.6-sources.jar",
+          "sha256": "b8137682dbb85dc33f2c52e0bbd69a53df89e5738f4f25813641032eba0d61d0",
+          "size": 1163343,
+          "library": "org.languagetool_languagetool-core-6.6-sources.jar",
+          "licence": "GNU Lesser General Public License"
+        },
+        {
+          "name": "ch.qos.logback_logback-classic-1.6.10-sources.jar",
+          "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-classic/1.6.10/logback-classic-1.6.10-sources.jar",
+          "sha256": "2d12d021915dc33d4c781cb53855541cb0561afcec337c1bc66b43313464c392",
+          "size": 269859,
+          "library": "ch.qos.logback_logback-classic-1.6.10-sources.jar",
+          "licence": "EPL-2.0; LGPL-2.1-only"
+        },
+        {
+          "name": "ch.qos.logback_logback-core-1.6.10-sources.jar",
+          "url": "https://repo1.maven.org/maven2/ch/qos/logback/logback-core/1.6.10/logback-core-1.6.10-sources.jar",
+          "sha256": "436523c549ff8bbd4e2e210bd3b262d7fd349d61797beb85e3628c8fbf77430e",
+          "size": 547457,
+          "library": "ch.qos.logback_logback-core-1.6.10-sources.jar",
+          "licence": "EPL-2.0; LGPL-2.1-only"
+        },
+        {
+          "name": "org.verapdf_metadata-fixer-1.30.2-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/verapdf/metadata-fixer/1.30.2/metadata-fixer-1.30.2-sources.jar",
+          "sha256": "0d2688693ac54667511a6d15cb581178ca7ff7505eb61ac05a1f51dfbeeb7691",
+          "size": 21667,
+          "library": "org.verapdf_metadata-fixer-1.30.2-sources.jar",
+          "licence": "GNU General Public License, version 3 (GPL-3.0); Mozilla Public License 2.0 (MPL-2.0)"
+        },
+        {
+          "name": "edu.washington.cs.knowitall_openregex-1.1.1-sources.jar",
+          "url": "https://repo1.maven.org/maven2/edu/washington/cs/knowitall/openregex/1.1.1/openregex-1.1.1-sources.jar",
+          "sha256": "aacc5c8b962b78fa2a5b758daa7403313af006afb6e1c6f9e02dd42538190157",
+          "size": 22735,
+          "library": "edu.washington.cs.knowitall_openregex-1.1.1-sources.jar",
+          "licence": "LGPL (GNU Lesser General Public License)"
+        },
+        {
+          "name": "org.verapdf_parser-1.30.2-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/verapdf/parser/1.30.2/parser-1.30.2-sources.jar",
+          "sha256": "99fb4d37bad0e27b470912dcd7553657ff0c6b78e13241628ecd683491210ec3",
+          "size": 2212053,
+          "library": "org.verapdf_parser-1.30.2-sources.jar",
+          "licence": "GNU General Public License, version 3 (GPL-3.0); Mozilla Public License 2.0 (MPL-2.0)"
+        },
+        {
+          "name": "org.verapdf_pdf-model-1.30.2-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/verapdf/pdf-model/1.30.2/pdf-model-1.30.2-sources.jar",
+          "sha256": "9bc4fffa70b0342844a1f6fa59dc5f0a87d622ab9193d5b1ec7be74569841b84",
+          "size": 355703,
+          "library": "org.verapdf_pdf-model-1.30.2-sources.jar",
+          "licence": "GNU General Public License, version 3 (GPL-3.0); Mozilla Public License 2.0 (MPL-2.0)"
+        },
+        {
+          "name": "org.mozilla_rhino-1.9.3-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/mozilla/rhino/1.9.3/rhino-1.9.3-sources.jar",
+          "sha256": "c2f2dde0d2655d2b70dc67261c05abdbf6aa0724282a136e990ca4f133ead28d",
+          "size": 1017851,
+          "library": "org.mozilla_rhino-1.9.3-sources.jar",
+          "licence": "Mozilla Public License, Version 2.0"
+        },
+        {
+          "name": "org.verapdf_validation-model-1.30.2-sources.jar",
+          "url": "https://repo1.maven.org/maven2/org/verapdf/validation-model/1.30.2/validation-model-1.30.2-sources.jar",
+          "sha256": "ee110fae5bbc8719260f286eb824d01821d34a275100bc1747a688d4b08f26c3",
+          "size": 384492,
+          "library": "org.verapdf_validation-model-1.30.2-sources.jar",
+          "licence": "GNU General Public License, version 3 (GPL-3.0); Mozilla Public License 2.0 (MPL-2.0)"
+        }
+      ]
+    }
+  ]
+}
