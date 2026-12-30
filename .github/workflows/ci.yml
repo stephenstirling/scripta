@@ -10,6 +10,15 @@ permissions:
   contents: read
 
 jobs:
+  # The source archives a release attaches (installer/bundled-sources.json) must be pinned for the versions
+  # bundled-programs.json bundles; the release build checks the package and downloads them.
+  source-pins:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 installer/sources/get_sources.py --check
+      - run: python3 -m unittest discover -s installer/sources -p "test_*.py" -v
+
   backend:
     runs-on: ubuntu-latest
     steps:
