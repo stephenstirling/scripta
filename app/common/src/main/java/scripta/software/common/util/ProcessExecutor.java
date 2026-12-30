@@ -323,6 +323,9 @@ public class ProcessExecutor {
             ProcessBuilder processBuilder = new ProcessBuilder(commandToRun);
             BundledTools.addToPath(processBuilder.environment());
             scrubEnvironment(processBuilder);
+            if (processType == Processes.LIBRE_OFFICE) {
+                processBuilder.environment().putAll(noPrinterEnvironment(commandToRun));
+            }
             if (processType == Processes.LIBRE_OFFICE && libreOfficeSandboxed) {
                 jobPolicy =
                         LibreOfficeSandboxPolicy.forCommand(commandToRun, libreOfficeWorkRoots)
@@ -513,6 +516,25 @@ public class ProcessExecutor {
             }
         }
         return new ProcessExecutorResult(exitCode, messages);
+    }
+
+    /**
+     * Keeps LibreOffice away from the system's printers for a conversion. Word, RTF and other
+     * printer-laid-out documents otherwise make it open the default printer, and some drivers
+     * (a network printer behind Windows' IPP class driver, measured at 47 s) block every
+     * conversion until they answer. Conversions lay out against LibreOffice's own reference
+     * device instead, which gives the same PDF. A command that prints keeps the printers.
+     */
+    static Map<String, String> noPrinterEnvironment(List<String> command) {
+        for (String arg : command) {
+            if (arg.startsWith("--print-to-file")
+                    || arg.startsWith("--printer-name")
+                    || arg.equals("-p")
+                    || arg.equals("--pt")) {
+                return Map.of();
+            }
+        }
+        return Map.of("SAL_DISABLE_PRINTERLIST", "1", "SAL_DISABLE_DEFAULTPRINTER", "1");
     }
 
     private static final Set<String> LIBRE_OFFICE_ENV_ALLOWLIST =
