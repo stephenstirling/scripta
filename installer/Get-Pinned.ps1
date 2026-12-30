@@ -22,15 +22,26 @@ if (-not $expected) { throw "No SHA-256 pinned for $Id $Name" }
 $dir = Join-Path $(if ($env:RUNNER_TEMP) { $env:RUNNER_TEMP } else { [IO.Path]::GetTempPath() }) "pinned"
 New-Item -ItemType Directory -Force $dir | Out-Null
 $file = Join-Path $dir ([IO.Path]::GetFileName(([Uri]$url).AbsolutePath))
-if (-not (Test-Path $file) -or (Get-FileHash $file -Algorithm SHA256).Hash -ne $expected.ToUpperInvariant()) {
+# The same file at other addresses of its publisher, tried in turn when one is down; the SHA-256 must match whichever
+# answers.
+$urls = @($url) + @($entry.mirrors | Where-Object { $_ })
+$failures = @()
+foreach ($candidate in $urls) {
+    if ((Test-Path $file) -and (Get-FileHash $file -Algorithm SHA256).Hash -eq $expected.ToUpperInvariant()) { break }
     $retry = @{}
-    if ($PSVersionTable.PSVersion.Major -ge 7) { $retry = @{ MaximumRetryCount = 5; RetryIntervalSec = 15 } }
-    Invoke-WebRequest $url -OutFile $file -UseBasicParsing @retry
+    if ($PSVersionTable.PSVersion.Major -ge 7) { $retry = @{ MaximumRetryCount = 3; RetryIntervalSec = 15 } }
+    try {
+        Invoke-WebRequest $candidate -OutFile $file -UseBasicParsing @retry
+    } catch {
+        $failures += "${candidate}: $($_.Exception.Message)"
+        continue
+    }
+    $actual = (Get-FileHash $file -Algorithm SHA256).Hash
+    if ($actual -ne $expected.ToUpperInvariant()) {
+        Remove-Item $file -Force
+        throw "$candidate has SHA-256 $actual, not the pinned $expected"
+    }
 }
-$actual = (Get-FileHash $file -Algorithm SHA256).Hash
-if ($actual -ne $expected.ToUpperInvariant()) {
-    Remove-Item $file -Force
-    throw "$url has SHA-256 $actual, not the pinned $expected"
-}
+if (-not (Test-Path $file)) { throw "No address for $Id $Name answered:`n$($failures -join "`n")" }
 Write-Host "$Id $($entry.version)$(if ($Name) { " $Name" }): SHA-256 matches" -ForegroundColor DarkGray
 $file

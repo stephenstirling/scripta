@@ -4,6 +4,7 @@ import { parse } from "smol-toml";
 import { describe, expect, it } from "vitest";
 import { MIT_LICENCE_TEXT, SCRIPTA_COPYRIGHT } from "@app/data/scriptaLicence";
 import { BUNDLED_PROGRAMS } from "@app/data/bundledPrograms";
+import { SOURCE_SET } from "@app/constants/branding";
 
 const ROOT = path.join(import.meta.dirname, "../../../../..");
 const squash = (text: string) => text.replace(/\s+/g, " ").trim();
@@ -57,5 +58,17 @@ describe("Settings > About", () => {
       "legal documents",
     ])
       expect(about).not.toContain(phrase);
+  });
+
+  it("has the exact source pinned for every program whose licence asks for it", () => {
+    const sources = JSON.parse(fs.readFileSync(path.join(ROOT, "installer/bundled-sources.json"), "utf8")) as {
+      set: string;
+      groups: { id: string }[];
+    };
+    const pinned = sources.groups.map((group) => group.id);
+    for (const program of BUNDLED_PROGRAMS.filter((p) => /GPL|MPL|LGPL|EPL/.test(p.licence)))
+      expect(pinned, program.id).toContain(program.id);
+    // The About page links to the set the pins name, so it can't point at an older one.
+    expect(SOURCE_SET).toBe(sources.set);
   });
 });
