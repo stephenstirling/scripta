@@ -8556,6 +8556,8 @@ whatsNew = "What's new in this version"
 
 [settings.bundled]
 description = "LibreOffice, Tesseract, Ghostscript and the other programs installed with Scripta, with their licenses."
+exactSource = "The exact source code of these programs, at the versions this copy of Scripta includes, is published on its own release page, one download per program."
+exactSourceLink = "Get the source code"
 label = "Programs included"
 note = "Each runs as a separate program under its own license. Their license texts are installed with them, in the runtime and tools folders inside Scripta's install folder."
 program = "Program"

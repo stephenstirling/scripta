@@ -96,6 +96,22 @@ plus its own additions, which are also MIT-licensed.
 
 Scripta is an independent project and is not affiliated with or endorsed by Stirling PDF Inc.
 
+## Source code of the included programs
+
+The Windows version includes other programs, such as LibreOffice, Ghostscript, Tesseract and a Java runtime.
+Each runs separately and keeps its own licence; Settings > About lists them all.
+
+Several of those licences ask that you can get the program's source code. It is published once, on its own
+release page, [sources-1](https://github.com/stephenstirling/scripta/releases/tag/sources-1), with one download for
+each of those programs. It holds the exact source of the versions Scripta includes, and of the libraries they
+carry, including the Java libraries. Each download has a `SOURCES.txt` that lists every file in it with its SHA-256
+and where it came from. A new set is published only when an included program changes version, and every Scripta
+release links to the set that matches it. You don't need any of it to install or use Scripta.
+You don't need these downloads to install or use Scripta.
+
+The versions are pinned in [`installer/bundled-sources.json`](installer/bundled-sources.json), and a release
+stops if any archive is missing or doesn't match its pin.
+
 ## Support
 
 If Scripta saves you an Acrobat subscription, you can [buy me a coffee](https://buymeacoffee.com/stephenstirling).

@@ -307,6 +307,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "pip could not be installed" }
           & "$dest/python.exe" -m pip install --no-warn-script-location --disable-pip-version-check --require-hashes --only-binary=:all: -r installer/python-requirements.txt
           if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
+          # OpenCV's FFmpeg plugin (LGPL) only reads and writes video, which Scripta never does; OpenCV loads it only
+          # for that, so leaving it out changes nothing else.
+          Get-ChildItem "$dest/Lib/site-packages/cv2" -Filter "opencv_videoio_ffmpeg*.dll" | Remove-Item
           # The exact versions, for anyone who wants to check them (tools\README.txt points here).
           Copy-Item installer/python-requirements.txt "$dest/requirements.txt"
 
@@ -327,7 +330,9 @@ jobs:
           function V($id) { $pins.$id.version }
           @"
           Programs bundled with Scripta for Windows. Each is a separate program that Scripta runs; each keeps
-          its own licence, found in its folder here. Their source code is available from their projects.
+          its own licence, found in its folder here. The exact source of those whose licences ask for it, and of
+          the libraries they carry, is published as one download per program at
+          https://github.com/stephenstirling/scripta/releases/tag/$(python installer/sources/get_sources.py --set-name)
 
             tesseract    Tesseract OCR $(V tesseract)    Apache-2.0      https://github.com/tesseract-ocr/tesseract
             libreoffice  LibreOffice $(V libreoffice)     MPL-2.0         https://www.libreoffice.org/download/source-code/
@@ -344,6 +349,19 @@ jobs:
           Get-ChildItem $tools -Directory | ForEach-Object {
             Write-Host ("{0,-12} {1,8} MB" -f $_.Name, [math]::Round((Get-ChildItem $_.FullName -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1))
           }
+
+      # The exact source of every bundled program whose licence asks for it is published once, as the release that
+      # installer/bundled-sources.json names (the "Source archives" workflow). This stops a build whose package no
+      # longer matches those pins, Java libraries included, so a stale set can't be linked to.
+      - name: Check the package against the source pins
+        shell: pwsh
+        run: |
+          ./gradlew.bat :scripta:dependencies --configuration productionRuntimeClasspath -q --no-daemon > runtime-deps.txt
+          if ($LASTEXITCODE -ne 0) { throw "Gradle could not list the engine's libraries" }
+          python installer/sources/get_sources.py --list-java-libraries packaged/Scripta/app/lib --gradle-deps runtime-deps.txt --version $env:APP_VERSION --write java-libraries.json
+          if ($LASTEXITCODE -ne 0) { throw "The engine's Java libraries could not all be matched to Maven Central" }
+          python installer/sources/get_sources.py --check-package packaged/Scripta --java-libraries java-libraries.json
+          if ($LASTEXITCODE -ne 0) { throw "The package no longer matches installer/bundled-sources.json; run installer/sources/pin_sources.py" }
 
       # Java's startup cache (Engine.CachePath in the launcher) roughly halves the engine's start. It only fits the
       # runtime and jars it was recorded with, so it is recorded here, from the packaged copy with its tools in place.
@@ -603,6 +621,21 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
+      # The release links to the source set that bundled-sources.json names; nothing is attached unless that set
+      # is published, a prerelease, and has every pinned archive, unchanged.
+      - name: Check the source set
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 installer/sources/get_sources.py --check-set "$GITHUB_REPOSITORY"
+          echo "SOURCE_SET=$(python3 installer/sources/get_sources.py --set-name)" >> "$GITHUB_ENV"
+      # The plain-words list of what changed is written for each version, in docs/release-notes/<version>.md.
+      - name: Check the release notes
+        run: |
+          notes="docs/release-notes/${GITHUB_REF_NAME#v}.md"
+          if [ ! -s "$notes" ]; then echo "::error::$notes is missing; write what changed before tagging"; exit 1; fi
+          echo "VERSION_NOTES=$notes" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with:
           name: scripta-windows-x64
@@ -611,16 +644,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cat > notes.md <<'NOTES'
+          cat > notes.md <<NOTES
           ## Windows
-          Scripta installs like any other Windows app: run `Scripta-<version>-setup-x64.exe`. It goes in the Start menu and in Settings > Apps > Installed apps, where it can be uninstalled. The easiest way to install and update it is [Integra](https://github.com/stephenstirling/integra), which runs the same installer quietly. It is self-contained: every program Scripta calls is bundled, so all tools work without installing anything else. Your settings and sign-ins are kept in `%LOCALAPPDATA%\Scripta` and survive updates and uninstalling. `SHA256SUMS.txt` lists the checksums. The installer is not code-signed, so Windows SmartScreen may warn when it's downloaded with a browser; installs through Integra don't get that warning.
+          Scripta installs like any other Windows app: run \`Scripta-<version>-setup-x64.exe\`. It goes in the Start menu and in Settings > Apps > Installed apps, where it can be uninstalled. The easiest way to install and update it is [Integra](https://github.com/stephenstirling/integra), which runs the same installer quietly. It is self-contained: every program Scripta calls is bundled, so all tools work without installing anything else. Your settings and sign-ins are kept in \`%LOCALAPPDATA%\\Scripta\` and survive updates and uninstalling. \`SHA256SUMS.txt\` lists the checksums. The installer is not code-signed, so Windows SmartScreen may warn when it's downloaded with a browser; installs through Integra don't get that warning.
 
           ## Bundled programs
-          They run as separate programs and keep their own licences, listed with source links in `tools\README.txt` inside the package. Ghostscript is AGPL-licensed, and Poppler and Calibre are GPL-licensed. RAR (PDF to CBR) is not included because its licence forbids it.
+          They run as separate programs and keep their own licences, listed in \`tools\\README.txt\` inside the package and in Settings > About. RAR (PDF to CBR) is not included because its licence forbids it.
+
+          ## Source code
+          Scripta's own source is this repository at this tag. The exact source of the included programs whose licences ask for it, and of the libraries they carry, is in [${SOURCE_SET}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${SOURCE_SET}): one download per program, each with a \`SOURCES.txt\` listing every archive's SHA-256 and where it came from. You don't need them to install or use Scripta.
 
           NOTES
+          { cat "$VERSION_NOTES"; echo; cat notes.md; } > all-notes.md
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" release/* --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$GITHUB_REF_NAME" release/* --notes-file notes.md --generate-notes --title "Scripta $GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
+            gh release create "$GITHUB_REF_NAME" release/* --notes-file all-notes.md --generate-notes --title "Scripta $GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
           fi
