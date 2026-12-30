@@ -628,6 +628,12 @@ jobs:
         run: |
           python3 installer/sources/get_sources.py --check-set "$GITHUB_REPOSITORY"
           echo "SOURCE_SET=$(python3 installer/sources/get_sources.py --set-name)" >> "$GITHUB_ENV"
+      # The plain-words list of what changed is written for each version, in docs/release-notes/<version>.md.
+      - name: Check the release notes
+        run: |
+          notes="docs/release-notes/${GITHUB_REF_NAME#v}.md"
+          if [ ! -s "$notes" ]; then echo "::error::$notes is missing; write what changed before tagging"; exit 1; fi
+          echo "VERSION_NOTES=$notes" >> "$GITHUB_ENV"
       - uses: actions/download-artifact@v4
         with:
           name: scripta-windows-x64
@@ -647,8 +653,9 @@ jobs:
           Scripta's own source is this repository at this tag. The exact source of the included programs whose licences ask for it, and of the libraries they carry, is in [${SOURCE_SET}](https://github.com/${GITHUB_REPOSITORY}/releases/tag/${SOURCE_SET}): one download per program, each with a \`SOURCES.txt\` listing every archive's SHA-256 and where it came from. You don't need them to install or use Scripta.
 
           NOTES
+          { cat "$VERSION_NOTES"; echo; cat notes.md; } > all-notes.md
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" release/* --clobber --repo "$GITHUB_REPOSITORY"
           else
-            gh release create "$GITHUB_REF_NAME" release/* --notes-file notes.md --generate-notes --title "Scripta $GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
+            gh release create "$GITHUB_REF_NAME" release/* --notes-file all-notes.md --generate-notes --title "Scripta $GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
           fi
