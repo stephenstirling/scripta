@@ -12,10 +12,17 @@ on:
         description: "Publish the set as its own release (otherwise only build and check it)"
         type: boolean
         default: false
+  # A pull request that changes the pins builds and checks the set, so a pin that no longer downloads or matches is
+  # caught before it reaches main. It never publishes.
+  pull_request:
+    paths:
+      - installer/bundled-sources.json
+      - installer/sources/**
+      - .github/workflows/sources.yml
 
 concurrency:
-  group: source-archives
-  cancel-in-progress: false
+  group: source-archives-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   sources:
@@ -52,7 +59,7 @@ jobs:
           ls -l "$RUNNER_TEMP/set"
           du -sh "$RUNNER_TEMP/set"
       - name: Publish
-        if: steps.published.outputs.done != 'true' && inputs.publish
+        if: steps.published.outputs.done != 'true' && github.event_name == 'workflow_dispatch' && inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -71,7 +78,7 @@ jobs:
           done
           gh release edit "$SOURCE_SET" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
       - name: Check the published set
-        if: steps.published.outputs.done != 'true' && inputs.publish
+        if: steps.published.outputs.done != 'true' && github.event_name == 'workflow_dispatch' && inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 installer/sources/get_sources.py --check-set "$GITHUB_REPOSITORY"
