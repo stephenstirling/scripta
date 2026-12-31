@@ -447,8 +447,9 @@ jobs:
           if ($p.ExitCode -ne 0 -or -not (Test-Path $iscc)) { throw "Installing Inno Setup failed ($($p.ExitCode))" }
           New-Item -ItemType Directory -Force -Path release | Out-Null
           $source = (Resolve-Path "packaged/Scripta").Path
-          # Inno Setup runs the signing script on the setup program and on the uninstaller it writes ($f is the file).
-          $sign = "pwsh -NoProfile -File `"$((Resolve-Path installer/Sign-Files.ps1).Path)`" `$f"
+          # Inno Setup runs the signing script on the setup program and on the uninstaller it writes ($f is the file,
+          # already quoted). $q is Inno's own quote mark: literal quotes would be mangled on the way to ISCC.
+          $sign = "pwsh -NoProfile -File `$q$((Resolve-Path installer/Sign-Files.ps1).Path)`$q `$f"
           & $iscc "/DAppVersion=$env:APP_VERSION" "/DSourceDir=$source" "/DSign" "/Sscripta=$sign" installer/Scripta.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
           Get-ChildItem release | ForEach-Object { Write-Host "$($_.Name)  $([math]::Round($_.Length / 1MB, 1)) MB" }
