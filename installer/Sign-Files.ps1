@@ -8,7 +8,7 @@
   certificate expires. The certificate is never added to a Windows certificate store.
 #>
 param(
-    [Parameter(Mandatory, ValueFromRemainingArguments)] [string[]] $Files,
+    [Parameter(Mandatory, Position = 0, ValueFromRemainingArguments)] [string[]] $Files,
     [string] $TimestampUrl = 'http://timestamp.digicert.com'
 )
 $ErrorActionPreference = 'Stop'
