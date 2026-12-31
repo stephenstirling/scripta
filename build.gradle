@@ -272,7 +272,7 @@ subprojects {
         resolutionStrategy.force "com.google.guava:guava:${guavaVersion}"
         // LanguageTool 6.6 asks for OpenNLP 1.9.4, which has XXE, class-loading and memory-exhaustion flaws
         // (GHSA-4v8g-86x5-3vrc, GHSA-cx4m-2p55-rw7j, GHSA-659w-93r5-9j6m); 1.9.5 is the same line with the fixes.
-        resolutionStrategy.force "org.apache.opennlp:opennlp-tools:1.9.5"
+        resolutionStrategy.force "org.apache.opennlp:opennlp-tools:3.0.1"
     }
 
     dependencyManagement {
