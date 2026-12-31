@@ -8,7 +8,8 @@
     Documents\Scripta-signing-password.txt             the password (move it into your password manager, then delete it)
 
   The password is never shown on screen. The certificate is NOT installed on this PC or added to any trusted list:
-  it is made in your personal certificate store only long enough to export it, then removed.
+  it is made in your personal certificate store only long enough to export it, then removed, along with the copy
+  Windows files under Intermediate Certification Authorities.
 
   GitHub secrets, two ways:
     -SetSecrets   sends both to GitHub for you with the GitHub CLI (`gh`), nothing printed or pasted
@@ -52,6 +53,8 @@ try {
     Export-Certificate -Cert $cert -FilePath $cer | Out-Null
 } finally {
     Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" -DeleteKey
+    # Windows also files a copy of a new self-signed certificate under Intermediate Certification Authorities.
+    Remove-Item "Cert:\CurrentUser\CA\$($cert.Thumbprint)" -ErrorAction SilentlyContinue
 }
 # Written without a trailing newline, so it can be pasted or sent as-is.
 [IO.File]::WriteAllText($pwFile, $password, (New-Object Text.UTF8Encoding $false))
