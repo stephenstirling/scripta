@@ -37,7 +37,7 @@ const FREE_LICENSE_INFO: LicenseInfo = {
 };
 
 const BASE_NO_LOGIN_CONFIG: AppConfig = {
-  appVersion: "3.5.0",
+  appVersion: "3.5.1",
   serverCertificateEnabled: false,
   enableAlphaFunctionality: false,
   serverPort: 8080,

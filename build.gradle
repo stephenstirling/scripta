@@ -125,7 +125,7 @@ allprojects {
     group = 'scripta.software'
     // The one place Scripta's version is set: the launcher, the frontend's copies (syncAppVersion) and the release
     // workflows read it from here. Main holds the next release's number; nightly-release.yml tags it.
-    version = '3.5.0'
+    version = '3.5.1'
 
     configurations.configureEach {
         exclude group: "org.springframework.boot", module: "spring-boot-starter-tomcat"
