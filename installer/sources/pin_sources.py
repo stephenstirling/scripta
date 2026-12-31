@@ -311,6 +311,9 @@ def java_group():
         sys.exit("The pinned JDK's SHA-256 has changed")
     z = zipfile.ZipFile(io.BytesIO(jdk))
     release = z.read(next(n for n in z.namelist() if n.endswith("/release") and n.count("/") == 1)).decode()
+    # The set carries Temurin's published source, which is exact only for Temurin's own build.
+    if 'IMPLEMENTOR="Eclipse Adoptium"' not in release:
+        sys.exit("The pinned JDK isn't Eclipse Temurin, so Temurin's source isn't its exact source")
     runtime = re.search(r'^JAVA_RUNTIME_VERSION="([\d.]+)\+(\d+)', release, re.M)
     ver, build = runtime.group(1), runtime.group(2)
     tag = f"jdk-{ver}+{build}"
@@ -320,8 +323,8 @@ def java_group():
     published = text(base + name + ".sha256.txt").split()[0]
     return group("java", f"Java runtime (OpenJDK {ver}+{build})", "java", "GPL-2.0 with the Classpath Exception",
                  [archive(name, base + name, sha256=published)],
-                 note=f"The OpenJDK source of build {tag}, which the bundled Azul Zulu runtime is built from, as the "
-                      "Eclipse Temurin project publishes it. Azul doesn't publish the source of its own build.",
+                 note=f"The exact source of the bundled Eclipse Temurin runtime, build {tag}, as the Eclipse "
+                      "Temurin project publishes it.",
                  extra={"openjdk_build": f"{ver}+{build}"})
 
 
