@@ -28,6 +28,12 @@ AppUpdatesURL=https://github.com/stephenstirling/scripta/releases
 VersionInfoVersion={#AppVersion}
 VersionInfoProductName=Scripta
 VersionInfoDescription=Scripta Setup
+; Signed builds pass /DSign and /Sscripta=<command> (see .github/workflows/windows.yml): the setup program and the
+; uninstaller it writes are both signed with installer/Sign-Files.ps1.
+#ifdef Sign
+SignTool=scripta
+SignedUninstaller=yes
+#endif
 
 DefaultDirName={autopf}\Scripta
 DisableProgramGroupPage=yes

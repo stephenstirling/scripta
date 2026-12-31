@@ -67,6 +67,41 @@ jobs:
         with:
           dotnet-version: "10.0.405"
 
+      # Scripta's own programs are signed. A release uses the certificate in the repository's secrets (made once with
+      # installer/New-SigningCert.ps1) and stops without it. Every other build signs with a throwaway certificate made
+      # here, so signing is tested on every build; nothing it signs is released. No certificate is ever trusted or left
+      # in a certificate store.
+      - name: Get the signing certificate
+        shell: pwsh
+        env:
+          PFX_BASE64: ${{ secrets.SCRIPTA_SIGNING_PFX_BASE64 }}
+          PFX_PASSWORD: ${{ secrets.SCRIPTA_SIGNING_PFX_PASSWORD }}
+        run: |
+          $pfx = Join-Path $env:RUNNER_TEMP "scripta-signing.pfx"
+          if ($env:GITHUB_REF -like "refs/tags/v*") {
+            if (-not $env:PFX_BASE64 -or -not $env:PFX_PASSWORD) {
+              throw "The signing secrets are missing. Run installer/New-SigningCert.ps1 -SetSecrets once (docs/signing.md)."
+            }
+            [IO.File]::WriteAllBytes($pfx, [Convert]::FromBase64String($env:PFX_BASE64.Trim()))
+            $password = $env:PFX_PASSWORD
+          } else {
+            $password = [guid]::NewGuid().ToString("N")
+            "::add-mask::$password"
+            $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=Scripta test build (not released)" `
+              -KeyAlgorithm RSA -KeyLength 3072 -HashAlgorithm SHA256 -KeyExportPolicy Exportable `
+              -KeyUsage DigitalSignature -NotAfter (Get-Date).AddDays(2) -CertStoreLocation Cert:\CurrentUser\My
+            try {
+              Export-PfxCertificate -Cert $cert -FilePath $pfx -Password (ConvertTo-SecureString $password -AsPlainText -Force) | Out-Null
+            } finally {
+              Remove-Item "Cert:\CurrentUser\My\$($cert.Thumbprint)" -DeleteKey
+            }
+          }
+          $public = New-Object Security.Cryptography.X509Certificates.X509Certificate2 -ArgumentList $pfx, $password
+          [IO.File]::WriteAllBytes((Join-Path $env:RUNNER_TEMP "Scripta-signing.cer"), $public.Export("Cert"))
+          Write-Host "Signing with $($public.Subject), thumbprint $($public.Thumbprint)"
+          "SCRIPTA_PFX_PATH=$pfx" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "SCRIPTA_PFX_PASSWORD=$password" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
       # The frontend build is driven through Task, which the Gradle build calls.
       - name: Install Task
         shell: pwsh
@@ -145,6 +180,7 @@ jobs:
             -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:Version=$version -o launcher-out
           if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed" }
           Copy-Item launcher-out/Scripta.exe packaged/Scripta/Scripta.exe
+          ./installer/Sign-Files.ps1 packaged/Scripta/Scripta.exe
           # PDF files' own icon (installer/Scripta.iss gives it to the Scripta.PDF file type).
           Copy-Item launcher/Scripta/ScriptaPdf.ico packaged/Scripta/ScriptaPdf.ico
           Write-Host "Scripta.exe: $([math]::Round((Get-Item packaged/Scripta/Scripta.exe).Length / 1MB, 1)) MB"
@@ -415,7 +451,10 @@ jobs:
           if ($p.ExitCode -ne 0 -or -not (Test-Path $iscc)) { throw "Installing Inno Setup failed ($($p.ExitCode))" }
           New-Item -ItemType Directory -Force -Path release | Out-Null
           $source = (Resolve-Path "packaged/Scripta").Path
-          & $iscc "/DAppVersion=$env:APP_VERSION" "/DSourceDir=$source" installer/Scripta.iss
+          # Inno Setup runs the signing script on the setup program and on the uninstaller it writes ($f is the file,
+          # already quoted). $q is Inno's own quote mark: literal quotes would be mangled on the way to ISCC.
+          $sign = "pwsh -NoProfile -File `$q$((Resolve-Path installer/Sign-Files.ps1).Path)`$q `$f"
+          & $iscc "/DAppVersion=$env:APP_VERSION" "/DSourceDir=$source" "/DSign" "/Sscripta=$sign" installer/Scripta.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
           Get-ChildItem release | ForEach-Object { Write-Host "$($_.Name)  $([math]::Round($_.Length / 1MB, 1)) MB" }
 
@@ -445,6 +484,13 @@ jobs:
           if ($p.ExitCode -ne 0) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; throw "Setup failed with $($p.ExitCode)" }
           $exe = Join-Path $dir "Scripta.exe"
           if (-not (Test-Path $exe)) { throw "Scripta.exe was not installed" }
+          # Every program of Scripta's own that the install leaves on the PC carries this build's signature.
+          $signer = (New-Object Security.Cryptography.X509Certificates.X509Certificate2 -ArgumentList (Join-Path $env:RUNNER_TEMP "Scripta-signing.cer")).Thumbprint
+          foreach ($own in $exe, (Join-Path $dir "unins000.exe"), (Get-ChildItem release -Filter "Scripta-*-setup-x64.exe")[0].FullName) {
+            $sig = Get-AuthenticodeSignature $own
+            if ($sig.SignerCertificate.Thumbprint -ne $signer -or $sig.Status -notin "Valid", "UnknownError") { throw "$own is not signed by this build's certificate ($($sig.Status))" }
+          }
+          Write-Host "Scripta.exe, the uninstaller and the setup are signed by $signer"
           # The startup cache only fits jars with the timestamps it was recorded with, so the install must keep them.
           & (Join-Path $dir "runtime\bin\java.exe") "-XX:AOTCache=$(Join-Path $dir 'app\scripta.aot')" -XX:AOTMode=on `
             -cp (Join-Path $dir "app\scripta.jar") -version
@@ -593,12 +639,22 @@ jobs:
       - name: Write checksums
         shell: pwsh
         run: |
+          # The public certificate and integra-app.json (checked against this build) go on the release beside the
+          # setup, so Integra can check who signed it.
+          Copy-Item (Join-Path $env:RUNNER_TEMP "Scripta-signing.cer") release/Scripta-signing.cer
+          ./installer/New-IntegraManifest.ps1 -Version $env:APP_VERSION -Repo $env:GITHUB_REPOSITORY -ReleaseDir release `
+            -Release:($env:GITHUB_REF -like "refs/tags/v*")
           # "sha256  file" lines, the format Integra and sha256sum read.
           Get-ChildItem release -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | ForEach-Object {
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
           } | Out-File -Encoding ascii release/SHA256SUMS.txt
           Get-Content release/SHA256SUMS.txt
           Get-ChildItem release | ForEach-Object { Write-Host "$($_.Name)  $([math]::Round($_.Length / 1MB, 1)) MB" }
+
+      - name: Remove the signing key from the runner
+        if: always()
+        shell: pwsh
+        run: Remove-Item (Join-Path $env:RUNNER_TEMP "scripta-signing.pfx") -Force -ErrorAction SilentlyContinue
 
       - uses: actions/upload-artifact@v4
         with:
