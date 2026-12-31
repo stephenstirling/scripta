@@ -53,7 +53,6 @@ jobs:
 
       - uses: actions/setup-java@v5
         with:
-          # Zulu ships the jmods that jlink needs to build a trimmed runtime; Temurin 25 does not.
           distribution: jdkfile
           jdkFile: ${{ steps.jdk.outputs.file }}
           java-version: "25.0.5"
@@ -154,7 +153,8 @@ jobs:
           # If jlink fails, the whole JDK is used as the runtime: larger but complete.
           $devTools = "jdk.jshell","jdk.jdeps","jdk.javadoc","jdk.compiler","jdk.jcmd","jdk.jconsole","jdk.jlink","jdk.jpackage","jdk.hotspot.agent","jdk.jartool","jdk.jdi","jdk.editpad"
           $modules = ((java --list-modules) | ForEach-Object { ($_ -split '@')[0] } | Where-Object { $devTools -notcontains $_ }) -join ","
-          jlink --module-path "$env:JAVA_HOME/jmods" --add-modules $modules --strip-debug --no-header-files --no-man-pages --compress=zip-6 --output runtime
+          # Temurin ships no jmods: its JDK is built so jlink can cut a runtime from the JDK itself (JEP 493).
+          jlink --add-modules $modules --strip-debug --no-header-files --no-man-pages --compress=zip-6 --output runtime
           if ($LASTEXITCODE -ne 0) {
             Write-Host "jlink failed; using the full JDK as the runtime"
             Remove-Item -Recurse -Force runtime -ErrorAction SilentlyContinue
@@ -163,6 +163,8 @@ jobs:
           Write-Host "Runtime: $([math]::Round((Get-ChildItem runtime -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
           . ./installer/Test-PinnedVersion.ps1
           Test-PinnedVersion java ((& runtime/bin/java.exe -version 2>&1) -join " ")
+          # The source set holds Temurin's source, which is the exact source only of Temurin's own build.
+          if (((& runtime/bin/java.exe -version 2>&1) -join " ") -notmatch "Temurin-") { throw "The runtime isn't Eclipse Temurin's build" }
           Move-Item runtime packaged/Scripta/runtime
 
           # The window app. Self-contained, so the PC needs no .NET; WebView2 ships with Windows 11
@@ -271,7 +273,9 @@ jobs:
           if (-not $soffice) { throw "soffice.exe not in the unpacked LibreOffice" }
           $dest = "packaged/Scripta/tools/libreoffice"
           New-Item -ItemType Directory -Force -Path $dest | Out-Null
-          Copy-Item "$($soffice.Directory.Parent.FullName)\*" $dest -Recurse -Force
+          # Everything but the copy of the .msi itself, which the administrative install leaves beside the files.
+          Get-ChildItem $soffice.Directory.Parent.FullName | Where-Object { $_.Extension -ne ".msi" } | Copy-Item -Destination $dest -Recurse -Force
+          if (Get-ChildItem $dest -Filter *.msi) { throw "LibreOffice's installer was copied into the package" }
           Test-PinnedVersion libreoffice (Get-Item "$dest/program/soffice.exe").VersionInfo.ProductVersion
           Write-Host "LibreOffice: $([math]::Round((Get-ChildItem $dest -Recurse | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
 

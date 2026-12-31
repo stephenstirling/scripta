@@ -8,7 +8,7 @@
       "program": "java",
       "version": "25.0.5.1",
       "licence": "GPL-2.0 with the Classpath Exception",
-      "note": "The OpenJDK source of build jdk-25.0.5.1+2, which the bundled Azul Zulu runtime is built from, as the Eclipse Temurin project publishes it. Azul doesn't publish the source of its own build.",
+      "note": "The exact source of the bundled Eclipse Temurin runtime, build jdk-25.0.5.1+2, as the Eclipse Temurin project publishes it.",
       "files": [
         {
           "name": "OpenJDK25U-jdk-sources_25.0.5.1_2.tar.gz",

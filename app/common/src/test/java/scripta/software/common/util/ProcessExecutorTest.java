@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
@@ -116,5 +117,26 @@ class ProcessExecutorTest {
         result.setMessages("error");
         assertEquals(1, result.getRc());
         assertEquals("error", result.getMessages());
+    }
+
+    @Test
+    void conversionsKeepLibreOfficeAwayFromPrinters() {
+        Map<String, String> env =
+                ProcessExecutor.noPrinterEnvironment(
+                        List.of("soffice", "--headless", "--convert-to", "pdf", "in.docx"));
+        assertEquals("1", env.get("SAL_DISABLE_PRINTERLIST"));
+        assertEquals("1", env.get("SAL_DISABLE_DEFAULTPRINTER"));
+    }
+
+    @Test
+    void printingKeepsThePrinters() {
+        assertTrue(
+                ProcessExecutor.noPrinterEnvironment(
+                                List.of("soffice", "--headless", "--pt", "Office", "in.docx"))
+                        .isEmpty());
+        assertTrue(
+                ProcessExecutor.noPrinterEnvironment(
+                                List.of("soffice", "--print-to-file", "--printer-name", "P"))
+                        .isEmpty());
     }
 }

@@ -3,9 +3,9 @@
   "programs": {
     "java": {
       "version": "25.0.5.1",
-      "label": "Azul Zulu 25.38.201 (OpenJDK 25.0.5.1)",
-      "url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jdk25.0.5.1-win_x64.zip",
-      "sha256": "01c1c4cfe8c0e04a22a46d3cd1ddd18b9db9fb2a1b0a88ffd90e0aa57420845e"
+      "label": "Eclipse Temurin 25.0.5.1+2",
+      "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip",
+      "sha256": "849d380ab0a64d9098e7d3a2de28beb73841c3b255c8284f019ccd8748c5eb5b"
     },
     "dotnet": {
       "version": "10.0.16",
