@@ -17,6 +17,11 @@ name: Windows build
 # directly instead) are left out.
 on:
   workflow_dispatch:
+    inputs:
+      release_certificate:
+        description: "Sign with the release certificate and run the release checks, to test them before a tag (nothing is published)"
+        type: boolean
+        default: false
   push:
     branches: [windows-exe, windows-full-bundle]
     tags: ["v*"]
@@ -76,9 +81,10 @@ jobs:
         env:
           PFX_BASE64: ${{ secrets.SCRIPTA_SIGNING_PFX_BASE64 }}
           PFX_PASSWORD: ${{ secrets.SCRIPTA_SIGNING_PFX_PASSWORD }}
+          RELEASE_CERTIFICATE: ${{ inputs.release_certificate }}
         run: |
           $pfx = Join-Path $env:RUNNER_TEMP "scripta-signing.pfx"
-          if ($env:GITHUB_REF -like "refs/tags/v*") {
+          if ($env:GITHUB_REF -like "refs/tags/v*" -or $env:RELEASE_CERTIFICATE -eq "true") {
             if (-not $env:PFX_BASE64 -or -not $env:PFX_PASSWORD) {
               throw "The signing secrets are missing. Run installer/New-SigningCert.ps1 -SetSecrets once (docs/signing.md)."
             }
@@ -638,12 +644,14 @@ jobs:
 
       - name: Write checksums
         shell: pwsh
+        env:
+          RELEASE_CERTIFICATE: ${{ inputs.release_certificate }}
         run: |
           # The public certificate and integra-app.json (checked against this build) go on the release beside the
           # setup, so Integra can check who signed it.
           Copy-Item (Join-Path $env:RUNNER_TEMP "Scripta-signing.cer") release/Scripta-signing.cer
           ./installer/New-IntegraManifest.ps1 -Version $env:APP_VERSION -Repo $env:GITHUB_REPOSITORY -ReleaseDir release `
-            -Release:($env:GITHUB_REF -like "refs/tags/v*")
+            -Release:($env:GITHUB_REF -like "refs/tags/v*" -or $env:RELEASE_CERTIFICATE -eq "true")
           # "sha256  file" lines, the format Integra and sha256sum read.
           Get-ChildItem release -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" } | ForEach-Object {
             "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
