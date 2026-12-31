@@ -567,7 +567,8 @@ jobs:
           if (Test-Path $shortcut) { throw "Uninstalling left the Start menu entry behind" }
           Write-Host "Install, start and uninstall all work"
 
-      # Updating a PC that has the last release: the release's own installer first (checked against its SHA256SUMS),
+      # Updating a PC that has the latest published release (never this build's own tag, so a re-run after
+      # publishing still starts from the one before): that release's own installer first (checked against its SHA256SUMS),
       # as if that release had also trusted Scripta's certificate for Windows 11's menu, then this build over it. The
       # person's settings, file library and port must survive, PDFs must get their own icon, and the old certificate
       # and menu files must be gone.
@@ -575,8 +576,12 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-          LAST_RELEASE: v3.4.4
         run: |
+          # Newest first; drafts, prereleases (such as sources-1) and anything that isn't a v-tag are skipped.
+          $env:LAST_RELEASE = gh release list --repo $env:GITHUB_REPOSITORY --exclude-drafts --exclude-pre-releases --limit 30 --json tagName --jq '.[].tagName' |
+            Where-Object { $_ -match '^v\d+\.\d+\.\d+$' -and $_ -ne $env:GITHUB_REF_NAME } | Select-Object -First 1
+          if (-not $env:LAST_RELEASE) { throw "Found no published Scripta release to update from" }
+          Write-Host "Updating from $env:LAST_RELEASE"
           $old = Join-Path $env:RUNNER_TEMP "last-release"
           gh release download $env:LAST_RELEASE --repo $env:GITHUB_REPOSITORY --pattern "Scripta-*-setup-x64.exe" --pattern "SHA256SUMS.txt" --dir $old
           if ($LASTEXITCODE -ne 0) { throw "Could not download $env:LAST_RELEASE" }
@@ -712,7 +717,7 @@ jobs:
         run: |
           cat > notes.md <<NOTES
           ## Windows
-          Scripta installs like any other Windows app: run \`Scripta-<version>-setup-x64.exe\`. It goes in the Start menu and in Settings > Apps > Installed apps, where it can be uninstalled. The easiest way to install and update it is [Integra](https://github.com/stephenstirling/integra), which runs the same installer quietly. It is self-contained: every program Scripta calls is bundled, so all tools work without installing anything else. Your settings and sign-ins are kept in \`%LOCALAPPDATA%\\Scripta\` and survive updates and uninstalling. \`SHA256SUMS.txt\` lists the checksums. The installer is not code-signed, so Windows SmartScreen may warn when it's downloaded with a browser; installs through Integra don't get that warning.
+          Scripta installs like any other Windows app: run \`Scripta-<version>-setup-x64.exe\`. It goes in the Start menu and in Settings > Apps > Installed apps, where it can be uninstalled. The easiest way to install and update it is [Integra](https://github.com/stephenstirling/integra), which runs the same installer quietly. It is self-contained: every program Scripta calls is bundled, so all tools work without installing anything else. Your settings and sign-ins are kept in \`%LOCALAPPDATA%\\Scripta\` and survive updates and uninstalling. \`SHA256SUMS.txt\` lists the checksums. The installer and Scripta.exe are signed with Scripta's own certificate (see \`Scripta-signing.cer\`). Windows doesn't trust that certificate by itself, so SmartScreen may still warn when the installer is downloaded with a browser; installs through Integra don't get that warning.
 
           ## Bundled programs
           They run as separate programs and keep their own licences, listed in \`tools\\README.txt\` inside the package and in Settings > About. RAR (PDF to CBR) is not included because its licence forbids it.
